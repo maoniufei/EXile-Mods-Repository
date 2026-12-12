@@ -60,7 +60,7 @@ public sealed partial class ExcitingItemsMod
     /// <summary>The new currencies' drops: each 1 in its chance per normal monster, magic 3 times as likely, rare 6, unique 10.</summary>
     void NewCurrencyDrops(DropRoll d)
     {
-        double weight = d.Monster.Rarity switch { MonsterRarity.Magic => 3, MonsterRarity.Rare => 6, MonsterRarity.Unique => 10, _ => 1 }
+        double weight = EffectiveRarity(d.Player, d.Monster) switch { MonsterRarity.Magic => 3, MonsterRarity.Rare => 6, MonsterRarity.Unique => 10, _ => 1 }
             * Math.Max(0, d.Quantity);
         void Roll(string id, bool enabled, int chance, string name)
         {

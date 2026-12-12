@@ -3767,6 +3767,129 @@
           "description": "The look an influence gives an item, on every ascendant jewel: one influence, both (Shaper and Elder), or all six. Only the look: a jewel has no influenced modifiers."
         }
       }
+    },
+    "awakenedGems": {
+      "type": "group",
+      "label": "Awakened gems from map bosses",
+      "description": "Map bosses have a very rare chance to drop an Awakened Support Gem (default: 1 in 150).",
+      "settings": {
+        "enabled": {
+          "type": "bool",
+          "default": true,
+          "label": "Map bosses can drop Awakened gems"
+        },
+        "chance": {
+          "type": "integer",
+          "default": 150,
+          "min": 0,
+          "max": 100000000,
+          "label": "Map boss drop chance: 1 in",
+          "description": "1 in this many map bosses drops an Awakened Support Gem (0: never).",
+          "when": {
+            "enabled": true
+          }
+        },
+        "minTier": {
+          "type": "integer",
+          "default": 0,
+          "min": 0,
+          "max": 17,
+          "label": "Lowest map tier (0: any map)",
+          "description": "Above 0: only map bosses in maps of that tier or higher (14: red maps, 16: T16 and up).",
+          "when": {
+            "enabled": true
+          }
+        },
+        "pinnaclesToo": {
+          "type": "bool",
+          "default": true,
+          "label": "Also pinnacle and uber bosses",
+          "description": "On: pinnacle, guardian and uber bosses in map arenas can also roll this drop. Off: regular map bosses only.",
+          "when": {
+            "enabled": true
+          }
+        },
+        "includeExceptional": {
+          "type": "bool",
+          "default": true,
+          "label": "Include Awakened Empower, Enlighten and Enhance",
+          "description": "Whether the three exceptional Awakened Support Gems are in the drop pool.",
+          "when": {
+            "enabled": true
+          }
+        },
+        "exceptionalWeight": {
+          "type": "integer",
+          "default": 10,
+          "min": 0,
+          "max": 100,
+          "unit": "%",
+          "label": "Exceptional Awakened weight",
+          "description": "Relative weight of Awakened Empower, Enlighten and Enhance compared to a regular Awakened Support Gem (100%: equal odds, 10%: 10x rarer, 0%: excluded).",
+          "when": {
+            "enabled": true,
+            "includeExceptional": true
+          }
+        },
+        "quantity": {
+          "type": "bool",
+          "default": false,
+          "label": "Item quantity raises the chance",
+          "description": "Off: flat 1 in N per map boss kill. On: map item quantity scales the chance (e.g. +50% quantity makes it 1.5x as likely).",
+          "when": {
+            "enabled": true
+          }
+        },
+        "announce": {
+          "type": "bool",
+          "default": true,
+          "label": "Tell me in chat",
+          "description": "A chat line when a map boss drops an Awakened Support Gem.",
+          "when": {
+            "enabled": true
+          }
+        }
+      }
+    },
+    "anyUniqueAnywhere": {
+      "type": "group",
+      "label": "Any unique anywhere",
+      "description": "Allows normal unique drops to roll any equippable unique in the game (including boss, pinnacle, replica and league uniques) before Twisted Replica rolling is decided. When Vaalforged Drop is installed, follows its tier shares and weights; super-rare boss drops are placed in Tier 2 or Tier 1 (e.g. Original Sin, Progenesis, Nimis, Sublime Vision in Tier 1).",
+      "settings": {
+        "enabled": {
+          "type": "bool",
+          "default": false,
+          "label": "Any unique anywhere",
+          "description": "Off by default. On: any normal unique drop can roll any equippable unique in the game before twisting is decided. Bosses' own dedicated encounter drops are kept as-is."
+        },
+        "respectDropLevel": {
+          "type": "bool",
+          "default": false,
+          "label": "Respect item drop level",
+          "description": "Off: any unique can drop in any area regardless of level. On: respects unique drop levels (boss uniques capped at level 68 so they can drop in any map).",
+          "when": {
+            "enabled": true
+          }
+        },
+        "includeReplicas": {
+          "type": "bool",
+          "default": true,
+          "label": "Include Replica uniques",
+          "description": "Include Heist Replica uniques in the pool (chase Replicas like Replica Headhunter, Replica Alberon's Warpath and Replica Farrul's Fur are Tier 1).",
+          "when": {
+            "enabled": true
+          }
+        },
+        "includeCorrupted": {
+          "type": "bool",
+          "default": true,
+          "label": "Include naturally corrupted uniques",
+          "description": "Include uniques that always drop corrupted (such as Forbidden Flame, Forbidden Flesh, Voices and The Adorned).",
+          "when": {
+            "enabled": true
+          }
+        }
+      }
     }
   }
 }

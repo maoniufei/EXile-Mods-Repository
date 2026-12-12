@@ -32,7 +32,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
         LegacyCurrencyChoices? LegacyCurrencies = null, IdolChoices? Idols = null, MirageChoices? Mirage = null,
         UnobtainableChoices? Unobtainable = null, CardRateChoices? CardRate = null, AscendantJewelChoices? AscendantJewels = null,
         CraftOrbChoices? CraftOrbs = null, VolatileChoices? VolatileItems = null, SymbioticChoices? Symbiotic = null,
-        string DropSounds = "alertsOnly");
+        AwakenedGemChoices? AwakenedGems = null, AnyUniqueChoices? AnyUniqueAnywhere = null, string DropSounds = "alertsOnly");
 
     const string FilterStart = "# >>> excitingitems (LocalExile mod): always show exciting items >>>";
     const string FilterEnd = "# <<< excitingitems <<<";
@@ -298,6 +298,8 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
         {
             var ground = player.Instance.Ground;
             Volatile.Write(ref _watches.GetValue(ground, _ => new Watch()).Dirty, 1);
+            if (item.Rarity == ItemRarity.Unique && TryAnyUniqueAnywhere(player, item, Random.Shared) is { } anyUnique)
+                item = anyUnique;
             if (item.Rarity == ItemRarity.Unique && TryNaturalTwistUnique(player, item, Random.Shared, out _) is { } twisted)
                 item = twisted;
             if (VolatileUntil(item) is not null)
@@ -323,6 +325,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
         LoadIdolImplicits(mod);
         GameEvents.Drops.Add(id, IdolDrops);
         GameEvents.Drops.Add(id, GemDrops);
+        GameEvents.Drops.Add(id, AwakenedGemDrops);
         GameEvents.Drops.Add(id, MirageDrops);
         LoadUnobtainable(mod);
         LoadAscendantNodes(mod.Log);
@@ -359,7 +362,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                 return Task.CompletedTask;
             });
         GameEvents.Command(id, "exciting",
-            "/exciting (Exciting Items: the chances) | /exciting resetsettings (reset all Exciting Items settings to the current defaults) | /exciting twisted [unique] [rare1|rare2] (forge a Twisted Replica at your feet) | /exciting socket <1-6> [slot] | unsocket <1-6> [slot] (a gem to or from a socket the game cannot click) | /exciting next implicit [1-3] | empowered | extra | custom | all | legacy | gem [1-10] | jackpot [2-4] (the next drop gets it) | /exciting gem [1-10] [name] (drop an over-cap gem at your feet) | /exciting orb [limit|krangle|defiled|mist|armour|weapon|jewellery] [n] (this mod's currencies at your feet) | /exciting idol [n] [scarab] | /exciting barya [n] | /exciting mirageunique [name] | /exciting unobtainable [name|list] | /exciting ascendant [node|ascendancy|list [filter]] [1-3] | /exciting legacyunique [name] [version] | legacyuniques <name> | /exciting legacy | gems | imprints | restore <n> | forget <n> | use <currency> | give ... (the legacy part)",
+            "/exciting (Exciting Items: the chances) | /exciting resetsettings (reset all Exciting Items settings to the current defaults) | /exciting twisted [unique] [rare1|rare2] (forge a Twisted Replica at your feet) | /exciting socket <1-6> [slot] | unsocket <1-6> [slot] (a gem to or from a socket the game cannot click) | /exciting next implicit [1-3] | empowered | extra | custom | all | legacy | gem [1-10] | jackpot [2-4] (the next drop gets it) | /exciting gem [1-10] [name] (drop an over-cap gem at your feet) | /exciting awakened [name] (drop an Awakened Support Gem at your feet) | /exciting anyunique [status|roll] | /exciting orb [limit|krangle|defiled|mist|armour|weapon|jewellery] [n] (this mod's currencies at your feet) | /exciting idol [n] [scarab] | /exciting barya [n] | /exciting mirageunique [name] | /exciting unobtainable [name|list] | /exciting ascendant [node|ascendancy|list [filter]] [1-3] | /exciting legacyunique [name] [version] | legacyuniques <name> | /exciting legacy | gems | imprints | restore <n> | forget <n> | use <currency> | give ... (the legacy part)",
             async (player, args) =>
             {
                 var who = Program.PlayerOf(player);
@@ -578,6 +581,25 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     uint dropId = player.Instance.Ground.Add(lying, player);
                     await Game.SendGroundItem(player, dropId, lying, $"excitingitems: 0x02bb create world item 0x{dropId:x} ({hit.Variant.Name} L{gemInfo.Level(gemItem.GemExperience)})", justDropped: true);
                     await who.Tell($"Exciting Items: {hit.Variant.Name} (level {gemInfo.Level(gemItem.GemExperience)}, +{over} over cap) at your feet.");
+                    return;
+                }
+                if (args.Length > 0 && args[0].Equals("awakened", StringComparison.OrdinalIgnoreCase))
+                {
+                    string want = args.Length > 1 ? string.Join(" ", args.Skip(1)) : "";
+                    if (MakeAwakenedGem(player, _choices.AwakenedGems ?? new(), Random.Shared, want) is not { } made)
+                    {
+                        await who.Tell(want.Length > 0
+                            ? $"Exciting Items: no Awakened Support Gem matching \"{want}\"."
+                            : "Exciting Items: no Awakened Support Gems are enabled in the pool.");
+                        return;
+                    }
+                    await GiveItem(player, made.Item, made.Name);
+                    await who.Tell($"Exciting Items: {made.Name} at your feet.");
+                    return;
+                }
+                if (args.Length > 0 && args[0].Equals("anyunique", StringComparison.OrdinalIgnoreCase))
+                {
+                    await AnyUniqueCommand(player, args);
                     return;
                 }
                 if (args.Length > 0 && args[0].Equals("next", StringComparison.OrdinalIgnoreCase))
@@ -1223,13 +1245,30 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
 
     void Tell(Player player, string text) => _told.GetValue(player, _ => new()).Enqueue(text);
 
+    /// <summary>True when <paramref name="monster"/> is Endless Strand's custom zone/fort boss
+    /// (Boss Rare or Rogue Exile) recorded in AppDomain <c>endlessstrand.exile.ids</c>.</summary>
+    internal static bool IsEndlessStrandBoss(Player player, MonsterInfo monster)
+    {
+        if (monster.ObjectId == 0) return false;
+        if (AppDomain.CurrentDomain.GetData("endlessstrand.exile.ids") is not Dictionary<ulong, uint> ids)
+            return false;
+        lock (ids)
+            return ids.TryGetValue(player.InstanceNumber, out uint bossId) && bossId == monster.ObjectId;
+    }
+
+    /// <summary>Effective monster rarity for drop weights and boss checks: Endless Strand Boss Rares count as Unique.</summary>
+    internal static MonsterRarity EffectiveRarity(Player player, MonsterInfo monster) =>
+        monster.Rarity == MonsterRarity.Unique || IsEndlessStrandBoss(player, monster)
+            ? MonsterRarity.Unique
+            : monster.Rarity;
+
     /// <summary>Kills sometimes drop a Radiant Orb: 1 in DropChance for a normal monster, 3× for magic, 6× for rare,
     /// 10× for unique.</summary>
     void OrbDrops(DropRoll d)
     {
         var c = _choices.RadiantOrb ?? new();
         if (!c.Enabled || c.DropChance <= 0 || Game.ItemsFor(d.Player).Find(OrbId) is not { Supported: true }) return;
-        double weight = d.Monster.Rarity switch { MonsterRarity.Magic => 3, MonsterRarity.Rare => 6, MonsterRarity.Unique => 10, _ => 1 };
+        double weight = EffectiveRarity(d.Player, d.Monster) switch { MonsterRarity.Magic => 3, MonsterRarity.Rare => 6, MonsterRarity.Unique => 10, _ => 1 };
         if (Random.Shared.NextDouble() * c.DropChance < weight * Math.Max(0, d.Quantity))
         {
             d.Stacks.Add((OrbId, 1));

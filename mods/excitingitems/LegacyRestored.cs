@@ -286,11 +286,12 @@ public sealed class LegacyRestoredMod : IDisposable
         var c = _choices;
         var player = d.Player;
         var monster = d.Monster;
+        var rarity = ExcitingItemsMod.EffectiveRarity(player, monster);
         var items = Game.ItemsFor(player);
         var known = For(items);
         var random = Random.Shared;
         // The server's own numbers (ItemDrops): how many items a kill drops, 35% of them currency, 4% gems.
-        double dropped = monster.Rarity switch { MonsterRarity.Magic => 1.5, MonsterRarity.Rare => 3, MonsterRarity.Unique => 5, _ => 0.35 }
+        double dropped = rarity switch { MonsterRarity.Magic => 1.5, MonsterRarity.Rare => 3, MonsterRarity.Unique => 5, _ => 0.35 }
             * Math.Max(0, d.Quantity);
         double table = known.Table.Where(t => t.DropLevel <= monster.Level).Sum(t => t.Weight);
         double perWeight = table > 0 ? dropped * 0.35 / table : 0;
@@ -309,7 +310,7 @@ public sealed class LegacyRestoredMod : IDisposable
             Currency(known.PrimeLens, PrimeLensId, c.AltGems.LensWeight, 1);
             Currency(known.SecondaryLens, SecondaryLensId, c.AltGems.LensWeight, 1);
             double chance = (c.AltGems.Anywhere ? dropped * 0.04 * c.AltGems.DropRate : 0)
-                + (monster.Rarity == MonsterRarity.Unique ? c.AltGems.UniqueChance : 0);
+                + (rarity == MonsterRarity.Unique ? c.AltGems.UniqueChance : 0);
             for (int n = Rolls(chance, random); n > 0; n--)
                 if (MakeGem(items, known, monster.Level, random) is { } gem)
                 {

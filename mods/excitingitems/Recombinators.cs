@@ -75,7 +75,7 @@ public sealed partial class ExcitingItemsMod
     {
         var c = _choices.Recombinators ?? new();
         if (!c.Enabled) return;
-        double weight = d.Monster.Rarity switch { MonsterRarity.Magic => 3, MonsterRarity.Rare => 6, MonsterRarity.Unique => 10, _ => 1 };
+        double weight = EffectiveRarity(d.Player, d.Monster) switch { MonsterRarity.Magic => 3, MonsterRarity.Rare => 6, MonsterRarity.Unique => 10, _ => 1 };
         foreach (var (id, chance) in new[] { (ArmourRecombinator, c.ArmourDrop), (WeaponRecombinator, c.WeaponDrop), (JewelleryRecombinator, c.JewelleryDrop) })
             if (chance > 0 && Random.Shared.NextDouble() * chance < weight * Math.Max(0, d.Quantity))
             {

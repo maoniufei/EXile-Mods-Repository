@@ -91,7 +91,8 @@ public sealed partial class ExcitingItemsMod
                 && MakeUnobtainable(player, rng) is { } other && Game.ItemsFor(player).ByHash(other.Item.TypeHash) is { } type
                     ? [Announced(player, c, new ItemDrops.Drop(other.Item with { Identified = false }, type), other.Name)] : [drop]);
         if (c.MapsOnly && Game.MapRunOf(player) is not { Atlas: true }) return;
-        int chance = IsRogueExile(d.Monster) ? c.RogueExiles
+        int chance = IsEndlessStrandBoss(player, d.Monster) ? c.MapBosses
+            : IsRogueExile(d.Monster) ? c.RogueExiles
             : IsPinnacle(d.Monster) ? c.Pinnacles
             : d.Monster.Rarity == MonsterRarity.Unique ? c.MapBosses : 0;
         if (chance > 0 && Random.Shared.NextDouble() * chance < Math.Max(0, d.Quantity) && MakeUnobtainable(player, Random.Shared) is { } made)

@@ -130,7 +130,7 @@ public sealed partial class ExcitingItemsMod
     {
         var c = _choices.LegacyUniques ?? new();
         if (!c.Enabled || _legacyUniques.Count == 0) return;
-        int chance = d.Monster.Rarity switch { MonsterRarity.Unique => c.BossChance, MonsterRarity.Rare => c.RareChance, _ => 0 };
+        int chance = EffectiveRarity(d.Player, d.Monster) switch { MonsterRarity.Unique => c.BossChance, MonsterRarity.Rare => c.RareChance, _ => 0 };
         if (chance <= 0 || Random.Shared.Next(chance) != 0) return;
         if (RandomLegacyUnique(d.Player, c, Random.Shared, out string label) is not { } item) return;
         d.Made.Add(item);

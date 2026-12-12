@@ -36,7 +36,7 @@ sealed class LegacyCurrencies(Func<LegacyCurrencyChoices> choices, Action<Player
     {
         var c = choices();
         if (!c.Enabled) return;
-        double weight = d.Monster.Rarity switch { MonsterRarity.Magic => 3, MonsterRarity.Rare => 6, MonsterRarity.Unique => 10, _ => 1 };
+        double weight = ExcitingItemsMod.EffectiveRarity(d.Player, d.Monster) switch { MonsterRarity.Magic => 3, MonsterRarity.Rare => 6, MonsterRarity.Unique => 10, _ => 1 };
         foreach (var (name, chance) in c.Monsters ?? DefaultMonsters)
             if (chance > 0 && Random.Shared.NextDouble() * chance < weight * Math.Max(0, d.Quantity))
             {

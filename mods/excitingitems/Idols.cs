@@ -123,7 +123,8 @@ public sealed partial class ExcitingItemsMod
         var c = _choices.Idols ?? new();
         if (!c.Enabled || d.Cancel) return;
         if (c.MapsOnly && Game.MapRunOf(d.Player) is not { Atlas: true }) return;
-        int chance = IsRogueExile(d.Monster) && c.RogueExiles > 0 ? c.RogueExiles : d.Monster.Rarity switch
+        int chance = IsEndlessStrandBoss(d.Player, d.Monster) ? c.Bosses
+            : IsRogueExile(d.Monster) && c.RogueExiles > 0 ? c.RogueExiles : d.Monster.Rarity switch
         {
             MonsterRarity.Unique => c.Bosses, MonsterRarity.Rare => c.Rare, MonsterRarity.Magic => c.Magic, _ => c.Normal,
         };

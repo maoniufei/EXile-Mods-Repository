@@ -22,7 +22,7 @@ public sealed partial class ExcitingItemsMod
         if (!c.Enabled || Game.ItemsFor(d.Player).Find(DefiledId) is not { Supported: true }) return;
         int chance = InVaalSideArea(d.Player) ? c.SideAreaMonsters : Game.MapModsOf(d.Player) is { Corrupted: true } ? c.CorruptedMapMonsters : 0;
         if (chance <= 0) return;
-        double weight = d.Monster.Rarity switch { MonsterRarity.Magic => 3, MonsterRarity.Rare => 6, MonsterRarity.Unique => 10, _ => 1 };
+        double weight = EffectiveRarity(d.Player, d.Monster) switch { MonsterRarity.Magic => 3, MonsterRarity.Rare => 6, MonsterRarity.Unique => 10, _ => 1 };
         if (Random.Shared.NextDouble() * chance < weight * Math.Max(0, d.Quantity))
         {
             d.Stacks.Add((DefiledId, 1));

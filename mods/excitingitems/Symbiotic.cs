@@ -128,7 +128,7 @@ public sealed partial class ExcitingItemsMod
         var c = _choices.Symbiotic ?? new();
         bool forced = Volatile.Read(ref _nextPair) == 1;
         if (!c.Enabled && !forced) return;
-        if (!forced && (d.Monster.Rarity != MonsterRarity.Unique || c.BossChance <= 0 || Random.Shared.Next(c.BossChance) != 0)) return;
+        if (!forced && (EffectiveRarity(d.Player, d.Monster) != MonsterRarity.Unique || c.BossChance <= 0 || Random.Shared.Next(c.BossChance) != 0)) return;
         var pair = MakePair(d.Player, d.Monster.Level, Random.Shared);
         if (pair.Count != 2) return;
         Interlocked.Exchange(ref _nextPair, 0);

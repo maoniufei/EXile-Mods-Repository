@@ -17,15 +17,16 @@ public sealed partial class ExcitingItemsMod
     {
         var c = _choices.ReflectingMist ?? new();
         if (!c.Enabled || c.DropChance <= 0) return;
+        var rarity = EffectiveRarity(d.Player, d.Monster);
         bool from = c.DropsFrom switch
         {
             "any" => true,
-            "bosses" => d.Monster.Rarity == MonsterRarity.Unique,
+            "bosses" => rarity == MonsterRarity.Unique,
             _ => d.Monster.VarietyId.Contains("Affliction", StringComparison.OrdinalIgnoreCase)
                 || d.Monster.VarietyId.Contains("Delirium", StringComparison.OrdinalIgnoreCase),
         };
         if (!from) return;
-        double weight = d.Monster.Rarity switch { MonsterRarity.Magic => 3, MonsterRarity.Rare => 6, MonsterRarity.Unique => 10, _ => 1 };
+        double weight = rarity switch { MonsterRarity.Magic => 3, MonsterRarity.Rare => 6, MonsterRarity.Unique => 10, _ => 1 };
         if (Random.Shared.NextDouble() * c.DropChance < weight * Math.Max(0, d.Quantity))
         {
             d.Stacks.Add((MistId, 1));
@@ -169,6 +170,7 @@ public sealed partial class ExcitingItemsMod
                     $"excitingitems: {what} into the inventory");
                 return;
             }
+            _skipAnyUnique.AddOrUpdate(item, new object());
             var (x, y) = Program.PlayerOf(player).Position;
             var lying = new WorldItemObject(x, y, item);
             uint id = player.Instance.Ground.Add(lying, player);

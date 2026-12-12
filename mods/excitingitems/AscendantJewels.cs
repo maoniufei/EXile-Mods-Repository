@@ -202,6 +202,7 @@ public sealed partial class ExcitingItemsMod
         string id = m.VarietyId;
         bool map = Game.MapRunOf(player) is { Atlas: true };
         var (source, label) = id.Contains("Monsters/Labyrinth/LabyrinthBoss", StringComparison.Ordinal) ? (s.Izaro, "Izaro")
+            : IsEndlessStrandBoss(player, m) ? (map ? (s.MapBosses, "a map boss") : (s.CampaignBosses, "a boss"))
             : IsRogueExile(m) ? (s.RogueExiles, "a rogue exile")
             : id.Contains("Uber", StringComparison.OrdinalIgnoreCase) && m.Rarity == MonsterRarity.Unique ? (s.UberBosses, "an uber boss")
             : IsPinnacle(m) ? (s.PinnacleBosses, "a pinnacle boss")

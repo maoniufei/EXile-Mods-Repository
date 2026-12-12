@@ -69,11 +69,12 @@ public sealed partial class ExcitingItemsMod
         // Screams of the Desiccated, whatever dropped it.
         d.Changes.Add((drop, rng) => WithTwoShrines(player, drop.Item, rng) is { } two ? [drop with { Item = two }] : [drop]);
         bool saresh = d.Monster.VarietyId.Contains("FaridunSareshBoss", StringComparison.Ordinal);
+        var rarity = EffectiveRarity(player, d.Monster);
         if (saresh && c.SareshUnique > 0 && Random.Shared.Next(c.SareshUnique) == 0) DropMirageUnique(d);
-        else if (!saresh && d.Monster.Rarity == MonsterRarity.Unique && c.BossMirageUnique > 0 && Random.Shared.Next(c.BossMirageUnique) == 0) DropMirageUnique(d);
+        else if (!saresh && rarity == MonsterRarity.Unique && c.BossMirageUnique > 0 && Random.Shared.Next(c.BossMirageUnique) == 0) DropMirageUnique(d);
         if (c.MapsOnly && Game.MapRunOf(player) is not { Atlas: true }) return;
         int chance = d.Monster.VarietyId.Contains("Faridun", StringComparison.Ordinal) && !saresh ? c.BaryaFaridunExiles
-            : d.Monster.Rarity switch { MonsterRarity.Unique => c.BaryaBosses, MonsterRarity.Rare => c.BaryaRare, _ => 0 };
+            : rarity switch { MonsterRarity.Unique => c.BaryaBosses, MonsterRarity.Rare => c.BaryaRare, _ => 0 };
         if (chance > 0 && Random.Shared.NextDouble() * chance < Math.Max(0, d.Quantity)
             && FindBaryaType(player) is { } baryaType)
         {

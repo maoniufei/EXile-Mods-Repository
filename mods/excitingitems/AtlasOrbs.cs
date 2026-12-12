@@ -258,7 +258,7 @@ public sealed partial class ExcitingItemsMod
         bool nightmare = (c.PendulumNightmareAreas is { Length: > 0 } t17 ? t17 : DefaultNightmareAreas).Any(a => area.Equals(a, StringComparison.OrdinalIgnoreCase));
         bool high = d.Monster.Level >= c.PendulumLevel;
         if (!special && !nightmare && !high) return;
-        bool unique = d.Monster.Rarity == MonsterRarity.Unique;
+        bool unique = EffectiveRarity(d.Player, d.Monster) == MonsterRarity.Unique;
         int boss = nightmare ? c.PendulumNightmareBoss : special ? c.PendulumSpecialBoss : c.PendulumBoss;
         bool drop = unique && boss > 0 ? Random.Shared.Next(boss) == 0 : c.PendulumDrop > 0 && Random.Shared.NextDouble() * c.PendulumDrop < weight;
         if (!drop) return;
