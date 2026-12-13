@@ -17,7 +17,7 @@ public sealed partial class QolMod : IMod, IDisposable
         bool Remember = true, string PopupIcon = "orbs");
     sealed record LootChoices(int MaxItems = 250, bool Gold = true, bool AutoCollectGold = false,
         bool AutoRemoveHidden = false, bool AutoRemoveKeepUniques = true, bool AutoRemoveKeepGems = true,
-        bool AutoStashCurrency = false, bool AutoStashFilterOnly = false, double AutoLootIntervalSeconds = 1.5,
+        bool AutoStashCurrency = false, bool AutoStashFilterOnly = true, double AutoLootIntervalSeconds = 1.5,
         bool PlayerDropped = false, int LeaveWithin = 12, string FilterFolder = "", bool IgnoreFilter = false);
     sealed record DepositChoices(string[] Keep, bool ShownTabLast = true, bool ChartLocker = true, bool SulphurToLocker = true);
     sealed record StashOpenChoices(bool DefaultLeftmost = true, bool ShiftOpensCurrency = true, bool CollapseTabList = true);
@@ -48,6 +48,8 @@ public sealed partial class QolMod : IMod, IDisposable
         public int SawGroundGold;
         public object? AutoLootGround;
         public uint AutoLootSeenId;
+        public string AutoLootFilterKey = "";
+        public string LastFilterWarning = "";
         public DateTime NextAutoLootSweep;
         public DateTime LastPortalAt;
         public bool Busy;
@@ -128,7 +130,7 @@ public sealed partial class QolMod : IMod, IDisposable
                 AppDomain.CurrentDomain.SetData("localexile.qol.toast", null);
         }));
         GameEvents.Command(id, "qol",
-            "/qol deposit | vendor | sort | sorttab | id | idtab | idground | maps | loot | portal | recipes | autogold [on|off] | autohide [on|off] | autostash [on|off] | prices [on|off] | status (quality of life; LECE panels do the same)",
+            "/qol deposit | vendor | sort | sorttab | id | idtab | idground | maps | loot | filter | portal | recipes | autogold [on|off] | autohide [on|off] | autostash [on|off] | prices [on|off] | status (quality of life; LECE panels do the same)",
             async (player, args) =>
             {
                 string what = args.Length > 0 ? args[0].ToLowerInvariant() : "status";
@@ -255,6 +257,16 @@ public sealed partial class QolMod : IMod, IDisposable
                 break;
             case "maps": await UpgradeMaps(player); break;
             case "loot": await BringLoot(player); break;
+            case "filter":
+            {
+                var f = Filter(out string why, allowCache: false);
+                state.AutoLootSeenId = 0;
+                state.NextAutoLootSweep = default;
+                Tell(player, f is not null
+                    ? $"filter active: {Path.GetFileName(f.Path)} ({f.BlockCount} blocks, re-sweeping ground)"
+                    : $"no active filter: {why}");
+                break;
+            }
             case "portal": await OpenFreePortal(player, state); break;
             case "open":
             case "openmap":
@@ -326,11 +338,16 @@ public sealed partial class QolMod : IMod, IDisposable
             case "prices-on": SetPrices(player, state, true); Tell(player, "price popups on"); break;
             case "prices-off": SetPrices(player, state, false); Tell(player, "price popups off"); break;
             case "status":
+            {
+                var activeFilter = Filter(out string filterWhy, allowCache: false);
+                string filterInfo = activeFilter is not null ? Path.GetFileName(activeFilter.Path) : $"none ({filterWhy})";
                 Tell(player, $"stash {(player.StashOpen ? "open" : "closed")}, price popups {(state.Prices ? "on" : "off")}, " +
                     $"auto-collect gold {(AutoCollectGoldOn(player) ? "on" : "off")}, " +
                     $"auto-remove hidden {(AutoRemoveHiddenOn(player) ? "on" : "off")}, " +
-                    $"auto-stash currency {(AutoStashCurrencyOn(player) ? "on" : "off")}, lece {(_bridge.TryGetState(player, out _) ? "connected" : "off")}");
+                    $"auto-stash currency {(AutoStashCurrencyOn(player) ? "on" : "off")} (filterOnly={_choices.Loot.AutoStashFilterOnly}), " +
+                    $"filter={filterInfo}, lece {(_bridge.TryGetState(player, out _) ? "connected" : "off")}");
                 break;
+            }
             case var hc when hc.StartsWith("hc:", StringComparison.Ordinal):
                 // A Harvest craft from the LECE Harvest panel, run by the harvestcrafts mod as /hc would.
                 if (AppDomain.CurrentDomain.GetData("localexile.harvest.run") is Func<Player, string[], Task> craft)

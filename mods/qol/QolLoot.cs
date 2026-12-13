@@ -23,18 +23,49 @@ public sealed partial class QolMod
         foreach (string config in new[] { Path.Combine(root, "LocalExile", "production_Config.ini"), Path.Combine(root, "production_Config.ini") })
         {
             if (!File.Exists(config)) continue;
-            chosen = File.ReadLines(config).Select(l => l.Trim()).Where(l => l.StartsWith("item_filter=", StringComparison.Ordinal))
-                .Select(l => l["item_filter=".Length..].Trim()).FirstOrDefault();
-            if (chosen is not null) break;
+            string[] lines = File.ReadAllLines(config);
+            foreach (string key in new[] { "item_filter=", "hard_mode_item_filter=", "item_filter_loaded_successfully=" })
+            {
+                string? val = lines.Select(l => l.Trim())
+                    .Where(l => l.StartsWith(key, StringComparison.Ordinal))
+                    .Select(l => l[key.Length..].Trim().Trim('"'))
+                    .FirstOrDefault(v => !string.IsNullOrEmpty(v));
+                if (!string.IsNullOrEmpty(val)) { chosen = val; break; }
+            }
+            if (!string.IsNullOrEmpty(chosen)) break;
         }
         if (string.IsNullOrEmpty(chosen)) { why = _filterWhy = "no loot filter is chosen in the game's options"; return _filter = null; }
-        string name = chosen.TrimStart('|');
-        string[] places = [Path.Combine(root, name), Path.Combine(root, "LocalExile", name), Path.Combine(root, "OnlineFilters", name)];
-        string? path = places.FirstOrDefault(File.Exists);
+        string name = chosen;
+        int pipe = name.IndexOf('|');
+        if (pipe >= 0) name = name[(pipe + 1)..].Trim();
+        var names = name.EndsWith(".filter", StringComparison.OrdinalIgnoreCase)
+            ? new[] { name }
+            : new[] { name, name + ".filter" };
+        var candidates = new List<string>();
+        foreach (string n in names)
+        {
+            if (Path.IsPathRooted(n)) candidates.Add(n);
+            else
+            {
+                candidates.Add(Path.Combine(root, n));
+                candidates.Add(Path.Combine(root, "LocalExile", n));
+                candidates.Add(Path.Combine(root, "OnlineFilters", n));
+                candidates.Add(Path.Combine(root, "LocalExile", "OnlineFilters", n));
+            }
+        }
+        string? path = candidates.FirstOrDefault(File.Exists);
         if (path is null) { why = _filterWhy = $"the chosen filter \"{chosen}\" is not in {root}"; return _filter = null; }
         if (_filter is { } known && known.Path == path && known.Written == File.GetLastWriteTimeUtc(path)) return known;
         try { return _filter = LootFilter.Read(path); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { why = _filterWhy = $"the filter cannot be read: {e.Message}"; return _filter = null; }
+    }
+
+    static int AreaLevelOf(Player player)
+    {
+        if (Game.MapRunOf(player)?.Area is { } mapArea)
+            return mapArea.Level > 0 ? mapArea.Level : 67 + Math.Min(Math.Max(0, mapArea.Tier), 17);
+        int played = ServerLevels.PlayedLevel(player.Layout.Id, player.Seed);
+        return played > 0 ? played : ServerLevels.AreaLevel(player.Layout.Id);
     }
 
     LootFilter.Facts FactsOf(Player player, ItemCatalog.BaseType type, Item item, int areaLevel, int mapTier)
@@ -87,10 +118,14 @@ public sealed partial class QolMod
             if (imp is not null) implicitMods = imp;
             if (enc is not null) enchantMods = enc;
         }
+        var catalog = Game.ItemsFor(player);
+        int gemLevel = type.Components.Contains("SkillGem") ? catalog.GemLevel(item) : 0;
+        int corruptedMods = item.Corrupted ? item.Mods.Count(m => m.Section == ModSection.Implicit) : 0;
         return new(ClassName(type.Class), type.Name, item.Rarity, item.ItemLevel, type.DropLevel, areaLevel, item.StackSize,
             item.Quality, item.Identified, item.Corrupted, item.Mirrored, item.FracturedCount > 0, item.Synthesised, item.Vestigial,
             item.Sockets.Count, maxLinks, groups, type.Width, type.Height, mapTier,
-            item.Influences, explicitMods, anyEnchant, item.MemoryStrands, implicitMods, enchantMods);
+            item.Influences, explicitMods, anyEnchant, item.MemoryStrands, implicitMods, enchantMods,
+            Foulborn: item.Foulborn, GemLevel: gemLevel, CorruptedMods: corruptedMods, BaseDefencePercentile: item.DefenceBaseRoll);
     }
 
     static bool HasPeers(Player player) => player.Instance.Presence.PlayersExcept(player.Id).Any();
@@ -116,7 +151,7 @@ public sealed partial class QolMod
         var catalog = Game.ItemsFor(player);
         var stash = Game.StashOf(player);
         var me = Program.PlayerOf(player).Position;
-        int areaLevel = Game.MapRunOf(player)?.Area.Tier is int runTier and > 0 ? 67 + Math.Min(runTier, 17) : ServerLevels.AreaLevel(player.Layout.Id);
+        int areaLevel = AreaLevelOf(player);
         var rng = Game.AreaRng(player);
         bool hasPeers = HasPeers(player);
         var moved = new List<(uint Old, uint New, WorldItemObject Item)>();
@@ -163,7 +198,7 @@ public sealed partial class QolMod
         var ground = player.Instance.Ground;
         var catalog = Game.ItemsFor(player);
         var stash = Game.StashOf(player);
-        int areaLevel = Game.MapRunOf(player)?.Area.Tier is int runTier and > 0 ? 67 + Math.Min(runTier, 17) : ServerLevels.AreaLevel(player.Layout.Id);
+        int areaLevel = AreaLevelOf(player);
         bool hasPeers = HasPeers(player);
         var replaced = new List<(uint Old, uint New, WorldItemObject Item)>();
         int hidden = 0;
@@ -363,6 +398,35 @@ public sealed partial class QolMod
             state.AutoLootGround = ground;
             state.AutoLootSeenId = 0;
         }
+        bool removeHidden = AutoRemoveHiddenOn(player);
+        bool stashCurrency = AutoStashCurrencyOn(player);
+        if (!removeHidden && !stashCurrency) return;
+
+        bool respectFilterForStash = _choices.Loot.AutoStashFilterOnly || removeHidden;
+        string filterWhy = "";
+        LootFilter? filter = (removeHidden || respectFilterForStash) ? Filter(out filterWhy, allowCache: true) : null;
+        if ((removeHidden || respectFilterForStash) && filter is null)
+        {
+            if (!string.Equals(state.LastFilterWarning, filterWhy, StringComparison.Ordinal))
+            {
+                state.LastFilterWarning = filterWhy;
+                _log($"auto-loot: loot filter not loaded ({filterWhy})");
+                if (removeHidden || _choices.Loot.AutoStashFilterOnly)
+                    Tell(player, $"loot filter not loaded ({filterWhy}); auto-remove/filter-only auto-stash paused until a filter is active (/qol filter)");
+            }
+            if (!stashCurrency || respectFilterForStash) return;
+        }
+        else if (filter is not null)
+        {
+            state.LastFilterWarning = "";
+            string filterKey = $"{filter.Path}|{filter.Written.Ticks}";
+            if (!string.Equals(state.AutoLootFilterKey, filterKey, StringComparison.Ordinal))
+            {
+                state.AutoLootFilterKey = filterKey;
+                state.AutoLootSeenId = 0;
+            }
+        }
+
         var all = ground.All();
         if (all.Count == 0) return;
         uint prevSeen = state.AutoLootSeenId;
@@ -371,14 +435,9 @@ public sealed partial class QolMod
             if (all[i].Id > prevSeen && all[i].Id > maxId) maxId = all[i].Id;
         if (maxId == 0) return;
 
-        bool removeHidden = AutoRemoveHiddenOn(player);
-        bool stashCurrency = AutoStashCurrencyOn(player);
-        if (!removeHidden && !stashCurrency) return;
-
-        LootFilter? filter = (removeHidden || (stashCurrency && _choices.Loot.AutoStashFilterOnly)) ? Filter(out _, allowCache: true) : null;
         var catalog = Game.ItemsFor(player);
         var stash = Game.PersonalStashOf(player);
-        int areaLevel = Game.MapRunOf(player)?.Area.Tier is int runTier and > 0 ? 67 + Math.Min(runTier, 17) : ServerLevels.AreaLevel(player.Layout.Id);
+        int areaLevel = AreaLevelOf(player);
         List<InstanceStash.Tab>? tabs = stashCurrency
             ? stash.Records(null).Where(t => !t.Hidden && t.HiddenKey == 0 && t.Type != 16).ToList()
             : null;
@@ -411,14 +470,14 @@ public sealed partial class QolMod
             bool IsShown()
             {
                 if (shown.HasValue) return shown.Value;
-                if (filter is null) return (shown = true).Value;
+                if (filter is null) return (shown = !respectFilterForStash).Value;
                 int mapTier = type.Class is "Map" or "MapKey" ? (MapTier(stash, type.Hash) ?? 0) : 0;
                 return (shown = filter.Shows(FactsOf(player, type, lying.Item, areaLevel, mapTier))).Value;
             }
 
             if (stashCurrency && IsAutoStashCurrencyStyle(type, lying.Item)
                 && CanAutoTake(ground, player, id, hasPeers)
-                && (!_choices.Loot.AutoStashFilterOnly || IsShown()))
+                && (!respectFilterForStash || IsShown()))
             {
                 var alloc = ground.AllocationOf(id);
                 if (depositExpandedItem is not null && ground.Take(id, lying) is not null)

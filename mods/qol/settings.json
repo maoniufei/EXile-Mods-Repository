@@ -89,9 +89,9 @@
         },
         "autoStashFilterOnly": {
           "type": "bool",
-          "default": false,
+          "default": true,
           "label": "Auto-stash only items shown by loot filter",
-          "description": "When on, auto-stash only picks up currency-style items shown by your active loot filter (letting auto-remove delete hidden scrolls/low orbs instead of stashing them). Off: auto-stashes all currency-style drops even if hidden by your filter.",
+          "description": "When on (or whenever auto-remove hidden loot is on), auto-stash only picks up currency, fragments, scarabs, and divination cards shown by your active loot filter, leaving hidden items for auto-remove to cull.",
           "applies": "now"
         },
         "autoLootIntervalSeconds": {

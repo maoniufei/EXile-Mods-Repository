@@ -14,7 +14,9 @@ public sealed class LootFilter
         int StackSize, int Quality, bool Identified, bool Corrupted, bool Mirrored, bool Fractured, bool Synthesised,
         bool Vestigial, int Sockets, int Links, IReadOnlyList<string> Groups, int Width, int Height, int MapTier,
         ItemInfluence Influences, IReadOnlyList<string> ExplicitMods, bool AnyEnchantment, int MemoryStrands,
-        IReadOnlyList<string>? ImplicitMods = null, IReadOnlyList<string>? Enchantments = null);
+        IReadOnlyList<string>? ImplicitMods = null, IReadOnlyList<string>? Enchantments = null,
+        bool Foulborn = false, int GemLevel = 0, int CorruptedMods = 0, int EnchantmentPassiveNum = 0,
+        int BaseArmour = 0, int BaseEvasion = 0, int BaseEnergyShield = 0, int BaseWard = 0, int BaseDefencePercentile = 0);
 
     sealed record Condition(string Key, string Op, string[] Values);
     sealed record Block(bool Show, bool Continue, List<Condition> Conditions);
@@ -22,6 +24,7 @@ public sealed class LootFilter
     readonly List<Block> _blocks = [];
     public string Path { get; }
     public DateTime Written { get; }
+    public int BlockCount => _blocks.Count;
 
     LootFilter(string path, DateTime written) { Path = path; Written = written; }
 
@@ -31,8 +34,21 @@ public sealed class LootFilter
     public static LootFilter Read(string path)
     {
         var filter = new LootFilter(path, File.GetLastWriteTimeUtc(path));
+        var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        ReadInto(path, filter, visited);
+        return filter;
+    }
+
+    static void ReadInto(string path, LootFilter filter, HashSet<string> visited)
+    {
+        string full;
+        try { full = System.IO.Path.GetFullPath(path); }
+        catch (Exception) { return; }
+        if (!visited.Add(full) || !File.Exists(full)) return;
+        string? dir = System.IO.Path.GetDirectoryName(full);
+        string? parentDir = dir is null ? null : System.IO.Path.GetDirectoryName(dir);
         Block? block = null;
-        foreach (string raw in File.ReadLines(path))
+        foreach (string raw in File.ReadLines(full))
         {
             string line = raw;
             int hash = IndexOutsideQuotes(line, '#');
@@ -41,6 +57,32 @@ public sealed class LootFilter
             if (line.Length == 0) continue;
             var tokens = Token.Matches(line).Select(m => m.Value).ToList();
             string key = tokens[0];
+            if (key == "Import" && tokens.Count > 1)
+            {
+                string target = tokens[1].Trim('"');
+                if (target.Length > 0)
+                {
+                    string? importPath = null;
+                    if (System.IO.Path.IsPathRooted(target)) importPath = target;
+                    else
+                    {
+                        foreach (var rootDir in new[] { dir, parentDir })
+                        {
+                            if (rootDir is null) continue;
+                            string cand = System.IO.Path.Combine(rootDir, target);
+                            if (File.Exists(cand)) { importPath = cand; break; }
+                            if (!cand.EndsWith(".filter", StringComparison.OrdinalIgnoreCase) && File.Exists(cand + ".filter"))
+                            {
+                                importPath = cand + ".filter";
+                                break;
+                            }
+                        }
+                    }
+                    if (importPath is not null) ReadInto(importPath, filter, visited);
+                }
+                block = null;
+                continue;
+            }
             if (key is "Show" or "Hide" or "Minimal")
             {
                 block = new(key != "Hide", false, []);
@@ -62,7 +104,6 @@ public sealed class LootFilter
             }
             block.Conditions.Add(new(key, op, [.. tokens.Skip(next).Select(t => t.Trim('"'))]));
         }
-        return filter;
     }
 
     static int IndexOutsideQuotes(string s, char c)
@@ -137,6 +178,12 @@ public sealed class LootFilter
         ["Active Skill Gems"] = ["Active Skill Gems", "Skill Gems"],
         ["Support Gems"] = ["Support Gems", "Support Skill Gems"],
         ["Support Skill Gems"] = ["Support Skill Gems", "Support Gems"],
+        ["Divination Cards"] = ["Divination Cards", "Divination Card"],
+        ["Divination Card"] = ["Divination Card", "Divination Cards"],
+        ["Map Fragments"] = ["Map Fragments", "Map Fragment"],
+        ["Map Fragment"] = ["Map Fragment", "Map Fragments"],
+        ["Maps"] = ["Maps", "Map"],
+        ["Map"] = ["Map", "Maps"],
     };
 
     static bool ClassMatches(string have, Condition c)
@@ -202,7 +249,15 @@ public sealed class LootFilter
             case "Width": return Number(item.Width, c);
             case "Height": return Number(item.Height, c);
             case "MapTier": return item.MapTier > 0 && Number(item.MapTier, c);
+            case "WaystoneTier": return Number(0, c);
             case "MemoryStrands": return Number(item.MemoryStrands, c);
+            case "GemLevel": return Number(item.GemLevel, c);
+            case "EnchantmentPassiveNum": return Number(item.EnchantmentPassiveNum, c);
+            case "BaseArmour": return Number(item.BaseArmour, c);
+            case "BaseEvasion": return Number(item.BaseEvasion, c);
+            case "BaseEnergyShield": return Number(item.BaseEnergyShield, c);
+            case "BaseWard": return Number(item.BaseWard, c);
+            case "BaseDefencePercentile": return Number(item.BaseDefencePercentile, c);
             case "LinkedSockets": return Number(item.Links, c);
             case "Sockets":
             {
@@ -220,33 +275,52 @@ public sealed class LootFilter
             case "FracturedItem": return Flag(item.Fractured, c);
             case "SynthesisedItem": return Flag(item.Synthesised, c);
             case "Vestigial": return Flag(item.Vestigial, c);
+            case "Foulborn": return Flag(item.Foulborn, c);
             case "AnyEnchantment": return Flag(item.AnyEnchantment, c);
-            case "ElderMap" or "ShapedMap" or "BlightedMap" or "UberBlightedMap" or "Replica" or "TransfiguredGem" or "Scourged"
-                or "HasCruciblePassiveTree" or "ZanaMemory" or "Imbued" or "Foulborn" or "TwiceCorrupted" or "AlternateQuality":
+            case "Replica": return Flag(item.BaseType.StartsWith("Replica ", StringComparison.OrdinalIgnoreCase), c);
+            case "ElderMap" or "ShapedMap" or "BlightedMap" or "UberBlightedMap" or "TransfiguredGem" or "Scourged"
+                or "HasCruciblePassiveTree" or "ZanaMemory" or "Imbued" or "TwiceCorrupted" or "AlternateQuality":
                 return Flag(false, c);
             case "HasEaterOfWorldsImplicit" or "HasSearingExarchImplicit" or "UnidentifiedItemTier":
                 return Number(0, c);
             case "HasInfluence":
             {
                 var vals = c.Values;
-                for (int i = 0; i < vals.Length; i++)
-                    if (vals[i].Equals("None", StringComparison.OrdinalIgnoreCase)) return item.Influences == ItemInfluence.None;
-                if (item.Influences == ItemInfluence.None) return false;
-                bool exact = c.Op == "==";
-                bool any = false;
+                bool negate = c.Op is "!" or "!=";
                 for (int i = 0; i < vals.Length; i++)
                 {
-                    if (!Enum.TryParse<ItemInfluence>(vals[i], true, out var inf) || inf == ItemInfluence.None) continue;
-                    bool has = item.Influences.HasFlag(inf);
-                    if (exact) { if (!has) return false; any = true; }
-                    else if (has) return true;
+                    if (vals[i].Equals("None", StringComparison.OrdinalIgnoreCase))
+                        return negate ? item.Influences != ItemInfluence.None : item.Influences == ItemInfluence.None;
                 }
-                return exact && any;
+                if (item.Influences == ItemInfluence.None) return negate;
+                bool exact = c.Op == "==";
+                bool matched = false;
+                if (exact)
+                {
+                    matched = true;
+                    bool any = false;
+                    for (int i = 0; i < vals.Length; i++)
+                    {
+                        if (!Enum.TryParse<ItemInfluence>(vals[i], true, out var inf) || inf == ItemInfluence.None) continue;
+                        any = true;
+                        if (!item.Influences.HasFlag(inf)) { matched = false; break; }
+                    }
+                    matched &= any;
+                }
+                else
+                {
+                    for (int i = 0; i < vals.Length; i++)
+                    {
+                        if (Enum.TryParse<ItemInfluence>(vals[i], true, out var inf) && inf != ItemInfluence.None && item.Influences.HasFlag(inf))
+                        { matched = true; break; }
+                    }
+                }
+                return negate ? !matched : matched;
             }
             case "HasExplicitMod": return HasMods(c, item.ExplicitMods);
             case "HasImplicitMod": return HasMods(c, item.ImplicitMods ?? Array.Empty<string>());
-            case "HasEnchantment": return HasMods(c, item.Enchantments ?? Array.Empty<string>());
-            case "CorruptedMods": return Number(0, c);
+            case "HasEnchantment" or "EnchantmentPassiveNode": return HasMods(c, item.Enchantments ?? Array.Empty<string>());
+            case "CorruptedMods": return Number(item.CorruptedMods, c);
             default: return false;
         }
     }

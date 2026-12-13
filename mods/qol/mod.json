@@ -3,7 +3,7 @@
   "name": "Quality of Life (private)",
   "description": "All-in-one Quality of Life suite with optional LECE in-game panels: Stash Open Defaults, Smart Deposit All (F7), Unique Copies overflow, Identify Filter-Shown Ground Loot (F4), Filter Loot Vacuum (F5), Inventory/Tab Sort (F6), Identify Inventory & Stash Tab, Price Popups (F8), Auto-Collect Gold, Auto-Remove Hidden Loot, Auto-Stash Currency/Fragments/Scarabs, Free Portal Keybind, /qol recipes, /qol open, Item Restrictions, LECE Harvest/Gems panels, 65,000 Stacks, Vendor Tab, and Map Upgrade.",
   "author": "marshmellion",
-  "version": "0.7.30",
+  "version": "0.7.31",
   "compatibleClientVersions": [
     "0.6.0-beta",
     "0.6.1-beta",
