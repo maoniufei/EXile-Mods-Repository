@@ -138,8 +138,8 @@ public sealed partial class QolMod : IMod, IDisposable
                 Ask(player, what);
                 await Task.CompletedTask;
             });
-        try { WriteStackPack(mod.Folder); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { mod.Log($"content/stacks.json not written: {e.Message}"); }
+        try { WriteStackPack(id, mod.Folder); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { mod.Log($"stack pack / overlay error: {e.Message}"); }
         LoadRequirements(mod);
         mod.Lifetime.Own(new Cleanup(CleanupOnUnload));
         Client.OnRuleset(id, QolNativeBridge.HostRulesetId, (channel, payload) =>
@@ -270,7 +270,12 @@ public sealed partial class QolMod : IMod, IDisposable
             case "portal": await OpenFreePortal(player, state); break;
             case "open":
             case "openmap":
-                if (AppDomain.CurrentDomain.GetData("localexile.portals.openMap") is Func<Player, Task> openMapAction)
+                if (typeof(GameEvents).GetMethod("RequestMapDeviceActivation", [typeof(Player), typeof(string[])]) is { } reqOpen)
+                {
+                    if (reqOpen.Invoke(null, [player, null]) is Task<bool> activated && !await activated)
+                        Tell(player, "no openable non-Atlas item found in the Map Device");
+                }
+                else if (AppDomain.CurrentDomain.GetData("localexile.portals.openMap") is Func<Player, Task> openMapAction)
                     await openMapAction(player);
                 else
                     Tell(player, "open map requires a server with /open support (update and restart the server)");
@@ -384,8 +389,10 @@ public sealed partial class QolMod : IMod, IDisposable
                 ? (altGems(player) is { Length: > 0 } lines ? string.Join("\n", lines) : "No alternate quality gems in your backpack or sockets.")
                 : "Exciting Items (with its legacy part) is not loaded: no alternate quality gems.";
         // Non-Atlas Map Device item ready to open via /open (e.g. invitation, Black Barya, Reliquary Key in scarab slots).
-        string openMap = AppDomain.CurrentDomain.GetData("localexile.portals.openMapReady") is Func<Player, string?> openReady
-            ? openReady(player) ?? "" : "";
+        string openMap = typeof(GameEvents).GetMethod("ResolveMapDeviceOpenableLabel", [typeof(Player)]) is { } resolveLabel
+            ? resolveLabel.Invoke(null, [player]) as string ?? ""
+            : AppDomain.CurrentDomain.GetData("localexile.portals.openMapReady") is Func<Player, string?> openReady
+                ? openReady(player) ?? "" : "";
 
         var buffer = new System.Buffers.ArrayBufferWriter<byte>(512);
         using (var w = new Utf8JsonWriter(buffer))

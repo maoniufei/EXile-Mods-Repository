@@ -1,0 +1,6131 @@
+{
+  "schemaVersion": 1,
+  "modId": "qol",
+  "tables": {
+    "CurrencyItems": {
+      "modify": [
+        {
+          "id": "Metadata/Items/Currency/CurrencyArmourQuality",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDuplicate",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIdentification",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyPassiveRefund",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAtlasPassiveRefund",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRerollRare",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRerollRareVeiled",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRerollRareVeiledChaos",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyUpgradeRandomly",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyUpgradeToMagic",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyUpgradeToRare",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyWeaponQuality",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAddModToMagic",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRerollMagic",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyConvertToNormal",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAddModToRare",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRare",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyPortal",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyFlaskQuality",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyGemQuality",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyMapQuality",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyMapQualityRarity",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyMapQualityPackSize",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyMapQualityDivinationCards",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyMapQualityScarabs",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyMapQualityCurrency",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRerollSocketColours",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRerollSocketLinks",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRerollSocketNumbers",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyModValues",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRerollImplicit",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRerollDefences",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRhoaFeather",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAlbinoCrabClaw",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDuplicateShattered",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyImprintOrb",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyCorrupt",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyLabyrinthEnchant",
+          "fields": {
+            "StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyLabyrinthEnchantCorrupt",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyPerandusCoin",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencySilverCoin",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyItemiseCapturedMonster",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyItemiseNecropolisCorpse",
+          "fields": {
+            "StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAddModToRareShaper",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAddModToRareElder",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAddZanaInfluence",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRemoveZanaInfluence",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyMoreZanaInfluencedItems",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyItemiseSextantModifier",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRerollSkillQualityType",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRerollSupportQualityType",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHeistWeaponEnchant",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHeistArmourEnchant",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbCurrency",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbUniques",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbGems",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbWeapons",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbArmour",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbMaps",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbTrinkets",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbAbyss",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbPerandus",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbHarbinger",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbBreach",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbEssences",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbFragments",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbScarabs",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbFossils",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbProphecies",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbDivinationCards",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbGeneric",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbTalismans",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbLabyrinth",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbIncubators",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbBlight",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbMetamorphosis",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionOrbHardMode",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAfflictionRerollClusterEnchant",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRespecShapersOrb",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyGraftAddModToMagic",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyGraftUpgradeMagicToRare",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyGraftAddModToRare",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyGraftCorrupt",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyMutatedAddModToMagic",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyMutatedUpgradeMagicToRare",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyMutatedAddModToRare",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceHatred1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceHatred2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceHatred3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceHatred4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceHatred5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceHatred6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceHatred7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceWoe1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceWoe2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceWoe3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceWoe4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceWoe5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceWoe6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceWoe7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceGreed1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceGreed2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceGreed3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceGreed4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceGreed5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceGreed6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceGreed7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceContempt1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceContempt2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceContempt3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceContempt4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceContempt5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceContempt6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceContempt7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceSorrow1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceSorrow2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceSorrow3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceSorrow4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceSorrow5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceSorrow6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceAnger1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceAnger2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceAnger3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceAnger4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceAnger5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceAnger6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceTorment1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceTorment2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceTorment3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceTorment4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceTorment5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceTorment6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceFear1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceFear2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceFear3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceFear4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceFear5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceFear6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceSuffering1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceSuffering2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceSuffering3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceSuffering4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceSuffering5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceRage1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceRage2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceRage3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceRage4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceRage5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceWrath1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceWrath2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceWrath3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceWrath4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceWrath5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceDoubt1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceDoubt2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceDoubt3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceDoubt4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceDoubt5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceAnguish1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceAnguish2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceAnguish3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceAnguish4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceLoathing1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceLoathing2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceLoathing3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceLoathing4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceSpite1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceSpite2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceSpite3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceSpite4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceZeal1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceZeal2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceZeal3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceZeal4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceMisery1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceMisery2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceMisery3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceDread1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceDread2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceDread3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceScorn1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceScorn2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceScorn3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceEnvy1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceEnvy2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceEnvy3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceHysteria1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceInsanity1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceHorror1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceDelirium1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEssenceFaridun1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyCorruptMonolith",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAddAtlasMod",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAddAtlasModMid",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAddAtlasModHigh",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAddAtlasModMaven",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencySealMapLow",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencySealMapMid",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencySealMapHigh",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyBreachUpgradeUniqueFire",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyBreachUpgradeUniqueCold",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyBreachUpgradeUniqueLightning",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyBreachUpgradeUniquePhysical",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyBreachUpgradeUniqueChaos",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyBreachUpgradeUniqueGeneral",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRemoveMod",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyUpgradeToRareAndSetSockets",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRerollMapType",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyUpgradeMapTier",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyStrongboxQuality",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyStrongboxQualityInfused",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRerollUnique",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyFractureRare",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyVaalFragment1_1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyVaalFragment1_2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyVaalFragment1_3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyVaalFragment1_4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyVaalFragment2_1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyVaalFragment2_2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyVaalFragment2_3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyVaalFragment2_4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyProphecyFragment1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyProphecyFragment2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyProphecyFragment3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyProphecyFragment4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyShaperFragment1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyShaperFragment2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyShaperFragment3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyShaperFragment4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyElderFragment1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyElderFragment2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyElderFragment3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyElderFragment4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyUberElderFragment1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyUberElderFragment2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyUberElderFragment3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencyUberElderFragment4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencySirusFragment1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencySirusFragment2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencySirusFragment3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CurrencySirusFragment4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncursionVialTrap",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncursionVialHealing",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncursionVialPoison",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncursionVialLightning",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncursionVialFire",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncursionVialMinion",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncursionVialBossFlask",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncursionVialBossJewel",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncursionVialBossAmulet",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingFire",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingCold",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingLightning",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingPhysical",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingChaos",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingLife",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingDefences",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingBleedPoison",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingElemental",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingCasterMods",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingAttackMods",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingMana",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingSpeed",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingMinionsAuras",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingQuality",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingEnchant",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingSockets",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingGemLevel",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingVaal",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingAbyss",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingMirror",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingCorruptEssence",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingRandom",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingLuckyModRolls",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDelveCraftingSellPrice",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyUpgrade1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyUpgrade2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyUpgrade3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyUpgrade4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyReroll1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyReroll2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyReroll3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyReroll4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationEssenceStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationCurrencyStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationUniquesStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationMapsStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationUniqueMapsStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationAbyssStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationFragmentsStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationScarabsStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationEssenceHighStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationFossilsStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationPerandusStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationDivinationStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationTalismansStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationLabyrinthHelmStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationArmour6LinkedStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationCurrencyMidStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationUniqueLeagueStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationArmourShaperElderStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationWeaponShaperElderStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationTrinketShaperElderStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationMapElderStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationBreachStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationHarbingerShardStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationGemStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationGenericStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationGemLowStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationBestiaryStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationBlightStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationMetamorphStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationDeliriumStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationFaridunLowStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationFaridunHighStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyIncubationFaridunMapStackable",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/DivinationCards/DivinationCardDeck",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Bestiary/BestiaryNet1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Bestiary/BestiaryNet2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Bestiary/BestiaryNet3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Bestiary/BestiaryNet4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Bestiary/BestiaryNet5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Bestiary/BestiaryNet6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Bestiary/BestiaryNet7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Bestiary/BestiaryNet8",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Bestiary/BestiaryNet9",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Bestiary/BestiaryNet10",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Bestiary/BestiaryNet11",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBreach1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBreach2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBreach3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBreach4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBreachNew1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBreachNew2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBreachNew3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBreachNew4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBreachNew5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBreachNew6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMaps1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMaps2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMaps3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMaps4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMapsNew1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMapsNew2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMapsNew5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMapsNew4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMapsNew3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUniques1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUniques2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUniques3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUniques4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUniquesNew1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUniquesNew2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUniquesNew3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBeasts1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBeasts2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBeasts3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBeasts4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBeastsNew1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBeastsNew3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBeastsNew2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBeastsNew4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabShaperRares1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabShaperRares2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabShaperRares3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabShaperRares4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabElderRares1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabElderRares2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabElderRares3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabElderRares4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabInfluenceNew1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabInfluenceNew2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabInfluenceNew4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabInfluenceNew3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabSulphite1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabSulphite2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabSulphite3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabSulphite4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabSulphiteNew1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabSulphiteNew2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabSulphiteNew3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabDivinationCards1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabDivinationCards2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabDivinationCards3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabDivinationCards4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabDivinationCardsNew1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabDivinationCardsNew3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabDivinationCardsNew2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabTorment1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabTorment2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabTorment3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabTorment4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabTormentNew1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabTormentNew2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabTormentNew3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabTormentNew4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabStrongbox1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabStrongbox2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabStrongbox3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabStrongbox4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabStrongboxNew1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabStrongboxNew2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabStrongboxNew3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabStrongboxNew4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabStrongboxNew5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabHarbinger1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabHarbinger2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabHarbinger3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabHarbinger4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabHarbingerNew1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabHarbingerNew2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabHarbingerNew4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabHarbingerNew3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabPerandus1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabPerandus2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabPerandus3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabPerandus4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabExpedition1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabExpedition2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabExpedition3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabExpedition5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabExpedition4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabLegion1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabLegion2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabLegion3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabLegion4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabLegionNew1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabLegionNew2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabLegionNew3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabLegionNew4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabLegionNew5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMetamorph1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMetamorph2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMetamorph3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMetamorph4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBlight1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBlight2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBlight3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBlight4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabAbyss1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabAbyss2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabAbyss3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabAbyss4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabAbyssNew1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabAbyssNew2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabAbyssNew4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabAbyssNew3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabAbyssNew5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabAnarchy1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabAnarchy2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabAnarchy3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabAnarchy4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabEssence1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabEssence2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabEssence4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabEssence3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabEssence5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabDomination2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabDomination3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabDomination1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabDomination4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabRitual1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabRitual2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabRitual3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabRitual4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabHarvest1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabHarvest3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabHarvest2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabIncursion1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabIncursion2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabIncursion4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabIncursion3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBetrayal1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBetrayal2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBetrayal4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBetrayal3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBeyond1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBeyond2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBeyond3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBeyond5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBeyond4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUltimatum1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUltimatum2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUltimatum3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUltimatum4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUltimatum5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabDelirium1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabDelirium2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabDelirium3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabDelirium4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabDelirium5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBlightNew1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBlightNew2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBlightNew3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBlightNew4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabBlightNew5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabSettlers1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabSettlers2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabSettlers3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabSettlers4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMercenaries1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMercenaries2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMercenaries3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMercenaries4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMisc1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMisc2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMisc3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMisc4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMisc5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMisc6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMisc7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMisc8",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMisc9",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMisc10",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabMisc11",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUber1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUber2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUber3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUber4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUber5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUber6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Scarabs/ScarabUber7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/MushruneCorrupt",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/MushruneMirror",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/MushruneUber",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Mushrune1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Mushrune2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Mushrune3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Mushrune4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Mushrune5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Mushrune6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Mushrune6b",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Mushrune7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Mushrune8",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Mushrune9",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Mushrune10",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Mushrune11",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/Mushrune12",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyJewelleryQualityElemental",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyJewelleryQualityCaster",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyJewelleryQualityAttack",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyJewelleryQualityDefense",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyJewelleryQualityResource",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyJewelleryQualityResistance",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyJewelleryQualityAttribute",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyJewelleryQualityPhysicalChaos",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyJewelleryQualitySpeed",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyJewelleryQualityCritical",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyJewelleryQualityVaal",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyJewelleryQualityPrefix",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyJewelleryQualitySuffix",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHarbingerBlessingBelt",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHarbingerBlessingQuiver",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHarbingerBlessingHelmet",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHarbingerBlessingSword",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHarbingerBlessingStaff",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHarbingerBlessingShield",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/AtlasExiles/AddModToRareCrusader",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/AtlasExiles/AddModToRareRedeemer",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/AtlasExiles/AddModToRareHunter",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/AtlasExiles/AddModToRareWarlord",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/AtlasExiles/ApplyInfluence",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Heist/HeistCoin",
+          "fields": {
+            "StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRitualStone",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyUpgradeInfluenceMod",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEnkindlingOrb",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyInstillingOrb",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRefreshBarter",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRefreshDealer",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRefreshGambler",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRefreshSaga",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction1_1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction1_2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction1_3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction1_4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction2_1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction2_2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction2_3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction2_4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction3_1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction3_2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction3_3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction3_4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction4_1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction4_2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction4_3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction4_4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHellscapeRerollSocketColours",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHellscapeRerollSocketLinks",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHellscapeRerollSocketNumbers",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHellscapeRerollRare",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHellscapeAddModToRare",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHellscapeUpgradeToUnique",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHellscapeArmourQuality",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHellscapeWeaponQuality",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHellscapeUpgradeModTier",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHellscapeModValues",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEldritchEmber1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEldritchEmber2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEldritchEmber3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEldritchEmber4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEldritchIchor1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEldritchIchor2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEldritchIchor3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEldritchIchor4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyConflictOrb",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyValdoPuzzleBox",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEldritchRerollRare",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEldritchAddModToRare",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyEldritchRemoveMod",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/ScoutingReports/AtlasScoutingReportUnique",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/ScoutingReports/AtlasScoutingReportBreachstone",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/ScoutingReports/AtlasScoutingReportMoreHidden",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/ScoutingReports/AtlasScoutingReportCorrupted",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/ScoutingReports/AtlasScoutingReportDelirium",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/ScoutingReports/AtlasScoutingReportJuiced",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/ScoutingReports/AtlasScoutingReportBlighted",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/ScoutingReports/AtlasScoutingReportGuardian",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/ScoutingReports/AtlasScoutingReportExplorers",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AstrolabeGeneric",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AstrolabeHarvest",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AstrolabeAbyss",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AstrolabeBreach",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AstrolabeRitual",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AstrolabeBlight",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AstrolabeUltimatum",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AstrolabeDelirium",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AstrolabeLegion",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AstrolabeExpedition",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AstrolabeSettlers",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/LegionCocoonGloves",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/LegionCocoonBoots",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/LegionCocoonHelmet",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/LegionCocoonShield",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/LegionCocoonBodyArmour",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyExtractOil",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SentinelCurrencyBasic",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SentinelCurrencyMutate",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SentinelCurrencyUpgradeMod",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SentinelCurrencyAddMod",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SentinelCurrencyArmour",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SentinelCurrencyWeapon",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SentinelCurrencyJewellery",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/HarvestSeedRed",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/HarvestSeedGreen",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/HarvestSeedBlue",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/HarvestSeedBoss",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/HarvestSeedFaridun",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyMinionInstability",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyResoluteTechnique",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyBloodMagic",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyPainAttunement",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyElementalEquilibrium",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyIronGrip",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyPointBlank",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyAcrobatics",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyGhostReaver",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyVaalPact",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyElementalOverload",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyAvatarOfFire",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyEldritchBattery",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyAncestralBond",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyCrimsonDance",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyPerfectAgony",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyRunebinder",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyGlancingBlows",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyCallToArms",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyTheAgnostic",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencySupremeEgo",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyTheImpaler",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyDoomsday",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyLetheShade",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyGhostDance",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyVersatileCombatant",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyMagebane",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencySolipsism",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyDivineShield",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyIronWill",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyWickedWard",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyWindDancer",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyConduit",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyArrowDancing",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyPreciseTechnique",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyIronReflexes",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyUnwaveringStance",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyImbalancedGuard",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyEternalYouth",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyMindoverMatter",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/SanctumCurrencyZealotsOath",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyAncestralSilverCoin",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyHinekorasLock",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooNgamahu1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooNgamahu2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooNgamahu3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooNgamahu4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooNgamahu5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooNgamahu6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooNgamahu7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooKitava1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooKitava2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooKitava3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooKitava4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooKitava5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooKitava6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooKitava7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTukohama1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTukohama2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTukohama3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTukohama4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTukohama5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTukohama6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTukohama7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooRongokurai1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooRongokurai2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooRongokurai3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooRongokurai4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooRongokurai5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooRongokurai6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooRongokurai7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTasalio1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTasalio2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTasalio3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTasalio4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTasalio5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTasalio6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTasalio7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooArohongui1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooArohongui2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooArohongui3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooArohongui4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooArohongui5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooArohongui6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooArohongui7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooRamako1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooRamako2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooRamako3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooRamako4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooRamako5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooRamako6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooRamako7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooHinekora1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooHinekora2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooHinekora3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooHinekora4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooHinekora5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooHinekora6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooHinekora7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTawhoa1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTawhoa2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTawhoa3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTawhoa4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTawhoa5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTawhoa6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooTawhoa7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooValako1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooValako2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooValako3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooValako4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooValako5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooValako6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooValako7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialSmallNode1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialSmallNode2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialSmallNode3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialSmallNode4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialSmallNode5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialSmallNode6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialSmallNode7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialSmallNode8",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialNotableStr1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialNotableStr2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialNotableStr3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialNotableDex1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialNotableDex2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialNotableDex3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialNotableInt1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialNotableInt2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialNotableInt3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialUnique1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialUnique2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialUnique3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialUnique4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialUnique5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialUnique6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialUnique7Ranger",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialUnique7Duelist",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialUnique7Marauder",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialUnique7Templar",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialUnique7Witch",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialUnique7Shadow",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/AncestralTattooSpecialUnique7Scion",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Azmeri/AzmeriDustWarden",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Azmeri/AzmeriDustVoodooShaman",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Azmeri/AzmeriDustPrimalist",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyStackedScarab",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/KalguuranRune1",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/KalguuranRune2",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/KalguuranRune3",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/KalguuranRune4",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/KalguuranRune5",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/KalguuranRune6",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/KalguuranRune7",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/KalguuranRune8",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/KalguuranRune9",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/KalguuranRune10",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/FearMemoryThread",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/BenevolenceMemoryThread",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/IgnoranceMemoryThread",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/BetrayalAllflamePack",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/ReflectiveMist",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftTest",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftLowLifeRestore",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftAttributeGlobalDefences",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftMatchedAttackDamage",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftFlatOffhandAttackTime",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftBootsGloves",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftBuffScaling",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftSouls",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftWarcrySpeed",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftSupportLevels",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftRandomCurse",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftOffhandInvert",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftMinionCannotAttack",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftMinionCannotCast",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftCooldownRefresh",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftTreacherousAuras",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftLifeFromManaFlasks",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftCritRecoup",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftAilmentRedirect",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftSpellLifeCost",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftNovaMarkedTarget",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftChainMana",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftDamagePerSocket",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftUnexciting",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftMatchedSpeed",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftFishing",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftConsecratedGround",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftLifeFlaskRage",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftFortificationBanner",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftPoisonConversion",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftTinctures",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftElusive",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftSuffering",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftSpellbound",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftResurgence",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/RunegraftConnection",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/ResplendenceAllflamePack",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/PropagationAllflamePack",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/MeatSackAllflamePack",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/WildwoodAllflamePack",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/CleansedAllflamePack",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/GoldAllflamePack",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MapFragments/ToadAllflamePack",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyWishConvertUnique",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyWishConvertUniqueCorrupt",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyWishSupportGemBlue",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyWishSupportGemRed",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyWishSupportGemGreen",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyMoreCorrupt",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/ReflectiveMistWeak",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyRerollGem",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/MicrotransactionCurrency/MicrotransactionTencentEventCoin4",
+          "fields": {
+            "StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Deepwater/DeepwaterAbyssCurrency",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Deepwater/DeepwaterMercenaryCurrency",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Deepwater/DeepwaterAtlasEncounterCurrency",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Currency/CurrencyDeepwater",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Deepwater/DeepwaterBlankCurrency",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Deepwater/DeepwaterAttributeSwap",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Deepwater/DeepwaterItemSplit",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Deepwater/DeepwaterChartReroll",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Deepwater/DeepwaterSaboteur",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Deepwater/DeepwaterPantheon",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Deepwater/DeepwaterTatttoo",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Deepwater/DeepwaterGhostbuster",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        },
+        {
+          "id": "Metadata/Items/Deepwater/DeepwaterEldritch",
+          "fields": {
+            "StackSize": 65000,
+            "CurrencyTab_StackSize": 65000
+          }
+        }
+      ]
+    }
+  }
+}

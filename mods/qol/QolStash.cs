@@ -6,9 +6,12 @@ public sealed partial class QolMod
 
     // ---- what the stash rules know ----
 
-    static int? MapTier(AccountStash stash, uint hash) => stash.Rules.MapTier(hash);
+    static StashRules RulesOf(AccountStash stash) =>
+        typeof(AccountStash).GetProperty("Rules")?.GetValue(stash) as StashRules ?? Program.Items.Stash;
 
-    static IReadOnlyCollection<int> AffinitiesOf(AccountStash stash, uint hash) => stash.Rules.AffinitiesOf(hash);
+    static int? MapTier(AccountStash stash, uint hash) => RulesOf(stash).MapTier(hash);
+
+    static IReadOnlyCollection<int> AffinitiesOf(AccountStash stash, uint hash) => RulesOf(stash).AffinitiesOf(hash);
 
     static bool IsGridType(byte type) => type is 0 or 1 or 2 or 7 or 10;
 

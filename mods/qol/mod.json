@@ -26,6 +26,9 @@
     "assembly": "qol.Client.dll",
     "payloadDir": "client-assets",
     "replaces": [],
+    "datPatches": [
+      "patches/qol.datpatch.json"
+    ],
     "rawAccess": false,
     "customOpcodes": [],
     "gealBuiltins": [],

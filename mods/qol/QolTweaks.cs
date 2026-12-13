@@ -84,16 +84,25 @@ public sealed partial class QolMod
     /// reads a stack as 16 bits), in the client and in the server's copy of its data, applied by the content patcher on
     /// the next start. Divination cards (a set is a full stack) and items that become another item at a full stack
     /// (shards, splinters) keep their own size; so do gold and microtransactions.</summary>
-    void WriteStackPack(string folder)
+    void WriteStackPack(string owner, string folder)
     {
         int size = Math.Clamp(_choices.StackSize, 1, 65535);
         string file = Path.Combine(folder, "content", "stacks.json");
-        if (size <= 1) { if (File.Exists(file)) File.Delete(file); return; }
+        string leceFile = Path.Combine(folder, "client-assets", "patches", "qol.datpatch.json");
+        if (size <= 1)
+        {
+            if (File.Exists(file)) File.Delete(file);
+            if (File.Exists(leceFile)) File.Delete(leceFile);
+            return;
+        }
         var tables = new[] { "CurrencyItems", "BaseItemTypes", "ItemClasses" };
         if (!tables.All(GameServer.Core.ClientTables.Has)) return;
         var bases = GameServer.Core.ClientTables.Table("BaseItemTypes");
         var classes = GameServer.Core.ClientTables.Table("ItemClasses");
         var edits = new System.Text.Json.Nodes.JsonArray();
+        var leceModify = new System.Text.Json.Nodes.JsonArray();
+        int overlayCount = 0;
+        var items = Program.Items;
         foreach (var r in GameServer.Core.ClientTables.Table("CurrencyItems"))
         {
             if (r.LongOrNull("BaseItemTypesKey") is not long b || b < 0 || b >= bases.Count) continue;
@@ -107,7 +116,12 @@ public sealed partial class QolMod
             if (id.Contains("LocalExile", StringComparison.OrdinalIgnoreCase)) continue;
             if (r.Int("StackSize") <= 1) continue;
             var set = new System.Text.Json.Nodes.JsonObject { ["StackSize"] = size };
-            if (r.Has("CurrencyTab_StackSize") && r.Int("CurrencyTab_StackSize") > 0) set["CurrencyTab_StackSize"] = size;
+            var leceFields = new System.Text.Json.Nodes.JsonObject { ["StackSize"] = size };
+            if (r.Has("CurrencyTab_StackSize") && r.Int("CurrencyTab_StackSize") > 0)
+            {
+                set["CurrencyTab_StackSize"] = size;
+                leceFields["CurrencyTab_StackSize"] = size;
+            }
             edits.Add(new System.Text.Json.Nodes.JsonObject
             {
                 ["table"] = "CurrencyItems",
@@ -115,7 +129,19 @@ public sealed partial class QolMod
                     { ["row"] = new System.Text.Json.Nodes.JsonObject { ["table"] = "BaseItemTypes", ["Id"] = id } } },
                 ["set"] = set,
             });
+            leceModify.Add(new System.Text.Json.Nodes.JsonObject
+            {
+                ["id"] = id,
+                ["fields"] = leceFields,
+            });
+            if (items?.ById(id) is { MaxStack: > 1 } bt && bt.MaxStack != size)
+            {
+                ItemCatalog.RegisterOverlay(owner, bt with { MaxStack = (ushort)size });
+                overlayCount++;
+            }
         }
+        if (overlayCount > 0)
+            _log($"qol: registered ItemCatalog MaxStack={size} runtime overlays on {overlayCount} stock currency type(s)");
         var pack = new System.Text.Json.Nodes.JsonObject { ["edits"] = edits };
         string text = "// Written by the qol mod from its settings (stackSize); edit the setting, not this file.\n"
             + pack.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = false }) + "\n";
@@ -125,5 +151,19 @@ public sealed partial class QolMod
             File.WriteAllText(file, text);
             _log($"content/stacks.json: {edits.Count} stackable item(s) to {size}; applied by the content patcher on the next start");
         }
+        var leceDoc = new System.Text.Json.Nodes.JsonObject
+        {
+            ["schemaVersion"] = 1,
+            ["modId"] = "qol",
+            ["tables"] = new System.Text.Json.Nodes.JsonObject
+            {
+                ["CurrencyItems"] = new System.Text.Json.Nodes.JsonObject { ["modify"] = leceModify }
+            }
+        };
+        string leceText = (leceDoc.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }) + "\n")
+            .Replace("\r\n", "\n");
+        Directory.CreateDirectory(Path.GetDirectoryName(leceFile)!);
+        if (!File.Exists(leceFile) || File.ReadAllText(leceFile).Replace("\r\n", "\n") != leceText)
+            File.WriteAllText(leceFile, leceText);
     }
 }

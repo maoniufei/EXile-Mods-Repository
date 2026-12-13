@@ -256,14 +256,15 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
     public void Load(IModContext mod)
     {
         _mod = mod;
-        _legacy?.Dispose();
-        _legacy = new LegacyRestoredMod();
-        _legacy.Load(new SubContext(mod, "legacy"));
         string id = mod.Manifest.Id;
         _choices = mod.Settings<Choices>();
         _log = mod.Log;
         _folder = mod.Folder;
         _twists = null;
+        RegisterLeceOverlays(id, mod.Folder, mod.Log);
+        _legacy?.Dispose();
+        _legacy = new LegacyRestoredMod();
+        _legacy.Load(new SubContext(mod, "legacy"));
         RegisterExpandedCurrencies();
         try { SyncStacks(mod.Folder); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { mod.Log($"orb stack sizes not written: {e.Message}"); }
@@ -347,12 +348,12 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
         GameEvents.ChestDrops.Add(id, AscendantChests);
         HookHeistCurios(id);
         // Currency-on-item hand-over: prefer GameEvents.CurrencyOnItem (EX-citing Build / private-hooks, also covers
-        // mirrored items), then upstream main's GameEvents.CurrencyUse, then legacy LocalHooks.CurrencyItemUse.
-        var hooks = typeof(Game).Assembly.GetType("LocalHooks");
+        // mirrored items), then upstream main's GameEvents.CurrencyUse + GameEvents.MirroredCurrencyUse.
         if (typeof(GameEvents).GetField("CurrencyOnItem")?.GetValue(null) is GameEvent<Func<Player, Item, Item, ItemCatalog.BaseType, Random, Item?>> onItem)
             onItem.Add(id, CurrencyOnItem);
         else
-            GameEvents.CurrencyUse.Add(id, ctx =>
+        {
+            Func<CurrencyUseContext, Task> currencyHandler = ctx =>
             {
                 if (ctx.Preview) return Task.CompletedTask;
                 if (Game.ItemsFor(ctx.Player).ByHash(ctx.Currency.TypeHash) is not { } type) return Task.CompletedTask;
@@ -360,7 +361,11 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                 if (ReferenceEquals(res, ctx.Target)) ctx.Refusal = "Exciting Items refused currency use";
                 else ctx.Result = res;
                 return Task.CompletedTask;
-            });
+            };
+            GameEvents.CurrencyUse.Add(id, currencyHandler);
+            if (typeof(GameEvents).GetField("MirroredCurrencyUse")?.GetValue(null) is GameEvent<Func<CurrencyUseContext, Task>> mirroredUse)
+                mirroredUse.Add(id, currencyHandler);
+        }
         GameEvents.Command(id, "exciting",
             "/exciting (Exciting Items: the chances) | /exciting resetsettings (reset all Exciting Items settings to the current defaults) | /exciting twisted [unique] [rare1|rare2] (forge a Twisted Replica at your feet) | /exciting socket <1-6> [slot] | unsocket <1-6> [slot] (a gem to or from a socket the game cannot click) | /exciting next implicit [1-3] | empowered | extra | custom | all | legacy | gem [1-10] | jackpot [2-4] (the next drop gets it) | /exciting gem [1-10] [name] (drop an over-cap gem at your feet) | /exciting awakened [name] (drop an Awakened Support Gem at your feet) | /exciting anyunique [status|roll] | /exciting orb [limit|krangle|defiled|mist|armour|weapon|jewellery] [n] (this mod's currencies at your feet) | /exciting idol [n] [scarab] | /exciting barya [n] | /exciting mirageunique [name] | /exciting unobtainable [name|list] | /exciting ascendant [node|ascendancy|list [filter]] [1-3] | /exciting legacyunique [name] [version] | legacyuniques <name> | /exciting legacy | gems | imprints | restore <n> | forget <n> | use <currency> | give ... (the legacy part)",
             async (player, args) =>

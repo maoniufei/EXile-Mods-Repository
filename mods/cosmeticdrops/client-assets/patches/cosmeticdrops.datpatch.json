@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "modId": "cosmeticdrops",
+  "tables": {
+    "ItemVisualIdentity": {
+      "append": [
+        {
+          "key": "localexile_sealed_cosmetic_visual",
+          "cloneFromId": "StackedDeck",
+          "fields": {
+            "Id": "LocalExileSealedCosmetic",
+            "DDSFile": "Art/2DItems/Currency/Mods/cosmeticdrops/SealedCosmetic.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "localexile_cosmetic_cache_visual",
+          "cloneFromId": "StackedDeck",
+          "fields": {
+            "Id": "LocalExileCosmeticCache",
+            "DDSFile": "Art/2DItems/Currency/Mods/cosmeticdrops/CosmeticCache.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        }
+      ]
+    },
+    "BaseItemTypes": {
+      "append": [
+        {
+          "key": "localexile_sealed_cosmetic",
+          "cloneFromId": "Metadata/Items/DivinationCards/DivinationCardDeck",
+          "fields": {
+            "Id": "Metadata/Items/Currency/LocalExileSealedCosmetic",
+            "Name": "Sealed Cosmetic",
+            "DropLevel": 1,
+            "SoundEffect": 34,
+            "ItemVisualIdentity": "$ref:ItemVisualIdentity:localexile_sealed_cosmetic_visual",
+            "VendorRecipe_AchievementItems": [],
+            "Identify_AchievementItems": [],
+            "IdentifyMagic_AchievementItems": []
+          }
+        },
+        {
+          "key": "localexile_cosmetic_cache",
+          "cloneFromId": "Metadata/Items/DivinationCards/DivinationCardDeck",
+          "fields": {
+            "Id": "Metadata/Items/Currency/LocalExileCosmeticCache",
+            "Name": "Cosmetic Cache",
+            "DropLevel": 1,
+            "SoundEffect": 34,
+            "ItemVisualIdentity": "$ref:ItemVisualIdentity:localexile_cosmetic_cache_visual",
+            "VendorRecipe_AchievementItems": [],
+            "Identify_AchievementItems": [],
+            "IdentifyMagic_AchievementItems": []
+          }
+        }
+      ]
+    },
+    "CurrencyItems": {
+      "append": [
+        {
+          "key": "localexile_sealed_cosmetic_currency",
+          "cloneFromId": "Metadata/Items/DivinationCards/DivinationCardDeck",
+          "fields": {
+            "BaseItemTypesKey": "$ref:BaseItemTypes:localexile_sealed_cosmetic",
+            "StackSize": 1,
+            "CurrencyTab_StackSize": 1,
+            "Description": "A cosmetic, sealed. What is inside was decided where it dropped.",
+            "Directions": "Right click to break the seal and unlock the cosmetic inside.",
+            "Usage_AchievementItemsKeys": [],
+            "Possession_AchievementItemsKey": null
+          }
+        },
+        {
+          "key": "localexile_cosmetic_cache_currency",
+          "cloneFromId": "Metadata/Items/DivinationCards/DivinationCardDeck",
+          "fields": {
+            "BaseItemTypesKey": "$ref:BaseItemTypes:localexile_cosmetic_cache",
+            "StackSize": 20,
+            "CurrencyTab_StackSize": 5000,
+            "Description": "A cache of cosmetics from across Wraeclast",
+            "Directions": "Right click to open it and unlock a random cosmetic.",
+            "Usage_AchievementItemsKeys": [],
+            "Possession_AchievementItemsKey": null
+          }
+        }
+      ]
+    }
+  }
+}

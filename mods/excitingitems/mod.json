@@ -14,5 +14,709 @@
   "kind": "feature",
   "depends": [
     "Game"
-  ]
+  ],
+  "nativeClient": {
+    "required": false,
+    "sdkVersionRange": ">=1.6.0 <2.0.0",
+    "supportedBuilds": [
+      "3.29.3d",
+      "3.29.3c"
+    ],
+    "assembly": "excitingitems.Client.dll",
+    "payloadDir": "client-assets",
+    "overlays": [
+      "Art/2DItems/Currency/Mods/excitingitems/AncestorInk.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/AncestorInk.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/CartographersPendulum.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/CartographersPendulum.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/ConvergenceMote.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/ConvergenceMote.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/CruciblesAsh.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/CruciblesAsh.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/CrystallizationOrb.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/CrystallizationOrb.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/CullingOrb.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/CullingOrb.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/DefiledVaalOrb.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/DefiledVaalOrb.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/EldritchOverclock.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/EldritchOverclock.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/EnshrinementOrb.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/EnshrinementOrb.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/EntropyShard.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/EntropyShard.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/FlawlessPrism.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/FlawlessPrism.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/ForgedBlueprint.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/ForgedBlueprint.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/GemcuttersParable.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/GemcuttersParable.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/HeresyCompass.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/HeresyCompass.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/KrangleOrb.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/KrangleOrb.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/LimitBreakOrb.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/LimitBreakOrb.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/PrefixTuningOrb.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/PrefixTuningOrb.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/RadiantOrb.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/RadiantOrb.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/ScribesChisel.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/ScribesChisel.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/SculptorsChisel.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/SculptorsChisel.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/SeveranceTincture.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/SeveranceTincture.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/SuffixTuningOrb.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/SuffixTuningOrb.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/SymbiosisVial.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/SymbiosisVial.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/TranspositionOrb.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/TranspositionOrb.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/TwinSoulOrb.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/TwinSoulOrb.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/UsurpationOrb.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/UsurpationOrb.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/VaalResonator.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/VaalResonator.dds.header"
+    ],
+    "replaces": [
+      "Metadata/Items/Currency/LocalExileAncestorInk.it",
+      "Metadata/Items/Currency/LocalExileCartographersPendulum.it",
+      "Metadata/Items/Currency/LocalExileConvergenceMote.it",
+      "Metadata/Items/Currency/LocalExileCruciblesAsh.it",
+      "Metadata/Items/Currency/LocalExileCrystallizationOrb.it",
+      "Metadata/Items/Currency/LocalExileCullingOrb.it",
+      "Metadata/Items/Currency/LocalExileDefiledVaalOrb.it",
+      "Metadata/Items/Currency/LocalExileEldritchOverclock.it",
+      "Metadata/Items/Currency/LocalExileEnshrinementOrb.it",
+      "Metadata/Items/Currency/LocalExileEntropyShard.it",
+      "Metadata/Items/Currency/LocalExileFlawlessPrism.it",
+      "Metadata/Items/Currency/LocalExileForgedBlueprint.it",
+      "Metadata/Items/Currency/LocalExileGemcuttersParable.it",
+      "Metadata/Items/Currency/LocalExileHeresyCompass.it",
+      "Metadata/Items/Currency/LocalExileKrangleOrb.it",
+      "Metadata/Items/Currency/LocalExileLimitBreakOrb.it",
+      "Metadata/Items/Currency/LocalExilePrefixTuningOrb.it",
+      "Metadata/Items/Currency/LocalExileRadiantOrb.it",
+      "Metadata/Items/Currency/LocalExileScribesChisel.it",
+      "Metadata/Items/Currency/LocalExileSculptorsChisel.it",
+      "Metadata/Items/Currency/LocalExileSeveranceTincture.it",
+      "Metadata/Items/Currency/LocalExileSuffixTuningOrb.it",
+      "Metadata/Items/Currency/LocalExileSymbiosisVial.it",
+      "Metadata/Items/Currency/LocalExileTranspositionOrb.it",
+      "Metadata/Items/Currency/LocalExileTwinSoulOrb.it",
+      "Metadata/Items/Currency/LocalExileUsurpationOrb.it",
+      "Metadata/Items/Currency/LocalExileVaalResonator.it"
+    ],
+    "datPatches": [
+      "patches/excitingitems.datpatch.json"
+    ],
+    "rawAccess": false,
+    "customOpcodes": [],
+    "gealBuiltins": [],
+    "customControls": [],
+    "contentRegistries": [
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileFlawlessPrism",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExilePrefixTuningOrb",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileSuffixTuningOrb",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEntropyShard",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileCullingOrb",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEnshrinementOrb",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileTranspositionOrb",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileCrystallizationOrb",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileSculptorsChisel",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileCruciblesAsh",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEldritchOverclock",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileUsurpationOrb",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileConvergenceMote",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileSeveranceTincture",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileTwinSoulOrb",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileSymbiosisVial",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileVaalResonator",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileGemcuttersParable",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileScribesChisel",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileHeresyCompass",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileCartographersPendulum",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileForgedBlueprint",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileAncestorInk",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileDefiledVaalOrb",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileKrangleOrb",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileLimitBreakOrb",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileRadiantOrb",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileFlawlessPrism",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExilePrefixTuningOrb",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileSuffixTuningOrb",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileEntropyShard",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileCullingOrb",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileEnshrinementOrb",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileTranspositionOrb",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileCrystallizationOrb",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileSculptorsChisel",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileCruciblesAsh",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileEldritchOverclock",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileUsurpationOrb",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileConvergenceMote",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileSeveranceTincture",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileTwinSoulOrb",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileSymbiosisVial",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileVaalResonator",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileGemcuttersParable",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileScribesChisel",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileHeresyCompass",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileCartographersPendulum",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileForgedBlueprint",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileAncestorInk",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileDefiledVaalOrb",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileKrangleOrb",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileLimitBreakOrb",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileRadiantOrb",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexileflawlessprism",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexileprefixtuningorb",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexilesuffixtuningorb",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexileentropyshard",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexilecullingorb",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexileenshrinementorb",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexiletranspositionorb",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexilecrystallizationorb",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexilesculptorschisel",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexilecruciblesash",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexileeldritchoverclock",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexileusurpationorb",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexileconvergencemote",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexileseverancetincture",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexiletwinsoulorb",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexilesymbiosisvial",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexilevaalresonator",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexilegemcuttersparable",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexilescribeschisel",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexileheresycompass",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexilecartographerspendulum",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexileforgedblueprint",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexileancestorink",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexiledefiledvaalorb",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexilekrangleorb",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexilelimitbreakorb",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "cur_localexileradiantorb",
+        "mode": "append"
+      },
+      {
+        "table": "ModType",
+        "entryId": "LocalExileExcitingMarker",
+        "mode": "append"
+      },
+      {
+        "table": "ModType",
+        "entryId": "LocalExileLegacyMarker",
+        "mode": "append"
+      },
+      {
+        "table": "ModType",
+        "entryId": "LocalExilePendulum",
+        "mode": "append"
+      },
+      {
+        "table": "ModType",
+        "entryId": "LocalExileCustomImplicit",
+        "mode": "append"
+      },
+      {
+        "table": "ModType",
+        "entryId": "LocalExileTwisted",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_movement_speed",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_attack_speed",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_cast_speed",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_damage",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_spell_damage",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_attack_damage",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_physical_damage",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_fire_damage",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_cold_damage",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_lightning_damage",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_chaos_damage",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_elemental_damage",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_crit_chance",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_crit_multi",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_accuracy",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_projectile_speed",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_area",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_minion_damage",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_cooldown",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_skill_duration",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_mana_regen",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_flask_charges",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_armour",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_evasion",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_es_recharge",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_resists",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_chaos_res",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_block",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_suppression",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_less_damage_taken",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_avoid_stun",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_avoid_status",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_custom_boost_mana_before_life",
+        "mode": "append"
+      }
+    ],
+    "serverHalf": {
+      "id": "excitingitems",
+      "minVersion": "1.27.18",
+      "supportsGracefulFallback": true
+    }
+  }
 }

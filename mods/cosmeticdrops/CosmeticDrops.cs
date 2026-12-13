@@ -97,6 +97,7 @@ public sealed class CosmeticDropsMod : IMod
         string id = mod.Manifest.Id;
         _c = mod.Settings<Choices>();
         _log = mod.Log;
+        RegisterLeceOverlays(id, mod.Log);
         // What the mod writes lives outside its own folder: the server reloads a mod whenever a file in its folder
         // changes, so saving an unlock there reloaded the mod (three times on one Cosmetic Cache).
         _folder = Path.GetFullPath(Path.Combine("data", "moddata", id));
@@ -142,11 +143,77 @@ public sealed class CosmeticDropsMod : IMod
         if (typeof(GameEvents).GetField("ChestDrops")?.GetValue(null) is GameEvent<Action<Player, string, string, List<ItemDrops.Drop>>> chests)
             chests.Add(id, Chests);
         Func<Player, uint, Task<bool>> openBox = OpenMysteryBox;
+        if (typeof(GameEvents).GetField("OpenMysteryBox")?.GetValue(null) is GameEvent<Func<Player, uint, Task<bool>>> openBoxEvent)
+            openBoxEvent.Add(id, openBox);
         AppDomain.CurrentDomain.SetData(OpenMysteryBoxHookKey, openBox);
         GameEventOwners.Own(id, new DelegateRegistration(OpenMysteryBoxHookKey, openBox));
         GameEvents.Command(id, "cosmetics",
             "/cosmetics (what you own) | where <name> | sources | source <id> | owned [words] | missing [source] | give <name> | sealed <name> | cache [n] | unlock <name>|all | lock <name>|all",
             Command);
+    }
+
+    static void RegisterLeceOverlays(string owner, Action<string> log)
+    {
+        if (Program.Items is not { } items) return;
+        if (items.ById(SealedId) is not null && items.ById(CacheId) is not null) return;
+
+        ContentRowMap? rowMap = null;
+        try { rowMap = ContentRowMap.Load(); }
+        catch (Exception e) { log($"cosmeticdrops: could not read content-row-map.json ({e.Message}); using fallback hashes"); }
+
+        var template = items.ById("Metadata/Items/DivinationCards/DivinationCardDeck");
+        IReadOnlyList<string> components = template?.Components is { Count: > 0 } tc ? tc : ["Base", "Usable", "Stack"];
+        string cls = string.IsNullOrEmpty(template?.Class) ? "StackableCurrency" : template.Class;
+        int classRow = template?.ClassRow >= 0 ? template.ClassRow : 30;
+        int modDomain = template?.ModDomain ?? 43;
+        ushort fallbackVisual = template?.VisualIdentity ?? 0;
+
+        void RegisterOne(string itemId, string name, string patchKey, string visualId, string visualKey, ushort maxStack)
+        {
+            if (items.ById(itemId) is not null) return;
+            var baseEntry = rowMap?.Find("BaseItemTypes", patchKey);
+            var visEntry = rowMap?.Find("ItemVisualIdentity", visualKey);
+            int row = baseEntry?.RowIndex ?? -1;
+            uint hash = baseEntry?.Hash32 ?? ItemCatalog.ComputeHash32(itemId);
+            ushort visualHash = visEntry?.Hash16 is { } vh && vh != 0
+                ? vh
+                : fallbackVisual != 0 ? fallbackVisual : (ushort)((hash ^ (hash >> 16)) & 0xFFFF | 1);
+
+            ItemCatalog.RegisterVisualOverlay(owner, visualId, visualHash);
+            ItemCatalog.RegisterOverlay(
+                owner,
+                new ItemCatalog.BaseType(
+                    Row: row,
+                    Id: itemId,
+                    Name: name,
+                    Hash: hash,
+                    Width: 1,
+                    Height: 1,
+                    VisualIdentity: visualHash,
+                    Components: components,
+                    MaxCharges: 0,
+                    Class: cls,
+                    Stance: 0xFF,
+                    DropLevel: 1,
+                    MaxStack: maxStack,
+                    FullStackRow: -1)
+                {
+                    GroundSize = 1,
+                    ModDomain = modDomain,
+                    ClassRow = classRow,
+                },
+                new ItemCatalog.BaseTypeOverlayOptions(
+                    VisualIdentityId: visualId,
+                    CurrencyAction: "create_random_divination_card"));
+            if (ObjectTypes.FindOverlay(itemId) is null)
+                ObjectTypes.RegisterOverlay(owner, new ObjectTypes.TypeOverlay(itemId, components));
+        }
+
+        RegisterOne(SealedId, "Sealed Cosmetic", "localexile_sealed_cosmetic",
+            "LocalExileSealedCosmetic", "localexile_sealed_cosmetic_visual", 1);
+        RegisterOne(CacheId, "Cosmetic Cache", "localexile_cosmetic_cache",
+            "LocalExileCosmeticCache", "localexile_cosmetic_cache_visual", 20);
+        log("cosmeticdrops: registered LECE runtime ItemCatalog/ObjectTypes overlays for Sealed Cosmetic and Cosmetic Cache");
     }
 
     /// <summary>The unlock chime (four rising bell notes, 1.6 s) the overlay plays, written by the mod itself: a copied .wav can
