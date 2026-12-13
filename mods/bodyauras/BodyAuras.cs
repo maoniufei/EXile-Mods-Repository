@@ -25,7 +25,7 @@ public sealed class BodyAurasMod : IMod
     sealed record CharacterChoices(string Extra = "off");
 
     /// <summary>An aura: key, name, kind (weapon / character), buff and visual rows, the cosmetic that unlocks it.</summary>
-    sealed record Aura(string Key, string Name, string Kind, ushort Buff, ushort Visual, uint Cosmetic);
+    sealed record Aura(string Key, string Name, string Kind, ushort Buff, ushort Visual, uint Cosmetic, uint WeaponCosmetic = 0);
 
     Choices _c = new();
     Action<string> _log = _ => { };
@@ -62,6 +62,7 @@ public sealed class BodyAurasMod : IMod
         LoadPicks();
         Unpack(mod.Folder);
         FindAuras(Path.Combine(mod.Folder, "auras.index.json"));
+        LoadLeceAuras(mod.Manifest.Id, Path.Combine(mod.Folder, "data", "bodyauras-manifest.json"));
         if (_auras.Count == 0)
         {
             mod.Log("the game data has no body auras yet: start the game with the play button (it applies the mods' content), then the server again");
@@ -127,6 +128,53 @@ public sealed class BodyAurasMod : IMod
             _byCosmetic.TryAdd(aura.Cosmetic, aura);
         }
         if (missing > 0) _log($"{missing} aura(s) are not in the game data yet: start the game with the play button, then the server again");
+    }
+
+    void LoadLeceAuras(string modId, string manifestFile)
+    {
+        if (!File.Exists(manifestFile)) return;
+        if (_spectreBuff is null && ClientTables.TableOrNull("BuffDefinitions") is { } defs)
+            foreach (var row in defs)
+                if (row.TextOrNull("Id") == "spectre_buff") { _spectreBuff = (ushort)row.Index; break; }
+
+        ContentRowMap? rowMap = null;
+        try { rowMap = ContentRowMap.Load(); }
+        catch (Exception e) { _log($"bodyauras: content-row-map.json not read: {e.Message}"); }
+
+        using var doc = JsonDocument.Parse(File.ReadAllText(manifestFile));
+        if (!doc.RootElement.TryGetProperty("auras", out var aurasEl) || aurasEl.ValueKind != JsonValueKind.Array) return;
+        int loaded = 0;
+        foreach (var e in aurasEl.EnumerateArray())
+        {
+            string key = e.GetProperty("key").GetString()!;
+            string buffId = e.GetProperty("buff").GetString()!;
+            uint weapon = e.TryGetProperty("weapon", out var w) && w.ValueKind == JsonValueKind.Number ? w.GetUInt32() : 0;
+            if (_auras.TryGetValue(key, out var existing))
+            {
+                if (existing.WeaponCosmetic == 0 && weapon != 0)
+                    _auras[key] = existing with { WeaponCosmetic = weapon };
+                continue;
+            }
+            if (rowMap is null) continue;
+            string buffKey = e.GetProperty("buffKey").GetString() ?? "";
+            string visualKey = e.GetProperty("visualKey").GetString() ?? "";
+            if (rowMap.Find("BuffDefinitions", buffKey)?.RowIndex is not int b || b <= 0 || b > ushort.MaxValue) continue;
+            ushort buffRow = (ushort)b;
+            ushort visualRow = rowMap.Find("BuffVisuals", visualKey)?.RowIndex is int v && v > 0 && v <= ushort.MaxValue ? (ushort)v : (ushort)0;
+            if (BuffRows.Find(buffId) == 0)
+            {
+                BuffRows.RegisterOverlay(modId, new BuffRows.Row(buffRow, buffId, false, false, Array.Empty<uint>(), 1, 0, true)
+                {
+                    CancelOnDeath = true,
+                });
+            }
+            var aura = new Aura(key, e.GetProperty("name").GetString() ?? key, e.GetProperty("kind").GetString() ?? "weapon",
+                buffRow, visualRow, e.GetProperty("cosmetic").GetUInt32(), weapon);
+            _auras[key] = aura;
+            _byCosmetic.TryAdd(aura.Cosmetic, aura);
+            loaded++;
+        }
+        if (loaded > 0) _log($"bodyauras: loaded {loaded} LECE aura(s) from content-row-map.json");
     }
 
     // ---- Choices ----
@@ -205,7 +253,7 @@ public sealed class BodyAurasMod : IMod
             catch (Exception) { state.Owned = null; return true; }
             state.OwnedAge = 0;
         }
-        return state.Owned.Contains(aura.Cosmetic);
+        return state.Owned.Contains(aura.Cosmetic) || (aura.WeaponCosmetic != 0 && state.Owned.Contains(aura.WeaponCosmetic));
     }
 
     void LoadPicks()
