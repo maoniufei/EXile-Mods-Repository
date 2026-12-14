@@ -3,6 +3,7 @@ using GameServer.Core.Protocol.Instance;
 public sealed partial class QolMod
 {
     const byte Main = PlayerInventories.MainInventory;
+    const byte Expanded = PlayerInventories.ExpandedInventory;
 
     // ---- what the stash rules know ----
 
@@ -110,7 +111,10 @@ public sealed partial class QolMod
         var keep = _choices.Deposit.Keep.ToHashSet(StringComparer.OrdinalIgnoreCase);
         int moved = 0, left = 0;
         var where = new Dictionary<string, int>();
-        foreach (var it in items.Items(Main).ToList())
+        var candidates = items.Items(Main).ToList();
+        if (RucksackDepositOn(player))
+            candidates.AddRange(items.Items(Expanded));
+        foreach (var it in candidates)
         {
             if (catalog.ByHash(it.Item.TypeHash) is not { } type || keep.Contains(type.Name)) continue;
             // The Allflame league's Chart Locker (the Sovereign's deck) holds charts and Dead Man's Sulphur, in tabs of its own.
@@ -249,22 +253,21 @@ public sealed partial class QolMod
         _ => item.Rarity == ItemRarity.Unique ? 8 : 9,
     };
 
-    async Task SortInventory(Player player)
+    async Task<(bool Empty, bool TooFull, int Count, int Merged)> SortRowAsync(Player player, PlayerInventories items,
+        ItemCatalog catalog, byte row, string label)
     {
-        var items = Game.ItemsOf(player);
-        var catalog = Game.ItemsFor(player);
-        var before = items.Items(Main).ToList();
-        if (before.Count == 0) { Tell(player, "the inventory is empty"); return; }
-        var slot = InstanceInventories.PlayerDefaults[Main];
+        var before = items.Items(row).ToList();
+        if (before.Count == 0) return (Empty: true, TooFull: false, Count: 0, Merged: 0);
+        var slot = InstanceInventories.PlayerDefaults[row];
         int width = slot.Width, height = slot.Height;
 
-        // Plain stacks of one type (no modifiers, no sockets) are put together first.
+        // Plain stacks of one type (no modifiers, no sockets, matching stolen/note state) are put together first.
         var merged = new List<InventoryItem>();
-        var merges = new List<(InventoryItem Into, int Size)>();
-        foreach (var group in before.GroupBy(i => i.Item.TypeHash))
+        foreach (var group in before.GroupBy(i => (i.Item.TypeHash, i.Item.Stolen, Note: i.Item.Note ?? "")))
         {
-            var type = catalog.ByHash(group.Key);
-            var plain = group.Where(i => type is { MaxStack: > 1 } && i.Item.Mods.Count == 0 && i.Item.Sockets.Count == 0).ToList();
+            var type = catalog.ByHash(group.Key.TypeHash);
+            var plain = group.Where(i => type is { MaxStack: > 1 } && i.Item.Mods.Count == 0
+                && i.Item.Sockets.Count == 0 && i.Item.MercenaryContract is null).ToList();
             merged.AddRange(group.Except(plain));
             if (plain.Count == 0) continue;
             int total = plain.Sum(i => i.Item.StackSize), max = type!.MaxStack, k = 0;
@@ -276,46 +279,60 @@ public sealed partial class QolMod
                 k++;
             }
         }
-        var kept = merged.Select(i => i.Id).ToHashSet();
 
-        List<(InventoryItem Item, byte W, byte H)>? Pack(IEnumerable<InventoryItem> order)
-        {
-            var used = new bool[width, height];
-            var placed = new List<(InventoryItem, byte, byte)>();
-            foreach (var it in order)
-            {
-                var shape = Game.ShapeOf(it.Item) ?? new PlayerInventories.Shape(1, 1, "");
-                (int X, int Y)? cell = null;
-                for (int x = 0; x + shape.Width <= width && cell is null; x++)
-                    for (int y = 0; y + shape.Height <= height && cell is null; y++)
-                    {
-                        bool free = true;
-                        for (int dx = 0; dx < shape.Width && free; dx++)
-                            for (int dy = 0; dy < shape.Height && free; dy++) free = !used[x + dx, y + dy];
-                        if (free) cell = (x, y);
-                    }
-                if (cell is not { } c) return null;
-                for (int dx = 0; dx < shape.Width; dx++)
-                    for (int dy = 0; dy < shape.Height; dy++) used[c.X + dx, c.Y + dy] = true;
-                placed.Add((it with { X = (byte)c.X, Y = (byte)c.Y }, shape.Width, shape.Height));
-            }
-            return placed;
-        }
         string Name(InventoryItem i) => catalog.ByHash(i.Item.TypeHash)?.Name ?? "";
         int Cat(InventoryItem i) => catalog.ByHash(i.Item.TypeHash) is { } t ? Category(t, i.Item) : 10;
         int Area(InventoryItem i) => Game.ShapeOf(i.Item) is { } s ? s.Width * s.Height : 1;
-        var layout = Pack(merged.OrderBy(Cat).ThenByDescending(Area).ThenBy(Name).ThenByDescending(i => i.Item.Rarity).ThenByDescending(i => i.Item.StackSize))
-            ?? Pack(merged.OrderByDescending(Area).ThenBy(Cat).ThenBy(Name));
-        if (layout is null) { Tell(player, "the inventory is too full to sort"); return; }
+        var layout = PackGrid(merged.OrderBy(Cat).ThenByDescending(Area).ThenBy(Name).ThenByDescending(i => i.Item.Rarity).ThenByDescending(i => i.Item.StackSize), width, height)
+            ?? PackGrid(merged.OrderByDescending(Area).ThenBy(Cat).ThenBy(Name), width, height);
+        if (layout is null) return (Empty: false, TooFull: true, Count: 0, Merged: 0);
         Saves.Atomically(() =>
         {
-            foreach (var it in before) items.Remove(Main, it.Id);
-            foreach (var (it, _, _) in layout) items.Put(Main, it);
+            foreach (var it in before) items.Remove(row, it.Id);
+            foreach (var it in layout) items.Put(row, it);
         });
-        var now = layout.Select(p => p.Item).ToList();
-        await Program.Send(player, InstanceItems.InventoryChange(PlayerInventories.InventoryId(Main), items.NextRevision(Main),
-            before.Select(i => i.Id).ToList(), now), $"qol: sorted the inventory ({now.Count} item(s), {before.Count - now.Count} stack(s) merged)");
-        Tell(player, $"sorted {now.Count} item(s)" + (before.Count > now.Count ? $", {before.Count - now.Count} stack(s) merged" : ""));
+        await Program.Send(player, InstanceItems.InventoryChange(PlayerInventories.InventoryId(row), items.NextRevision(row),
+            before.Select(i => i.Id).ToList(), layout), $"qol: sorted the {label} ({layout.Count} item(s), {before.Count - layout.Count} stack(s) merged)");
+        return (Empty: false, TooFull: false, Count: layout.Count, Merged: before.Count - layout.Count);
+    }
+
+    async Task SortInventory(Player player)
+    {
+        var items = Game.ItemsOf(player);
+        var catalog = Game.ItemsFor(player);
+        bool includeRucksack = RucksackSortOn(player);
+        var main = await SortRowAsync(player, items, catalog, Main, "inventory");
+        var ruck = includeRucksack
+            ? await SortRowAsync(player, items, catalog, Expanded, "rucksack")
+            : (Empty: true, TooFull: false, Count: 0, Merged: 0);
+
+        if (main.Empty && ruck.Empty)
+        {
+            Tell(player, includeRucksack ? "the inventory and rucksack are empty" : "the inventory is empty");
+            return;
+        }
+        int totalCount = main.Count + ruck.Count;
+        int totalMerged = main.Merged + ruck.Merged;
+        if (totalCount == 0)
+        {
+            string fullWhich = (main.TooFull, ruck.TooFull) switch
+            {
+                (true, true) => "the inventory and rucksack are",
+                (true, false) => "the inventory is",
+                (false, true) => "the rucksack is",
+                _ => "the inventory is",
+            };
+            Tell(player, $"{fullWhich} too full to sort");
+            return;
+        }
+        string split = ruck.Count > 0 ? $" ({main.Count} inventory, {ruck.Count} rucksack)" : "";
+        string fullNote = (main.TooFull, ruck.TooFull) switch
+        {
+            (true, _) => "; inventory too full to sort",
+            (_, true) => "; rucksack too full to sort",
+            _ => "",
+        };
+        Tell(player, $"sorted {totalCount} item(s)" + (totalMerged > 0 ? $", {totalMerged} stack(s) merged" : "") + split + fullNote);
     }
 
     // ---- sort the stash tab shown (normal, premium, quad) ----
@@ -391,23 +408,46 @@ public sealed partial class QolMod
     async Task IdentifyInventory(Player player)
     {
         var items = Game.ItemsOf(player);
-        var targets = items.Items(Main).Where(i => CanIdentify(i.Item)).ToList();
-        if (targets.Count == 0) { Tell(player, "no unidentified items in inventory"); return; }
-        var gone = new List<uint>(targets.Count);
-        var updated = new List<InventoryItem>(targets.Count);
-        Saves.Atomically(() =>
+        bool includeRucksack = RucksackIdentifyOn(player);
+        var mainTargets = items.Items(Main).Where(i => CanIdentify(i.Item)).ToList();
+        var ruckTargets = includeRucksack ? items.Items(Expanded).Where(i => CanIdentify(i.Item)).ToList() : [];
+        if (mainTargets.Count == 0 && ruckTargets.Count == 0)
+        {
+            Tell(player, includeRucksack ? "no unidentified items in inventory or rucksack" : "no unidentified items in inventory");
+            return;
+        }
+        var mainGone = new List<uint>(mainTargets.Count);
+        var mainUpdated = new List<InventoryItem>(mainTargets.Count);
+        var ruckGone = new List<uint>(ruckTargets.Count);
+        var ruckUpdated = new List<InventoryItem>(ruckTargets.Count);
+        void IdentifyRow(byte row, List<InventoryItem> targets, List<uint> gone, List<InventoryItem> updated)
         {
             foreach (var it in targets)
-                if (items.Change(Main, it.Id, item => item with { Identified = true }) is { } changed)
+                if (items.Change(row, it.Id, item => item with { Identified = true }) is { } changed)
                 {
                     gone.Add(it.Id);
                     updated.Add(changed);
                 }
+        }
+        Saves.Atomically(() =>
+        {
+            IdentifyRow(Main, mainTargets, mainGone, mainUpdated);
+            IdentifyRow(Expanded, ruckTargets, ruckGone, ruckUpdated);
         });
-        if (updated.Count > 0)
+        if (mainUpdated.Count > 0)
             await Program.Send(player, InstanceItems.InventoryChange(PlayerInventories.InventoryId(Main), items.NextRevision(Main),
-                gone, updated), $"qol: identified {updated.Count} item(s) in inventory");
-        Tell(player, $"identified {updated.Count} item(s) in inventory");
+                mainGone, mainUpdated), $"qol: identified {mainUpdated.Count} item(s) in inventory");
+        if (ruckUpdated.Count > 0)
+            await Program.Send(player, InstanceItems.InventoryChange(PlayerInventories.InventoryId(Expanded), items.NextRevision(Expanded),
+                ruckGone, ruckUpdated), $"qol: identified {ruckUpdated.Count} item(s) in rucksack");
+        int total = mainUpdated.Count + ruckUpdated.Count;
+        string where = (mainUpdated.Count, ruckUpdated.Count) switch
+        {
+            (> 0, > 0) => $" ({mainUpdated.Count} in inventory, {ruckUpdated.Count} in rucksack)",
+            (0, > 0) => " in rucksack",
+            _ => " in inventory",
+        };
+        Tell(player, $"identified {total} item(s){where}");
     }
 
     async Task IdentifyTab(Player player, int? tabOverride = null)

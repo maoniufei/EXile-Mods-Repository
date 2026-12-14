@@ -36,6 +36,33 @@
         }
       }
     },
+    "rucksack": {
+      "type": "group",
+      "label": "Rucksack (extra backpack)",
+      "settings": {
+        "identify": {
+          "type": "bool",
+          "default": true,
+          "label": "Identify items in Rucksack",
+          "description": "When on, the Identify button and /qol id also identify items in your Rucksack.",
+          "applies": "now"
+        },
+        "deposit": {
+          "type": "bool",
+          "default": true,
+          "label": "Deposit items from Rucksack",
+          "description": "When on, Deposit all and /qol deposit also deposit items from your Rucksack (keeping items listed in deposit.keep). Can also be toggled with /qol rucksack deposit [on|off].",
+          "applies": "now"
+        },
+        "sort": {
+          "type": "bool",
+          "default": true,
+          "label": "Sort items inside Rucksack",
+          "description": "When on, the Sort button and /qol sort also stack and sort items inside your Rucksack grid (keeping items inside the Rucksack). Can also be toggled with /qol rucksack sort [on|off].",
+          "applies": "now"
+        }
+      }
+    },
     "loot": {
       "type": "group",
       "label": "Bring loot",

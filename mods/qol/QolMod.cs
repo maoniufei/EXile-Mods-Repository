@@ -21,12 +21,13 @@ public sealed partial class QolMod : IMod, IDisposable
         bool PlayerDropped = false, int LeaveWithin = 12, string FilterFolder = "", bool IgnoreFilter = false);
     sealed record DepositChoices(string[] Keep, bool ShownTabLast = true, bool ChartLocker = true, bool SulphurToLocker = true);
     sealed record StashOpenChoices(bool DefaultLeftmost = true, bool ShiftOpensCurrency = true, bool CollapseTabList = true);
+    sealed record RucksackChoices(bool Identify = true, bool Deposit = true, bool Sort = true);
     sealed record MapChoices(string[] Rarities, bool Corrupted = false, int Top = 16);
     sealed record Choices(DepositChoices Deposit, LootChoices Loot, PriceChoices Prices, MapChoices Maps,
         int StackSize = 65000, bool UniqueCopies = true, bool VendorConfirm = true,
         RequirementChoices? Requirements = null, bool HarvestPanel = true, bool Toasts = true, bool ToastSounds = true,
         int ToastSeconds = 7, bool FreePortalKey = true,
-        StashOpenChoices? StashOpen = null);
+        StashOpenChoices? StashOpen = null, RucksackChoices? Rucksack = null);
 
     Choices _choices = new(new(["Portal Scroll", "Scroll of Wisdom"]), new(), new(), new(["normal", "magic", "rare"]));
     Action<string> _log = _ => { };
@@ -68,7 +69,19 @@ public sealed partial class QolMod : IMod, IDisposable
     readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _autoGoldOn = new(StringComparer.OrdinalIgnoreCase);
     readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _autoRemoveHiddenOn = new(StringComparer.OrdinalIgnoreCase);
     readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _autoStashCurrencyOn = new(StringComparer.OrdinalIgnoreCase);
+    readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _rucksackIdentifyOn = new(StringComparer.OrdinalIgnoreCase);
+    readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _rucksackDepositOn = new(StringComparer.OrdinalIgnoreCase);
+    readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _rucksackSortOn = new(StringComparer.OrdinalIgnoreCase);
     string _pricesFile = "";
+
+    bool RucksackIdentifyOn(Player player) =>
+        _rucksackIdentifyOn.TryGetValue(player.Character.Name ?? "", out bool on) ? on : (_choices.Rucksack?.Identify ?? true);
+
+    bool RucksackDepositOn(Player player) =>
+        _rucksackDepositOn.TryGetValue(player.Character.Name ?? "", out bool on) ? on : (_choices.Rucksack?.Deposit ?? true);
+
+    bool RucksackSortOn(Player player) =>
+        _rucksackSortOn.TryGetValue(player.Character.Name ?? "", out bool on) ? on : (_choices.Rucksack?.Sort ?? true);
 
     PlayerState StateOf(Player player) => _states.GetValue(player, p =>
         new() { Prices = _pricesOn.TryGetValue(p.Character.Name ?? "", out bool on) ? on : _choices.Prices.Enabled });
@@ -130,11 +143,20 @@ public sealed partial class QolMod : IMod, IDisposable
                 AppDomain.CurrentDomain.SetData("localexile.qol.toast", null);
         }));
         GameEvents.Command(id, "qol",
-            "/qol deposit | vendor | sort | sorttab | id | idtab | idground | maps | loot | filter | portal | open | recipes | autogold [on|off] | autohide [on|off] | autostash [on|off] | prices [on|off] | status (quality of life; LECE panels do the same)",
+            "/qol deposit | vendor | sort | sorttab | id | idtab | idground | maps | loot | filter | portal | open | recipes | rucksack [deposit|sort|id] [on|off] | autogold [on|off] | autohide [on|off] | autostash [on|off] | prices [on|off] | status (quality of life; LECE panels do the same)",
             async (player, args) =>
             {
                 string what = args.Length > 0 ? args[0].ToLowerInvariant() : "status";
-                if (what is "prices" or "autogold" or "autohide" or "autostash" && args.Length > 1) what = what + "-" + args[1].ToLowerInvariant();
+                if (what == "rucksack" && args.Length > 1)
+                {
+                    what = args.Length > 2
+                        ? $"rucksack-{args[1].ToLowerInvariant()}-{args[2].ToLowerInvariant()}"
+                        : $"rucksack-{args[1].ToLowerInvariant()}";
+                }
+                else if (what is "prices" or "autogold" or "autohide" or "autostash" && args.Length > 1)
+                {
+                    what = what + "-" + args[1].ToLowerInvariant();
+                }
                 Ask(player, what);
                 await Task.CompletedTask;
             });
@@ -353,6 +375,76 @@ public sealed partial class QolMod : IMod, IDisposable
                 _autoStashCurrencyOn[player.Character.Name ?? ""] = false;
                 Tell(player, "auto-stash currency off");
                 break;
+            case "rucksack":
+            {
+                bool next = !(RucksackDepositOn(player) || RucksackSortOn(player));
+                string ch = player.Character.Name ?? "";
+                _rucksackDepositOn[ch] = next;
+                _rucksackSortOn[ch] = next;
+                Tell(player, $"rucksack deposit & sort {(next ? "on" : "off")}");
+                break;
+            }
+            case "rucksack-on":
+            {
+                string ch = player.Character.Name ?? "";
+                _rucksackDepositOn[ch] = true;
+                _rucksackSortOn[ch] = true;
+                Tell(player, "rucksack deposit & sort on");
+                break;
+            }
+            case "rucksack-off":
+            {
+                string ch = player.Character.Name ?? "";
+                _rucksackDepositOn[ch] = false;
+                _rucksackSortOn[ch] = false;
+                Tell(player, "rucksack deposit & sort off");
+                break;
+            }
+            case "rucksack-deposit":
+            {
+                bool next = !RucksackDepositOn(player);
+                _rucksackDepositOn[player.Character.Name ?? ""] = next;
+                Tell(player, $"rucksack deposit {(next ? "on" : "off")}");
+                break;
+            }
+            case "rucksack-deposit-on":
+                _rucksackDepositOn[player.Character.Name ?? ""] = true;
+                Tell(player, "rucksack deposit on");
+                break;
+            case "rucksack-deposit-off":
+                _rucksackDepositOn[player.Character.Name ?? ""] = false;
+                Tell(player, "rucksack deposit off");
+                break;
+            case "rucksack-sort":
+            {
+                bool next = !RucksackSortOn(player);
+                _rucksackSortOn[player.Character.Name ?? ""] = next;
+                Tell(player, $"rucksack sort {(next ? "on" : "off")}");
+                break;
+            }
+            case "rucksack-sort-on":
+                _rucksackSortOn[player.Character.Name ?? ""] = true;
+                Tell(player, "rucksack sort on");
+                break;
+            case "rucksack-sort-off":
+                _rucksackSortOn[player.Character.Name ?? ""] = false;
+                Tell(player, "rucksack sort off");
+                break;
+            case "rucksack-id":
+            {
+                bool next = !RucksackIdentifyOn(player);
+                _rucksackIdentifyOn[player.Character.Name ?? ""] = next;
+                Tell(player, $"rucksack identify {(next ? "on" : "off")}");
+                break;
+            }
+            case "rucksack-id-on":
+                _rucksackIdentifyOn[player.Character.Name ?? ""] = true;
+                Tell(player, "rucksack identify on");
+                break;
+            case "rucksack-id-off":
+                _rucksackIdentifyOn[player.Character.Name ?? ""] = false;
+                Tell(player, "rucksack identify off");
+                break;
             case "prices": SetPrices(player, state, !state.Prices); Tell(player, $"price popups {(state.Prices ? "on" : "off")}"); break;
             case "prices-on": SetPrices(player, state, true); Tell(player, "price popups on"); break;
             case "prices-off": SetPrices(player, state, false); Tell(player, "price popups off"); break;
@@ -364,6 +456,7 @@ public sealed partial class QolMod : IMod, IDisposable
                     $"auto-collect gold {(AutoCollectGoldOn(player) ? "on" : "off")}, " +
                     $"auto-remove hidden {(AutoRemoveHiddenOn(player) ? "on" : "off")}, " +
                     $"auto-stash currency {(AutoStashCurrencyOn(player) ? "on" : "off")} (filterOnly={_choices.Loot.AutoStashFilterOnly}), " +
+                    $"rucksack (id={(RucksackIdentifyOn(player) ? "on" : "off")}, deposit={(RucksackDepositOn(player) ? "on" : "off")}, sort={(RucksackSortOn(player) ? "on" : "off")}), " +
                     $"filter={filterInfo}, lece {(_bridge.TryGetState(player, out _) ? "connected" : "off")}");
                 break;
             }

@@ -15,9 +15,9 @@ The all-in-one Quality of Life suite for mapping, looting, inventory/stash manag
 | --- | --- | --- | --- |
 | Identify all filter-shown ground items in this map/area *(aliases: `/qol idloot`, `/qol identifyground`)* | `F4` | **ID loot** | `/qol idground` |
 | Vacuum filter-shown loot & gold to your feet | `F5` | **Loot** | `/qol loot` |
-| Sort your character inventory | `F6` | **Sort** | `/qol sort` |
-| Identify all unidentified items in your inventory *(aliases: `/qol idinv`, `/qol identify`)* | — | **Identify** *(above Sort)* | `/qol id` |
-| Smart Deposit All into stash *(stash open)* | `F7` | **Deposit All** | `/qol deposit` |
+| Sort your character inventory (and Rucksack when `rucksack.sort` is on) | `F6` | **Sort** | `/qol sort` |
+| Identify all unidentified items in your inventory (and Rucksack when `rucksack.identify` is on) *(aliases: `/qol idinv`, `/qol identify`)* | — | **Identify** *(above Sort)* | `/qol id` |
+| Smart Deposit All into stash *(stash open; includes Rucksack when `rucksack.deposit` is on)* | `F7` | **Deposit All** | `/qol deposit` |
 | Toggle currency pickup price popups | `F8` | **Prices** | `/qol prices [on\|off]` |
 | Hide / show QoL in-game buttons | `F9` | — | — |
 | Sort the currently open stash tab | — | **Sort Tab** | `/qol sorttab` |
@@ -27,6 +27,7 @@ The all-in-one Quality of Life suite for mapping, looting, inventory/stash manag
 | Toggle automatic ground gold collection into stash | — | — | `/qol autogold [on\|off]` |
 | Toggle automatic removal of filter-hidden ground items (except gold) | — | — | `/qol autohide [on\|off]` |
 | Toggle automatic pickup & stashing of dropped currency/fragments/scarabs | — | — | `/qol autostash [on\|off]` |
+| Toggle Rucksack deposit & sort (`deposit` / `sort` / `id` separately or both together) | — | — | `/qol rucksack [deposit\|sort\|id] [on\|off]` |
 | Open a portal using your PoE Portal keybind without a scroll | *(PoE Portal key)* | — | `/qol portal` |
 | Open a non-Atlas Map Device item (invitation, Black Barya, Reliquary Key in scarab slots; alias `/qol openmap`) | — | — | `/qol open` |
 | Unlock all Crafting Bench recipes for your current league *(aliases: `/qol crafts`, `/qol unlockrecipes`, `/qol unlock`)* | — | — | `/qol recipes` |
@@ -36,7 +37,7 @@ The all-in-one Quality of Life suite for mapping, looting, inventory/stash manag
 
 ## Key Features
 
-- **Smart Deposit All:** Routes items in priority order: **Special Tabs** (Currency, Expanded Currencies, Fragments, Essences, Maps, Uniques, Chart Locker...) → **Stash Affinity Tabs** → **Category-Named Tabs** (`Boots`, `Gloves`, `Weapons`, `Armour`, `Jewellery`, `Jewels`, `Flasks`, `Gems`, `Allflame`, or combined like `Boots / Gloves`) → **Current Open Tab**. Keeps Portal & Wisdom Scrolls (`deposit.keep`).
+- **Smart Deposit All & Rucksack Support:** Routes items in priority order: **Special Tabs** (Currency, Expanded Currencies, Fragments, Essences, Maps, Uniques, Chart Locker...) → **Stash Affinity Tabs** → **Category-Named Tabs** (`Boots`, `Gloves`, `Weapons`, `Armour`, `Jewellery`, `Jewels`, `Flasks`, `Gems`, `Allflame`, or combined like `Boots / Gloves`) → **Current Open Tab**. Keeps Portal & Wisdom Scrolls (`deposit.keep`). Also supports your **Rucksack** (`rucksack.identify`, `rucksack.deposit`, `rucksack.sort` — all on by default, toggleable in settings or `/qol rucksack`).
 - **Unique Copies Auto-Refill:** Duplicate uniques automatically go into a `Unique Copies` quad tab; pulling the displayed copy out of your Unique Tab moves the next copy right in.
 - **One-Click Mass Identify:** Identify all unidentified items in your inventory (**Identify** button above Sort / `/qol id`), in the open stash tab (**Identify Tab** / `/qol idtab`), or all filter-shown unidentified items on the ground across the current map/area (**ID loot** button / `F4` / `/qol idground`).
 - **Filter-Aware Loot Vacuum:** Reads your active PoE loot filter from `Documents\My Games\Path of Exile` and only pulls items your filter shows (plus gold).
