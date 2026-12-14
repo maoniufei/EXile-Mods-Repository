@@ -1,115 +1,53 @@
-# Important Notice
-LocalExile is not an official Grinding Gear Games product, and it is not affiliated with or endorsed by Path of Exile or
-Grinding Gear Games. LocalExile does not in any case sponsor nor support illegal public servers. If you use this project
-to run an illegal public server and not for testing and learning it is your own personal choice.
+# LootSloot's Mods Repo
 
-This project is for fun and education only. It is intended for local gameplay with no internet, much like MMO solutions
-(TrinityCore, AzerothCore, MaNGOS).
+LootSloot / marshmellion's mod collection for **official [LocalExile](https://github.com/LocalExile/LocalExile)** (`main` / `0.8.0-beta`+) with **Waypoint** and **LECE** — no custom server build and no Python setup required.
 
-[Join Discord](https://discord.gg/pd2Fd5M6Hd)
+[Join the LocalExile Discord](https://discord.gg/pd2Fd5M6Hd)
 
-# Our mods (marshmellion's copy of LocalExile-Mods)
+---
 
-This copy holds everything in [LocalExile-Mods](https://github.com/LocalExile/LocalExile-Mods) plus our mods. Every mod's
-description starts with what it needs and what it works with.
+## How to Install (Waypoint)
 
-| Mod | Needs | What it does |
-|---|---|---|
-| [excitingitems](mods/excitingitems/) | Official LocalExile `main` (`0.8.0-beta`+), LECE | rare surprises on drops: unique modifiers as implicits, legacy uniques and currency, 20+ new orbs (original icons built in; optional local client-recolour script in [`tools/generators/excitingitems/make_orb_art.py`](tools/generators/excitingitems/make_orb_art.py)), and `/exciting` |
-| [cosmeticdrops](mods/cosmeticdrops/) | Official LocalExile `main` (`0.8.0-beta`+), LECE | Sealed Cosmetics, Cosmetic Caches, configurable copy counts, and `/cosmetics` tracking |
-| [bodyauras](mods/bodyauras/) | Official LocalExile `main` (`0.8.0-beta`+), LECE | every weapon effect as a Body Aura, and auras on minions, pets, totems, traps and mines |
-| [qol](mods/qol/) | Official LocalExile `main` (`0.8.0-beta`+) (LECE for UI/65k stacks) | Stash Open defaults, Deposit All, Vendor Tab, Sorting, Identify All, Loot/Auto-Gold/Auto-Hide/Auto-Stash, Free Portal, `/qol recipes`, Price Popups, Item Restrictions, 65k stacks, Harvest/Gems panels, `/qol open` |
-| [dynamicweather](mods/dynamicweather/) | Official LocalExile `main` (`0.8.0-beta`+) (LECE for GUI) | coherent time-of-day lighting, `.env` weather, and `.ao` particle atmosphere per zone with in-game preset studio and `/weather` |
-| [harvestcrafts](mods/harvestcrafts/) | Official LocalExile `main` (`0.8.0-beta`+) (`0.5.2-beta`+) | the Harvest crafts the game removed, as `/hc` chat commands |
-| [minionsrebuffed](mods/minionsrebuffed/) | Official LocalExile `main` (`0.8.0-beta`+) (`0.7.2-beta`+) | spectres and minions as before their nerfs; raise any corpse with `/spectre` |
-| [statecontrol](mods/statecontrol/) | Official LocalExile `main` (`0.8.0-beta`+) (`0.7.0-beta`+) | save/load characters and stash, stash tab tools, level 100 characters, set level, Pantheon, rename characters via `/scon` |
-| [namesmith](mods/namesmith/) | Official LocalExile `main` (`0.8.0-beta`+) (`0.7.2-beta`+) | `/rename` items and thematic generated names for rare items and rare monsters (`/namesmith`) |
-| [atlasexpansion](mods/atlasexpansion/) | Official LocalExile `main` (`0.8.0-beta`+) (LECE for UI) | expandable radial Atlas Passive Tree window with full Crucible branch, Exciting Crucible Keystone, public branch API, and `/atlasexp` |
-| [expandedcurrencies](mods/expandedcurrencies/) | Official LocalExile `main` (`0.8.0-beta`+) (LECE for UI) | native currency tab expansion with extra league currencies, search bar, Deposit All support, and `/ec` chat fallback |
+1. Open **Waypoint** → **Mods** → **Browse** → **⋮** → **Add repository**.
+2. Paste:
+   ```text
+   https://github.com/marshmellion/EXile-Mods-Repository
+   ```
+   *(Waypoint will warn that this is a third-party repository.)*
+3. Install any mod with one click. Every mod publishes prebuilt release `.zip` packages automatically from its `<id>-v<version>` tag (including both server and LECE client halves).
+4. Make sure **LECE** (LocalExile Client Extender) is enabled in Waypoint's Settings for mods that add native UI panels, item art overlays, or `.datpatch` table additions.
 
-**Optional local orb recolour script (Exciting Items):** Exciting Items ships 100% original custom orb icons out of the box (no base-game art distributed). Players who prefer recoloured versions of the base game's currency art generated locally from their own client files can use [`tools/generators/excitingitems/make_orb_art.py`](tools/generators/excitingitems/make_orb_art.py), which reads your local `Client\` via `tools/ContentPatch`, tints/glows the 27 orb icons with Python 3 + Pillow, and updates your local `Mods/Binaries/excitingitems/content/*.json` packs on your PC.
+**Manual install:** Download a mod's release `.zip` from [GitHub Releases](https://github.com/marshmellion/EXile-Mods-Repository/releases) and extract it into `Mods/Binaries/<id>/` in your LocalExile folder, then run Waypoint once so LECE client overlays and `.datpatch` files are applied.
 
-**Compatibility:** All 11 mods above now work on **official LocalExile (`main` / `0.8.0-beta`+)** with **Waypoint** and **LECE** — no custom server build or Python setup is required.
+---
 
-**In Waypoint:** Mods → Browse → ⋮ → add a repository → `https://github.com/marshmellion/EXile-Mods-Repository` (Waypoint warns that it is not the official one). Each mod publishes prebuilt release zips automatically from its `<id>-v<version>` tag, so Waypoint installs both server and LECE client halves directly. You can also download a release zip from GitHub Releases and extract it into `Mods\Binaries\<id>\` (then run Waypoint once or enable LECE so client overlays and `.datpatch` files are applied).
+## Mods (11)
 
-# LocalExile-Mods
-Official mods for [LocalExile](https://github.com/LocalExile/LocalExile), the local server for the Path of Exile
-**3.29.3b** client. Every mod here is maintained with the project, and contributors and new contributors are welcome to
-add their own or improve one by pull request.
+Open each mod's folder below for its full `README.md` (commands, keybinds, and settings).
 
-A mod is a folder with a `mod.json` and either C# scripts (`.cs` files), which the LocalExile Gateway compiles when it
-loads them, or a C# project, whose built `.dll` is published in the mod's releases. Most mods run in every league; one
-that is a league's own content runs only in the leagues that list it, and may bring that league with it.
+| Mod | Version | Compatibility | What it does |
+|---|---|---|---|
+| [**Exciting Items**](mods/excitingitems/) (`excitingitems`) | `2.0.0` | `main` (`0.8.0-beta`+) + **LECE** | Endgame loot & crafting expansion: unique-style implicits, Empowered affixes (with custom sun item icon support), 850+ Custom Implicits, 20+ new crafting orbs (original custom icons built in), Twisted Replicas (`Blueprint of the Forged`), Symbiotic pairs, Volatile rares, Legacy affixes/uniques/currencies, Ascendant jewels, Awakened gem boss drops, Any Unique Anywhere option, Phrecia Idols, and Black Barya / Mirage boss drops (`/exciting`). |
+| [**Quality of Life**](mods/qol/) (`qol`) | `2.0.1` | `main` (`0.8.0-beta`+) *(**LECE** for UI & 65k stacks)* | All-in-one QoL suite: Smart Deposit All (`F7`), Unique Copies overflow tab, Filter-Aware Loot Vacuum (`F5`), Mass Identify inventory / tab / filter-shown ground loot (`F4`), Inventory & Stash Tab Sort (`F6`), Auto-Collect Gold, Auto-Remove Hidden Loot, Auto-Stash currency/cards/scarabs/fragments, Free Portal keybind, `/qol recipes`, `/qol open`, Live Economy Price Popups (`F8`), Item & Gem/Hand Restriction toggles, Stash Open Defaults, Vendor Tab, Map Upgrade, Harvest & Alt-Quality Gem panels, and 65,000 stack sizes (`/qol`). |
+| [**Cosmetic Drops**](mods/cosmeticdrops/) (`cosmeticdrops`) | `2.0.0` | `main` (`0.8.0-beta`+) + **LECE** | Turns Path of Exile's 6,520 cosmetics and 93 hideouts into target-farmable account drops (**Sealed Cosmetics** & **Cosmetic Caches**) across bosses, league mechanics, strongboxes, and map tilesets with configurable copy counts, native unlock popups, and tracking (`/cosmetics`). |
+| [**Body Auras**](mods/bodyauras/) (`bodyauras`) | `2.0.0` | `main` (`0.8.0-beta`+) + **LECE** | Lets you wear 245 weapon effects as full-body **Character Effect** auras and apply Body Auras or Character Effects to your **Spectres, Minions, Pets, Totems, Traps, and Mines** with live switching (`/aura`). LECE generates the virtual overlays automatically from your client at runtime. |
+| [**Expanded Currencies**](mods/expandedcurrencies/) (`expandedcurrencies`) | `2.0.0` | `main` (`0.8.0-beta`+) *(optional **LECE** UI)* | Dynamic, mod-extensible virtual currency stash for Ducats, Scouting Reports, Runes, Omens, Tattoos, Recombinators, Reflecting Mists, Scrying Orbs, Reliquary Keys, Heist enchanting orbs, and custom mod orbs (including Exciting Items orbs). Features a native LECE stash panel with search, Deposit All / auto-stash hooks, and `/ec` chat fallback. |
+| [**Atlas Tree Expansion**](mods/atlasexpansion/) (`atlasexpansion`) | `2.0.0` | `main` (`0.8.0-beta`+) *(optional **LECE** UI)* | Expandable radial **Atlas Passive Tree** window opened from the Atlas Passive screen (shares real Atlas Passive Points per preset & Orbs of Unmaking), featuring a full **Crucible Forge** branch, **Exciting Crucible Keystone**, public `AtlasExpansionApi` for custom branches, and `/atlasexp` commands. |
+| [**Dynamic Weather & Time**](mods/dynamicweather/) (`dynamicweather`) | `2.0.0` | `main` (`0.8.0-beta`+) *(optional **LECE** studio GUI)* | Coherent per-area **Time of Day / Lighting (`.env`)**, **Global Weather (`.env`)**, and **Ambient Particle Emitters (`.ao`)** with indoor/outdoor & biome/temperature coherence, an in-game LECE preset studio UI, and `/weather` commands. |
+| [**Classic Harvest Crafts**](mods/harvestcrafts/) (`harvestcrafts`) | `2.0.0` | `main` (`0.8.0-beta`+) | Restores classic pre-3.12 Harvest crafting bench options (Augment, Remove, Remove/Add, Remove Non-X/Add X, Keep Prefixes/Suffixes, Lucky Rerolls, Fracture, and more) via `/hc` commands at the Horticrafting Station. |
+| [**Minions Rebuffed**](mods/minionsrebuffed/) (`minionsrebuffed`) | `2.0.0` | `main` (`0.8.0-beta`+) | Restores pre-3.19 Spectre levels and Minion damage/life scaling, pre-3.15 Minion Damage Support, counts minion/proxy kills as yours for on-kill effects, and lets you raise any monster corpse (including uniques and bosses) as a Spectre (`/spectre`). |
+| [**Namesmith**](mods/namesmith/) (`namesmith`) | `2.0.0` | `main` (`0.8.0-beta`+) | Replaces repetitive two-word rare item and rare monster names with millions of customizable thematic names (`names.json`) without breaking loot filters, and lets you rename any item on your cursor (`/rename`, `/namesmith`). |
+| [**State Control**](mods/statecontrol/) (`statecontrol`) | `3.0.0` | `main` (`0.8.0-beta`+) | Testing & practice toolkit under `/scon`: save/load characters, account-wide character sets, and stash snapshots; undo stash edits; fill/clear/add/remove/pre-organise stash tabs; set level; unlock Pantheons; rename characters; and generate level 100 characters of every ascendancy. |
 
-## To install a mod
-Use **Waypoint**, LocalExile's launcher. Its Browse panel lists this repository's mods and installs one with a click:
-from its release, or from its source when it has none. Its Mods panel turns them on and off and edits their settings.
-Mods are not only here: anyone can keep mods in their own repository with the same layout and a `mods.json` index, publish
-their own releases, and add it to Waypoint's Browse panel by its URL. Waypoint also installs a mod folder from your disk.
+---
 
-By hand, without Waypoint:
-1. Put the mod's folder into the `Mods/Binaries/` folder of your LocalExile (the extracted release, or a checkout), so it
-   becomes `Mods/Binaries/<id>/`. For a script mod that is `mods/<id>/` from this repository; for a project mod, the
-   contents of its release zip.
-2. Start the game as usual with `LocalExile.exe` (or `live.ps1` in a checkout). A Gateway that is already running loads the
-   mod by itself within a second; a mod that brings a league or world data needs the servers restarted.
-3. In game, `/mod` lists the mods and why any did not load; `/mod_enable <id>` and `/mod_disable <id>` turn one on or off.
+## Notes
 
-Each mod's own `README.md` says what it does, its chat commands, its settings and the LocalExile versions it works with.
+- **Optional Local Orb Recolour Script (Exciting Items):** *Exciting Items* ships 100% original custom orb icons out of the box (zero base-game art distributed). Players who prefer tinted/glowing recolours of the base currency icons generated strictly locally on their own PC from their own `Client/` files can run [`tools/generators/excitingitems/make_orb_art.py`](tools/generators/excitingitems/make_orb_art.py) with Python 3 + Pillow.
+- **Releases & Index:** Each mod's `mod.json` feeds [`mods.json`](mods.json) (checked via [`tools/build-index.ps1`](tools/build-index.ps1)) and builds automatically via [`tools/build-release.ps1`](tools/build-release.ps1) when its `<id>-v<version>` tag is pushed.
 
-## Releases
-Each mod is released on its own, from the tag `<id>-v<version>` (for example `gm-commands-v1.0.0`), with the asset
-`<id>-<version>.zip`: the folder that goes into `Mods/Binaries/<id>/`. The release notes say which LocalExile versions it
-works with. The maintainers publish the releases of the mods in this repository.
+---
 
-## Mods
+## Important Notice
 
-| Mod | What it does |
-|---|---|
-| [liveeconomy](mods/liveeconomy/) | Faustus's Currency Exchange as a live market, at the official Path of Exile leagues' prices |
-| [fastcampaign](mods/fastcampaign/) | a faster campaign: 5× kill experience, +50% movement speed, `/fast` lists the commands that skip ahead |
-| [gm-commands](mods/gm-commands/) | the development and testing chat commands: teleport, items, monsters, experience, test hits, protocol probes |
-| [gm-web](mods/gm-web/) | gm-commands as a browser page at http://127.0.0.1:6111/ (loopback only): pick a command, it runs in game; snapshots the saves before a command, and searches gems and jewels too |
-| [globalchat](mods/globalchat/) | talk to other LocalExile players through the LocalExile global chat server |
-| [waypoint-tools](mods/waypoint-tools/) | lets Waypoint's tools reach the game without the client control bridge: the item crafter gives its items through it |
-| [equipmentfusion](mods/equipmentfusion/) | automatic attributes and defences from non-weapon native skin transfers; donor gems and skills excluded |
-| [backpack](mods/backpack/) | an optional native 20-slot extra backpack for every class, with safe recovery after disable |
-| [petloot](mods/petloot/) | optional pet pickup with per-character filters, minimum stacks, pause/resume and configurable 2x pet speed |
-| [zoom](mods/zoom/) | a wider view in normal play: the camera stands further back, the mouse wheel reaches it, `/zoom` sets how far |
-| [itemquantity](mods/itemquantity/) | 10× as many item drops |
-| [currencyloot](mods/currencyloot/) | Configurable bonus currency per eligible kill |
-| [lootweights](mods/lootweights/) | Drop quantity, rarity, gold, maps, item kinds, map cards and scarabs, and single currencies, cards and scarabs |
-| [mapdrop](mods/mapdrop/) | Configurable bonus map rolls for eligible kills |
-| [pob](mods/pob/) | preview and import character builds through an external converter; requires LocalExile #639 |
-| [itemrarity](mods/itemrarity/) | 10× the chance of magic, rare and unique equipment |
-| [harvestheartofthegrove](mods/harvestheartofthegrove/) | the 3.13 Heart of the Grove: now and then a map's Sacred Grove holds Oshabi's encounter instead of crops; a league's mod |
-| [idols](mods/idols/) | Legacy of Phrecia's Idols: items with map modifiers for every map you open, the 41 unique ones too; a league's mod |
-| [nessadevelopmenttabs](mods/nessadevelopmenttabs/) | Nessa sells Awakened and Exceptional Gems and Maps of every kind; a league's mod |
-| [phreciaascendancies](mods/phreciaascendancies/) | Legacy of Phrecia's alternate ascendancy classes and the Phrecia league; a league's mod |
-| [playerbots](mods/playerbots/) | server-driven characters that play the campaign, visit the towns and join a party; a league's mod |
-| [survivors](mods/survivors/) | the Survivors league: survive the horde, skills cast themselves, an upgrade each run level; a league's mod |
-| [excitingitems](mods/excitingitems/) | rare surprises on drops: unique modifiers as implicits, legacy uniques and currency, new orbs; works on official LocalExile `main` (`0.8.0-beta`+) with LECE |
-| [skip-campaign](mods/skip-campaign/) | opt-in Skip Campaign toggle on character creation (with LECE, formerly NativeMods) and `/skipcampaign apply` fallback to spawn directly in Karui Shores at Lv.68 with campaign quest flags, passive books, Kitava penalties, waypoints, refund points, ascendancy trials, and starting gold |
-| [siphon-orb](mods/siphon-orb/) | custom Orb of Siphoning and Charged Orb of Siphoning currencies with a native LECE Recombinator-style modifier picker UI (and `/siphon` chat fallback) to steal an explicit modifier from one Magic or Rare item and imbue it onto another |
-| [mercenaries326](mods/mercenaries326/) | 3.26 Mercenaries of Trarthus for every class: permanent mercenaries, all unique slots including body armour, optional all-zone spawning from Mud Flats, and Luminary bonuses that are on by default and can each be turned off; needs LocalExile 0.7.0-beta or later |
-| [deposit](mods/deposit/) | `/deposit` at your stash sends currency, fragments, cards, essences, gems and flasks to their special tabs in one go, with a keep list |
-| [currencyaura](mods/currencyaura/) | auto-loots currency near you like gold, with optional divination cards and scarabs, an adjustable radius and a never-pick-up list |
-| [thirdringslot](mods/thirdringslot/) | the third ring slot for every character, the stat The Unseen Hand grants, without the ascendancy |
-| [statecontrol](mods/statecontrol/) | testing and practice tools: save and load characters and the stash, fill, add and remove stash tabs, make level 100 characters |
-| [prestige](mods/prestige/) | retire your exile with Navali in Prestige Rebirth, keep waypoints and Atlas progress, and earn a permanent bonus or league gold |
-| [cosmeticdrops](mods/cosmeticdrops/) | cosmetics drop instead of all being owned, and Cosmetic Caches; works on official LocalExile `main` (`0.8.0-beta`+) with LECE |
-| [bodyauras](mods/bodyauras/) | every weapon effect as a Body Aura, and auras on minions, pets, totems, traps and mines; works on official LocalExile `main` (`0.8.0-beta`+) with LECE |
-| [qol](mods/qol/) | deposit all, vendor a stash tab, sorting, loot and prices |
-| [harvestcrafts](mods/harvestcrafts/) | the Harvest crafts the game removed, as chat commands |
-| [minionsrebuffed](mods/minionsrebuffed/) | spectres and minions as before their nerfs; any corpse can be a spectre |
-| [namesmith](mods/namesmith/) | `/rename` an item; generated names for rare items and rare monsters (official LocalExile `main` / `0.7.2-beta`+) |
-| [crucible](mods/crucible/) | Crucible (3.21) league: in-zone Crucible Forges, branching weapon/shield passive trees, Magmatic Ore, sell-bonus vendor rewards, Geodes/Remnants, and Forge of the Titans tree combining; a league's mod |
-| [loottools](mods/loottools/) | filter-aware Loot Magnet (`Alt+M`), AoE Pickup (`Alt+G`), atomic Ground Loot Merger (`Alt+R` + optional auto-merge), and quick Item Filter reload (`Alt+F`) with optional LECE HUD/keybinds and `/loottools` chat fallback |
-| [stashqol](mods/stashqol/) | Stash & inventory QoL: Deposit All, Vendor All, 12×5 Inventory Sort, Map 3→1 Upgrade, Blight Oil Cascade, Regex Item Roller, `Ctrl+Shift+RMB` Bulk Stack Use, PoB Passive Auto-Apply, and custom stash affinities (with optional LECE native UI and `/stashqol` fallback) |
-| [deathrecap](mods/deathrecap/) | Path of Exile 2–style Death Summary panel (with LECE) and /recap chat fallback: damage taken & mitigated by type with paired DoTs, numbered scrollable attackers, and all active ailments/debuffs |
-
-## Contributing
-People and AI agents are both welcome. Start with [AGENTS.md](AGENTS.md): how a mod is laid out, the rules, and how to
-open a pull request. How mods work (hooks, settings, reloading) is in LocalExile's
-[mod guide](https://github.com/LocalExile/LocalExile/blob/main/Agents/docs/dev/modding.md).
+LocalExile and these mods are not official Grinding Gear Games products and are not affiliated with or endorsed by Path of Exile or Grinding Gear Games. Intended strictly for local single-player gameplay, testing, and learning with no internet.
