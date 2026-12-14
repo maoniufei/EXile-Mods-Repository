@@ -21,6 +21,18 @@ LootSloot / marshmellion's mod collection for **official [LocalExile](https://gi
 
 ---
 
+## Migrating from the EX-citing Build / Fixing Mod Errors
+
+If you are coming from the old **EX-citing Build** (or hit errors like `HASH32 collision` in Waypoint, `unknown condition type "count"`, or stale `0.7.30` / `1.0.7` load errors):
+
+1. Stop all LocalExile servers in Waypoint and close Path of Exile.
+2. Download and double-click [**`clean-for-official.cmd`**](https://raw.githubusercontent.com/marshmellion/EXile-Mods-Repository/main/clean-for-official.cmd) (either inside your LocalExile folder, or run it anywhere and pick your folder in the popup).
+   - **Cleans:** old EX-citing databases (`data/world.db*`, `data/client.db*`, `data/extract-stamps.json`), restores unpatched `Client/Bundles2/_.index.bin` if a `ContentPatch` backup is present (or warns if a clean `3.29.3d` client is needed), removes old copies of these 11 mods + stale `.merged-cache` + stale logs, and backs up any `settings.json` files.
+   - **Keeps safe:** your characters, stash, and accounts (`data/characters.db*`, `data/auth.db*`, `data/saves.db*`), your mod settings/progress (`data/mods/`, `data/moddata/`), and all third-party mods.
+3. Re-install the mods you want in **Waypoint** (with **LECE** enabled) and start the server.
+
+---
+
 ## Mods (11)
 
 Open each mod's folder below for its full `README.md` (commands, keybinds, and settings).
