@@ -1,4 +1,4 @@
-# Quality of Life (private)
+# Quality of Life
 
 > **Compatibility:** Official LocalExile `main` (`0.8.0-beta`+) with LECE (also supports `0.6.0-beta`+; LECE enables the native UI panels, Harvest/Gems tabs, cross-mod toasts, and 65,000 stack size `.datpatch`)  
 > **Recommended companion mod:** **State Control** — run `/scon organise_stash confirm` (or `/scon organize_stash confirm`) in chat to create 9 pre-organised stash folders and affinities for Deposit All (`/scon undo_stash` reverts)  
