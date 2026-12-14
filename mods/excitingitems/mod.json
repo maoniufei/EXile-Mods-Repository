@@ -1,15 +1,16 @@
 {
   "id": "excitingitems",
   "name": "Exciting Items",
-  "description": "Massive loot & crafting expansion: unique-style implicits, Empowered affixes, 850+ Custom Implicits, 20+ new crafting orbs (original art built in; optional local client-recolour script at tools/generators/excitingitems/make_orb_art.py in EXile-Mods-Repository), Twisted Replicas, Symbiotic pairs, Volatile items, Legacy affixes/uniques/currencies, Ascendant jewels, Idols, and Mirage boss drops. Use /exciting resetsettings in-game to reset settings to the current defaults.",
+  "description": "Massive loot & crafting expansion: unique-style implicits, Empowered affixes, 850+ Custom Implicits, 20+ new crafting orbs (original art built in; optional local client-recolour script at tools/generators/excitingitems/make_orb_art.py in EXile-Mods-Repository), Twisted Replicas, Symbiotic pairs, Volatile items, Legacy affixes/uniques/currencies, Ascendant jewels, Idols, and Mirage boss drops. Works on official LocalExile main (0.8.0-beta+) with LECE. Use /exciting resetsettings in-game to reset settings to the current defaults.",
   "author": "marshmellion",
-  "version": "1.27.18",
+  "version": "1.28.0",
   "compatibleClientVersions": [
     "0.6.1-beta",
     "0.7.0-beta",
     "0.7.1-beta",
     "0.7.2-beta",
-    "0.7.3-beta"
+    "0.7.3-beta",
+    "0.8.0-beta"
   ],
   "kind": "feature",
   "depends": [
@@ -78,7 +79,9 @@
       "Art/2DItems/Currency/Mods/excitingitems/UsurpationOrb.dds",
       "Art/2DItems/Currency/Mods/excitingitems/UsurpationOrb.dds.header",
       "Art/2DItems/Currency/Mods/excitingitems/VaalResonator.dds",
-      "Art/2DItems/Currency/Mods/excitingitems/VaalResonator.dds.header"
+      "Art/2DItems/Currency/Mods/excitingitems/VaalResonator.dds.header",
+      "Art/2DArt/Mods/excitingitems/SunItemSymbol.dds",
+      "Art/2DArt/Mods/excitingitems/SunItemSymbol.dds.header"
     ],
     "replaces": [
       "Metadata/Items/Currency/LocalExileAncestorInk.it",
@@ -715,8 +718,18 @@
     ],
     "serverHalf": {
       "id": "excitingitems",
-      "minVersion": "1.27.18",
+      "minVersion": "1.28.0",
       "supportsGracefulFallback": true
-    }
+    },
+    "spritePatches": [
+      {
+        "name": "Art/2DArt/UIImages/InGame/LocalExileSunItemSymbol",
+        "texture": "Art/2DArt/Mods/excitingitems/SunItemSymbol.dds",
+        "x1": 0,
+        "y1": 0,
+        "x2": 43,
+        "y2": 43
+      }
+    ]
   }
 }

@@ -102,7 +102,12 @@ public sealed class BodyAurasMod : IMod
 
     void FindAuras(string indexFile)
     {
-        if (!File.Exists(indexFile)) { _log("auras.index.json is missing"); return; }
+        if (!File.Exists(indexFile))
+        {
+            if (!File.Exists(Path.Combine(Path.GetDirectoryName(indexFile)!, "data", "bodyauras-manifest.json")))
+                _log("auras.index.json is missing");
+            return;
+        }
         var rows = new Dictionary<string, ushort>(StringComparer.Ordinal);
         if (ClientTables.TableOrNull("BuffDefinitions") is { } defs)
             foreach (var row in defs)
@@ -141,9 +146,15 @@ public sealed class BodyAurasMod : IMod
         try { rowMap = ContentRowMap.Load(); }
         catch (Exception e) { _log($"bodyauras: content-row-map.json not read: {e.Message}"); }
 
+        var mtxReg = typeof(MtxCatalog).GetMethod("RegisterOverlay",
+            [typeof(string), typeof(GameServer.Core.Protocol.Instance.InstanceMicrotransactions.Record)]);
+        var effReg = typeof(CosmeticEffects).GetMethod("RegisterOverlay",
+            [typeof(string), typeof(uint), typeof(CosmeticEffects.Effect)]);
+
         using var doc = JsonDocument.Parse(File.ReadAllText(manifestFile));
         if (!doc.RootElement.TryGetProperty("auras", out var aurasEl) || aurasEl.ValueKind != JsonValueKind.Array) return;
         int loaded = 0;
+        int cosmeticsRegistered = 0;
         foreach (var e in aurasEl.EnumerateArray())
         {
             string key = e.GetProperty("key").GetString()!;
@@ -173,8 +184,20 @@ public sealed class BodyAurasMod : IMod
             _auras[key] = aura;
             _byCosmetic.TryAdd(aura.Cosmetic, aura);
             loaded++;
+
+            if (aura.Kind == "weapon" && aura.Cosmetic != 0 && mtxReg is not null && effReg is not null
+                && e.TryGetProperty("mtxKey", out var mk) && mk.GetString() is { Length: > 0 } mtxKey
+                && e.TryGetProperty("visualIdentityKey", out var vik) && vik.GetString() is { Length: > 0 } visualIdentityKey
+                && rowMap.Find("MtxTypes", mtxKey)?.RowIndex is int mtxRow && mtxRow >= 0
+                && rowMap.Find("ItemVisualIdentity", visualIdentityKey)?.Hash16 is ushort visualHash16 && visualHash16 > 0)
+            {
+                mtxReg.Invoke(null, [modId, new GameServer.Core.Protocol.Instance.InstanceMicrotransactions.Record(aura.Cosmetic, (uint)mtxRow + 1)]);
+                effReg.Invoke(null, [modId, aura.Cosmetic, new CosmeticEffects.Effect(visualHash16, 0, Array.Empty<(uint, int)>())]);
+                cosmeticsRegistered++;
+            }
         }
         if (loaded > 0) _log($"bodyauras: loaded {loaded} LECE aura(s) from content-row-map.json");
+        if (cosmeticsRegistered > 0) _log($"bodyauras: registered {cosmeticsRegistered} LECE Cosmetics-tab overlay(s)");
     }
 
     // ---- Choices ----

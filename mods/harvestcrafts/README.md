@@ -1,6 +1,6 @@
 # Classic Harvest Crafts
 
-> **Compatibility:** LocalExile `0.5.2-beta` through `0.7.1-beta`+ (standalone — works on its own)
+> **Compatibility:** Official LocalExile `main` (`0.8.0-beta`+) and `0.5.2-beta`+ (standalone — works on its own)
 
 Restores the classic pre-3.12 **Harvest crafting** options GGG removed — run right on whatever item is placed in your **Horticrafting Station** crafting slot.
 

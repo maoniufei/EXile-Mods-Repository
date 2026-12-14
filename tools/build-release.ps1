@@ -83,7 +83,10 @@ if ($projects.Count -eq 1) {
 } else {
     if (-not @(Get-ChildItem -LiteralPath $folder -Filter '*.cs' -File).Count) { throw "mods/$Id has no scripts and no project." }
     $exclude = @('README.md', 'bin', 'obj')
-    if ($manifest.nativeClient) { $exclude += 'Client' }
+    if ($manifest.nativeClient) {
+        $exclude += 'Client'
+        if ($manifest.nativeClient.payloadDir) { $exclude += [string]$manifest.nativeClient.payloadDir }
+    }
     Get-ChildItem -LiteralPath $folder -Force | Where-Object { $_.Name -notin $exclude } |
         Copy-Item -Destination $stage -Recurse
     $built = 'script'

@@ -1,12 +1,13 @@
-﻿{
+{
   "id": "minionsrebuffed",
   "name": "Minions Rebuffed",
-  "description": "Restores pre-3.19 Spectre levels and Minion damage/life scaling, pre-3.15 Minion Damage Support, lets minion kills count as yours, and lets you raise any monster corpse (including uniques and bosses) with /spectre.",
+  "description": "Restores pre-3.19 Spectre levels and Minion damage/life scaling, pre-3.15 Minion Damage Support, lets minion kills count as yours, and lets you raise any monster corpse (including uniques and bosses) with /spectre. Works on official LocalExile main (0.8.0-beta+).",
   "author": "marshmellion",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibleClientVersions": [
     "0.7.2-beta",
-    "0.7.3-beta"
+    "0.7.3-beta",
+    "0.8.0-beta"
   ],
   "kind": "feature",
   "depends": [

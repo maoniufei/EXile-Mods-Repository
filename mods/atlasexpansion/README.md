@@ -1,6 +1,6 @@
 # Atlas Tree Expansion
 
-> **Compatibility:** LocalExile `0.7.1-beta` or newer  
+> **Compatibility:** Official LocalExile `main` (`0.8.0-beta`+) with optional LECE UI (`0.7.1-beta`+ supported)  
 > **In-Game UI:** Optional LECE client plugin (`atlasexpansion.Client.dll`) — full `/atlasexp` chat fallback works without LECE  
 > **Works with:** Crucible, Exciting Items (unlocks the 10-point **Exciting Crucible Keystone**), and future custom branches via `AtlasExpansionApi`
 

@@ -1,6 +1,6 @@
 # State Control
 
-> **Needs:** LocalExile 0.7.0-beta or newer (LocalExile #1170, #1172, `SetLevelAsync`, and `SetQuestFlagsAsync`).  
+> **Needs:** Official LocalExile `main` (`0.8.0-beta`+) or `0.7.0-beta`+ (`SetLevelAsync`, `SetQuestFlagsAsync`, `CharacterAtRest`, stash tab removal).  
 > **Works with:** Works on its own.
 
 Chat commands for testing and practice: keep a character and the stash as they are, change anything, and put them back.
@@ -49,6 +49,6 @@ than two minutes to end, the character is left as it is and the log says so: loa
 | `fillAmount` | 1000 | How many of each item `/scon fill_stash` puts in a slot. |
 | `questPassivePoints` | 24 | The passive points `/scon make_characters` gives for the campaign's quests (22 from quests, 2 for killing the bandits). |
 
-Works with LocalExile 0.7.0-beta and later (the player and stat-id core, `SetLevelAsync`, and `SetQuestFlagsAsync`). It uses the `CharacterAtRest` event
+Works with official LocalExile `main` (`0.8.0-beta`+) and `0.7.0-beta`+ (the player and stat-id core, `SetLevelAsync`, and `SetQuestFlagsAsync`). It uses the `CharacterAtRest` event
 ([#1172](https://github.com/LocalExile/LocalExile/pull/1172)) and stash tab removal
 ([#1170](https://github.com/LocalExile/LocalExile/pull/1170)), both in LocalExile's main.

@@ -316,6 +316,173 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
         return meta;
     }
 
+    static (Dictionary<string, string> IconsById, Dictionary<string, (int StackSize, string Description)> MetaById)
+        LoadLeceCurrencyOverlays(Dictionary<int, string> ddsByVisual)
+    {
+        var iconsById = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var metaById = new Dictionary<string, (int StackSize, string Description)>(StringComparer.OrdinalIgnoreCase);
+
+        var stockVisualDdsById = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        if (GameServer.Core.ClientTables.TableOrNull("ItemVisualIdentity") is { } visTbl)
+        {
+            foreach (var row in visTbl)
+            {
+                string? id = row.TextOrNull("Id");
+                string? dds = row.TextOrNull("DDSFile");
+                if (!string.IsNullOrEmpty(id) && !string.IsNullOrEmpty(dds))
+                    stockVisualDdsById.TryAdd(id, dds);
+            }
+        }
+
+        var stockBaseDdsById = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        if (GameServer.Core.ClientTables.TableOrNull("BaseItemTypes") is { } bitTbl)
+        {
+            foreach (var row in bitTbl)
+            {
+                string? id = row.TextOrNull("Id");
+                if (string.IsNullOrEmpty(id)) continue;
+                if (row.IntOrNull("ItemVisualIdentity") is int vRow && ddsByVisual.TryGetValue(vRow, out var dds))
+                    stockBaseDdsById.TryAdd(id, dds);
+            }
+        }
+
+        var patchFiles = new List<string>();
+        void CollectPatches(string rootDir, string subPattern)
+        {
+            if (!Directory.Exists(rootDir)) return;
+            try
+            {
+                var found = Directory.GetFiles(rootDir, "*.datpatch.json", SearchOption.AllDirectories)
+                    .Where(p => p.Contains(subPattern, StringComparison.OrdinalIgnoreCase))
+                    .OrderBy(p => p, StringComparer.OrdinalIgnoreCase);
+                patchFiles.AddRange(found);
+            }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
+
+        CollectPatches(Path.Combine(GameServer.Core.ServerConfig.ClientFolder, "Mods"), $"{Path.DirectorySeparatorChar}files{Path.DirectorySeparatorChar}patches{Path.DirectorySeparatorChar}");
+        CollectPatches(Path.Combine(Directory.GetCurrentDirectory(), "Mods", "Binaries"), $"{Path.DirectorySeparatorChar}client-assets{Path.DirectorySeparatorChar}patches{Path.DirectorySeparatorChar}");
+
+        foreach (string patchPath in patchFiles)
+        {
+            try
+            {
+                using var doc = JsonDocument.Parse(File.ReadAllBytes(patchPath));
+                if (!doc.RootElement.TryGetProperty("tables", out var tables) || tables.ValueKind != JsonValueKind.Object)
+                    continue;
+
+                var visDdsByKey = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                var visDdsById = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                if (TryGetAppendArray(tables, "ItemVisualIdentity", out var visAppend))
+                {
+                    foreach (var entry in visAppend.EnumerateArray())
+                    {
+                        string? key = TryGetString(entry, "key");
+                        if (!entry.TryGetProperty("fields", out var fields) || fields.ValueKind != JsonValueKind.Object)
+                            continue;
+                        string? dds = TryGetString(fields, "DDSFile");
+                        if (string.IsNullOrEmpty(dds) && TryGetString(entry, "cloneFromId") is { } cloneVis
+                            && stockVisualDdsById.TryGetValue(cloneVis, out var clonedDds))
+                            dds = clonedDds;
+                        if (string.IsNullOrEmpty(dds)) continue;
+                        if (!string.IsNullOrEmpty(key)) visDdsByKey.TryAdd(key, dds);
+                        if (TryGetString(fields, "Id") is { } visId) visDdsById.TryAdd(visId, dds);
+                    }
+                }
+
+                var baseIdByKey = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                if (TryGetAppendArray(tables, "BaseItemTypes", out var bitAppend))
+                {
+                    foreach (var entry in bitAppend.EnumerateArray())
+                    {
+                        string? key = TryGetString(entry, "key");
+                        if (!entry.TryGetProperty("fields", out var fields) || fields.ValueKind != JsonValueKind.Object)
+                            continue;
+                        string? baseId = TryGetString(fields, "Id");
+                        if (string.IsNullOrEmpty(baseId)) continue;
+                        if (!string.IsNullOrEmpty(key)) baseIdByKey.TryAdd(key, baseId);
+
+                        string? dds = ResolveBaseVisualDds(fields, visDdsByKey, visDdsById, stockVisualDdsById, ddsByVisual);
+                        if (string.IsNullOrEmpty(dds) && TryGetString(entry, "cloneFromId") is { } cloneBase
+                            && stockBaseDdsById.TryGetValue(cloneBase, out var clonedBaseDds))
+                            dds = clonedBaseDds;
+
+                        if (!string.IsNullOrEmpty(dds))
+                            iconsById.TryAdd(baseId, dds);
+                    }
+                }
+
+                if (TryGetAppendArray(tables, "CurrencyItems", out var curAppend))
+                {
+                    foreach (var entry in curAppend.EnumerateArray())
+                    {
+                        if (!entry.TryGetProperty("fields", out var fields) || fields.ValueKind != JsonValueKind.Object)
+                            continue;
+                        string? bKeyRef = TryGetString(fields, "BaseItemTypesKey");
+                        if (string.IsNullOrEmpty(bKeyRef)) continue;
+                        string? baseId = bKeyRef.StartsWith("$ref:BaseItemTypes:", StringComparison.OrdinalIgnoreCase)
+                            ? baseIdByKey.GetValueOrDefault(bKeyRef["$ref:BaseItemTypes:".Length..])
+                            : (bKeyRef.StartsWith("$lookup:BaseItemTypes:", StringComparison.OrdinalIgnoreCase)
+                                ? bKeyRef["$lookup:BaseItemTypes:".Length..]
+                                : null);
+                        if (string.IsNullOrEmpty(baseId)) continue;
+
+                        int stack = fields.TryGetProperty("StackSize", out var ssEl) && ssEl.ValueKind == JsonValueKind.Number && ssEl.TryGetInt32(out int sVal)
+                            ? Math.Max(1, sVal) : 1;
+                        string desc = TryGetString(fields, "Description") ?? "";
+                        metaById.TryAdd(baseId, (stack, desc));
+                    }
+                }
+            }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+            catch (JsonException) { }
+        }
+
+        return (iconsById, metaById);
+    }
+
+    static string? ResolveBaseVisualDds(
+        JsonElement fields,
+        Dictionary<string, string> visDdsByKey,
+        Dictionary<string, string> visDdsById,
+        Dictionary<string, string> stockVisualDdsById,
+        Dictionary<int, string> ddsByVisual)
+    {
+        if (!fields.TryGetProperty("ItemVisualIdentity", out var visProp))
+            return null;
+        if (visProp.ValueKind == JsonValueKind.Number && visProp.TryGetInt32(out int vRow) && ddsByVisual.TryGetValue(vRow, out var rowDds))
+            return rowDds;
+        if (visProp.ValueKind != JsonValueKind.String)
+            return null;
+
+        string? raw = visProp.GetString();
+        if (string.IsNullOrEmpty(raw)) return null;
+        if (raw.StartsWith("$ref:ItemVisualIdentity:", StringComparison.OrdinalIgnoreCase))
+            return visDdsByKey.GetValueOrDefault(raw["$ref:ItemVisualIdentity:".Length..]);
+        if (raw.StartsWith("$lookup:ItemVisualIdentity:", StringComparison.OrdinalIgnoreCase))
+        {
+            string visId = raw["$lookup:ItemVisualIdentity:".Length..];
+            return visDdsById.GetValueOrDefault(visId) ?? stockVisualDdsById.GetValueOrDefault(visId);
+        }
+        return null;
+    }
+
+    static bool TryGetAppendArray(JsonElement tables, string tableName, out JsonElement append)
+    {
+        if (tables.TryGetProperty(tableName, out var tbl)
+            && tbl.ValueKind == JsonValueKind.Object
+            && tbl.TryGetProperty("append", out append)
+            && append.ValueKind == JsonValueKind.Array)
+            return true;
+        append = default;
+        return false;
+    }
+
+    static string? TryGetString(JsonElement obj, string prop) =>
+        obj.TryGetProperty(prop, out var el) && el.ValueKind == JsonValueKind.String ? el.GetString() : null;
+
     static (string Category, int Order) ClassifyVanillaCurrency(string id)
     {
         if (id.StartsWith("Metadata/Items/Deepwater/", StringComparison.OrdinalIgnoreCase))
@@ -388,6 +555,7 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
             var slotted = LoadVanillaSlottedBaseRows();
             var ddsByVisual = LoadVisualDdsByRow();
             var curMeta = LoadCurrencyMetaByBaseRow();
+            var (leceIconsById, leceCurMeta) = LoadLeceCurrencyOverlays(ddsByVisual);
 
             var slots = new List<SlotDef>();
             var byId = new Dictionary<string, SlotDef>(StringComparer.OrdinalIgnoreCase);
@@ -397,10 +565,17 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
             {
                 if (!bt.Supported || byId.ContainsKey(bt.Id)) return;
                 bool hasMeta = curMeta.TryGetValue(bt.Row, out var m);
-                string icon = hasMeta && m.VisualRow >= 0 && ddsByVisual.TryGetValue(m.VisualRow, out var dds) ? dds : "";
-                string desc = !string.IsNullOrWhiteSpace(description) ? description! : (hasMeta ? m.Description : "");
+                string icon = hasMeta && m.VisualRow >= 0 && ddsByVisual.TryGetValue(m.VisualRow, out var dds)
+                    ? dds
+                    : leceIconsById.GetValueOrDefault(bt.Id, "");
+                bool hasLeceMeta = leceCurMeta.TryGetValue(bt.Id, out var lm);
+                string desc = !string.IsNullOrWhiteSpace(description)
+                    ? description!
+                    : (hasMeta && !string.IsNullOrWhiteSpace(m.Description)
+                        ? m.Description
+                        : (hasLeceMeta ? lm.Description : ""));
                 string name = !string.IsNullOrWhiteSpace(displayName) ? displayName! : bt.Name;
-                int stack = Math.Max(1, bt.MaxStack > 0 ? bt.MaxStack : (hasMeta ? m.StackSize : 1));
+                int stack = Math.Max(1, bt.MaxStack > 0 ? bt.MaxStack : (hasMeta ? m.StackSize : (hasLeceMeta ? lm.StackSize : 1)));
                 var def = new SlotDef(bt.Id, name, category, modId, icon, CleanDesc(desc), stack, sortOrder, bt.Hash);
                 slots.Add(def);
                 byId[bt.Id] = def;
@@ -472,7 +647,7 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
             Volatile.Write(ref _catalog, published);
 
             int modSlots = slots.Count(s => !string.Equals(s.ModId, "vanilla", StringComparison.OrdinalIgnoreCase));
-            _log($"catalog ready ({slots.Count} slots: {modSlots} mod orbs, {slots.Count - modSlots} vanilla)");
+            _log($"catalog ready ({slots.Count} slots: {modSlots} mod orbs, {slots.Count - modSlots} vanilla, {leceIconsById.Count} LECE icon overlay(s))");
             return published;
         }
     }

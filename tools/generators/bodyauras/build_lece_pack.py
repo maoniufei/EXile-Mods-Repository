@@ -16,8 +16,11 @@ CLIENT_PROJ_DIR = MOD_DIR / "Client"
 DATA_DIR = MOD_DIR / "data"
 
 OUT_DIR = "Metadata/Effects/Mods/bodyauras"
+TEMPLATE_MTX = "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionCelestialCharacterEffect"
+TEMPLATE_IDENTITY = "AddedEffectCelestialCharacterEffect"
 TEMPLATE_BUFF = "visual_display_buff_removed_on_death"
 TEMPLATE_BUFF_VISUAL = "celestial_spectres"
+MAX_MANIFEST_BYTES = 131_072
 WEAPON_PREFERENCE = [
     "OneHandedSwordEPKFile",
     "TwoHandedSwordEPKFile",
@@ -121,8 +124,13 @@ def main() -> None:
 
     bv_appends: list[dict] = []
     bd_appends: list[dict] = []
+    mtx_appends: list[dict] = []
+    mtx_gs_appends: list[dict] = []
+    ivi_appends: list[dict] = []
+    ive_appends: list[dict] = []
     server_manifest: list[dict] = []
     client_manifest: list[dict] = []
+    content_registries: list[dict] = []
 
     def add_aura_entries(
         key: str,
@@ -133,6 +141,7 @@ def main() -> None:
         monster_epk: str,
         cosmetic_hash: int,
         weapon_hash: int,
+        cosmetic_meta: dict | None = None,
     ) -> None:
         buff_id = f"localexile_{key}_body_aura"
         bv_key = f"bv_{key}"
@@ -159,18 +168,21 @@ def main() -> None:
                 },
             }
         )
-        server_manifest.append(
-            {
-                "key": key,
-                "name": aura_name,
-                "kind": kind,
-                "buff": buff_id,
-                "buffKey": bd_key,
-                "visualKey": bv_key,
-                "cosmetic": cosmetic_hash,
-                "weapon": weapon_hash,
-            }
-        )
+        content_registries.append({"table": "BuffDefinitions", "entryId": buff_id, "mode": "append"})
+
+        entry = {
+            "key": key,
+            "name": aura_name,
+            "kind": kind,
+            "buff": buff_id,
+            "buffKey": bd_key,
+            "visualKey": bv_key,
+            "cosmetic": cosmetic_hash,
+            "weapon": weapon_hash,
+        }
+        if cosmetic_meta:
+            entry.update(cosmetic_meta)
+        server_manifest.append(entry)
         client_manifest.append(
             {
                 "key": key,
@@ -181,7 +193,7 @@ def main() -> None:
             }
         )
 
-    for mtx, name, h, _icon, epk in weapons:
+    for mtx, name, h, icon, epk in weapons:
         base_title = title_of(mtx, ["WeaponEffect", "Weapon"])
         key = unique_key(base_title.lower())
         title = base_title + key[len(base_title) :]
@@ -200,7 +212,79 @@ def main() -> None:
 
         mtx_id = f"Metadata/Items/MicrotransactionCharacterEffects/LocalExile{title}BodyAura"
         mtx_hash = murmur2(mtx_id.encode("utf-8"))
-        add_aura_entries(key, aura_name, "weapon", epk, player_epk, monster_epk, mtx_hash, h)
+        identity = f"LocalExile{title}BodyAura"
+        mtx_key = f"mtx_{key}"
+        mtx_gs_key = f"mtxgs_{key}"
+        ivi_key = f"ivi_{key}"
+        ive_key = f"ive_{key}"
+
+        mtx_appends.append(
+            {
+                "key": mtx_key,
+                "cloneFromId": TEMPLATE_MTX,
+                "fields": {
+                    "Id": mtx_id,
+                    "HASH32": mtx_hash,
+                    "Name": aura_name,
+                    "Description1": f"Wraps your character in the look of the {name}.",
+                    "__col18": identity,
+                },
+            }
+        )
+        mtx_gs_appends.append(
+            {
+                "key": mtx_gs_key,
+                "cloneFromId": TEMPLATE_MTX,
+                "fields": {
+                    "Type": f"$ref:MtxTypes:{mtx_key}",
+                    "HASH32": mtx_hash,
+                    "DDSFile": icon,
+                },
+            }
+        )
+        ivi_appends.append(
+            {
+                "key": ivi_key,
+                "cloneFromId": TEMPLATE_IDENTITY,
+                "fields": {
+                    "Id": identity,
+                    "EPKFile": player_epk,
+                },
+            }
+        )
+        ive_appends.append(
+            {
+                "key": ive_key,
+                "cloneFromId": TEMPLATE_MTX,
+                "fields": {
+                    "Mtx": f"$ref:MtxTypeGameSpecific:{mtx_gs_key}",
+                    "VisualIdentity": f"$ref:ItemVisualIdentity:{ivi_key}",
+                    "ItemClasses": [],
+                },
+            }
+        )
+
+        content_registries.append({"table": "MtxTypes", "entryId": mtx_id, "mode": "append"})
+
+        cosmetic_meta = {
+            "mtxId": mtx_id,
+            "mtxKey": mtx_key,
+            "mtxGsKey": mtx_gs_key,
+            "visualIdentityKey": ivi_key,
+            "iveKey": ive_key,
+            "ddsFile": icon,
+        }
+        add_aura_entries(
+            key,
+            aura_name,
+            "weapon",
+            epk,
+            player_epk,
+            monster_epk,
+            mtx_hash,
+            h,
+            cosmetic_meta=cosmetic_meta,
+        )
 
     for mtx, name, h, epk in characters:
         title = title_of(mtx, ["CharacterEffect", "Character"])
@@ -214,6 +298,10 @@ def main() -> None:
         "tables": {
             "BuffVisuals": {"append": bv_appends},
             "BuffDefinitions": {"append": bd_appends},
+            "MtxTypes": {"append": mtx_appends},
+            "MtxTypeGameSpecific": {"append": mtx_gs_appends},
+            "ItemVisualIdentity": {"append": ivi_appends},
+            "ItemisedVisualEffect": {"append": ive_appends},
         },
     }
 
@@ -231,10 +319,28 @@ def main() -> None:
         json.dumps({"auras": client_manifest}, separators=(",", ":")) + "\n", encoding="utf-8"
     )
 
+    mod_json_path = MOD_DIR / "mod.json"
+    mod_manifest = json.loads(mod_json_path.read_text(encoding="utf-8"))
+    marker = "__CONTENT_REGISTRIES__"
+    mod_manifest["nativeClient"]["contentRegistries"] = marker
+    rendered_manifest = json.dumps(mod_manifest, indent=2)
+    reg_lines = [json.dumps(entry, separators=(",", ":")) for entry in content_registries]
+    reg_block = "[\n      " + ",\n      ".join(reg_lines) + "\n    ]"
+    rendered_manifest = rendered_manifest.replace(f'"{marker}"', reg_block, 1) + "\n"
+    manifest_bytes = rendered_manifest.encode("utf-8")
+    if len(manifest_bytes) >= MAX_MANIFEST_BYTES:
+        raise RuntimeError(
+            f"mod.json size ({len(manifest_bytes)} bytes) exceeds MAX_MANIFEST_BYTES ({MAX_MANIFEST_BYTES})"
+        )
+    mod_json_path.write_bytes(manifest_bytes)
+
     print(
         f"bodyauras LECE pack generated:\n"
         f"  weapon auras: {len(weapons)}, character auras: {len(characters)}, total: {len(server_manifest)}\n"
         f"  BuffVisuals.append: {len(bv_appends)}, BuffDefinitions.append: {len(bd_appends)}\n"
+        f"  MtxTypes.append: {len(mtx_appends)}, MtxTypeGameSpecific.append: {len(mtx_gs_appends)}\n"
+        f"  ItemVisualIdentity.append: {len(ivi_appends)}, ItemisedVisualEffect.append: {len(ive_appends)}\n"
+        f"  contentRegistries: {len(content_registries)}, mod.json size: {len(manifest_bytes)} B\n"
         f"  datpatch size: {patch_path.stat().st_size} B"
     )
 

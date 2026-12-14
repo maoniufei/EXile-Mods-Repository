@@ -1,6 +1,6 @@
 # Quality of Life (private)
 
-> **Compatibility:** LocalExile `0.6.0-beta` through `0.7.2-beta`+ (on the EX-citing Build: 65,000 stacks, custom orb popup icons & currency tab additions, gem attribute & weapon-hand toggles, LECE Harvest/Gems panels, cross-mod toasts, and `/qol open` also activate)  
+> **Compatibility:** Official LocalExile `main` (`0.8.0-beta`+) with LECE (also supports `0.6.0-beta`+; LECE enables the native UI panels, Harvest/Gems tabs, cross-mod toasts, and 65,000 stack size `.datpatch`)  
 > **Recommended companion mod:** **State Control** — run `/scon organise_stash confirm` (or `/scon organize_stash confirm`) in chat to create 9 pre-organised stash folders and affinities for Deposit All (`/scon undo_stash` reverts)  
 > **In-Game UI:** Includes an optional **LECE client plugin** (`qol.Client.dll` -> `Client\Mods\qol`) for native in-game buttons & panels, plus full `/qol` chat commands  
 > **Works with:** Exciting Items, Classic Harvest Crafts, Expanded Currencies, and Live Economy (Faustus prices)
@@ -28,7 +28,7 @@ The all-in-one Quality of Life suite for mapping, looting, inventory/stash manag
 | Toggle automatic removal of filter-hidden ground items (except gold) | — | — | `/qol autohide [on\|off]` |
 | Toggle automatic pickup & stashing of dropped currency/fragments/scarabs | — | — | `/qol autostash [on\|off]` |
 | Open a portal using your PoE Portal keybind without a scroll | *(PoE Portal key)* | — | `/qol portal` |
-| Open a non-Atlas Map Device item (invitation, Black Barya, Reliquary Key in scarab slots; EX-citing Build, alias `/qol openmap`) | — | — | `/qol open` |
+| Open a non-Atlas Map Device item (invitation, Black Barya, Reliquary Key in scarab slots; alias `/qol openmap`) | — | — | `/qol open` |
 | Unlock all Crafting Bench recipes for your current league *(aliases: `/qol crafts`, `/qol unlockrecipes`, `/qol unlock`)* | — | — | `/qol recipes` |
 | Show QoL mod status and active toggles | — | — | `/qol status` |
 
@@ -44,9 +44,9 @@ The all-in-one Quality of Life suite for mapping, looting, inventory/stash manag
 - **Unlock All Crafting Recipes:** Run `/qol recipes` to permanently unlock every Crafting Bench recipe for your current league and sync it live to the client (no relog required).
 - **Live Economy Price Popups:** Displays the game's native Chaos/Divine floating popups when picking up currency (powered by Live Economy / Faustus rates), with custom orb popup icons in `content/popups.json`.
 - **Stash Open Defaults (`stashOpen.*`):** Always opens personal stash on the leftmost visible tab (`defaultLeftmost`, accounting for folders), supports `Shift`+Click to jump straight to Currency (`shiftOpensCurrency`), and auto-collapses the top-right stash tab list drawer (`collapseTabList`, LECE).
-- **Optional Item Restriction Toggles (`requirements.*`, all off by default):** Ignore gear item level or Str/Dex/Int requirements (`noLevel`, `noStrength`, `noDexterity`, `noIntelligence`), plus EX-citing Build toggles for gem attributes (`gems`), arbitrary weapon/offhand combinations (`anyHands`), and dual two-handers (`twoHandedOffHand`).
+- **Optional Item Restriction Toggles (`requirements.*`, all off by default):** Ignore gear item level or Str/Dex/Int requirements (`noLevel`, `noStrength`, `noDexterity`, `noIntelligence`), gem attributes (`gems`), arbitrary weapon/offhand combinations (`anyHands`), and dual two-handers (`twoHandedOffHand`).
 - **LECE Harvest, Alternate-Quality Gems & Cross-Mod Toasts:** When LECE is active, adds interactive panels for **Classic Harvest Crafts** (`Harvest.ui`, `harvestPanel`) and **Exciting Items** alternate-quality gems (`Gems.ui`), plus a cross-mod toast relay (`toasts`).
-- **65,000 Stack Sizes:** Raises stackable currencies to 65,000 (preserving shard/splinter/divination card stack sizes). Applied on next server start via ContentPatch.
+- **65,000 Stack Sizes:** Raises stackable currencies to 65,000 (preserving shard/splinter/divination card stack sizes) via LECE `.datpatch` and server hooks.
 
 ---
 

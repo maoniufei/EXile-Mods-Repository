@@ -2,7 +2,7 @@
 
 A dynamic, mod-extensible virtual stash for unspecialized Path of Exile currencies (Ducats, Scouting Reports, Runes, Omens, Tattoos, Recombinators, Reflecting Mists, Heist enchanting orbs, and more) as well as custom currencies added by other mods.
 
-- Works standalone on stock LocalExile (`0.7.1-beta` and later) with **no dependencies on other mods**.
+- Works standalone on official LocalExile `main` (`0.8.0-beta`+) and earlier (`0.7.1-beta`+) with **no dependencies on other mods**.
 - Persists per account and league inside `AccountStash.ModuleData("expandedcurrencies.counts")`.
 - Optional **LECE native UI** (`expandedcurrencies.Client.dll`) over `HostRuleset` (`0xA0`) with zero HTTP ports and zero polling, plus full **`/ec` chat fallback** when LECE is not installed.
 
@@ -50,5 +50,5 @@ Any server mod can register custom currencies (regardless of load order) via `Ap
 
 ## Compatibility
 
-- LocalExile `0.7.1-beta` and later
+- Official LocalExile `main` (`0.8.0-beta`+) and `0.7.1-beta`+
 - Optional LECE client SDK `>=1.2.3 <2.0.0` (PoE `3.29.3d` / `3.29.3c`)

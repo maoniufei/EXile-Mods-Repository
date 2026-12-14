@@ -130,7 +130,8 @@ public sealed class CosmeticDropsMod : IMod
                 row++;
             }
         }
-        if (_banners.Count == 0) mod.Log("no unlock banners in the game data yet (the content pack applies at the next start)");
+        if (_banners.Count == 0 && File.Exists(Path.Combine(mod.Folder, "content", "cosmeticnotices.json")))
+            mod.Log("no unlock banners in the game data yet (the content pack applies at the next start)");
         mod.Log($"{_cosmetics.Count} cosmetics and {_hideouts.Count} hideouts from {_sources.Count} sources; mode {_c.Mode}{(_c.Enabled ? "" : " (off: everything owned)")}");
 
         if (typeof(GameEvents).GetField("OwnedCosmetics")?.GetValue(null) is GameEvent<Func<Player, IReadOnlyList<InstanceMicrotransactions.Record>, IReadOnlyList<InstanceMicrotransactions.Record>>> owned)

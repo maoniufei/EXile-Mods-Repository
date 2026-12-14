@@ -1,6 +1,8 @@
 # Dynamic Weather & Time (`dynamicweather`)
 
-Pure server-side LocalExile mod that rolls coherent per-instance **Time of Day / Lighting (`.env`)**, **Global Weather (`.env`)**, and optional **Attached Ambient Particle Emitters (`.ao`)** whenever you visit maps, campaign zones, and (optionally) towns or hideouts.
+> **Compatibility:** Official LocalExile `main` (`0.8.0-beta`+) with optional LECE preset studio GUI (`0.7.1-beta`+ supported)
+
+LocalExile mod (with optional LECE preset studio UI `dynamicweather.Client.dll`) that rolls coherent per-instance **Time of Day / Lighting (`.env`)**, **Global Weather (`.env`)**, and optional **Attached Ambient Particle Emitters (`.ao`)** whenever you visit maps, campaign zones, and (optionally) towns or hideouts.
 
 ## Features
 

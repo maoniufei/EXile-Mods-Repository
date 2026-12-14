@@ -1,6 +1,6 @@
 # Cosmetic Drops
 
-> **Compatibility:** EX-citing Build of LocalExile (`0.7.1-beta`+)  
+> **Compatibility:** Official LocalExile `main` (`0.8.0-beta`+) with LECE (earlier versions `0.6.1-beta`+ supported)  
 > **Works with:** Body Auras (Body Auras are locked and drop alongside their matching weapon effects)
 
 Turns Path of Exile's **6,520 cosmetics and 93 hideouts** into exciting progression drops! Your account starts with default/invisible basics unlocked, and everything else drops from fitting bosses, league mechanics, and map tilesets.

@@ -1,6 +1,6 @@
 # Body Auras
 
-> **Compatibility:** EX-citing Build of LocalExile (`0.7.1-beta`+) and Python 3 (setup generates the effect files from your own client)  
+> **Compatibility:** Official LocalExile `main` (`0.8.0-beta`+) with LECE (no custom server build and no Python required; earlier versions `0.6.1-beta`+ supported)  
 > **Works with:** Cosmetic Drops (Body Auras drop alongside their weapon effects and stay locked until unlocked)
 
 Wear any of Path of Exile's **245 weapon effects** as a full-body **Character Effect** cosmetic, and apply Body Auras or Character Effects to your **Spectres, Minions, Pets, Totems, Traps, and Mines**.
@@ -33,8 +33,5 @@ Wear any of Path of Exile's **245 weapon effects** as a full-body **Character Ef
 
 ## Setup & Settings
 
-- **Automatic Setup:** `Exciting\setup.cmd` builds the effect files automatically from your client. To rebuild manually after a game patch, run from your LocalExile folder:
-  ```
-  python Mods\Binaries\bodyauras\tools\make_auras.py --client .
-  ```
+- **Automatic Setup:** Installing through **Waypoint** with **LECE** handles everything automatically — `bodyauras.Client.dll` generates the virtual `.epk` and `.pet` overlays in-memory at runtime directly from your client files (no manual script or Python needed).
 - **Settings (`data/mods/bodyauras.json`):** Configure `character.extra`, `minions.spectres`, `minions.everything`, `minions.perKind`, `minions.spectreLook`, `others.pets/totems/traps/mines`, `ownedOnly`, and `updateSeconds`.

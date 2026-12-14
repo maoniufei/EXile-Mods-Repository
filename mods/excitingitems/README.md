@@ -1,6 +1,6 @@
 # Exciting Items
 
-> **Compatibility:** EX-citing Build of LocalExile (`0.7.1-beta`+)  
+> **Compatibility:** Official LocalExile `main` (`0.8.0-beta`+) with LECE (earlier versions `0.6.1-beta`+ supported)  
 > **Works with:** Quality of Life (gem panel lists alt-quality gems), Expanded Currencies (stores all custom orbs), Atlas Tree Expansion (Exciting Crucible Keystone), and any loot filter (`HasEnchantment "Exciting"`)
 
 A massive endgame loot, unique, and crafting expansion designed to make ground drops and crafting exciting again — with **unique-style implicits, Empowered modifiers, 850+ Custom Implicits, Twisted Replicas, 20+ new crafting orbs, Symbiotic pairs, Volatile rares, Legacy affixes/uniques/currencies, Ascendant jewels, Idols, and Mirage boss drops**.
@@ -74,7 +74,7 @@ If you prefer orbs styled as tinted/glowing recolours of the game's own currency
 - **What it does:** Exports the base currency `.dds` textures from your local `Client\` using `tools/ContentPatch`, tints and composites glows onto them in memory on your PC (using Python 3 + Pillow), and writes the resulting PNGs into `Mods/Binaries/excitingitems/content/*.json` (`imageBase64`) so the next launch patches them into your client.
 - **How to run it:**
   1. Install Python 3 + Pillow (`py -m pip install pillow`).
-  2. Run: `py make_orb_art.py --client "<path-to-your-LocalExile-folder>"` (or place `make_orb_art.py` at `Mods\Binaries\excitingitems\tools\make_orb_art.py` and run `Exciting\setup.cmd`).
+  2. Run: `py make_orb_art.py --client "<path-to-your-LocalExile-folder>"` (or place `make_orb_art.py` at `Mods\Binaries\excitingitems\tools\make_orb_art.py`).
 
 ---
 

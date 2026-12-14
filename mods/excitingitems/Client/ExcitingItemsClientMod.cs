@@ -1,3 +1,4 @@
+using System.Reflection;
 using LocalExile.Client.Sdk;
 using LocalExile.Client.Sdk.Engine;
 
@@ -55,6 +56,41 @@ public sealed class ExcitingItemsClientMod : IClientMod
 
         context.TrackDisposable(files.RegisterVirtualTextFile(StatDescriptionsPath, merged, priority: 50));
         context.Logger.Info("excitingitems: registered merged Metadata/StatDescriptions/stat_descriptions.txt overlay.");
+
+        TryRegisterSunItemSymbol(context);
+    }
+
+    private static void TryRegisterSunItemSymbol(IClientContext context)
+    {
+        try
+        {
+            ITooltipService? tooltips = context.Game.Tooltips;
+            if (tooltips is null)
+            {
+                return;
+            }
+
+            MethodInfo? register =
+                typeof(ITooltipService).GetMethod("RegisterItemSymbol", [typeof(string), typeof(string)]) ??
+                tooltips.GetType().GetMethod("RegisterItemSymbol", [typeof(string), typeof(string)]);
+
+            if (register is null)
+            {
+                context.Logger.Info("excitingitems: ITooltipService.RegisterItemSymbol unavailable on this LECE host; skipping sun item symbol.");
+                return;
+            }
+
+            if (register.Invoke(tooltips, ["LocalExileExcitingMarker", "Art/2DArt/UIImages/InGame/LocalExileSunItemSymbol"]) is IDisposable handle)
+            {
+                context.TrackDisposable(handle);
+                context.Logger.Info("excitingitems: registered LocalExileExcitingMarker sun item symbol.");
+            }
+        }
+        catch (Exception ex)
+        {
+            Exception inner = ex is TargetInvocationException { InnerException: { } tieInner } ? tieInner : ex;
+            context.Logger.Info($"excitingitems: custom item symbols unavailable on this LECE host ({inner.GetType().Name}: {inner.Message}); skipping.");
+        }
     }
 
     private static string ReadEmbeddedResource(string logicalName)

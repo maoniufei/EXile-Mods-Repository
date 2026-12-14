@@ -130,7 +130,7 @@ public sealed partial class QolMod : IMod, IDisposable
                 AppDomain.CurrentDomain.SetData("localexile.qol.toast", null);
         }));
         GameEvents.Command(id, "qol",
-            "/qol deposit | vendor | sort | sorttab | id | idtab | idground | maps | loot | filter | portal | recipes | autogold [on|off] | autohide [on|off] | autostash [on|off] | prices [on|off] | status (quality of life; LECE panels do the same)",
+            "/qol deposit | vendor | sort | sorttab | id | idtab | idground | maps | loot | filter | portal | open | recipes | autogold [on|off] | autohide [on|off] | autostash [on|off] | prices [on|off] | status (quality of life; LECE panels do the same)",
             async (player, args) =>
             {
                 string what = args.Length > 0 ? args[0].ToLowerInvariant() : "status";
@@ -138,6 +138,12 @@ public sealed partial class QolMod : IMod, IDisposable
                 Ask(player, what);
                 await Task.CompletedTask;
             });
+        GameEvents.Command(id, "open",
+            "/open [map | <exact item name>] (activates non-Atlas Map Device slots via QoL)",
+            (player, args) => ActivateMapDeviceAsync(player, args), "map");
+        GameEvents.Command(id, "openmap",
+            "/openmap [<exact item name>] (activates non-Atlas Map Device slots via QoL)",
+            (player, args) => ActivateMapDeviceAsync(player, args));
         try { WriteStackPack(id, mod.Folder); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { mod.Log($"stack pack / overlay error: {e.Message}"); }
         LoadRequirements(mod);
@@ -173,6 +179,22 @@ public sealed partial class QolMod : IMod, IDisposable
         state.Message = text;
         state.MessageAt = DateTime.UtcNow;
         _ = Program.PlayerOf(player).Tell("QoL: " + text);
+    }
+
+    async Task ActivateMapDeviceAsync(Player player, string[]? args)
+    {
+        if (typeof(GameEvents).GetMethod("RequestMapDeviceActivation", [typeof(Player), typeof(string[])]) is { } reqOpen)
+        {
+            if (reqOpen.Invoke(null, [player, args]) is Task<bool> activated && !await activated)
+                Tell(player, "no openable non-Atlas item found in the Map Device");
+            return;
+        }
+        if (AppDomain.CurrentDomain.GetData("localexile.portals.openMap") is Func<Player, Task> openMapAction)
+        {
+            await openMapAction(player);
+            return;
+        }
+        Tell(player, "open map requires a server with /open support (update and restart the server)");
     }
 
     async Task Tick(Player player, double now)
@@ -270,15 +292,7 @@ public sealed partial class QolMod : IMod, IDisposable
             case "portal": await OpenFreePortal(player, state); break;
             case "open":
             case "openmap":
-                if (typeof(GameEvents).GetMethod("RequestMapDeviceActivation", [typeof(Player), typeof(string[])]) is { } reqOpen)
-                {
-                    if (reqOpen.Invoke(null, [player, null]) is Task<bool> activated && !await activated)
-                        Tell(player, "no openable non-Atlas item found in the Map Device");
-                }
-                else if (AppDomain.CurrentDomain.GetData("localexile.portals.openMap") is Func<Player, Task> openMapAction)
-                    await openMapAction(player);
-                else
-                    Tell(player, "open map requires a server with /open support (update and restart the server)");
+                await ActivateMapDeviceAsync(player, null);
                 break;
             case "recipes":
             case "unlockrecipes":

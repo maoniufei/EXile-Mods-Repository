@@ -1,6 +1,6 @@
 # Minions Rebuffed
 
-> **Compatibility:** LocalExile `0.7.2-beta`+ (uses `GameEvents.GemLevelStats`, `CorpseRaisable`, `SpellRepeatCount`, and `OwnedKillCountsAsYours`)
+> **Compatibility:** Official LocalExile `main` (`0.8.0-beta`+) and `0.7.2-beta`+ (uses `GameEvents.GemLevelStats`, `CorpseRaisable`, `SpellRepeatCount`, and `OwnedKillCountsAsYours`)
 
 Reverts major historic Path of Exile Spectre and Minion nerfs, lets minion kills count as your own kills for on-kill effects, and lets you raise **any monster corpse in the game** (including unique monsters and bosses) as a Spectre.
 

@@ -1,6 +1,6 @@
 # Namesmith
 
-> **Compatibility:** LocalExile `0.7.2-beta`+ (both rare item names, `/rename`, and rare monster names work natively via `GameEvents.MonsterName`)  
+> **Compatibility:** Official LocalExile `main` (`0.8.0-beta`+) and `0.7.2-beta`+ (both rare item names, `/rename`, and rare monster names work natively via `GameEvents.MonsterName`)  
 > **Works with:** Any loot filter (generated/custom names never break filter rules)
 
 Replaces repetitive two-word rare item and rare monster names with millions of thematic fantasy names — and lets you **rename any item on your cursor**.
