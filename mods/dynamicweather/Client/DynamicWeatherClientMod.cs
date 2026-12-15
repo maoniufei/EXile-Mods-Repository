@@ -37,6 +37,7 @@ public sealed class DynamicWeatherClientMod : IClientMod
 
     IUiWindow? _panelWin;
     IDisposable? _panelFileReg;
+    readonly DynamicWeatherAssetSanitizer _sanitizer = new();
 
     // Static in-place controls (no window teardown when clicking controls or typing)
     ILabel? _areaLabel;
@@ -125,6 +126,7 @@ public sealed class DynamicWeatherClientMod : IClientMod
         if (!string.IsNullOrEmpty(game.Lifecycle.CurrentAreaId))
             SendAction("sync");
 
+        _sanitizer.TryInstall(context);
         context.Logger.Info("dynamicweather: client UI loaded (Ctrl+Shift+W or /weather ui).");
     }
 
@@ -142,6 +144,7 @@ public sealed class DynamicWeatherClientMod : IClientMod
             ctx.Game.Lifecycle.Disconnected -= OnDisconnected;
         }
         ClosePanel();
+        _sanitizer.Dispose();
         _ctx = null;
     }
 
@@ -186,6 +189,8 @@ public sealed class DynamicWeatherClientMod : IClientMod
 
     void OnAreaEntered(AreaEventArgs _)
     {
+        if (_ctx is { } ctx && !_sanitizer.IsInstalled)
+            _sanitizer.TryInstall(ctx);
         _hudHandle = 0;
         _settle = 15;
         _dirty = true;
@@ -295,6 +300,9 @@ public sealed class DynamicWeatherClientMod : IClientMod
     void OnFrame(float dt)
     {
         if (_unloading || _ctx is not { } ctx) return;
+
+        if (!_sanitizer.IsInstalled && ctx.Game.Screens.IsInGame)
+            _sanitizer.TryInstall(ctx);
 
         if (!_showPanel || !ctx.Game.Screens.IsInGame)
         {

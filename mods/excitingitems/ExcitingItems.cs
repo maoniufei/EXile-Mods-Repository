@@ -214,6 +214,10 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
             (BlueprintId, "Blueprint of the Forged", "Forges a Twisted Replica unique item."),
             (InkId, "Ink of the Ancestors", "Tattoos an Atlas/Passive node with an ancestral bonus."),
             (BaryaId, "The Black Barya", "Opens Saresh, of the Weeping Black's arena in the Map Device (use /open if placed in a fragment/scarab slot)."),
+            (UnwrittenId, "Orb of the Unwritten", "Merges two Rare items into an 8-mod item (4 prefixes, 4 suffixes) with both implicit sets."),
+            (KalandraTearsId, "Tears of Kalandra", "Transforms a Corrupted or Mirrored Unique into a modifiable Rare keeping one signature modifier as an implicit."),
+            (ApocryphaScarabId, "Horned Scarab of the Apocrypha", "Replaces the map challenge with an infused Uber Pinnacle Boss dropping a Foil T0 Unique or Awakened Exceptional Gem."),
+            (KaleidoscopeScarabId, "Horned Scarab of the Kaleidoscope", "Stops other Scarabs from being consumed and multiplies their effects by empty slots or distinct Scarabs."),
         ];
 
         var register = AppDomain.CurrentDomain.GetData(ExpandedRegisterKey) as Action<string, string, string?, string?, string?, int>;
@@ -347,6 +351,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
         GameEvents.ChestDrops.Add(id, CardRateChests);
         GameEvents.ChestDrops.Add(id, AscendantChests);
         HookHeistCurios(id);
+        HookT0Scarabs(id);
         // Currency-on-item hand-over: prefer GameEvents.CurrencyOnItem (EX-citing Build / private-hooks, also covers
         // mirrored items), then upstream main's GameEvents.CurrencyUse + GameEvents.MirroredCurrencyUse.
         if (typeof(GameEvents).GetField("CurrencyOnItem")?.GetValue(null) is GameEvent<Func<Player, Item, Item, ItemCatalog.BaseType, Random, Item?>> onItem)
@@ -540,11 +545,16 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     VialSocket(player, args.Length > 1 && int.TryParse(args[1], out int socket) ? Math.Clamp(socket, 0, 6) : 0);
                     return;
                 }
+                if (args.Length > 0 && args[0].Equals("t0", StringComparison.OrdinalIgnoreCase))
+                {
+                    await GiveT0TestItems(player);
+                    return;
+                }
                 if (args.Length > 0 && args[0].Equals("orbs", StringComparison.OrdinalIgnoreCase))
                 {
                     // "/exciting orbs [n] [legacy]": n (100) of every orb of this mod into the inventory.
                     int each = args.Skip(1).Select(a => int.TryParse(a, out int n) ? n : 0).FirstOrDefault(n => n > 0);
-                    await GiveAllOrbs(player, Math.Clamp(each == 0 ? 100 : each, 1, 5000), args.Skip(1).Any(a => a.Equals("legacy", StringComparison.OrdinalIgnoreCase)));
+                    await GiveAllOrbs(player, Math.Clamp(each == 0 ? 100 : each, 1, 65000), args.Skip(1).Any(a => a.Equals("legacy", StringComparison.OrdinalIgnoreCase)));
                     return;
                 }
                 if (args.Length > 0 && args[0].Equals("orb", StringComparison.OrdinalIgnoreCase))
@@ -1250,18 +1260,69 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
 
     void Tell(Player player, string text) => _told.GetValue(player, _ => new()).Enqueue(text);
 
-    /// <summary>True when <paramref name="monster"/> is Endless Strand's custom zone/fort boss
-    /// (Boss Rare or Rogue Exile) recorded in AppDomain <c>endlessstrand.exile.ids</c>.</summary>
-    internal static bool IsEndlessStrandBoss(Player player, MonsterInfo monster)
+    static readonly object _strandChampLock = new();
+    static WeakReference<object>? _strandModRef;
+    static Func<Player, MonsterInfo, bool>? _strandIsChampion;
+
+    static Func<Player, MonsterInfo, bool>? ResolveEndlessStrandChampion(Player player)
     {
-        if (monster.ObjectId == 0) return false;
-        if (AppDomain.CurrentDomain.GetData("endlessstrand.exile.ids") is not Dictionary<ulong, uint> ids)
-            return false;
-        lock (ids)
-            return ids.TryGetValue(player.InstanceNumber, out uint bossId) && bossId == monster.ObjectId;
+        object? es = null;
+        foreach (var (owner, run) in GameEvents.Drops.Subscribers(player))
+        {
+            if (!owner.Equals("endlessstrand", StringComparison.OrdinalIgnoreCase)) continue;
+            var target = run.Target;
+            if (target is null) continue;
+            if (target.GetType().Name == "EndlessStrandMod") { es = target; break; }
+            foreach (var f in target.GetType().GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance))
+            {
+                if (f.GetValue(target) is { } val && val.GetType().Name == "EndlessStrandMod") { es = val; break; }
+            }
+            if (es is not null) break;
+        }
+        if (es is null) return null;
+
+        lock (_strandChampLock)
+        {
+            if (_strandModRef is not null && _strandModRef.TryGetTarget(out var cached) && ReferenceEquals(cached, es) && _strandIsChampion is not null)
+                return _strandIsChampion;
+            var method = es.GetType().GetMethod(
+                "IsChampion",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic,
+                null,
+                [typeof(Player), typeof(MonsterInfo)],
+                null);
+            if (method is null) return null;
+            var del = (Func<Player, MonsterInfo, bool>)Delegate.CreateDelegate(typeof(Func<Player, MonsterInfo, bool>), es, method);
+            _strandModRef = new WeakReference<object>(es);
+            _strandIsChampion = del;
+            return del;
+        }
     }
 
-    /// <summary>Effective monster rarity for drop weights and boss checks: Endless Strand Boss Rares count as Unique.</summary>
+    /// <summary>True when <paramref name="monster"/> is an Endless Strand Champion (delegating to
+    /// <c>EndlessStrandMod.IsChampion</c> on the loaded Endless Strand subscriber).</summary>
+    internal static bool IsEndlessStrandChampion(Player player, MonsterInfo monster)
+    {
+        if (monster.Rarity != MonsterRarity.Rare) return false;
+        try { return ResolveEndlessStrandChampion(player)?.Invoke(player, monster) == true; }
+        catch { return false; }
+    }
+
+    /// <summary>True when <paramref name="monster"/> is Endless Strand's custom zone/fort boss
+    /// (Boss Rare or Rogue Exile) recorded in AppDomain <c>endlessstrand.exile.ids</c>, or an Endless Strand Champion.</summary>
+    internal static bool IsEndlessStrandBoss(Player player, MonsterInfo monster)
+    {
+        if (monster.ObjectId != 0
+            && AppDomain.CurrentDomain.GetData("endlessstrand.exile.ids") is Dictionary<ulong, uint> ids)
+        {
+            lock (ids)
+                if (ids.TryGetValue(player.InstanceNumber, out uint bossId) && bossId == monster.ObjectId)
+                    return true;
+        }
+        return IsEndlessStrandChampion(player, monster);
+    }
+
+    /// <summary>Effective monster rarity for drop weights and boss checks: Endless Strand Boss Rares and Champions count as Unique.</summary>
     internal static MonsterRarity EffectiveRarity(Player player, MonsterInfo monster) =>
         monster.Rarity == MonsterRarity.Unique || IsEndlessStrandBoss(player, monster)
             ? MonsterRarity.Unique

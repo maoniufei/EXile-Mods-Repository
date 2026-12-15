@@ -61,8 +61,8 @@ public sealed class DynamicWeatherMod : IMod
         bool AllowWild = true, int WildWeight = 25);
     public sealed record PresentationSettings(int TransitionSeconds = 2, bool AnnounceInChat = false, bool Commands = true);
 
-    public sealed record EnvPreset(string Key, string Name, string EnvId, ushort Row, TimeBucket? Bucket, bool IsOverlay, VibeTag Tags, int WeightPct = 100);
-    public sealed record AoPreset(string Key, string Name, string AoPath, VibeTag Tags, bool PlayDefaultAnim = false);
+    public sealed record EnvPreset(string Key, string Name, string EnvId, ushort Row, TimeBucket? Bucket, bool IsOverlay, VibeTag Tags, int WeightPct = 100, bool ReplacesLighting = false);
+    public sealed record AoPreset(string Key, string Name, string AoPath, VibeTag Tags, bool PlayDefaultAnim = false, string? CleanAoPath = null);
     public sealed record AreaProfile(string Id, string Name, bool IsTown, bool IsHideout, bool IsMapArea, bool IsIndoor, BiomeClimate Climate);
 
     public sealed class InstanceRoll
@@ -177,10 +177,10 @@ public sealed class DynamicWeatherMod : IMod
                 _log($"missing Environment '{envId}' for time preset '{key}'");
         }
 
-        void AddWeather(string key, string name, string envId, bool isOverlay, VibeTag tags, int weightPct = 100)
+        void AddWeather(string key, string name, string envId, bool isOverlay, VibeTag tags, int weightPct = 100, bool replacesLighting = false)
         {
             if (envRows.TryGetValue(envId, out ushort row))
-                _weatherPresets.Add(new(key, name, envId, row, null, isOverlay, tags, weightPct));
+                _weatherPresets.Add(new(key, name, envId, row, null, isOverlay, tags, weightPct, replacesLighting));
             else
                 _log($"missing Environment '{envId}' for weather preset '{key}'");
         }
@@ -222,25 +222,25 @@ public sealed class DynamicWeatherMod : IMod
         AddWeather("elemancer_storm", "Elemancer Storm", "KaruiHideoutStormEnv", isOverlay: true, VibeTag.Outdoor | VibeTag.Cold | VibeTag.Wild);
         AddWeather("snowstorm", "Bismuth Snowfall", "BismuthOreSnowEnv", isOverlay: true, VibeTag.Outdoor | VibeTag.Cold | VibeTag.Normal | VibeTag.Relaxing);
         AddWeather("elemancer_snow", "Elemancer Snow", "KaruiHideoutSnowEnv", isOverlay: true, VibeTag.Outdoor | VibeTag.Cold | VibeTag.Relaxing);
-        AddWeather("gentle_snow", "Quiet Snow", "HideoutBlankSnow", isOverlay: true, VibeTag.Outdoor | VibeTag.Cold | VibeTag.Relaxing);
-        AddWeather("blizzard_ice", "Blizzard Ice Wind", "HideoutBlankIce", isOverlay: true, VibeTag.Outdoor | VibeTag.Cold | VibeTag.Wild);
-        AddWeather("glacier_snow", "Glacier Snowfall", "HideoutIceberg", isOverlay: true, VibeTag.Outdoor | VibeTag.Cold | VibeTag.Normal | VibeTag.Relaxing);
+        AddWeather("gentle_snow", "Quiet Snow", "HideoutBlankSnow", isOverlay: true, VibeTag.Outdoor | VibeTag.Cold | VibeTag.Relaxing, replacesLighting: true);
+        AddWeather("blizzard_ice", "Blizzard Ice Wind", "HideoutBlankIce", isOverlay: true, VibeTag.Outdoor | VibeTag.Cold | VibeTag.Wild, replacesLighting: true);
+        AddWeather("glacier_snow", "Glacier Snowfall", "HideoutIceberg", isOverlay: true, VibeTag.Outdoor | VibeTag.Cold | VibeTag.Normal | VibeTag.Relaxing, replacesLighting: true);
         AddWeather("fire_heat", "Bismuth Fire Haze", "BismuthOreFireEnv", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Hot | VibeTag.Wild);
         AddWeather("elemancer_fire", "Elemancer Fire", "KaruiHideoutFireEnv", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Hot | VibeTag.Wild);
-        AddWeather("volcanic_ash_wind", "Volcanic Ash & Wind", "HideoutBlankFire", isOverlay: true, VibeTag.Outdoor | VibeTag.Hot | VibeTag.Wild);
+        AddWeather("volcanic_ash_wind", "Volcanic Ash & Wind", "HideoutBlankFire", isOverlay: true, VibeTag.Outdoor | VibeTag.Hot | VibeTag.Wild, replacesLighting: true);
         AddWeather("scourge_ash", "Scourge Falling Ashes", "HellscapeAshesFalling", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Wild, weightPct: 35);
         AddWeather("scourge_embers", "Scourge Embers", "HellscapeEmbersFalling", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Hot | VibeTag.Wild, weightPct: 35);
         AddWeather("scourge_blaze", "Scourge Blaze Embers", "HellscapeEmbersFalling2", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Hot | VibeTag.Wild, weightPct: 35);
-        AddWeather("mist_wood", "Mistwood Fog", "HideoutMistWood", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Cold | VibeTag.Relaxing);
-        AddWeather("reflecting_mist", "Reflecting Mist", "EndGameEncounter_ReflectingMist", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Cold | VibeTag.Relaxing);
-        AddWeather("lake_mist", "Reflecting Lake Mist", "HideoutLake", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Cold | VibeTag.Relaxing);
-        AddWeather("dark_lake_mist", "Dark Reflecting Mist", "HideoutLakeEvil", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Cold | VibeTag.Wild);
+        AddWeather("mist_wood", "Mistwood Fog", "HideoutMistWood", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Cold | VibeTag.Relaxing, replacesLighting: true);
+        AddWeather("reflecting_mist", "Reflecting Mist", "EndGameEncounter_ReflectingMist", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Cold | VibeTag.Relaxing, replacesLighting: true);
+        AddWeather("lake_mist", "Reflecting Lake Mist", "HideoutLake", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Cold | VibeTag.Relaxing, replacesLighting: true);
+        AddWeather("dark_lake_mist", "Dark Reflecting Mist", "HideoutLakeEvil", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Cold | VibeTag.Wild, replacesLighting: true);
         AddWeather("delirium_fog", "Dense Fog", "LeagueAfflictionEncounter", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Normal | VibeTag.Wild);
-        AddWeather("overcast_clouds", "Soft Overcast", "HideoutBlankClouds", isOverlay: true, VibeTag.Outdoor | VibeTag.Normal | VibeTag.Relaxing);
-        AddWeather("sand_haze", "Desert Sand Haze", "ExpeditionUndergroundSand", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Hot | VibeTag.Normal);
-        AddWeather("rain_overcast", "Graveyard Overcast", "EndGameGraveyard", isOverlay: false, VibeTag.Outdoor | VibeTag.Cold | VibeTag.Normal);
-        AddWeather("coastal_rain", "Docks Overcast", "EndGameIndustrialDocks2", isOverlay: false, VibeTag.Outdoor | VibeTag.Cold | VibeTag.Normal);
-        AddWeather("demon_rain", "Blood Rain Storm", "3_18_3_demon_rain", isOverlay: false, VibeTag.Outdoor | VibeTag.Wild);
+        AddWeather("overcast_clouds", "Soft Overcast", "HideoutBlankClouds", isOverlay: true, VibeTag.Outdoor | VibeTag.Normal | VibeTag.Relaxing, replacesLighting: true);
+        AddWeather("sand_haze", "Desert Sand Haze", "ExpeditionUndergroundSand", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Hot | VibeTag.Normal, replacesLighting: true);
+        AddWeather("rain_overcast", "Graveyard Overcast", "EndGameGraveyard", isOverlay: false, VibeTag.Outdoor | VibeTag.Cold | VibeTag.Normal, replacesLighting: true);
+        AddWeather("coastal_rain", "Docks Overcast", "EndGameIndustrialDocks2", isOverlay: false, VibeTag.Outdoor | VibeTag.Cold | VibeTag.Normal, replacesLighting: true);
+        AddWeather("demon_rain", "Blood Rain Storm", "3_18_3_demon_rain", isOverlay: false, VibeTag.Outdoor | VibeTag.Wild, replacesLighting: true);
         AddWeather("blood_ritual", "Blood Crimson Mist", "LeagueRitualPhysicalBlood", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Wild);
         AddWeather("lightning_ritual", "Lightning Tempest", "LeagueRitualLightning", isOverlay: true, VibeTag.Outdoor | VibeTag.Wild);
         AddWeather("ritual_fire", "Ritual Fire Embers", "LeagueRitualFire", isOverlay: true, VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Hot | VibeTag.Wild);
@@ -253,7 +253,7 @@ public sealed class DynamicWeatherMod : IMod
         // Attached Ambient Particles (.ao)
         _aoPresets.Add(new("snowfall", "Snowfall", "Metadata/Effects/Environment/act1/vfx/snowfall.ao", VibeTag.Outdoor | VibeTag.Cold | VibeTag.Normal | VibeTag.Relaxing));
         _aoPresets.Add(new("blizzard_snow", "Blizzard Snow", "Metadata/Effects/weather_attachments/act5/snow.ao", VibeTag.Outdoor | VibeTag.Cold | VibeTag.Wild, PlayDefaultAnim: true));
-        _aoPresets.Add(new("elemancer_snow_ao", "Elemancer Snowfall", "Metadata/Effects/Microtransactions/Hideout/Weather_Control/snow/ao/weather_attachment.ao", VibeTag.Outdoor | VibeTag.Cold | VibeTag.Relaxing, PlayDefaultAnim: true));
+        _aoPresets.Add(new("elemancer_snow_ao", "Elemancer Snowfall", "Metadata/Effects/Microtransactions/Hideout/Weather_Control/snow/ao/weather_attachment.ao", VibeTag.Outdoor | VibeTag.Cold | VibeTag.Relaxing, PlayDefaultAnim: true, CleanAoPath: "Metadata/Effects/Mods/DynamicWeather/ao/elemancer_snow.ao"));
         _aoPresets.Add(new("snow_and_embers", "Windy Snow & Embers", "Metadata/Effects/weather_attachments/act5/windysnow_fireembers.ao", VibeTag.Outdoor | VibeTag.Wild, PlayDefaultAnim: true));
         _aoPresets.Add(new("rain", "Rain", "Metadata/Terrain/Doodads/RuinedCity/Scepter_of_god/rainbalcony_withspash.ao", VibeTag.Outdoor | VibeTag.Cold | VibeTag.Normal));
         _aoPresets.Add(new("heavy_rain", "Heavy Rain", "Metadata/Effects/weather_attachments/rain/rain.ao", VibeTag.Outdoor | VibeTag.Cold | VibeTag.Normal));
@@ -261,11 +261,11 @@ public sealed class DynamicWeatherMod : IMod
         _aoPresets.Add(new("blood_rain", "Blood Rain", "Metadata/Terrain/Doodads/RuinedCity/Scepter_of_god/rainbalcony_withspash_blood.ao", VibeTag.Outdoor | VibeTag.Wild, PlayDefaultAnim: true));
         _aoPresets.Add(new("ice_gale", "Ice Gale", "Metadata/Effects/weather_attachments/hideout_MTX/ice_MTX.ao", VibeTag.Outdoor | VibeTag.Cold | VibeTag.Wild, PlayDefaultAnim: true));
         _aoPresets.Add(new("fire_gale", "Fire Gale", "Metadata/Effects/weather_attachments/hideout_MTX/fire_MTX.ao", VibeTag.Outdoor | VibeTag.Hot | VibeTag.Wild, PlayDefaultAnim: true));
-        _aoPresets.Add(new("elemancer_fire_ao", "Elemancer Fire Sparks", "Metadata/Effects/Microtransactions/Hideout/Weather_Control/fire/ao/weather_attachment.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Hot | VibeTag.Wild, PlayDefaultAnim: true));
+        _aoPresets.Add(new("elemancer_fire_ao", "Elemancer Fire Sparks", "Metadata/Effects/Microtransactions/Hideout/Weather_Control/fire/ao/weather_attachment.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Hot | VibeTag.Wild, PlayDefaultAnim: true, CleanAoPath: "Metadata/Effects/Mods/DynamicWeather/ao/elemancer_fire.ao"));
         _aoPresets.Add(new("wasteland_sandstorm", "Wasteland Sandstorm", "Metadata/Effects/weather_attachments/hideout_MTX/sand_MTX.ao", VibeTag.Outdoor | VibeTag.Hot | VibeTag.Normal | VibeTag.Wild, PlayDefaultAnim: true));
         _aoPresets.Add(new("desert_wind", "Desert Ruins Wind", "Metadata/Effects/weather_attachments/league_expedition/wind_desertruins.ao", VibeTag.Outdoor | VibeTag.Hot | VibeTag.Normal, PlayDefaultAnim: true));
         _aoPresets.Add(new("automaton_lightning", "Automaton Lightning", "Metadata/Effects/weather_attachments/hideout_MTX/red_lightning_MTX.ao", VibeTag.Outdoor | VibeTag.Wild));
-        _aoPresets.Add(new("elemancer_lightning_ao", "Elemancer Lightning", "Metadata/Effects/Microtransactions/Hideout/Weather_Control/lightning/ao/weather_attachment.ao", VibeTag.Outdoor | VibeTag.Cold | VibeTag.Wild, PlayDefaultAnim: true));
+        _aoPresets.Add(new("elemancer_lightning_ao", "Elemancer Lightning", "Metadata/Effects/Microtransactions/Hideout/Weather_Control/lightning/ao/weather_attachment.ao", VibeTag.Outdoor | VibeTag.Cold | VibeTag.Wild, PlayDefaultAnim: true, CleanAoPath: "Metadata/Effects/Mods/DynamicWeather/ao/elemancer_lightning.ao"));
         _aoPresets.Add(new("wild_wind", "Wild Wind", "Metadata/Effects/Environment/hideout/frontier_wild/wild_feather_rain.ao", VibeTag.Outdoor | VibeTag.Normal | VibeTag.Wild, PlayDefaultAnim: true));
         _aoPresets.Add(new("falling_leaves", "Falling Leaves", "Metadata/Effects/Environment/act2/vfx/leaves/leavesfalling_01.ao", VibeTag.Outdoor | VibeTag.Normal | VibeTag.Relaxing));
         _aoPresets.Add(new("bramble_leaves", "Bramblefall Leaves", "Metadata/Effects/weather_attachments/maps/bramblefall/ao/leaf.ao", VibeTag.Outdoor | VibeTag.Normal | VibeTag.Relaxing, PlayDefaultAnim: true));
@@ -277,7 +277,7 @@ public sealed class DynamicWeatherMod : IMod
         _aoPresets.Add(new("blood_fog", "Blood Fog", "Metadata/Terrain/Doodads/Act4/Belly/bloodfog_red.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Wild, PlayDefaultAnim: true));
         _aoPresets.Add(new("fetid_smog", "Fetid Smog", "Metadata/Terrain/Doodads/Beach/mudflat_ground_fog.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Normal, PlayDefaultAnim: true));
         _aoPresets.Add(new("glowing_embers", "Glowing Embers", "Metadata/Effects/Environment/act3/Crematorium/cremembers_hideout.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Hot | VibeTag.Relaxing));
-        _aoPresets.Add(new("village_embers", "Village Embers", "Metadata/Effects/weather_attachments/act1/village/village_embers.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Hot | VibeTag.Relaxing));
+        _aoPresets.Add(new("village_embers", "Village Embers", "Metadata/Effects/weather_attachments/act1/village/village_embers.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Hot | VibeTag.Relaxing, CleanAoPath: "Metadata/Effects/Mods/DynamicWeather/ao/village_embers.ao"));
         _aoPresets.Add(new("lava_glow", "Lava Glow", "Metadata/Terrain/Doodads/Mtx/lavahot_particles.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Hot | VibeTag.Normal));
         _aoPresets.Add(new("glow_worms", "Glow Worms", "Metadata/Terrain/Doodads/Cave/glowworms_01.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Relaxing));
         _aoPresets.Add(new("wisp_swarm", "Wisp Swarm", "Metadata/Effects/Environment/wisp_swarm.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Relaxing, PlayDefaultAnim: true));
@@ -285,7 +285,7 @@ public sealed class DynamicWeatherMod : IMod
         _aoPresets.Add(new("madcap_spores", "Madcap Spores", "Metadata/Effects/Environment/hideout/darkwood_horseman/horseman_spores.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Wild, PlayDefaultAnim: true));
         _aoPresets.Add(new("huntsman_spores", "Huntsman Spores", "Metadata/Effects/Environment/hideout/darkwood_huntsman/huntsman_spores.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Normal | VibeTag.Relaxing, PlayDefaultAnim: true));
         _aoPresets.Add(new("affliction_dust", "Affliction Dust", "Metadata/Effects/weather_attachments/League_Azmeri/dust_weather_warden.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Wild, PlayDefaultAnim: true));
-        _aoPresets.Add(new("demon_clouds", "Demon Clouds", "Metadata/Effects/Environment/hideout/angeldemon_demonic/demon_clouds.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Hot | VibeTag.Wild, PlayDefaultAnim: true));
+        _aoPresets.Add(new("demon_clouds", "Demon Clouds", "Metadata/Effects/Environment/hideout/angeldemon_demonic/demon_clouds.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Hot | VibeTag.Wild, PlayDefaultAnim: true, CleanAoPath: "Metadata/Effects/Mods/DynamicWeather/ao/demon_clouds.ao"));
         _aoPresets.Add(new("polaris_dark", "Dark Polaris", "Metadata/Effects/Environment/hideout/polaris_black/polaris_weather.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Cold | VibeTag.Wild, PlayDefaultAnim: true));
         _aoPresets.Add(new("polaris_light", "White Polaris", "Metadata/Effects/Environment/hideout/polaris_white/polaris_weather.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Relaxing, PlayDefaultAnim: true));
         _aoPresets.Add(new("corrupted_specks", "Corrupted Specks", "Metadata/Terrain/Doodads/vaal_sidearea_effects/airgrain.ao", VibeTag.Indoor | VibeTag.Outdoor | VibeTag.Wild));
@@ -453,6 +453,9 @@ public sealed class DynamicWeatherMod : IMod
                 roll.Ao = PickWeighted(_aoPresets, area, chosenTags, rng, _ => 100, out int _);
             }
         }
+
+        if (roll.Weather is { ReplacesLighting: true })
+            roll.Time = null;
 
         roll.KeptDefault = roll.Time is null && roll.Weather is null && roll.Ao is null;
         return roll;
@@ -707,7 +710,9 @@ public sealed class DynamicWeatherMod : IMod
             return;
         }
 
-        if (forceRebuild || !string.Equals(pState.ActiveAoPath, ao.AoPath, StringComparison.Ordinal))
+        string aoPath = (_bridge.HasPlugin(player) && ao.CleanAoPath is { Length: > 0 }) ? ao.CleanAoPath : ao.AoPath;
+
+        if (forceRebuild || !string.Equals(pState.ActiveAoPath, aoPath, StringComparison.Ordinal))
             await ClearAoAsync(player, pState);
 
         if (player.Closed || player.LeavingArea) return;
@@ -758,7 +763,7 @@ public sealed class DynamicWeatherMod : IMod
 
             float rot = ((h >> 16) & 0xFFFFu) / 65536f * (MathF.PI * 2f);
             uint objId = player.TakeObjectId();
-            var effect = new EffectObject(wx, wy, ao.AoPath)
+            var effect = new EffectObject(wx, wy, aoPath)
             {
                 Awake = true,
                 Parent = 0,
@@ -775,7 +780,7 @@ public sealed class DynamicWeatherMod : IMod
 
         pState.LastCellX = gx;
         pState.LastCellY = gy;
-        pState.ActiveAoPath = ao.AoPath;
+        pState.ActiveAoPath = aoPath;
     }
 
     static int FloorDiv(int value, int divisor) =>
@@ -942,6 +947,9 @@ public sealed class DynamicWeatherMod : IMod
         roll.Ao = string.IsNullOrEmpty(preset.AoKey)
             ? null
             : _aoPresets.FirstOrDefault(p => p.Key.Equals(preset.AoKey, StringComparison.OrdinalIgnoreCase));
+        if (roll.Weather is { ReplacesLighting: true })
+            roll.Time = null;
+
         roll.KeptDefault = roll.Time is null && roll.Weather is null && roll.Ao is null;
     }
 
@@ -1080,7 +1088,10 @@ public sealed class DynamicWeatherMod : IMod
                     roll.Time = string.IsNullOrEmpty(req.TimeKey) ? null : _timePresets.FirstOrDefault(p => p.Key.Equals(req.TimeKey, StringComparison.OrdinalIgnoreCase));
                     roll.Weather = string.IsNullOrEmpty(req.WeatherKey) ? null : _weatherPresets.FirstOrDefault(p => p.Key.Equals(req.WeatherKey, StringComparison.OrdinalIgnoreCase));
                     roll.Ao = string.IsNullOrEmpty(req.AoKey) ? null : _aoPresets.FirstOrDefault(p => p.Key.Equals(req.AoKey, StringComparison.OrdinalIgnoreCase));
-                    roll.KeptDefault = roll.Time is null && roll.Weather is null && roll.Ao is null;
+                    if (roll.Weather is { ReplacesLighting: true })
+            roll.Time = null;
+
+        roll.KeptDefault = roll.Time is null && roll.Weather is null && roll.Ao is null;
                     roll.EnvironmentsApplied = false;
                 }
                 await ApplyLiveAsync(player, pState, roll, clearEnvironmentsIfEmpty: hadEnv && roll.KeptDefault || (hadEnv && roll.Time is null && roll.Weather is null), fastTransition: true);

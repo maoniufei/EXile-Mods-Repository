@@ -3,7 +3,7 @@
   "name": "Exciting Items",
   "description": "Massive loot & crafting expansion: unique-style implicits, Empowered affixes, 850+ Custom Implicits, 20+ new crafting orbs (original art built in; optional local client-recolour script at tools/generators/excitingitems/make_orb_art.py in EXile-Mods-Repository), Twisted Replicas, Symbiotic pairs, Volatile items, Legacy affixes/uniques/currencies, Ascendant jewels, Idols, and Mirage boss drops. Works on official LocalExile main (0.8.0-beta+) with LECE. Use /exciting resetsettings in-game to reset settings to the current defaults.",
   "author": "marshmellion",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],
@@ -76,7 +76,15 @@
       "Art/2DItems/Currency/Mods/excitingitems/VaalResonator.dds",
       "Art/2DItems/Currency/Mods/excitingitems/VaalResonator.dds.header",
       "Art/2DArt/Mods/excitingitems/SunItemSymbol.dds",
-      "Art/2DArt/Mods/excitingitems/SunItemSymbol.dds.header"
+      "Art/2DArt/Mods/excitingitems/SunItemSymbol.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/UnwrittenOrb.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/UnwrittenOrb.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/KalandraTears.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/KalandraTears.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/ScarabApocrypha.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/ScarabApocrypha.dds.header",
+      "Art/2DItems/Currency/Mods/excitingitems/ScarabKaleidoscope.dds",
+      "Art/2DItems/Currency/Mods/excitingitems/ScarabKaleidoscope.dds.header"
     ],
     "replaces": [
       "Metadata/Items/Currency/LocalExileAncestorInk.it",
@@ -105,7 +113,11 @@
       "Metadata/Items/Currency/LocalExileTranspositionOrb.it",
       "Metadata/Items/Currency/LocalExileTwinSoulOrb.it",
       "Metadata/Items/Currency/LocalExileUsurpationOrb.it",
-      "Metadata/Items/Currency/LocalExileVaalResonator.it"
+      "Metadata/Items/Currency/LocalExileVaalResonator.it",
+      "Metadata/Items/Currency/LocalExileUnwrittenOrb.it",
+      "Metadata/Items/Currency/LocalExileKalandraTears.it",
+      "Metadata/Items/Scarabs/LocalExileScarabApocrypha.it",
+      "Metadata/Items/Scarabs/LocalExileScarabKaleidoscope.it"
     ],
     "datPatches": [
       "patches/excitingitems.datpatch.json"
@@ -708,6 +720,56 @@
       {
         "table": "BuffDefinitions",
         "entryId": "localexile_custom_boost_mana_before_life",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileUnwrittenOrb",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileKalandraTears",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileScarabApocrypha",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileScarabKaleidoscope",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileUnwrittenOrb",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/LocalExileKalandraTears",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Scarabs/LocalExileScarabApocrypha",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Scarabs/LocalExileScarabKaleidoscope",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "Metadata/Items/Currency/LocalExileUnwrittenOrb",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "Metadata/Items/Currency/LocalExileKalandraTears",
         "mode": "append"
       }
     ],

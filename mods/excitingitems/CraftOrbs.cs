@@ -54,7 +54,9 @@ public sealed partial class ExcitingItemsMod
         int BlueprintRareTwistChance = 20, int BlueprintCurioTwistedChance = 25, int BlueprintCurioRareOrbChance = 2,
         int BlueprintNaturalUniqueChance = 200,
         int InkDrop = 500000, string[]? InkBonuses = null,
-        int ParableDrop = 3750000, int ParableLevel = 20, int ParableCostPercent = 130, bool ParableKeepsQuality = false, string[]? ParableTags = null);
+        int ParableDrop = 3750000, int ParableLevel = 20, int ParableCostPercent = 130, bool ParableKeepsQuality = false, string[]? ParableTags = null,
+        int UnwrittenDrop = 18000000, int KalandraTearsDrop = 12000000,
+        int ApocryphaScarabDrop = 2500000, int KaleidoscopeScarabDrop = 3000000);
 
     static readonly (string Id, string Name, string[] Words)[] CraftOrbNames =
     [
@@ -81,6 +83,10 @@ public sealed partial class ExcitingItemsMod
         (PendulumId, "Cartographer's Pendulum", ["pendulum"]),
         (BlueprintId, "Blueprint of the Forged", ["blueprint", "forged", "twisted"]),
         (InkId, "Ink of the Ancestors", ["ink", "ancestors"]),
+        (UnwrittenId, "Orb of the Unwritten", ["unwritten"]),
+        (KalandraTearsId, "Tears of Kalandra", ["tears", "kalandra"]),
+        (ApocryphaScarabId, "Horned Scarab of the Apocrypha", ["apocrypha"]),
+        (KaleidoscopeScarabId, "Horned Scarab of the Kaleidoscope", ["kaleidoscope"]),
     ];
 
     /// <summary>The orb id for a command word ("/exciting orb prism"), or null.</summary>
@@ -121,6 +127,10 @@ public sealed partial class ExcitingItemsMod
         PendulumDrops(d, c, weight);
         BlueprintDrops(d, c, weight);
         Roll(InkId, c.InkDrop, "Ink of the Ancestors");
+        Roll(UnwrittenId, c.UnwrittenDrop, "Orb of the Unwritten");
+        Roll(KalandraTearsId, c.KalandraTearsDrop, "Tears of Kalandra");
+        Roll(ApocryphaScarabId, c.ApocryphaScarabDrop, "Horned Scarab of the Apocrypha");
+        Roll(KaleidoscopeScarabId, c.KaleidoscopeScarabDrop, "Horned Scarab of the Kaleidoscope");
         BossOrbDrops(d, c);
     }
 
@@ -135,6 +145,8 @@ public sealed partial class ExcitingItemsMod
         if (id == CompassId) return CompassUse(player, target, c);
         if (id == BlueprintId) return BlueprintUse(player, target, random, c);
         if (id == PendulumId) return PendulumUse(player, target, random, c);
+        if (id == UnwrittenId) return UnwrittenUse(player, target, random);
+        if (id == KalandraTearsId) return KalandraTearsUse(player, target, random);
         if (!c.AnyItem && (target.Corrupted || target.Mirrored)) { Tell(player, $"{name}: not on a corrupted or mirrored item."); return target; }
         return id switch
         {
@@ -282,7 +294,7 @@ public sealed partial class ExcitingItemsMod
     }
 
     /// <summary>Every orb this mod made itself, for "/exciting orbs".</summary>
-    static IEnumerable<string> OwnOrbIds() => new[] { OrbId, LimitBreakId, KrangleId, DefiledId, MistId, ArmourRecombinator, WeaponRecombinator, JewelleryRecombinator }
+    static IEnumerable<string> OwnOrbIds() => new[] { OrbId, LimitBreakId, KrangleId, DefiledId, MistId, ArmourRecombinator, WeaponRecombinator, JewelleryRecombinator, UnwrittenId, KalandraTearsId }
         .Concat(CraftOrbNames.Select(o => o.Id));
 
     /// <summary>"/exciting orbs [n] [legacy]": n (100) of every orb of this mod into the inventory, in full stacks; with

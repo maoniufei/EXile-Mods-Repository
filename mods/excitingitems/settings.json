@@ -1331,6 +1331,38 @@
           ],
           "label": "Gemcutter's Parable: tags it can give",
           "description": "One per line: the tag's name, a colon, then the skill types (ActiveSkillType Ids) that open that tag's supports."
+        },
+        "unwrittenDrop": {
+          "type": "integer",
+          "default": 18000000,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Orb of the Unwritten drop chance: 1 in",
+          "description": "Merges two Rare items into an 8-mod item (4 prefixes, 4 suffixes) with both implicit sets and zero brick risk."
+        },
+        "kalandraTearsDrop": {
+          "type": "integer",
+          "default": 12000000,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Tears of Kalandra drop chance: 1 in",
+          "description": "Turns a Corrupted or Mirrored Unique into a modifiable Rare keeping one signature modifier as a permanent implicit."
+        },
+        "apocryphaScarabDrop": {
+          "type": "integer",
+          "default": 2500000,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Horned Scarab of the Apocrypha drop chance: 1 in",
+          "description": "Spawns an infused Uber Pinnacle Boss in your map dropping a Foil T0 Unique or Awakened Exceptional Gem."
+        },
+        "kaleidoscopeScarabDrop": {
+          "type": "integer",
+          "default": 3000000,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Horned Scarab of the Kaleidoscope drop chance: 1 in",
+          "description": "Stops other Scarabs in the Map Device from being consumed and multiplies their effects by empty slots or distinct Scarabs."
         }
       }
     },
