@@ -75,6 +75,7 @@ public sealed partial class UniqueEmporiumMod
         });
 
         GameEvents.PlayerEntered.Add(owner, EnsureSundererImplicitAsync);
+        GameEvents.PlayerEntered.Add(owner, EnsureOuroborosModFixAsync);
 
         GameEvents.PlayerStatSources.Add(owner, (player, raw) =>
         {
@@ -1160,6 +1161,58 @@ public sealed partial class UniqueEmporiumMod
                         player,
                         InstanceItems.InventoryChange(PlayerInventories.InventoryId(row), inv.NextRevision(row), [entry.Id], [placed]),
                         "sunderer: migrate all-melee implicit");
+                    changedAny = true;
+                }
+            }
+            if (changedAny)
+                player.Character.StatsChanged?.Invoke(StatInput.Items);
+        }
+        catch
+        {
+        }
+    }
+
+    static async Task EnsureOuroborosModFixAsync(Player player)
+    {
+        try
+        {
+            var inv = Game.ItemsOf(player);
+            var catalog = Game.ItemsFor(player);
+            if (catalog.Mods.ById("TrapDamageUberMaven_") is not { } oldMod) return;
+            if (catalog.Mods.ById("TrapDamageUniqueBelt6") is not { } newMod) return;
+
+            bool changedAny = false;
+            foreach (byte row in AllOwnedRows)
+            {
+                foreach (var entry in inv.Items(row).ToArray())
+                {
+                    if (EmporiumNameOf(entry.Item) != Uniques.OuroborosCoil) continue;
+                    if (!entry.Item.Mods.Any(m => m.Hash == oldMod.Hash)) continue;
+
+                    bool alreadyHasNew = entry.Item.Mods.Any(m => m.Hash == newMod.Hash);
+                    var updatedMods = new List<ItemMod>(entry.Item.Mods.Count);
+                    foreach (var m in entry.Item.Mods)
+                    {
+                        if (m.Hash == oldMod.Hash)
+                        {
+                            if (!alreadyHasNew)
+                            {
+                                int roll = Math.Clamp(m.Values.Count > 0 ? m.Values[0] : 35, 30, 40);
+                                updatedMods.Add(new ItemMod(m.Section, newMod.Hash, [roll]));
+                                alreadyHasNew = true;
+                            }
+                            continue;
+                        }
+                        updatedMods.Add(m);
+                    }
+
+                    var updatedItem = entry.Item with { Mods = updatedMods };
+                    inv.Remove(row, entry.Id);
+                    var placed = inv.Add(row, entry.X, entry.Y, updatedItem);
+                    await Program.Send(
+                        player,
+                        InstanceItems.InventoryChange(PlayerInventories.InventoryId(row), inv.NextRevision(row), [entry.Id], [placed]),
+                        "ouroboros: replace socketed trap mod");
                     changedAny = true;
                 }
             }

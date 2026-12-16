@@ -500,7 +500,7 @@ public sealed partial class UniqueEmporiumMod
     [
         Make("OuroborosCoil", Uniques.OuroborosCoil,
             "Metadata/Items/Belts/BeltAbyss", "BeltAbyss",
-            ["AbyssJewelSocketUnique__1", "LocalExileEmporium_OuroborosCoil", "IncreasedLife12", "SummonTotemCastSpeedEssence4", "TrapDamageUberMaven_"],
+            ["AbyssJewelSocketUnique__1", "LocalExileEmporium_OuroborosCoil", "IncreasedLife12", "SummonTotemCastSpeedEssence4", "TrapDamageUniqueBelt6"],
             "What gnaws at one link nourishes the entire swarm.",
             "Has 4 Abyssal Sockets. Abyssal Jewels in your equipped items apply 100% of their modifiers to you and your Minions, Totems, Traps, and Mines.",
             implicits: [],
