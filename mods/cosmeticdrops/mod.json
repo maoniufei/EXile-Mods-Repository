@@ -1,7 +1,7 @@
 {
   "id": "cosmeticdrops",
   "name": "Cosmetic Drops",
-  "description": "Turns microtransactions and hideouts into target-farmable drops (Sealed Cosmetics & Cosmetic Caches) across bosses, league mechanics (Heist Curios, Ritual, Ultimatum, Sanctum with Divinia Merchant button, Bestiary, Harvest, Delirium, Maven Crucible, Blight, Delve, Settlers, Hall of Grandmasters), strongboxes, and map tilesets with native LECE unlock toasts. Works on official LocalExile main (0.8.0-beta+).",
+  "description": "Turns microtransactions and hideouts into target-farmable Sealed Cosmetics and random Cosmetic Caches across bosses, league mechanics, strongboxes, and map tilesets. Includes native unlock popups, a Sanctum Divinia purchase option, and account-wide unlock saves.",
   "author": "marshmellion",
   "version": "2.1.2",
   "compatibleClientVersions": [
@@ -69,5 +69,91 @@
         "mode": "append"
       }
     ]
-  }
+  },
+  "recommended": [
+    {
+      "id": "bodyauras",
+      "reason": "Adds 245 unlockable Body Auras that drop alongside their matching weapon effects."
+    },
+    {
+      "id": "expandedcurrencies",
+      "reason": "Gives Sealed Cosmetics and Cosmetic Caches a clean place to live alongside your other special currencies."
+    },
+    {
+      "id": "qol",
+      "reason": "Plays the QoL unlock chime alongside Cosmetic Drops unlock popups."
+    }
+  ],
+  "commands": [
+    {
+      "command": "/cosmetics",
+      "description": "Show how many lockable cosmetics and hideouts you have unlocked and your active drop mode.",
+      "category": "Tracking"
+    },
+    {
+      "command": "/cosmetics where <name>",
+      "description": "Look up which boss, league mechanic, or map tileset drops a cosmetic or hideout.",
+      "category": "Tracking"
+    },
+    {
+      "command": "/cosmetics sources",
+      "description": "List all drop sources and how many droppable cosmetics belong to each.",
+      "category": "Tracking"
+    },
+    {
+      "command": "/cosmetics source <id>",
+      "description": "Show your unlock progress and missing cosmetics for a specific drop source ID.",
+      "category": "Tracking"
+    },
+    {
+      "command": "/cosmetics missing [id]",
+      "description": "List cosmetics you have not unlocked yet from a source ID, or from your current map tileset if omitted.",
+      "category": "Tracking"
+    },
+    {
+      "command": "/cosmetics owned [words]",
+      "description": "List cosmetics you have already unlocked, optionally filtered by name.",
+      "category": "Tracking"
+    },
+    {
+      "command": "/cosmetics sanctum",
+      "description": "Spend Aureus during a Forbidden Sanctum run to buy a Sealed Cosmetic from Divinia.",
+      "category": "League"
+    },
+    {
+      "command": "/cosmetics toast [name]",
+      "description": "Preview the unlock toast popup for a matching cosmetic or hideout.",
+      "category": "Testing"
+    },
+    {
+      "command": "/cosmetics give <name>",
+      "description": "Unlock a specific cosmetic or hideout immediately (alias: /cosmetics unlock <name>). Requires testCommands enabled in settings.",
+      "category": "Testing"
+    },
+    {
+      "command": "/cosmetics give all",
+      "description": "Unlock every cosmetic and hideout on your account (alias: /cosmetics unlock all). Requires testCommands enabled in settings.",
+      "category": "Testing"
+    },
+    {
+      "command": "/cosmetics sealed <name>",
+      "description": "Create a Sealed Cosmetic item containing <name> in your inventory or on the ground. Requires testCommands enabled in settings.",
+      "category": "Testing"
+    },
+    {
+      "command": "/cosmetics cache [n]",
+      "description": "Create n Cosmetic Caches (default 1) in your inventory or on the ground. Requires testCommands enabled in settings.",
+      "category": "Testing"
+    },
+    {
+      "command": "/cosmetics lock <name>",
+      "description": "Re-lock a specific cosmetic or hideout on your account. Requires testCommands enabled in settings.",
+      "category": "Testing"
+    },
+    {
+      "command": "/cosmetics lock all",
+      "description": "Re-lock all non-default cosmetics and hideouts on your account. Requires testCommands enabled in settings.",
+      "category": "Testing"
+    }
+  ]
 }

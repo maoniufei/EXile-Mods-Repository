@@ -13,11 +13,14 @@ public sealed class AtlasExpansionMod : IMod, IDisposable
 {
     const string SaveKey = "atlasexpansion.v1";
 
+    internal sealed record KeybindChoices(string Toggle = "Ctrl+Shift+G");
+
     internal sealed record Choices(
         int CrucibleBaseSpawnChance = 20,
         int ExcitingKeystoneCost = 10,
         int ExcitingModChancePerNode = 18,
-        int ExcitingMaxNodesPerTree = 2);
+        int ExcitingMaxNodesPerTree = 2,
+        KeybindChoices? Keybinds = null);
 
     sealed record SavedExpansion(List<List<string>> Presets);
 
@@ -336,6 +339,7 @@ public sealed class AtlasExpansionMod : IMod, IDisposable
             hubName = hub.Name,
             hubLines = hub.Lines,
             toast,
+            toggleKeybind = (_choices.Keybinds?.Toggle ?? "Ctrl+Shift+G").Trim(),
         };
         await AtlasExpansionBus.SendTypedAsync(player, "TreeSummary", summary, "0x02c9 atlasexpansion TreeSummary");
 

@@ -44,6 +44,22 @@
           "description": "Matches standard PoE unique drops and lets Exciting Items empower/corrupt/implicit mods roll naturally on drop."
         }
       }
+    },
+    "keybinds": {
+      "type": "group",
+      "label": "Keybinds (LECE)",
+      "description": "Customize LECE hotkeys (synced live in-game). Leave blank to unbind.",
+      "settings": {
+        "ouroborosWheel": {
+          "type": "text",
+          "default": "Ctrl+Shift+O",
+          "minLength": 0,
+          "maxLength": 40,
+          "label": "Toggle Ouroboros Wheel picker",
+          "description": "Examples: Ctrl+Shift+O, F11, Alt+O. Leave blank to unbind.",
+          "applies": "now"
+        }
+      }
     }
   }
 }

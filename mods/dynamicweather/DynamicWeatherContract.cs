@@ -57,7 +57,8 @@ public sealed record WeatherStateSync(
     List<WeatherPresetOption> Times,
     List<WeatherPresetOption> Weathers,
     List<WeatherPresetOption> Aos,
-    List<CustomWeatherPreset> Presets);
+    List<CustomWeatherPreset> Presets,
+    string? ToggleKeybind = null);
 
 /// <summary>Server → Client HUD toast notice.</summary>
 public sealed record WeatherToastNotice(

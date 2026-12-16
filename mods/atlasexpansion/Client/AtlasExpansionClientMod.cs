@@ -63,7 +63,9 @@ public sealed class AtlasExpansionClientMod : IClientMod
     IButton? _refundAllBtn;
     IButton? _zoomResetBtn;
     ILabel? _selHeaderLabel;
+    ILabel? _hintLabel;
     readonly ILabel?[] _selLineLabels = new ILabel?[MaxInspectorLines];
+    string? _lastSyncedToggleKey;
     float _canvasW, _canvasH, _baseMidX, _baseMidY;
     float _baseScaleX = BaseScaleX, _baseScaleY = BaseScaleY;
     float _posScaleX = 1f, _posScaleY = 1f;
@@ -125,6 +127,7 @@ public sealed class AtlasExpansionClientMod : IClientMod
         public string HubName { get; set; } = "Atlas Nexus";
         public string[] HubLines { get; set; } = [];
         public string Toast { get; set; } = "";
+        public string? ToggleKeybind { get; set; }
     }
 
     sealed class BranchDefMsg
@@ -157,6 +160,7 @@ public sealed class AtlasExpansionClientMod : IClientMod
     {
         _ctx = context;
         _unloading = false;
+        _lastSyncedToggleKey = null;
         var game = context.Game;
 
         // Subscribe to server state pushes on our native INetChannel ("atlasexpansion")
@@ -216,6 +220,7 @@ public sealed class AtlasExpansionClientMod : IClientMod
         _hudBtnWin = null;
         _hudBtnFace = null;
         _registeredPaths.Clear();
+        _lastSyncedToggleKey = null;
         _ctx = null;
     }
 
@@ -227,11 +232,49 @@ public sealed class AtlasExpansionClientMod : IClientMod
         }
         _dirtyState = true;
         _dirtyScreen = true;
-        if (!string.IsNullOrWhiteSpace(msg.Toast) && _ctx is { } ctx)
+        if (_ctx is { } ctx)
         {
-            try { ctx.Game.Toasts.Show("Atlas Expansion", msg.Toast, ToastSeverity.Info, TimeSpan.FromSeconds(4)); }
-            catch { }
+            if (!string.IsNullOrWhiteSpace(msg.Toast))
+            {
+                try { ctx.Game.Toasts.Show("Atlas Expansion", msg.Toast, ToastSeverity.Info, TimeSpan.FromSeconds(4)); }
+                catch { }
+            }
+            string? toggleKeybind = msg.ToggleKeybind;
+            ctx.Scheduler.RunOnGameThread(() =>
+            {
+                if (_unloading || _ctx is not { } currentCtx) return;
+                SyncKeybind(currentCtx.Game.Input.Keybinds, "atlasexpansion.toggle", "Ctrl+Shift+G", toggleKeybind, ref _lastSyncedToggleKey, currentCtx.Logger);
+                _dirtyState = true;
+            });
         }
+    }
+
+    static void SyncKeybind(IKeybindRegistry keybinds, string bindId, string defaultChordText, string? serverChordText, ref string? lastSynced, IModLogger log)
+    {
+        if (serverChordText is null) return;
+        string trimmed = serverChordText.Trim();
+        if (lastSynced is not null && string.Equals(lastSynced, trimmed, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        KeyChord desired;
+        if (trimmed.Length == 0)
+        {
+            desired = KeyChord.None;
+        }
+        else if (!KeyChord.TryParse(trimmed, out desired))
+        {
+            log.Warn($"atlasexpansion: key '{trimmed}' for {bindId} is not a valid keybind");
+            lastSynced = trimmed;
+            return;
+        }
+
+        bool isFirst = lastSynced is null;
+        lastSynced = trimmed;
+        if (isFirst && string.Equals(trimmed, defaultChordText, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        if (keybinds.GetBinding(bindId) != desired)
+            keybinds.Rebind(bindId, desired, out _);
     }
 
     void OnBranchDef(BranchDefMsg msg)
@@ -421,6 +464,7 @@ public sealed class AtlasExpansionClientMod : IClientMod
         _refundAllBtn = null;
         _zoomResetBtn = null;
         _selHeaderLabel = null;
+        _hintLabel = null;
         Array.Clear(_selLineLabels);
         _nodeViews.Clear();
         _edgeViews.Clear();
@@ -922,7 +966,7 @@ public sealed class AtlasExpansionClientMod : IClientMod
         sb.AppendLine("\t\t\tfont = Fonts.Normal;");
         sb.AppendLine("\t\t\tforeground_colour = rgb( 150, 144, 136 );");
         sb.AppendLine("\t\t\toutline_colour = rgb( 0, 0, 0 );");
-        sb.AppendLine("\t\t\ttext = \"Click any node to Allocate / Inspect  |  Hover for full tooltip  |  Ctrl+Shift+G to toggle\";");
+        sb.AppendLine($"\t\t\ttext = \"{Clean(BuildHintText())}\";");
         sb.AppendLine("\t\tend");
 
         // Zoom + Pan toolbar cleanly aligned in bottom-right of canvas
@@ -1007,6 +1051,7 @@ public sealed class AtlasExpansionClientMod : IClientMod
         _refundAllBtn = win.Find<IButton>("ae_btn_refund_all_btn");
         _zoomResetBtn = win.Find<IButton>("ae_zoom_reset_btn");
         _selHeaderLabel = win.Find<ILabel>("ae_sel_header");
+        _hintLabel = win.Find<ILabel>("ae_hint");
         for (int i = 0; i < MaxInspectorLines; i++)
             _selLineLabels[i] = win.Find<ILabel>($"ae_sel_line_{i}");
 
@@ -1128,6 +1173,14 @@ public sealed class AtlasExpansionClientMod : IClientMod
     bool IsReachable(string id, HashSet<string> allocated) =>
         _adj.TryGetValue(id, out var nbrs) && nbrs.Any(allocated.Contains);
 
+    string BuildHintText()
+    {
+        KeyChord? chord = _ctx?.Game.Input.Keybinds.GetBinding("atlasexpansion.toggle");
+        return chord is { IsEmpty: false } active
+            ? $"Click any node to Allocate / Inspect  |  Hover for full tooltip  |  {active} to toggle"
+            : "Click any node to Allocate / Inspect  |  Hover for full tooltip";
+    }
+
     void RefreshTreeStateInPlace()
     {
         if (_treeWin is not { IsOpen: true }) return;
@@ -1135,6 +1188,12 @@ public sealed class AtlasExpansionClientMod : IClientMod
         TreeSummaryMsg summary;
         lock (_stateLock) summary = _summary;
         var allocated = GetAllocatedSet(summary);
+
+        if (_hintLabel is { } hl)
+        {
+            string hintText = BuildHintText();
+            if (hl.Text != hintText) hl.Text = hintText;
+        }
 
         if (_statsLabel is { } sl)
         {

@@ -1,7 +1,7 @@
 {
   "id": "excitingitems",
   "name": "Exciting Items",
-  "description": "Massive loot & crafting expansion: unique-style implicits, Empowered affixes, 850+ Custom Implicits, 20+ new crafting orbs (original art built in; optional local client-recolour script at tools/generators/excitingitems/make_orb_art.py in EXile-Mods-Repository), Twisted Replicas, Symbiotic pairs, Volatile items, Legacy affixes/uniques/currencies, Ascendant jewels, Idols, and Mirage boss drops. Works on official LocalExile main (0.8.0-beta+) with LECE. Use /exciting resetsettings in-game to reset settings to the current defaults.",
+  "description": "Makes drops and endgame crafting exciting again with unique-style implicits, Empowered affixes, 850+ Custom Implicits, 27+ crafting orbs, Twisted Replicas, Symbiotic pairs, Volatile rares, Legacy items, Ascendant jewels, Idols, and Mirage boss drops.",
   "author": "marshmellion",
   "version": "2.1.2",
   "compatibleClientVersions": [
@@ -788,5 +788,249 @@
         "y2": 43
       }
     ]
-  }
+  },
+  "recommended": [
+    {
+      "id": "expandedcurrencies",
+      "reason": "Gives all 27+ Exciting Items crafting orbs a searchable virtual stash tab with quick-deposit."
+    },
+    {
+      "id": "qol",
+      "reason": "Adds the LECE Alternate-Quality Gems panel, live price popups for custom orbs, and filter-aware loot vacuum/stashing."
+    },
+    {
+      "id": "uniqueemporium",
+      "reason": "Adds 33 endgame T1/T0 chase uniques built to work with Exciting implicits, Empowered affixes, Radiant Orbs, and Twisted Replicas."
+    },
+    {
+      "id": "atlasexpansion",
+      "reason": "Unlocks the 10-point Exciting Crucible Keystone inside the radial Atlas Tree Expansion."
+    }
+  ],
+  "overlapsWith": [
+    {
+      "id": "idols",
+      "reason": "Both add Legacy of Phrecia Idols. Disable Exciting Items' Idol drops in settings if you prefer using the standalone Idols mod."
+    },
+    {
+      "id": "itemquantity",
+      "reason": "Exciting Items already enriches ground drops; stacking 10x Item Quantity can overwhelm ground loot."
+    },
+    {
+      "id": "itemrarity",
+      "reason": "Exciting Items already boosts special rare and unique rolls; stacking 10x Item Rarity can heavily skew unique drop balance."
+    }
+  ],
+  "commands": [
+    {
+      "command": "/exciting",
+      "description": "Show active Exciting Items drop chances and configuration summary.",
+      "category": "Info",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting resetsettings",
+      "description": "Reset all Exciting Items settings to the current defaults and reload immediately (aliases: reset, defaults, defaultsettings, resetdefaults).",
+      "category": "Settings",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting chisel [tag]",
+      "description": "Set the modifier tag locked by your next Scribe's Chisel (omit tag to reset to random).",
+      "category": "Crafting",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting heresy [keystone]",
+      "description": "Show your active inverted Atlas Keystone or choose which allocated keystone the next Cartographer's Compass of Heresy inverts.",
+      "category": "Crafting",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting ink [n]",
+      "description": "List eligible tattooed passives or select which passive (#n) the next Ink of the Ancestors restores.",
+      "category": "Crafting",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting vial [1-6]",
+      "description": "Choose which empty socket (1-6, or 0 for last empty) your next Vial of Symbiosis seals for an implicit.",
+      "category": "Crafting",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting socket <1-6> [slot]",
+      "description": "Socket the gem on your cursor into socket 1-6 of a worn item (weapon, offhand, body, helmet, gloves, boots).",
+      "category": "Gear",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting unsocket <1-6> [slot]",
+      "description": "Unsocket the gem from socket 1-6 of a worn item onto your cursor.",
+      "category": "Gear",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting legacy",
+      "description": "Show Legacy Restored status and available legacy subcommands.",
+      "category": "Legacy",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting gems",
+      "description": "List alternate-quality gems (Anomalous, Divergent, Phantasmal) in your backpack and sockets and refresh their notes.",
+      "category": "Legacy",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting imprints",
+      "description": "List your saved Eternal Orb imprints.",
+      "category": "Legacy",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting restore <n>",
+      "description": "Restore saved Eternal Orb imprint #n onto the matching item in your backpack.",
+      "category": "Legacy",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting forget <n>",
+      "description": "Delete saved Eternal Orb imprint #n.",
+      "category": "Legacy",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting use <enchant|eternal|imprint|lens|lens2>",
+      "description": "Apply a legacy currency from your backpack to the item in your top-left backpack cell.",
+      "category": "Legacy",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting legacyuniques [name]",
+      "description": "Search legacy and removed unique item versions by name.",
+      "category": "Lookup",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting unobtainable list",
+      "description": "Show counts of currently active unobtainable unique pools by category.",
+      "category": "Lookup",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting ascendant list [filter]",
+      "description": "List Ascendancy notables that can roll on Ascendant Jewels, optionally filtered by node or Ascendancy.",
+      "category": "Lookup",
+      "scope": "Player"
+    },
+    {
+      "command": "/exciting anyunique [status|roll]",
+      "description": "Show Any Unique Anywhere pool tier counts and settings, or roll a test unique at your feet.",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting orb [kind] [n]",
+      "description": "Drop n copies of a specific Exciting Items orb or scarab at your feet (defaults to Radiant Orb).",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting orbs [n] [legacy]",
+      "description": "Grant n (default 100) of every Exciting Items orb (add legacy to include legacy currencies).",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting t0",
+      "description": "Drop 5 each of the T0 orbs and scarabs (Orb of the Unwritten, Tears of Kalandra, Apocrypha, Kaleidoscope).",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting twisted [unique] [rare1|rare2]",
+      "description": "Forge a Twisted Replica at your feet (optionally forcing a rare twist outcome; alias: twist).",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting next <implicit [1-3]|empowered|extra|custom|legacy|gem [1-10]|jackpot [2-4]|all>",
+      "description": "Force the next eligible drop to roll a specific Exciting effect, empowered gem, or jackpot.",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting gem [1-10] [name]",
+      "description": "Drop an empowered gem (+1 to +10 levels over cap) at your feet.",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting awakened [name]",
+      "description": "Drop an Awakened Support Gem at your feet.",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting volatile",
+      "description": "Force the next eligible rare weapon, armour, or jewellery drop to be Volatile.",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting pair",
+      "description": "Force the next monster kill to drop a linked Symbiotic pair.",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting legacyunique [name] [version]",
+      "description": "Drop a legacy or removed unique item at your feet.",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting unobtainable [name]",
+      "description": "Drop an unobtainable unique item at your feet.",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting ascendant [node|ascendancy] [1-3]",
+      "description": "Drop an Ascendant Jewel with 1-3 allocated Ascendancy notables.",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting idol [n] [scarab]",
+      "description": "Drop n Phrecia Idols at your feet (add scarab to force a scarab-effect implicit).",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting barya [n]",
+      "description": "Drop n Black Barya boss invitations for Saresh, of the Weeping Black.",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting mirageunique [name]",
+      "description": "Drop a Mirage league unique at your feet.",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting give <eternal|enchant|lens|lens2> [n]",
+      "description": "Drop n legacy Eternal Orbs, Enchanting Fossils, or Regrading Lenses at your feet.",
+      "category": "Testing",
+      "scope": "GM"
+    },
+    {
+      "command": "/exciting give gem <anomalous|divergent|phantasmal> <name> [level]",
+      "description": "Drop an alternate-quality skill or support gem at your feet.",
+      "category": "Testing",
+      "scope": "GM"
+    }
+  ]
 }

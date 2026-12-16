@@ -23,11 +23,25 @@ public sealed partial class QolMod : IMod, IDisposable
     sealed record StashOpenChoices(bool DefaultLeftmost = true, bool ShiftOpensCurrency = true, bool CollapseTabList = true);
     sealed record RucksackChoices(bool Identify = true, bool Deposit = true, bool Sort = true);
     sealed record MapChoices(string[] Rarities, bool Corrupted = false, int Top = 16);
+    sealed record KeybindChoices(
+        string IdentifyGround = "F4",
+        string Loot = "F5",
+        string Sort = "F6",
+        string Deposit = "F7",
+        string Prices = "F11",
+        string Hide = "F9",
+        string Gems = "F10",
+        string Identify = "",
+        string IdentifyTab = "",
+        string SortTab = "",
+        string Vendor = "",
+        string Maps = "");
     sealed record Choices(DepositChoices Deposit, LootChoices Loot, PriceChoices Prices, MapChoices Maps,
         int StackSize = 65000, bool UniqueCopies = true, bool VendorConfirm = true,
         RequirementChoices? Requirements = null, bool HarvestPanel = true, bool Toasts = true, bool ToastSounds = true,
         int ToastSeconds = 7, bool FreePortalKey = true,
-        StashOpenChoices? StashOpen = null, RucksackChoices? Rucksack = null);
+        StashOpenChoices? StashOpen = null, RucksackChoices? Rucksack = null,
+        KeybindChoices? Keybinds = null);
 
     Choices _choices = new(new(["Portal Scroll", "Scroll of Wisdom"]), new(), new(), new(["normal", "magic", "rare"]));
     Action<string> _log = _ => { };
@@ -501,7 +515,8 @@ public sealed partial class QolMod : IMod, IDisposable
             : AppDomain.CurrentDomain.GetData("localexile.portals.openMapReady") is Func<Player, string?> openReady
                 ? openReady(player) ?? "" : "";
 
-        var buffer = new System.Buffers.ArrayBufferWriter<byte>(512);
+        var kb = _choices.Keybinds ?? new KeybindChoices();
+        var buffer = new System.Buffers.ArrayBufferWriter<byte>(1024);
         using (var w = new Utf8JsonWriter(buffer))
         {
             w.WriteStartObject();
@@ -519,6 +534,20 @@ public sealed partial class QolMod : IMod, IDisposable
             w.WriteBoolean("harvest", station);
             w.WriteString("crafts", crafts);
             w.WriteString("openMap", openMap);
+            w.WriteStartObject("keybinds");
+            w.WriteString("identifyground", (kb.IdentifyGround ?? "F4").Trim());
+            w.WriteString("loot", (kb.Loot ?? "F5").Trim());
+            w.WriteString("sort", (kb.Sort ?? "F6").Trim());
+            w.WriteString("deposit", (kb.Deposit ?? "F7").Trim());
+            w.WriteString("prices", (kb.Prices ?? "F11").Trim());
+            w.WriteString("hide", (kb.Hide ?? "F9").Trim());
+            w.WriteString("gems", (kb.Gems ?? "F10").Trim());
+            w.WriteString("identify", (kb.Identify ?? "").Trim());
+            w.WriteString("identifytab", (kb.IdentifyTab ?? "").Trim());
+            w.WriteString("sorttab", (kb.SortTab ?? "").Trim());
+            w.WriteString("vendor", (kb.Vendor ?? "").Trim());
+            w.WriteString("maps", (kb.Maps ?? "").Trim());
+            w.WriteEndObject();
             w.WriteEndObject();
         }
         return Encoding.UTF8.GetString(buffer.WrittenSpan);

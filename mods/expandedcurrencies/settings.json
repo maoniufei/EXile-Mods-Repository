@@ -17,6 +17,22 @@
       },
       "label": "Keep in inventory",
       "description": "Currency display names left in your inventory during Expanded Currencies Deposit All."
+    },
+    "keybinds": {
+      "type": "group",
+      "label": "Keybinds (LECE)",
+      "description": "Customize LECE hotkeys (synced live in-game). Leave blank to unbind.",
+      "settings": {
+        "toggle": {
+          "type": "text",
+          "default": "",
+          "minLength": 0,
+          "maxLength": 40,
+          "label": "Toggle Expanded Currencies panel",
+          "description": "Examples: Ctrl+Shift+E, Alt+E, F11. Leave blank to unbind.",
+          "applies": "now"
+        }
+      }
     }
   }
 }

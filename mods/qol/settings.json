@@ -263,6 +263,121 @@
       "description": "When on, pressing PoE's own Use Portal Scroll keybind (from Options -> Input) opens a portal without needing or consuming a Portal Scroll in your inventory.",
       "applies": "now"
     },
+    "keybinds": {
+      "type": "group",
+      "label": "Keybinds (LECE)",
+      "description": "Customize QoL's LECE hotkeys (synced live in-game). Leave blank to unbind.",
+      "settings": {
+        "identifyGround": {
+          "type": "text",
+          "default": "F4",
+          "minLength": 0,
+          "maxLength": 40,
+          "label": "Identify ground loot",
+          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "applies": "now"
+        },
+        "loot": {
+          "type": "text",
+          "default": "F5",
+          "minLength": 0,
+          "maxLength": 40,
+          "label": "Bring loot",
+          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "applies": "now"
+        },
+        "sort": {
+          "type": "text",
+          "default": "F6",
+          "minLength": 0,
+          "maxLength": 40,
+          "label": "Sort inventory",
+          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "applies": "now"
+        },
+        "deposit": {
+          "type": "text",
+          "default": "F7",
+          "minLength": 0,
+          "maxLength": 40,
+          "label": "Deposit all",
+          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "applies": "now"
+        },
+        "prices": {
+          "type": "text",
+          "default": "F11",
+          "minLength": 0,
+          "maxLength": 40,
+          "label": "Toggle price popups",
+          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "applies": "now"
+        },
+        "hide": {
+          "type": "text",
+          "default": "F9",
+          "minLength": 0,
+          "maxLength": 40,
+          "label": "Hide/show QoL buttons",
+          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "applies": "now"
+        },
+        "gems": {
+          "type": "text",
+          "default": "F10",
+          "minLength": 0,
+          "maxLength": 40,
+          "label": "Alternate-quality gems panel",
+          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "applies": "now"
+        },
+        "identify": {
+          "type": "text",
+          "default": "",
+          "minLength": 0,
+          "maxLength": 40,
+          "label": "Identify inventory",
+          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "applies": "now"
+        },
+        "identifyTab": {
+          "type": "text",
+          "default": "",
+          "minLength": 0,
+          "maxLength": 40,
+          "label": "Identify stash tab",
+          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "applies": "now"
+        },
+        "sortTab": {
+          "type": "text",
+          "default": "",
+          "minLength": 0,
+          "maxLength": 40,
+          "label": "Sort stash tab",
+          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "applies": "now"
+        },
+        "vendor": {
+          "type": "text",
+          "default": "",
+          "minLength": 0,
+          "maxLength": 40,
+          "label": "Vendor stash tab",
+          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "applies": "now"
+        },
+        "maps": {
+          "type": "text",
+          "default": "",
+          "minLength": 0,
+          "maxLength": 40,
+          "label": "Upgrade maps (3-to-1)",
+          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "applies": "now"
+        }
+      }
+    },
     "stashOpen": {
       "type": "group",
       "label": "Opening the stash",

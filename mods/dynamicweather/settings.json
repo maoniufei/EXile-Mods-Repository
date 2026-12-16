@@ -299,6 +299,22 @@
           "description": "Allows /weather, /weather roll [force], /weather clear, /weather list [filter], /weather set <key>, /weather default <pct|on|off>, /weather aomode <stack|weather|off>."
         }
       }
+    },
+    "keybinds": {
+      "type": "group",
+      "label": "Keybinds (LECE)",
+      "description": "Customize Dynamic Weather Studio's LECE hotkey (synced live in-game). Leave blank to unbind.",
+      "settings": {
+        "toggle": {
+          "type": "text",
+          "default": "Ctrl+Shift+W",
+          "minLength": 0,
+          "maxLength": 40,
+          "label": "Toggle Weather Studio GUI",
+          "description": "Examples: Ctrl+Shift+W, F11, Alt+W. Leave blank to unbind.",
+          "applies": "now"
+        }
+      }
     }
   }
 }

@@ -1,9 +1,9 @@
 {
   "id": "dynamicweather",
   "name": "Dynamic Weather & Time",
-  "description": "Adds configurable per-area chances for time-of-day lighting, global .env weather, and world-space .ao particle weather layers with indoor/outdoor, biome, and hot/cold vibe coherence plus an in-game LECE preset studio GUI. Works on official LocalExile main (0.8.0-beta+).",
+  "description": "Rolls coherent time-of-day lighting, global weather environments, and world-space ambient particle layers tailored to each zone's indoor/outdoor and climate tags. Includes an in-game preset studio to preview, customize, and save area or global atmospheres.",
   "author": "marshmellion",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],
@@ -33,5 +33,52 @@
       "supportsGracefulFallback": true,
       "channelName": "dynamicweather"
     }
-  }
+  },
+  "commands": [
+    {
+      "command": "/weather",
+      "description": "Show the current area's indoor/outdoor and climate tags along with active time, weather, and particle layers.",
+      "category": "General"
+    },
+    {
+      "command": "/weather ui",
+      "description": "Open the Dynamic Weather Studio panel (Ctrl+Shift+W; requires LECE client plugin; alias: /weather gui).",
+      "category": "Studio"
+    },
+    {
+      "command": "/weather presets",
+      "description": "List your saved custom area and global presets.",
+      "category": "Studio"
+    },
+    {
+      "command": "/weather roll [force]",
+      "description": "Roll a fresh atmosphere for the current area (use force to skip the vanilla default-area chance roll).",
+      "category": "Weather"
+    },
+    {
+      "command": "/weather clear",
+      "description": "Clear mod atmosphere and restore the current area's vanilla default lighting and weather.",
+      "category": "Weather"
+    },
+    {
+      "command": "/weather list [filter]",
+      "description": "List built-in presets, optionally filtered by layer (time, weather/env, ao/particles), tag (indoor, outdoor, cold, hot, normal, wild, relaxing), or keyword.",
+      "category": "Weather"
+    },
+    {
+      "command": "/weather set <key|name|none>",
+      "description": "Apply a time, weather, or particle preset by key or name to the current area, or use none/default to clear.",
+      "category": "Weather"
+    },
+    {
+      "command": "/weather default <on|off|0-100>",
+      "description": "Update and save the vanilla default-area keep chance live.",
+      "category": "Settings"
+    },
+    {
+      "command": "/weather aomode <stack|weather|off>",
+      "description": "Update and save how .ao particle layers interact with .env weather (stack, weather/countAsWeather, or off).",
+      "category": "Settings"
+    }
+  ]
 }

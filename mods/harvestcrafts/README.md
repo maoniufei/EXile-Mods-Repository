@@ -1,45 +1,24 @@
 # Classic Harvest Crafts
 
-> **Compatibility:** Official LocalExile `main` (`0.8.0-beta`+) and `0.5.2-beta`+ (standalone — works on its own)
+Classic Harvest Crafts brings back the pre-3.12 **Harvest crafting** options GGG removed — letting you run targeted **Augment**, **Remove**, **Remove/Add**, **Remove Non-X / Add X**, **Keep Prefixes / Keep Suffixes**, **Lucky Value Rerolls**, and **Fracture** crafts directly on whatever item is sitting in your **Horticrafting Station** crafting slot.
 
-Restores the classic pre-3.12 **Harvest crafting** options GGG removed — run right on whatever item is placed in your **Horticrafting Station** crafting slot.
+## Key Features
 
----
+- **Classic Targeted Crafting:** Perform targeted augments, targeted removals, remove/add swaps, keep-prefix/keep-suffix reforges, lucky divine-style value rerolls, normal/magic upgrades, and targeted prefix/suffix fractures.
+- **Respects Real Crafting Rules:** Respects metamods (such as *Prefixes Cannot Be Changed* and *Suffixes Cannot Be Changed*) and fractured modifiers, and clears Hinekora's Lock previews cleanly on craft.
+- **Uses Your Real Lifeforce:** Deducts Wild, Vivid, or Primal Lifeforce directly through the server's Horticrafting Station slot.
+- **Optional Clickable Panel:** Works standalone via `/hc` chat commands, or pairs with **Quality of Life** to display a clickable Harvest craft list right beside the Horticrafting Station.
+
+## Chat Commands
+
+Place an item in your **Horticrafting Station** crafting slot and run any `/hc` command. Every `/hc` craft command and syntax option is listed in Waypoint's **Commands** tab.
 
 ## Valid Craft `<type>` Tags
 
-`fire` · `cold` · `lightning` · `physical` · `life` · `defence` · `chaos` · `attack` · `caster` · `speed` · `critical` · `influence`
+Use any of these modifier tags with tag-based crafts (`augment`, `remove`, `removeadd`, `removenon`, `randomise`, `reforge`):
 
----
-
-## Commands (`/hc`)
-
-Place an item in your **Horticrafting Station** slot, then type any craft command:
-
-| Command | Description |
-| --- | --- |
-| `/hc` or `/hc help` | Show the full craft list and usage in chat |
-| `/hc cost` | Show the current Lifeforce cost multiplier |
-| `/hc augment <type> [lucky]` | Add a new modifier matching `<type>` (`lucky` rolls values twice and keeps the higher) |
-| `/hc augment lucky` | Add any modifier with lucky value rolls |
-| `/hc remove <type>` | Remove a random modifier matching `<type>` |
-| `/hc removeadd <type>` | Remove a random `<type>` modifier and add a new `<type>` modifier |
-| `/hc removenon <type>` | Remove a random non-`<type>` modifier and add a new `<type>` modifier |
-| `/hc randomise <type>` | Reroll numeric values on all modifiers matching `<type>` |
-| `/hc lucky prefixes\|suffixes\|all` | Reroll values with lucky rolls (`all` includes implicits) |
-| `/hc reforge <type> [more]` | Reforge rare with a guaranteed `<type>` modifier (`more` keeps best of 3 reforges) |
-| `/hc reforge keepprefixes` | Reforge suffixes while keeping all prefixes intact |
-| `/hc reforge keepsuffixes` | Reforge prefixes while keeping all suffixes intact |
-| `/hc reforge best` | Reforge rare and keep the best of 10 rolls |
-| `/hc upgrade normal 1\|2` | Upgrade a Normal item to Magic (1–2 mods) or Rare |
-| `/hc upgrade magic 2\|3\|4 [high]` | Upgrade a Magic item to Rare adding 2, 3, or 4 modifiers (`high` picks highest tiers) |
-| `/hc upgrade best` | Upgrade with the best roll |
-| `/hc fracture [prefix\|suffix]` | Fracture a random modifier (or specifically a prefix or suffix) |
-
----
+`fire` · `cold` · `lightning` · `physical` (`phys`) · `life` · `defence` (`defences`, `defense`) · `chaos` · `attack` · `caster` (`spell`) · `speed` · `critical` (`crit`) · `influence` · `minion` · `mana` · `attribute` · `elemental`
 
 ## Settings
 
-| Setting | Default | Description |
-| --- | --- | --- |
-| `costMultiplier` | `1` | Multiplies Lifeforce cost for every `/hc` craft (`0` makes all crafts free) |
+- **`costMultiplier`** (default `1`, range `0`–`10`): Multiplies the Lifeforce cost of every classic Harvest craft. Set to `0` to make all `/hc` crafts free.

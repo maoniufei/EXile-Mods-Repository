@@ -1,54 +1,46 @@
 # Expanded Currencies
 
-A dynamic, mod-extensible virtual stash for unspecialized Path of Exile currencies (Ducats, Scouting Reports, Runes, Omens, Tattoos, Recombinators, Reflecting Mists, Heist enchanting orbs, and more) as well as custom currencies added by other mods.
+Expanded Currencies gives all the Path of Exile currencies that lack dedicated stash slots — **Ducats**, **Scouting Reports**, **Runes**, **Omens**, **Tattoos**, **Recombinators**, **Reflecting Mists**, **Scrying Orbs**, **Reliquary Keys**, **Black Barya**, and custom orbs from other mods — a single searchable virtual stash tab.
 
-- Works standalone on official LocalExile `main` (`0.8.0-beta`+) and earlier (`0.7.1-beta`+) with **no dependencies on other mods**.
-- Persists per account and league inside `AccountStash.ModuleData("expandedcurrencies.counts")`.
-- Optional **LECE native UI** (`expandedcurrencies.Client.dll`) over `HostRuleset` (`0xA0`) with zero HTTP ports and zero polling, plus full **`/ec` chat fallback** when LECE is not installed.
+## Key Features
 
-## In-game UI (LECE)
+- **In-Game Stash Panel (LECE):** Adds an **Expanded** button in the bottom-right corner of your Currency Stash tab (and an optional toggle panel keybind configurable in Waypoint's mod **Settings** or LECE).
+- **Category & Search Filters:** Filter across `All`, `Mod Orbs`, `Ducats`, `Special`, `Reports`, `Runes`, `Omens`, and `Tattoos`, toggle `Held: On/Off`, or search by name and description.
+- **Seamless Mod Integration:** Works out of the box with custom orbs from Exciting Items and auto-stash / Deposit All (`F7`) from Quality of Life.
+- **Account & League Persistence:** Balances are stored per account and league inside `AccountStash.ModuleData("expandedcurrencies.counts")`, and work with or without the LECE client plugin via `/ec` chat commands.
 
-Open your **Currency Stash** tab and click **Expanded** in the bottom-right corner (or bind the optional `Expanded Currencies: toggle panel` keybind in LECE):
+## UI Shortcuts & Controls
 
-- **Search, Category & Held filters:** Filter across `All`, `Mod Orbs`, `Ducats`, `Special`, `Reports`, `Runes`, `Omens`, and `Tattoos`, toggle `Held: On/Off`, or search by name/description.
-- **Withdraw from panel:**
-  - `LMB`: Take 1
-  - `Shift+LMB`: Take 10
-  - `Ctrl+LMB`: Take 20
-  - `Ctrl+Shift+LMB`: Take up to 100 (capped at item stack size)
-- **Deposit into panel:**
-  - `RMB` on a slot: Deposit 1 stack from inventory / Wildwood backpack
+When the Expanded Currencies panel is open alongside your stash:
+
+- **Withdraw from a slot:**
+  - `LMB`: Take `1`
+  - `Shift+LMB`: Take `10`
+  - `Ctrl+LMB`: Take `20`
+  - `Ctrl+Shift+LMB`: Take up to `100` (capped at the item's stack size)
+- **Deposit into the panel:**
+  - `RMB` on a slot: Deposit `1` stack from your inventory or Wildwood backpack
   - `Shift+RMB` on a slot: Deposit all stacks of that currency
-  - `Shift+RMB` on any registered currency in your inventory (while stash is open): Quick-deposit all stacks of that currency
-  - `Ctrl+LMB` / `Ctrl+RMB` in personal stash (when `quickStash` is enabled): Automatically routes registered currencies straight into Expanded Currencies
-  - **Deposit All** button: Deposits all matching currencies from your inventory and Wildwood backpack (respecting `keep`).
+  - `Shift+RMB` on a registered currency in your inventory (while stash is open): Quick-deposit all stacks of that currency
+  - `Ctrl+LMB` / `Ctrl+RMB` in your personal stash (with `quickStash` on): Automatically routes registered currencies straight into Expanded Currencies
+  - **Deposit All** button: Deposits every matching currency from your inventory and Wildwood backpack (skipping anything listed in `keep`)
 
-## Chat commands (`/ec`)
+## Chat Commands
 
-Works with or without the LECE client plugin:
-
-- `/ec` or `/ec status` — show stored kinds, total stored units, and catalog size
-- `/ec deposit` — deposit all matching expanded currencies from your inventory and Wildwood backpack (stash must be open)
-- `/ec list [filter]` — list stored currencies matching an optional name or category filter
-- `/ec take <name> [count|stack]` — withdraw currencies into your inventory (stash must be open)
-- `/ec catalog [filter]` — search all currencies supported by Expanded Currencies
+If you play without the LECE client plugin or prefer chat shortcuts, all `/ec` commands are listed in Waypoint's **Commands** tab.
 
 ## Settings
 
-- `quickStash` (default `true`): Route `Ctrl+LMB` / `Ctrl+RMB` of registered currencies in your personal stash straight into Expanded Currencies.
-- `keep` (default `[]`): Currency display names left in inventory during Deposit All.
+- **`quickStash`** (default `true`): Route `Ctrl+Click` and `Ctrl+Shift+Click` of registered currencies in your personal stash straight into Expanded Currencies.
+- **`keep`** (default `[]`): List of currency display names to leave in your inventory when using **Deposit All**.
+- **`keybinds.toggle`** (default `""`, unbound): Optional LECE hotkey to toggle the Expanded Currencies panel (for example `Ctrl+Shift+E`, `Alt+E`, or `F11`), customizable directly in Waypoint's mod **Settings** and synced live in-game.
 
-## Registering custom currencies from other mods
+## For Mod Authors: Registering Custom Currencies
 
-Any server mod can register custom currencies (regardless of load order) via `AppDomain.CurrentDomain` with no compile-time reference:
+Any server mod can register custom currencies regardless of load order via `AppDomain.CurrentDomain` with no compile-time dependency:
 
 - `"localexile.expandedcurrencies.mods"`: `ConcurrentDictionary<string, List<(string MetadataId, string DisplayName, string Category, string Description, int SortOrder)>>`
 - `"localexile.expandedcurrencies.register"`: `Action<string, string, string?, string?, string?, int>` (`modId, metadataId, displayName, category, description, sortOrder`)
 - `"localexile.expandedcurrencies.unregister"`: `Action<string>` (`modId`)
 - `"localexile.expandedcurrencies.tryDeposit"`: `Func<Player, InventoryItem, Task<bool>>` (soft hook for stash Deposit All mods)
 - `"localexile.expandedcurrencies.tryDepositItem"`: `Func<Player, Item, Task<bool>>` (direct ground-item deposit hook used by QoL auto-stash)
-
-## Compatibility
-
-- Official LocalExile `main` (`0.8.0-beta`+) and `0.7.1-beta`+
-- Optional LECE client SDK `>=1.2.3 <2.0.0` (PoE `3.29.3d` / `3.29.3c`)

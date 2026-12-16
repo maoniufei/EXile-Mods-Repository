@@ -15,6 +15,12 @@ public sealed partial class UniqueEmporiumMod : IMod
     public sealed class EmporiumSettings
     {
         public DropSettings Drops { get; set; } = new();
+        public KeybindSettings Keybinds { get; set; } = new();
+    }
+
+    public sealed class KeybindSettings
+    {
+        public string OuroborosWheel { get; set; } = "Ctrl+Shift+O";
     }
 
     public sealed class DropSettings
@@ -34,6 +40,7 @@ public sealed partial class UniqueEmporiumMod : IMod
             var loaded = ModContext.Settings<EmporiumSettings>();
             Settings = loaded ?? new EmporiumSettings();
             Settings.Drops ??= new DropSettings();
+            Settings.Keybinds ??= new KeybindSettings();
             Settings.Drops.DropRateMultiplier = Math.Clamp(Settings.Drops.DropRateMultiplier, 0.0, 100.0);
             Settings.Drops.DirectChaseChance = Math.Clamp(Settings.Drops.DirectChaseChance, 0.0, 1.0);
             Settings.Drops.MinAreaLevel = Math.Clamp(Settings.Drops.MinAreaLevel, 1, 100);

@@ -129,6 +129,7 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
     int _storedKinds;
     long _totalUnits;
     volatile HashSet<string> _knownIds = new(StringComparer.OrdinalIgnoreCase);
+    string? _lastSyncedToggleKey;
 
     readonly List<DisplaySlot> _filteredScratch = [];
 
@@ -137,6 +138,7 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
         ArgumentNullException.ThrowIfNull(context);
         _ctx = context;
         _unloading = false;
+        _lastSyncedToggleKey = null;
         IGameServices game = context.Game;
 
         _btnUiTemplate = BuildButtonTemplate("Expanded", BtnW, BtnH);
@@ -183,6 +185,7 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
         _showPanel = false;
         _stashOpen = false;
         _searchFocused = false;
+        _lastSyncedToggleKey = null;
         if (_ctx is { } ctx)
         {
             ctx.Game.Frame -= OnFrame;
@@ -199,6 +202,41 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
         _btnParentHandle = 0;
         ReplaceReg(ref _btnFileReg, null);
         _ctx = null;
+    }
+
+    static void SyncKeybind(
+        IKeybindRegistry keybinds,
+        string bindId,
+        string defaultChordText,
+        string? serverChordText,
+        ref string? lastSynced,
+        IModLogger log)
+    {
+        if (serverChordText is null) return;
+        string trimmed = serverChordText.Trim();
+        if (lastSynced is not null && string.Equals(lastSynced, trimmed, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        KeyChord desired;
+        if (trimmed.Length == 0)
+        {
+            desired = KeyChord.None;
+        }
+        else if (!KeyChord.TryParse(trimmed, out desired))
+        {
+            log.Warn($"expandedcurrencies: invalid keybind '{trimmed}' for {bindId}; keeping existing binding.");
+            lastSynced = trimmed;
+            return;
+        }
+
+        bool isFirst = lastSynced is null;
+        lastSynced = trimmed;
+
+        if (isFirst && string.Equals(trimmed, defaultChordText, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        if (keybinds.GetBinding(bindId) != desired)
+            keybinds.Rebind(bindId, desired, out _);
     }
 
     static void ReplaceReg(ref IDisposable? slot, IDisposable? next)
@@ -321,7 +359,10 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
 
     void OnCountsUpdate(ExpandedCountsUpdate update)
     {
-        if (_unloading) return;
+        if (_unloading || update is null) return;
+
+        if (_ctx is { } ctx)
+            SyncKeybind(ctx.Game.Input.Keybinds, "expandedcurrencies.toggle", "", update.ToggleKeybind, ref _lastSyncedToggleKey, ctx.Logger);
 
         bool needCatalog = false;
         lock (_dataLock)

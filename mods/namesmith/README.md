@@ -1,41 +1,18 @@
 # Namesmith
 
-> **Compatibility:** Official LocalExile `main` (`0.8.0-beta`+) and `0.7.2-beta`+ (both rare item names, `/rename`, and rare monster names work natively via `GameEvents.MonsterName`)  
-> **Works with:** Any loot filter (generated/custom names never break filter rules)
-
-Replaces repetitive two-word rare item and rare monster names with millions of thematic fantasy names — and lets you **rename any item on your cursor**.
-
----
+Namesmith replaces repetitive two-word rare item and rare monster names with millions of thematic fantasy combinations, and lets you give any item on your cursor a permanent custom name of your own.
 
 ## Features
 
-- **Custom Item Renaming:** Pick up any item onto your cursor and give it a permanent custom name that persists across stash, trades, and sessions.
-- **Thematic Rare Item Drops:** Rare drops receive item-class-appropriate names (e.g. *Edge of Embers*, *The Devourer's Sundered Eye*, *Duskspike Volley*) that stay when crafted on.
-- **Thematic Rare Monster Names:** Rare monsters roll epithets tailored to their monster family (undead, beasts, demons, constructs, humans — e.g. *Balizar the Heartless*, *Judge Oglor the Graveborn*).
-- **Fully Editable Word Lists:** Customize patterns, weights, and word pools in `names.json` (saving hot-reloads the mod).
+- **Custom Item Renaming:** Pick up an item onto your cursor and give it your own permanent name—or roll a freshly generated one—that stays with the item across stash tabs, trades, and sessions.
+- **Thematic Rare Item Drops:** Rare drops roll item-class-appropriate names (such as *Edge of Embers*, *The Devourer's Sundered Eye*, or *Duskspike Volley*) that update naturally when you craft on them with currency.
+- **Thematic Rare Monster Names:** Rare monsters roll epithets tailored to their monster family—undead, beasts, demons, constructs, humans, and more (for example *Balizar the Heartless* or *Judge Oglor the Graveborn*).
+- **Filter-Safe Naming:** Custom and generated names never interfere with your PoE loot filter rules.
+- **Editable Word Lists:** Customize patterns, weights, themes, and word pools in `names.json`; saving the file hot-reloads the mod automatically.
 
----
+## Good to Know
 
-## Commands (`/rename` & `/namesmith`)
-
-| Command | Description |
-| --- | --- |
-| `/rename <new name>` | Give the item currently on your cursor a permanent custom name |
-| `/rename random` | Assign a freshly generated thematic name to the item on your cursor |
-| `/rename clear` | Remove your custom name from the item on your cursor |
-| `/namesmith item [count]` | Preview `count` generated rare item names in chat |
-| `/namesmith monster [count]` | Preview `count` generated rare monster names in chat |
-
-> **Note on `/rename`:** Currency, gems, divination cards, and quest items without a `Mods` component cannot hold a custom name. Unique items are excluded from the default `rename.rarities` setting because core LocalExile uses `Item.CustomName` on certain uniques/relics for mercenary and anoint checks; enable `"unique"` in settings if you explicitly want to rename uniques.
-
----
-
-## Settings
-
-| Setting | Default | Description |
-| --- | --- | --- |
-| `rename.enabled` / `maxLength` | `true` / `40` | Toggle `/rename` and max character length |
-| `rename.rarities` / `markup` | `normal`, `magic`, `rare` / `false` | Which rarities can be renamed (`unique` opt-in); allow game text markup |
-| `items.enabled` / `chance` / `kinds` | `true` / `100%` / all | Automatic naming on rare item drops |
-| `monsters.enabled` / `chance` / `rarities` | `true` / `100%` / rare | Automatic naming on monster spawns |
-| `monsters.friendly` / `named` | `false` / `false` | Also rename minions or already-named unique monsters |
+- All `/rename` and `/namesmith` chat commands and syntax details are listed in Waypoint's **Commands** tab.
+- **Items that cannot be renamed:** Currency, skill gems, divination cards, and quest items without a `Mods` component cannot hold a custom name.
+- **Unique items:** Unique items are excluded from renaming by default (`rename.rarities`) because core LocalExile uses `Item.CustomName` on certain uniques and relics for mercenary and anoint checks. If you specifically want to rename uniques, you can opt in by adding `unique` to `rename.rarities` in Waypoint's **Mods** settings.
+- **Settings:** Fine-tune naming rules, drop/spawn chances, item kinds, monster rarities, maximum name length, and markup allowance (`rename.*`, `items.*`, `monsters.*`) in Waypoint's **Mods** panel.

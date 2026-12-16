@@ -1,9 +1,9 @@
 {
   "id": "atlasexpansion",
   "name": "Atlas Tree Expansion",
-  "description": "Expandable radial Atlas Passive Tree window (shared Atlas Passive Points per preset) with a full Crucible Forge branch, Exciting Crucible Keystone, and public branch API. Includes optional LECE native UI and /atlasexp commands. Works on official LocalExile main (0.8.0-beta+).",
+  "description": "Adds an expandable radial Atlas Passive Tree window with a full Crucible Forge branch, Exciting Crucible Keystone, and public branch API. Expansion nodes share your real Atlas Passive Points per preset and refund with Orbs of Unmaking.",
   "author": "marshmellion",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "kind": "feature",
   "depends": [
     "Game",
@@ -29,5 +29,42 @@
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],
-  "leagues": "all"
+  "leagues": "all",
+  "recommended": [
+    {
+      "id": "excitingitems",
+      "reason": "Unlocks the 10-point Exciting Crucible Keystone on the Crucible branch for tiered Exciting Unique Crucible modifiers."
+    },
+    {
+      "id": "crucible",
+      "reason": "Adds the full Crucible Forge gameplay loop that the Crucible Atlas branch scales and rewards."
+    }
+  ],
+  "commands": [
+    {
+      "command": "/atlasexp",
+      "description": "Show your active Atlas preset, allocated expansion node count, free Atlas Passive Points, and available Orbs of Unmaking.",
+      "category": "General"
+    },
+    {
+      "command": "/atlasexp list",
+      "description": "List every registered branch and node with [ON], [OPEN], or [LOCK] status, point costs, and effects.",
+      "category": "General"
+    },
+    {
+      "command": "/atlasexp alloc <node_id>",
+      "description": "Allocate a reachable expansion node on the active Atlas preset (alias: /atlasexp allocate <node_id>).",
+      "category": "Tree"
+    },
+    {
+      "command": "/atlasexp refund <node_id>",
+      "description": "Refund an allocated expansion node using an Orb of Unmaking (alias: /atlasexp unalloc <node_id>).",
+      "category": "Tree"
+    },
+    {
+      "command": "/atlasexp reset",
+      "description": "Refund all expansion nodes on the active Atlas preset (alias: /atlasexp refundall).",
+      "category": "Tree"
+    }
+  ]
 }

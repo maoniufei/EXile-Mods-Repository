@@ -1,35 +1,17 @@
 # Atlas Tree Expansion
 
-> **Compatibility:** Official LocalExile `main` (`0.8.0-beta`+) with optional LECE UI (`0.7.1-beta`+ supported)  
-> **In-Game UI:** Optional LECE client plugin (`atlasexpansion.Client.dll`) — full `/atlasexp` chat fallback works without LECE  
-> **Works with:** Crucible, Exciting Items (unlocks the 10-point **Exciting Crucible Keystone**), and future custom branches via `AtlasExpansionApi`
+Expand your endgame progression with a radial Atlas Passive Tree window built directly alongside your regular Atlas tree. Expansion nodes share your real Atlas Passive Points per Atlas Preset and refund cleanly with Orbs of Unmaking.
 
-Adds an expandable radial **Atlas Passive Tree** window opened right from the Atlas Passive Tree screen. Expansion nodes share your real Atlas Passive Points per Atlas Preset and refund with Orbs of Unmaking.
+## What It Adds
 
----
+- **Interactive Radial Expansion Window:** Open the tree directly from the **Atlas Expansion** button on your Atlas Passive Tree screen (or press `Ctrl+Shift+G` anytime) to pan, zoom, inspect tooltips, and allocate or refund nodes in place.
+- **Shared Atlas Points & Presets:** Every allocation draws from your active Atlas Preset's passive point pool, so switching between Presets I, II, and III automatically swaps your expansion layout.
+- **Full Crucible Forge Branch:** Bring **Crucible Forges** into maps in any league, then invest in clusters for Forge spawn chance (up to 100%), faster Crucible Weapon Tree XP (up to 2x), higher revealed node tiers, guaranteed tree depth, and bonus Igneous & Crystalline Geodes.
+- **Crucible of Excitement Keystone:** When **Exciting Items** is also enabled, unlock a 10-point capstone Keystone that weaves tiered Exciting modifiers into newly revealed and combined Crucible trees—including Unique weapons and shields.
 
-## Features
+## Good to Know
 
-- **Shared Atlas Points & Presets:** Uses your active Atlas Preset's available passive points and Orbs of Unmaking — switching presets automatically switches your expansion allocations.
-- **Full Crucible Branch:** Enables **Crucible Forges** in maps in any league, with clusters for Crucible Forge spawn chance, Crucible XP, higher tree tiers, and Igneous Geode drops.
-- **Exciting Crucible Keystone:** When **Exciting Items** is installed, unlocks a 10-point Keystone adding tiered Exciting Unique Crucible modifiers.
-- **Interactive Radial UI (LECE):** Pan, zoom, hover node tooltips, click to allocate/refund, and open/close cleanly from the Atlas Tree screen.
-- **Public Branch API:** Other mods can register their own radial expansion branches through `AtlasExpansionApi`.
-
----
-
-## Commands (`/atlasexp`)
-
-| Command | Description |
-| --- | --- |
-| `/atlasexp` | Show active preset, allocated node count, free Atlas points, and Orbs of Unmaking |
-| `/atlasexp list` | List every branch and node (`[ON]` allocated, `[OPEN]` reachable, `[LOCK]` locked) with point costs and effects |
-| `/atlasexp alloc <node_id>` | Allocate a reachable expansion node (alias: `/atlasexp allocate <node_id>`) |
-| `/atlasexp refund <node_id>` | Refund an allocated expansion node using an Orb of Unmaking (alias: `/atlasexp unalloc <node_id>`) |
-| `/atlasexp reset` | Refund all expansion nodes on the active Atlas Preset (alias: `/atlasexp refundall`) |
-
----
-
-## Settings
-
-Configured in Waypoint's Mods panel or `data/mods/atlasexpansion.json` (defaults in `settings.json`).
+- **Optional LECE UI:** The native radial window runs through LECE (`atlasexpansion.Client.dll`), and you can still view and allocate every node via chat if you play without LECE.
+- **All Chat Commands:** All chat commands are listed in Waypoint's **Commands** tab.
+- **Settings:** Tune `crucibleBaseSpawnChance`, `excitingKeystoneCost`, `excitingModChancePerNode`, `excitingMaxNodesPerTree`, and the toggle keybind (`Ctrl+Shift+G` by default) in Waypoint's Mods panel or `data/mods/atlasexpansion.json`.
+- **For Modders (`AtlasExpansionApi`):** Other mods can register their own outward radial branches from the center `Atlas Nexus` hub, inspect allocated nodes per active preset (`HasNode`, `StatTotal`), and subscribe to `AllocationsChanged`.

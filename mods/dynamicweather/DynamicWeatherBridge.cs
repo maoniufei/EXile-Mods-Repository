@@ -100,6 +100,7 @@ internal sealed class DynamicWeatherBridge
             w.WriteBoolean("activeKeptDefault", state.ActiveKeptDefault);
             w.WriteString("activeSummary", state.ActiveSummary);
             w.WriteBoolean("openPanel", state.OpenPanel);
+            w.WriteString("toggleKeybind", state.ToggleKeybind);
 
             WriteOptions(w, "times", state.Times);
             WriteOptions(w, "weathers", state.Weathers);

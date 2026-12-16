@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Builds one mod's release zip, <id>-<version>.zip, and its release notes, into out/.
 .DESCRIPTION
@@ -79,6 +79,9 @@ if ($projects.Count -eq 1) {
     # The leagues and world data it brings (mods/Directory.Build.props copies them to the build).
     Get-ChildItem -LiteralPath $output -Directory | Where-Object { $_.Name -in 'Leagues', 'sql' } |
         Copy-Item -Destination $stage -Recurse
+    if (Test-Path -LiteralPath (Join-Path $folder 'CHANGELOG.md')) {
+        Copy-Item -LiteralPath (Join-Path $folder 'CHANGELOG.md') -Destination (Join-Path $stage 'CHANGELOG.md')
+    }
     $built = 'project'
 } else {
     if (-not @(Get-ChildItem -LiteralPath $folder -Filter '*.cs' -File).Count) { throw "mods/$Id has no scripts and no project." }
@@ -142,6 +145,37 @@ if ($built -eq 'project') {
     $describe = (& git -C $LocalExileRoot describe --tags --always 2>$null)
     $lines.Add('')
     $lines.Add("Built against LocalExile ``$describe`` ([$($commit.Substring(0, 8))](https://github.com/LocalExile/LocalExile/commit/$commit)): it works with that version and later ones until what it uses changes.")
+}
+$changelogFile = Join-Path $folder 'CHANGELOG.md'
+if (Test-Path -LiteralPath $changelogFile) {
+    $clLines = [System.IO.File]::ReadAllLines($changelogFile, [System.Text.Encoding]::UTF8)
+    $inSection = $false
+    $sectionLevel = 0
+    $sectionLines = New-Object System.Collections.Generic.List[string]
+    $escapedVer = [regex]::Escape($version)
+    foreach ($line in $clLines) {
+        if ($line -match '^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$') {
+            $lvl = $Matches[1].Length
+            $headingTitle = $Matches[2].Trim()
+            if (-not $inSection) {
+                if ($headingTitle -match "^\[?[vV]?$escapedVer\]?(?:\s|\(|$|:|-|–|—)") {
+                    $inSection = $true
+                    $sectionLevel = $lvl
+                    continue
+                }
+            } elseif ($lvl -le $sectionLevel) {
+                break
+            }
+        }
+        if ($inSection) { $sectionLines.Add($line) }
+    }
+    $sectionText = ($sectionLines -join "`n").Trim()
+    if ($sectionText) {
+        $lines.Add('')
+        $lines.Add('## Changelog')
+        $lines.Add('')
+        $lines.Add($sectionText)
+    }
 }
 $notes = Join-Path $OutFolder "$name.md"
 [System.IO.File]::WriteAllText($notes, (($lines -join "`n") + "`n"), (New-Object System.Text.UTF8Encoding $false))

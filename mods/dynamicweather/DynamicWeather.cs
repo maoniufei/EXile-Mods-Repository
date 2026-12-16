@@ -44,7 +44,8 @@ public sealed class DynamicWeatherMod : IMod
         AoParticleSettings? AoParticles = null,
         CoherenceSettings? Coherence = null,
         VibeSettings? Vibes = null,
-        PresentationSettings? Presentation = null);
+        PresentationSettings? Presentation = null,
+        KeybindSettings? Keybinds = null);
 
     public sealed record DefaultAreaSettings(bool Enabled = true, int ChancePct = 35);
     public sealed record WhereSettings(bool Maps = true, bool Campaign = true, bool Towns = false, bool Hideouts = false);
@@ -60,6 +61,7 @@ public sealed class DynamicWeatherMod : IMod
         bool AllowHot = true, int HotWeight = 80,
         bool AllowWild = true, int WildWeight = 25);
     public sealed record PresentationSettings(int TransitionSeconds = 2, bool AnnounceInChat = false, bool Commands = true);
+    public sealed record KeybindSettings(string Toggle = "Ctrl+Shift+W");
 
     public sealed record EnvPreset(string Key, string Name, string EnvId, ushort Row, TimeBucket? Bucket, bool IsOverlay, VibeTag Tags, int WeightPct = 100, bool ReplacesLighting = false);
     public sealed record AoPreset(string Key, string Name, string AoPath, VibeTag Tags, bool PlayDefaultAnim = false, string? CleanAoPath = null);
@@ -119,6 +121,7 @@ public sealed class DynamicWeatherMod : IMod
     CoherenceSettings Coherence => _s.Coherence ?? new();
     VibeSettings Vibes => _s.Vibes ?? new();
     PresentationSettings Presentation => _s.Presentation ?? new();
+    KeybindSettings Keybinds => _s.Keybinds ?? new();
 
     public void Load(IModContext mod)
     {
@@ -1045,7 +1048,8 @@ public sealed class DynamicWeatherMod : IMod
             Times: [.. _timePresets.Select(p => new WeatherPresetOption(p.Key, p.Name, (int)p.Tags))],
             Weathers: [.. _weatherPresets.Select(p => new WeatherPresetOption(p.Key, p.Name, (int)p.Tags))],
             Aos: [.. _aoPresets.Select(p => new WeatherPresetOption(p.Key, p.Name, (int)p.Tags))],
-            Presets: SnapshotPresets());
+            Presets: SnapshotPresets(),
+            ToggleKeybind: (Keybinds.Toggle ?? "Ctrl+Shift+W").Trim());
     }
 
     Task OnPluginReadyAsync(IClientChannel channel)

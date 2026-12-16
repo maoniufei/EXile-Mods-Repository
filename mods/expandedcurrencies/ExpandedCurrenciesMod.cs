@@ -32,7 +32,8 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
     const byte ExpandedRow = PlayerInventories.ExpandedInventory;
     const int CatalogChunkSize = 30;
 
-    sealed record Choices(bool QuickStash = true, string[]? Keep = null);
+    sealed record KeybindChoices(string Toggle = "");
+    sealed record Choices(bool QuickStash = true, string[]? Keep = null, KeybindChoices? Keybinds = null);
 
     sealed record SlotDef(
         string Id,
@@ -1154,7 +1155,8 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
         }
 
         long rev = Interlocked.Read(ref _stateVersion);
-        await _bridge.SendCountsUpdateAsync(channel, rev, snap.CatalogVersion, storedKinds, totalUnits, counts, extraSlots).ConfigureAwait(false);
+        string toggleKeybind = (_choices.Keybinds?.Toggle ?? "").Trim();
+        await _bridge.SendCountsUpdateAsync(channel, rev, snap.CatalogVersion, storedKinds, totalUnits, counts, extraSlots, toggleKeybind).ConfigureAwait(false);
     }
 
     async Task NotifyPlayerAsync(Player player, string message, string severity = "info")

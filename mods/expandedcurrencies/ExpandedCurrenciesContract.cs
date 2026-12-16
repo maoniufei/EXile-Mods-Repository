@@ -45,7 +45,8 @@ public sealed record ExpandedCountsUpdate(
     int StoredKinds,
     long TotalUnits,
     Dictionary<string, long> Counts,
-    List<ExpandedSlotMeta>? ExtraSlots = null);
+    List<ExpandedSlotMeta>? ExtraSlots = null,
+    string? ToggleKeybind = null);
 
 /// <summary>Server → Client HUD toast message.</summary>
 public sealed record ExpandedToastNotice(

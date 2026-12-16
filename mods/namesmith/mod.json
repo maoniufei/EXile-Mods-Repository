@@ -1,7 +1,7 @@
 {
   "id": "namesmith",
   "name": "Namesmith",
-  "description": "Gives rare drops and rare monsters rich thematic generated names (customizable in names.json) and lets you custom-name any item on your cursor with /rename. Works on official LocalExile main (0.8.0-beta+).",
+  "description": "Gives rare item drops and rare monsters rich thematic fantasy names from customizable word lists, and lets you custom-name any item on your cursor.",
   "author": "marshmellion",
   "version": "2.0.0",
   "compatibleClientVersions": [
@@ -10,5 +10,37 @@
   "kind": "feature",
   "depends": [
     "Game"
+  ],
+  "commands": [
+    {
+      "command": "/rename <new name>",
+      "description": "Give the item currently held on your cursor a permanent custom name (up to 40 characters by default).",
+      "category": "Item Naming",
+      "scope": "Player"
+    },
+    {
+      "command": "/rename random",
+      "description": "Assign a freshly generated thematic name from names.json to the item on your cursor.",
+      "category": "Item Naming",
+      "scope": "Player"
+    },
+    {
+      "command": "/rename clear",
+      "description": "Remove your custom name from the item currently on your cursor.",
+      "category": "Item Naming",
+      "scope": "Player"
+    },
+    {
+      "command": "/namesmith item [count]",
+      "description": "Preview generated rare item names in chat (1 to 20, default 8).",
+      "category": "Preview",
+      "scope": "Player"
+    },
+    {
+      "command": "/namesmith monster [count]",
+      "description": "Preview generated rare monster names in chat (1 to 20, default 8).",
+      "category": "Preview",
+      "scope": "Player"
+    }
   ]
 }

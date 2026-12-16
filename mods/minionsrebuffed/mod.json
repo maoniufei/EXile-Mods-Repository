@@ -1,7 +1,7 @@
 {
   "id": "minionsrebuffed",
   "name": "Minions Rebuffed",
-  "description": "Restores pre-3.19 Spectre levels and Minion damage/life scaling, pre-3.15 Minion Damage Support, lets minion kills count as yours, and lets you raise any monster corpse (including uniques and bosses) with /spectre. Works on official LocalExile main (0.8.0-beta+).",
+  "description": "Restores pre-3.19 Spectre levels and minion damage/life scaling, brings back pre-3.15 Minion Damage Support without its life penalty, lets minion kills count as yours, and lets you raise any monster corpse as a Spectre.",
   "author": "marshmellion",
   "version": "2.0.0",
   "compatibleClientVersions": [
@@ -10,5 +10,25 @@
   "kind": "feature",
   "depends": [
     "Game"
+  ],
+  "recommended": [
+    {
+      "id": "bodyauras",
+      "reason": "Lets you dress your raised Spectres (including unique and boss spectres) and Minions with any Body Aura or Character Effect."
+    }
+  ],
+  "commands": [
+    {
+      "command": "/spectre",
+      "description": "Raise the nearest eligible corpse as a Spectre (ignores Spell Echo by default so it raises one corpse).",
+      "category": "Summoning",
+      "scope": "Player"
+    },
+    {
+      "command": "/spectre <name>",
+      "description": "Raise the nearest eligible corpse whose name matches <name> as a Spectre.",
+      "category": "Summoning",
+      "scope": "Player"
+    }
   ]
 }

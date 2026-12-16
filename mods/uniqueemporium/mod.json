@@ -1,9 +1,9 @@
 {
   "id": "uniqueemporium",
   "name": "LootSloots Wonderous Community Unique Antiques Emporium",
-  "description": "Adds 33 original endgame chase uniques with custom PoE-style 2D art, authentic custom blue explicit modifiers, full Exciting Items compatibility (Exciting implicits, Empowered mods, Radiant Orbs, Twisted Replicas), LECE native UI Ouroboros Wheel passive picker, and spectral weapon companions.",
+  "description": "Adds 33 original endgame Tier 1 and Tier 0 chase uniques with custom PoE-style 2D art, authentic custom explicit modifiers, spectral weapon companions, and a native LECE Ouroboros Wheel passive picker.",
   "author": "marshmellion",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],
@@ -439,5 +439,89 @@
       "supportsGracefulFallback": true,
       "channelName": "uniqueemporium"
     }
-  }
+  },
+  "recommended": [
+    {
+      "id": "excitingitems",
+      "reason": "Full integration: Emporium uniques can roll Exciting implicits, Empowered affixes, Radiant Orbs, Twisted Replicas, and Any Unique Anywhere without corrupting custom mods."
+    },
+    {
+      "id": "qol",
+      "reason": "Great companion for vacuuming, mass-identifying, and organising drops while farming T1/T0 uniques."
+    }
+  ],
+  "commands": [
+    {
+      "command": "/emporium",
+      "description": "Show Unique Emporium command help in chat (alias: /emporium help).",
+      "category": "General",
+      "scope": "Player"
+    },
+    {
+      "command": "/emporium list",
+      "description": "List all 33 Unique Emporium chase uniques in chat.",
+      "category": "Catalog",
+      "scope": "Player"
+    },
+    {
+      "command": "/emporium give <name>",
+      "description": "Spawn a specific Unique Emporium item (or supported Exciting Items T0 currency/scarab) by name.",
+      "category": "Testing",
+      "scope": "Testing"
+    },
+    {
+      "command": "/emporium all",
+      "description": "Spawn all 33 Unique Emporium uniques (plus supported Exciting Items T0 currencies/scarabs) for testing.",
+      "category": "Testing",
+      "scope": "Testing"
+    },
+    {
+      "command": "/emporium rates",
+      "description": "Display current effective drop weights and direct chase drop chances.",
+      "category": "Drops",
+      "scope": "Player"
+    },
+    {
+      "command": "/emporium reloadsettings",
+      "description": "Hot-reload Unique Emporium drop settings from disk.",
+      "category": "Drops",
+      "scope": "Testing"
+    },
+    {
+      "command": "/emporium wheel [open|add <name>|remove <name>|clear|list]",
+      "description": "Open the native LECE Ouroboros Wheel UI or manage up to 3 disconnected passive tree picks.",
+      "category": "Unique Mechanics",
+      "scope": "Player"
+    },
+    {
+      "command": "/vs [blade|bow|wand|staff|2hsword|2haxe|2hmace]",
+      "description": "Shift Void Sunder into another weapon form, or cycle forms when called with no arguments (also /emporium vs).",
+      "category": "Unique Mechanics",
+      "scope": "Player"
+    },
+    {
+      "command": "/emporium mirror",
+      "description": "Inspect Megalomania's Mirror notable replacements and active echoes.",
+      "category": "Unique Mechanics",
+      "scope": "Player"
+    },
+    {
+      "command": "/emporium monolith",
+      "description": "Inspect Shard of the Fractured/Shattered Monolith passive transformations.",
+      "category": "Unique Mechanics",
+      "scope": "Player"
+    },
+    {
+      "command": "/emporium abacus [gold|slot]",
+      "description": "Switch The Undertaker's Abacus ablative life pool between Account Gold and top-left inventory slot (0,0) currency.",
+      "category": "Unique Mechanics",
+      "scope": "Player"
+    },
+    {
+      "command": "/emporium chief <notable>",
+      "description": "Apply Tattoo of the Ancestral Chief onto an allocated +30 attribute notable.",
+      "category": "Unique Mechanics",
+      "scope": "Player"
+    }
+  ]
 }

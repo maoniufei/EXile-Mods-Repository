@@ -1,49 +1,19 @@
 # Cosmetic Drops
 
-> **Compatibility:** Official LocalExile `main` (`0.8.0-beta`+) with LECE (earlier versions `0.6.1-beta`+ supported)  
-> **Works with:** Body Auras (Body Auras are locked and drop alongside their matching weapon effects)
+Turn Path of Exile's **cosmetics and hideouts** into an account-wide loot hunt! Your account starts with default and invisible basics unlocked, while everything else drops from fitting bosses, league mechanics, strongboxes, and map tilesets.
 
-Turns Path of Exile's **6,520 cosmetics and 93 hideouts** into exciting progression drops! Your account starts with default/invisible basics unlocked, and everything else drops from fitting bosses, league mechanics, and map tilesets.
+## What It Adds
 
----
+- **Target Farming with Sealed Cosmetics:** Nearly every cosmetic and hideout belongs to a thematic source—Sirus drops Sirus cosmetics, Delirium drops Delirium sets, Legion drops Legion sets, and unthemed cosmetics drop across 15 map tilesets. Right-click a **Sealed Cosmetic** to unlock it.
+- **League Mechanic Sources:** Earn cosmetics across Heist Curios, Ritual Tribute windows, Ultimatum waves, Forbidden Sanctum (including a native Divinia Merchant purchase button), Bestiary Blood Altars, Harvest, Delirium, Maven's Crucible, Blight chests, Delve nodes, Settlers, Mercenary duels, and Hall of Grandmasters.
+- **Cosmetic Caches:** Random loot boxes drop from monsters, bosses, and strongboxes, weighted so higher-value shop cosmetics and supporter pieces feel genuinely rare.
+- **Hybrid Mode by Default:** Drops both thematic Sealed Cosmetics and random Cosmetic Caches (or switch to `target`-only or `box`-only in settings).
+- **Native Unlock Toasts:** Unlocking a cosmetic or hideout pops a right-side reward toast with artwork, source details, a chat announcement, and an unlock chime.
+- **Smart Copy Counts:** Grants `2` copies per unlocked cosmetic, pet, or weapon effect by default, `100` for stackable hideout decorations and invisible buff/flask effects, and `1` for non-stackable stat-tracking cosmetics.
 
-## Features
+## Good to Know
 
-- **Target Farming (Sealed Cosmetics):** Every cosmetic drops from a thematic source (e.g. Sirus cosmetics from Sirus, Delirium cosmetics from Delirium, Legion from Legion, unthemed sets across 15 map tilesets) with a Mirror drop sound. Right-click to unlock.
-- **Cosmetic Caches:** Drop from monsters, bosses, and strongboxes; right-click to unlock a random unowned cosmetic (higher-value cosmetics are rarer).
-- **Hybrid Mode (Default):** Drops both thematic Sealed Cosmetics and random Cosmetic Caches.
-- **Configurable Copy Counts:** Defaults to `2` copies per unlocked cosmetic, pet, or weapon effect, `100` for stackable hideout decorations and invisible buff/flask effects, and `1` for non-stackable stat-tracking cosmetics (all configurable up to `127` in settings).
-- **Native Unlock Notifications:** Unlocks trigger the in-game challenge reward popup with artwork, a chat message, and a QoL chime.
-- **Safe Account Progress:** Saves per account in `data/moddata/cosmeticdrops/saves/`. Turning the mod off restores full access; placed hideout decorations stay untouched.
-
----
-
-## Commands (`/cosmetics`)
-
-### Player Tracking & Lookup
-
-| Command | Description |
-| --- | --- |
-| `/cosmetics` | Show how many cosmetics and hideouts you have unlocked |
-| `/cosmetics where <name>` | Look up exactly which boss, league, or tileset drops a cosmetic or hideout |
-| `/cosmetics sources` | List all drop sources and how many cosmetics belong to each |
-| `/cosmetics source <id>` | List all cosmetics that drop from a specific source |
-| `/cosmetics missing [id]` | Show cosmetics you still haven't unlocked from `<id>` (omit `<id>` for your current map's tileset) |
-| `/cosmetics owned [words]` | List cosmetics you already own (optionally filtered by name) |
-
-### Testing / GM Commands *(enable in settings)*
-
-| Command | Description |
-| --- | --- |
-| `/cosmetics give <name>` | Unlock a specific cosmetic or hideout *(alias: `/cosmetics unlock`)* |
-| `/cosmetics give all` | Unlock every cosmetic and hideout *(alias: `/cosmetics unlock all`)* |
-| `/cosmetics sealed <name>` | Drop a Sealed Cosmetic item containing `<name>` |
-| `/cosmetics cache [n]` | Drop `n` Cosmetic Caches |
-| `/cosmetics lock <name>` | Re-lock a cosmetic or hideout |
-| `/cosmetics lock all` | Re-lock all non-default cosmetics and hideouts |
-
----
-
-## Settings
-
-Configured in Waypoint's Mods panel (`data/mods/cosmeticdrops.json`): drop mode (`hybrid` / `target` / `box`), drop chances by rarity/boss/strongbox/league, per-source multipliers, unowned-only toggle, sealed vs instant unlock, copy counts, always-owned lists, and notice toggles.
+- **All Chat Commands:** All chat commands are listed in Waypoint's **Commands** tab (testing commands require `testCommands` enabled in settings).
+- **Safe Account Saves:** Unlocks save per account in `data/moddata/cosmeticdrops/saves/`. If you disable the mod later, your original cosmetics and placed hideout decorations remain intact.
+- **Body Auras Companion:** If **Body Auras** is installed, all 245 Body Auras automatically join the drop pool alongside their matching weapon effects.
+- **Settings:** Configure drop mode, per-source multipliers, custom item/set source moves, rarity odds, copy counts, Mystery Box/consumable filters, and notification toggles in Waypoint's Mods panel or `data/mods/cosmeticdrops.json`.

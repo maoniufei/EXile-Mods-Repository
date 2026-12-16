@@ -1,9 +1,9 @@
 {
   "id": "expandedcurrencies",
   "name": "Expanded Currencies",
-  "description": "Dynamic, mod-extensible virtual currency stash for Ducats, Scouting Reports, Runes, Omens, Tattoos, Recombinators, Reflecting Mists, Scrying Orbs, Reliquary Keys, and custom mod orbs. Includes LECE native stash panel and /ec chat fallback. Works on official LocalExile main (0.8.0-beta+).",
+  "description": "A searchable virtual stash tab for Path of Exile currencies that lack dedicated stash slots, including Ducats, Scouting Reports, Runes, Omens, Tattoos, Recombinators, Reflecting Mists, Scrying Orbs, Reliquary Keys, and custom mod orbs.",
   "author": "marshmellion",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],
@@ -34,5 +34,53 @@
       "supportsGracefulFallback": true,
       "channelName": "expandedcurrencies"
     }
-  }
+  },
+  "recommended": [
+    {
+      "id": "excitingitems",
+      "reason": "Registers all 27+ Exciting Items crafting orbs straight into the Mod Orbs category."
+    },
+    {
+      "id": "qol",
+      "reason": "Connects QoL's Deposit All (F7) and Auto-Stash directly into Expanded Currencies."
+    }
+  ],
+  "commands": [
+    {
+      "command": "/ec",
+      "description": "Show stored currency kinds, total stored units, and catalog size (alias for /ec status).",
+      "category": "Info",
+      "scope": "Player"
+    },
+    {
+      "command": "/ec status",
+      "description": "Show stored currency kinds, total stored units, and catalog size.",
+      "category": "Info",
+      "scope": "Player"
+    },
+    {
+      "command": "/ec deposit",
+      "description": "Deposit all matching expanded currencies from your inventory and Wildwood backpack (stash must be open).",
+      "category": "Stash",
+      "scope": "Player"
+    },
+    {
+      "command": "/ec list [filter]",
+      "description": "List stored currencies matching an optional name or category filter.",
+      "category": "Stash",
+      "scope": "Player"
+    },
+    {
+      "command": "/ec take <name> [count|stack]",
+      "description": "Withdraw stored currencies into your inventory (stash must be open; use stack or all for a full stack).",
+      "category": "Stash",
+      "scope": "Player"
+    },
+    {
+      "command": "/ec catalog [filter]",
+      "description": "Search all currencies supported by Expanded Currencies.",
+      "category": "Info",
+      "scope": "Player"
+    }
+  ]
 }

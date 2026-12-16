@@ -37,10 +37,51 @@ function Text($manifest, [string]$name, [string]$fallback) {
     return [string]$property.Value
 }
 
+function Prop($obj, [string]$name) {
+    if ($null -eq $obj) { return $null }
+    return ($obj.PSObject.Properties | Where-Object { $_.Name -ieq $name } | Select-Object -First 1)
+}
+
+function QuoteStringArray($values) {
+    $items = @($values | ForEach-Object { Quote ([string]$_) })
+    return '[' + ($items -join ', ') + ']'
+}
+
+function QuoteRelations($prop) {
+    if ($null -eq $prop -or $null -eq $prop.Value) { return $null }
+    $items = @()
+    foreach ($entry in @($prop.Value)) {
+        if ($entry -is [string]) {
+            if ($entry) { $items += ('{ "id": ' + (Quote $entry) + ' }') }
+        } else {
+            $id = Text $entry 'id' ''
+            if (-not $id) { continue }
+            $reason = Text $entry 'reason' ''
+            if (-not $reason) { $reason = Text $entry 'note' '' }
+            if ($reason) {
+                $items += ('{ "id": ' + (Quote $id) + ', "reason": ' + (Quote $reason) + ' }')
+            } else {
+                $items += ('{ "id": ' + (Quote $id) + ' }')
+            }
+        }
+    }
+    if (-not $items.Count) { return $null }
+    return '[' + ($items -join ', ') + ']'
+}
+
+$trackedModIds = $null
+if ((Get-Command git -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath (Join-Path $root '.git'))) {
+    $trackedModIds = @{}
+    foreach ($p in (& git -C $root ls-files -- mods)) {
+        if ($p -match '^mods/([^/]+)/') { $trackedModIds[$Matches[1]] = $true }
+    }
+}
+
 $entries = @()
 $folders = Get-ChildItem -LiteralPath (Join-Path $root 'mods') -Directory | Sort-Object Name
 foreach ($folder in $folders) {
     $id = $folder.Name
+    if ($null -ne $trackedModIds -and -not $trackedModIds.ContainsKey($id)) { continue }
     $where = "mods/$id"
     if ($id -cnotmatch '^[a-z0-9][a-z0-9_.-]{0,127}$') { $problems.Add("${where}: the folder name is the mod's id, in lower case"); continue }
     $manifestPath = Join-Path $folder.FullName 'mod.json'
@@ -54,7 +95,14 @@ foreach ($folder in $folders) {
     $version = Text $manifest 'version' ''
     if ($version -notmatch '^\d+\.\d+\.\d+$') { $problems.Add("${where}/mod.json: version is not <major>.<minor>.<patch>") }
 
-    $built = @(Get-ChildItem -LiteralPath $folder.FullName -Recurse -File | Where-Object { $_.Extension -in '.dll', '.pdb', '.exe', '.zip' })
+    $built = @(Get-ChildItem -LiteralPath $folder.FullName -Recurse -File | Where-Object { $_.Extension -in '.dll', '.pdb', '.exe', '.zip' -and $_.FullName -notmatch '[/\\](bin|obj)[/\\]' })
+    if ($built.Count -and (Get-Command git -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath (Join-Path $root '.git'))) {
+        $built = @($built | Where-Object {
+            $rel = $_.FullName.Substring($root.Length + 1).Replace('\', '/')
+            & git -C $root check-ignore -q -- $rel
+            $LASTEXITCODE -ne 0
+        })
+    }
     if ($built.Count) { $problems.Add("${where}: built files are committed ($($built.Name -join ', ')); they reach players through releases") }
     $projects = @(Get-ChildItem -LiteralPath $folder.FullName -Filter '*.csproj' -File)
     $scripts = @(Get-ChildItem -LiteralPath $folder.FullName -Filter '*.cs' -File)
@@ -96,6 +144,75 @@ foreach ($folder in $folders) {
         leagues     = Quote $leagues
         settings    = $(if (Test-Path -LiteralPath (Join-Path $folder.FullName 'settings.json')) { 'true' } else { 'false' })
     }
+
+    $ncProp = Prop $manifest 'nativeClient'
+    if ($ncProp -and $ncProp.Value) {
+        $nc = $ncProp.Value
+        $ncReqProp = Prop $nc 'required'
+        $ncReq = if ($ncReqProp -and $ncReqProp.Value -eq $true) { 'true' } else { 'false' }
+        $ncParts = @('"required": ' + $ncReq)
+        $ncAsm = (Text $nc 'assembly' '').Trim()
+        if ($ncAsm) { $ncParts += ('"assembly": ' + (Quote $ncAsm)) }
+        $ncSdk = (Text $nc 'sdkVersionRange' '').Trim()
+        if ($ncSdk) { $ncParts += ('"sdkVersionRange": ' + (Quote $ncSdk)) }
+        $ncBuildsProp = Prop $nc 'supportedBuilds'
+        if ($ncBuildsProp -and $ncBuildsProp.Value) {
+            $ncBuilds = @($ncBuildsProp.Value | ForEach-Object { [string]$_ } | Where-Object { $_ })
+            if ($ncBuilds.Count) { $ncParts += ('"supportedBuilds": ' + (QuoteStringArray $ncBuilds)) }
+        }
+        $ncDpProp = Prop $nc 'datPatches'
+        $ncDpCount = if ($ncDpProp -and $ncDpProp.Value) { @($ncDpProp.Value).Count } else { 0 }
+        if ($ncDpCount -gt 0) { $ncParts += ('"datPatchesCount": ' + $ncDpCount) }
+        $ncRepProp = Prop $nc 'replaces'
+        $ncRepCount = if ($ncRepProp -and $ncRepProp.Value) { @($ncRepProp.Value).Count } else { 0 }
+        if ($ncRepCount -gt 0) { $ncParts += ('"replacesCount": ' + $ncRepCount) }
+        $fields['nativeClient'] = '{ ' + ($ncParts -join ', ') + ' }'
+    }
+
+    $depReasonsProp = Prop $manifest 'dependencyReasons'
+    if ($depReasonsProp -and $depReasonsProp.Value -is [PSCustomObject]) {
+        $pairs = @()
+        foreach ($p in $depReasonsProp.Value.PSObject.Properties) {
+            if ($p.Name -and $p.Value -is [string] -and $p.Value) {
+                $pairs += ((Quote $p.Name) + ': ' + (Quote ([string]$p.Value)))
+            }
+        }
+        if ($pairs.Count) { $fields['dependencyReasons'] = '{ ' + ($pairs -join ', ') + ' }' }
+    }
+
+    $recJson = QuoteRelations (Prop $manifest 'recommended')
+    if (-not $recJson) { $recJson = QuoteRelations (Prop $manifest 'optionalDepends') }
+    if ($recJson) { $fields['recommended'] = $recJson }
+
+    $incJson = QuoteRelations (Prop $manifest 'incompatibleWith')
+    if ($incJson) { $fields['incompatibleWith'] = $incJson }
+
+    $ovlJson = QuoteRelations (Prop $manifest 'overlapsWith')
+    if ($ovlJson) { $fields['overlapsWith'] = $ovlJson }
+
+    $cmdsProp = Prop $manifest 'commands'
+    if ($cmdsProp -and $cmdsProp.Value) {
+        $cmdItems = @()
+        foreach ($entry in @($cmdsProp.Value)) {
+            if ($entry -is [string]) {
+                $c = $entry.Trim()
+                if ($c) { $cmdItems += ('{ "command": ' + (Quote $c) + ' }') }
+            } else {
+                $c = (Text $entry 'command' '').Trim()
+                if (-not $c) { continue }
+                $d = (Text $entry 'description' '').Trim()
+                $cat = (Text $entry 'category' '').Trim()
+                $scp = (Text $entry 'scope' '').Trim()
+                $parts = @('"command": ' + (Quote $c))
+                if ($d) { $parts += ('"description": ' + (Quote $d)) }
+                if ($cat) { $parts += ('"category": ' + (Quote $cat)) }
+                if ($scp) { $parts += ('"scope": ' + (Quote $scp)) }
+                $cmdItems += ('{ ' + ($parts -join ', ') + ' }')
+            }
+        }
+        if ($cmdItems.Count) { $fields['commands'] = '[' + ($cmdItems -join ', ') + ']' }
+    }
+
     $entries += '    { ' + (($fields.Keys | ForEach-Object { "$(Quote $_): $($fields[$_])" }) -join ', ') + ' }'
 }
 

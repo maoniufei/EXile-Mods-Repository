@@ -36,6 +36,7 @@ public sealed class OuroborosWheelPlugin : IClientMod
     string _searchPending = "";
     double _searchTimer;
     bool _searchDirty;
+    string? _lastSyncedToggleKey;
 
     readonly Dictionary<uint, MegalomaniaMirrorInfoDto> _mirrorJewels = [];
     readonly Dictionary<uint, MonolithInfoDto> _monolithJewels = [];
@@ -45,6 +46,7 @@ public sealed class OuroborosWheelPlugin : IClientMod
         _ctx = context;
         _unloading = false;
         _failed = false;
+        _lastSyncedToggleKey = null;
         _baseUi = ReadEmbedded("OuroborosWheel.ui");
 
         if (KeyChord.TryParse("Ctrl+Shift+O", out var chord))
@@ -65,6 +67,8 @@ public sealed class OuroborosWheelPlugin : IClientMod
             push => context.Scheduler.RunOnGameThread(() =>
             {
                 if (_unloading || push is null) return;
+                if (_ctx is { } ctx)
+                    SyncKeybind(ctx.Game.Input.Keybinds, "uniqueemporium.ouroboros_wheel", "Ctrl+Shift+O", push.ToggleKeybind, ref _lastSyncedToggleKey, ctx.Logger);
                 _state = push;
                 if (!_searchFocused && !_searchDirty)
                     _searchPending = push.Search ?? "";
@@ -108,6 +112,7 @@ public sealed class OuroborosWheelPlugin : IClientMod
         _unloading = true;
         _searchFocused = false;
         _searchDirty = false;
+        _lastSyncedToggleKey = null;
         if (_ctx is { } ctx)
         {
             ctx.Game.Frame -= OnFrame;
@@ -615,6 +620,41 @@ public sealed class OuroborosWheelPlugin : IClientMod
         if (_unloading || _ctx is null) return;
         try { _ctx.Net.Send(action, OuroborosWheelProtocol.ActionType); }
         catch { }
+    }
+
+    static void SyncKeybind(
+        IKeybindRegistry keybinds,
+        string bindId,
+        string defaultChordText,
+        string? serverChordText,
+        ref string? lastSynced,
+        IModLogger log)
+    {
+        if (serverChordText is null) return;
+        string trimmed = serverChordText.Trim();
+        if (lastSynced is not null && string.Equals(lastSynced, trimmed, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        KeyChord desired;
+        if (trimmed.Length == 0)
+        {
+            desired = KeyChord.None;
+        }
+        else if (!KeyChord.TryParse(trimmed, out desired))
+        {
+            log.Warn($"uniqueemporium.Client: invalid keybind '{trimmed}' for {bindId}; keeping existing binding.");
+            lastSynced = trimmed;
+            return;
+        }
+
+        bool isFirst = lastSynced is null;
+        lastSynced = trimmed;
+
+        if (isFirst && string.Equals(trimmed, defaultChordText, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        if (keybinds.GetBinding(bindId) != desired)
+            keybinds.Rebind(bindId, desired, out _);
     }
 
     static void ReplaceReg(ref IDisposable? slot, IDisposable? next)

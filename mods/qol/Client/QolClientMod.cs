@@ -82,12 +82,29 @@ public sealed class QolClientMod : IClientMod
     string _lastMessage = "";
     int _lastToastId = -1;
 
+    static readonly (string Action, string Label, string DefaultKey)[] KeybindDefs =
+    [
+        ("identifyground", "QoL: identify filter-shown ground loot", "F4"),
+        ("loot", "QoL: bring loot", "F5"),
+        ("sort", "QoL: sort inventory", "F6"),
+        ("deposit", "QoL: deposit all", "F7"),
+        ("prices", "QoL: price popups on/off", "F11"),
+        ("hide", "QoL: hide/show the QoL buttons", "F9"),
+        ("gems", "QoL: alternate quality gems", "F10"),
+        ("identify", "QoL: identify inventory", ""),
+        ("identifytab", "QoL: identify stash tab", ""),
+        ("sorttab", "QoL: sort tab", ""),
+        ("vendor", "QoL: vendor tab", ""),
+        ("maps", "QoL: upgrade maps", ""),
+    ];
+
     IDisposable? _portalKeyHandle;
     KeyChord _portalKeyChord = KeyChord.None;
     DateTime _portalConfigCheckedAt;
     DateTime _portalConfigWritten;
     string? _portalConfigPath;
     KeyChord _poePortalChord = KeyChord.None;
+    readonly Dictionary<string, string?> _lastSyncedKeys = new(StringComparer.OrdinalIgnoreCase);
 
     IUiWindow? _gemWindow, _harvestWindow;
     nint _gemParentHandle, _harvestParentHandle;
@@ -104,6 +121,7 @@ public sealed class QolClientMod : IClientMod
         _sentWantCrafts = false;
         _shiftHeld = false;
         _latestState = State.None;
+        _lastSyncedKeys.Clear();
         _s = Settings.Read(Path.Combine(context.ModDirectory, "settings.json"), context.Logger);
         IGameServices game = context.Game;
 
@@ -124,10 +142,7 @@ public sealed class QolClientMod : IClientMod
         _maps = Button("maps", "Upgrade maps", "maps", bs.Maps, "Three maps of a tier make one of the next tier", GamePanel.Stash);
         _openMap = Button("openmap", "Open Map (/open)", "openmap", bs.OpenMap, "Activate the non-Atlas invitation, boss key, or fragment set in the Map Device (/open)", GamePanel.Hud);
 
-        foreach (var (action, label) in new[] { ("identifyground", "QoL: identify filter-shown ground loot"), ("loot", "QoL: bring loot"),
-                     ("sort", "QoL: sort inventory"), ("identify", "QoL: identify inventory"), ("deposit", "QoL: deposit all"),
-                     ("prices", "QoL: price popups on/off"), ("hide", "QoL: hide/show the QoL buttons"), ("gems", "QoL: alternate quality gems"),
-                     ("maps", "QoL: upgrade maps"), ("vendor", "QoL: vendor tab"), ("sorttab", "QoL: sort tab"), ("identifytab", "QoL: identify stash tab") })
+        foreach (var (action, label, _) in KeybindDefs)
         {
             KeyChord chord = KeyChord.None;
             if (_s.Keys.TryGetValue(action, out string? key) && !string.IsNullOrWhiteSpace(key)
@@ -165,6 +180,7 @@ public sealed class QolClientMod : IClientMod
         try { _portalKeyHandle?.Dispose(); } catch (Exception) { }
         _portalKeyHandle = null;
         _portalKeyChord = KeyChord.None;
+        _lastSyncedKeys.Clear();
         if (_ctx is { } ctx)
         {
             ctx.Game.Frame -= OnFrame;
@@ -453,6 +469,47 @@ public sealed class QolClientMod : IClientMod
         }
     }
 
+    /// <summary>Syncs Waypoint's <c>keybinds</c> settings pushed by the server to LECE's live keybind registry, while
+    /// preserving local manual overrides on first sync (except migrating legacy <c>F8</c> on <c>qol.prices</c> to
+    /// <c>F11</c>).</summary>
+    void SyncKeybinds(IClientContext ctx, State st)
+    {
+        if (!st.Connected || st.Keybinds is null) return;
+        var keybinds = ctx.Game.Input.Keybinds;
+        foreach (var (action, _, compiledDefault) in KeybindDefs)
+        {
+            if (!st.Keybinds.TryGetValue(action, out string? raw)) continue;
+            string trimmed = (raw ?? "").Trim();
+            bool hadPreviousSynced = _lastSyncedKeys.TryGetValue(action, out string? lastSynced);
+            if (hadPreviousSynced && string.Equals(trimmed, lastSynced, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            KeyChord desired = KeyChord.None;
+            if (trimmed.Length > 0 && !KeyChord.TryParse(trimmed, out desired))
+            {
+                ctx.Logger.Warn($"qol: key '{trimmed}' for {action} is not a key");
+                _lastSyncedKeys[action] = trimmed;
+                continue;
+            }
+            _lastSyncedKeys[action] = trimmed;
+
+            string bindId = "qol." + action;
+            KeyChord current = keybinds.GetBinding(bindId) ?? KeyChord.None;
+            if (!hadPreviousSynced && trimmed.Equals(compiledDefault, StringComparison.OrdinalIgnoreCase))
+            {
+                if (action == "prices" && KeyChord.TryParse("F8", out KeyChord f8) && current == f8 && current != desired)
+                {
+                    keybinds.Rebind(bindId, desired, out _);
+                    ctx.Logger.Info($"qol: migrated {bindId} keybind from F8 to {trimmed}");
+                }
+                continue;
+            }
+
+            if (current != desired)
+                keybinds.Rebind(bindId, desired, out _);
+        }
+    }
+
     void RefreshPoePortalChord()
     {
         string docs = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Path of Exile");
@@ -625,6 +682,7 @@ public sealed class QolClientMod : IClientMod
         }
         State st = _latestState;
         SyncPortalKeybind(ctx, st);
+        SyncKeybinds(ctx, st);
         bool escapeOpen = false;
         bool vendorOrTradeOpen = false;
         bool cosmeticsOpen = false;
@@ -1035,18 +1093,21 @@ public sealed class QolClientMod : IClientMod
         public bool Harvest { get; set; }
         public string? Crafts { get; set; }
         public string? OpenMap { get; set; }
+        public Dictionary<string, string>? Keybinds { get; set; }
     }
 
     sealed record State(bool Connected, bool Prices, bool FreePortalKey, bool CollapseTabList, string TabType, bool VendorArmed, string Message,
-        string Toast, string ToastSound, int ToastId, string Gems, bool Harvest, string Crafts, string OpenMap)
+        string Toast, string ToastSound, int ToastId, string Gems, bool Harvest, string Crafts, string OpenMap,
+        IReadOnlyDictionary<string, string>? Keybinds)
     {
-        public static readonly State None = new(false, false, false, true, "", false, "", "", "", -1, "", false, "", "");
+        public static readonly State None = new(false, false, false, true, "", false, "", "", "", -1, "", false, "", "", null);
 
         public static State FromPush(QolStatePush p) => new(
             p.Connected, p.Prices, p.FreePortalKey, p.CollapseTabList,
             p.TabType ?? "", p.VendorArmed, p.Message ?? "",
             p.Toast ?? "", p.ToastSound ?? "", p.ToastId, p.Gems ?? "",
-            p.Harvest, p.Crafts ?? "", p.OpenMap ?? "");
+            p.Harvest, p.Crafts ?? "", p.OpenMap ?? "",
+            p.Keybinds is null ? null : new Dictionary<string, string>(p.Keybinds, StringComparer.OrdinalIgnoreCase));
     }
 
     /// <summary>Where a button is, in the game's 1600-high coordinates (at 1080p one pixel is about 1.48). A negative
@@ -1091,7 +1152,7 @@ public sealed class QolClientMod : IClientMod
     {
         public Dictionary<string, string> Keys { get; set; } = new()
         {
-            ["identifyground"] = "F4", ["loot"] = "F5", ["sort"] = "F6", ["deposit"] = "F7", ["prices"] = "F8", ["hide"] = "F9", ["gems"] = "F10",
+            ["identifyground"] = "F4", ["loot"] = "F5", ["sort"] = "F6", ["deposit"] = "F7", ["prices"] = "F11", ["hide"] = "F9", ["gems"] = "F10",
         };
         public bool KeysBlockTheGame { get; set; }
         public Buttons Buttons { get; set; } = new();

@@ -1,7 +1,7 @@
 {
   "id": "bodyauras",
   "name": "Body Auras",
-  "description": "Wear any of the game's 245 weapon effects as a full-body Character Effect aura, and dress your Spectres, Minions, Pets, Totems, Traps, and Mines with Body Auras or Character Effects via settings or /aura. Works on official LocalExile main (0.8.0-beta+) with LECE.",
+  "description": "Turns all 245 weapon effects into wearable full-body Character Effect auras for you, your Spectres, and every minion, pet, totem, trap, or mine. Configure defaults in settings or switch styles live per character.",
   "author": "marshmellion",
   "version": "2.0.1",
   "compatibleClientVersions": [
@@ -25,650 +25,3238 @@
       "patches/bodyauras.datpatch.json"
     ],
     "contentRegistries": [
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileFirstBloodBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_firstblood_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileRadiantBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_radiant_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileArcaneBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_arcane_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAcidBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_acid_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileVerdantBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_verdant_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileNecroticBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_necrotic_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileVampiricBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_vampiric_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileTurquoiseBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_turquoise_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileEbonyBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ebony_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileBlueBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_blue_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileGreenBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_green_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExilePurpleBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_purple_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileRedBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_red_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileWhiteBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_white_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileHeartBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_heart_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileHeartWeapon2014BodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_heartweapon2014_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileHeartWeapon2015BodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_heartweapon2015_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileIvoryBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ivory_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileRegalBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_regal_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDivineBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_divine_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileExaltedBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_exalted_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileEternalBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_eternal_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileArcticBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_arctic_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileInfernalBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_infernal_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileLightningBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_lightning_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSeraphBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_seraph_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileGhostFlameBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ghostflame_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCarnageBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_carnage_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSeraphWeaponBlueBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_seraphweaponblue_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAwakeningBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_awakening_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAxiomBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_axiom_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileHighgateBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_highgate_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileLunarisBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_lunaris_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileVaalBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_vaal_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAspirantBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_aspirant_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileChallengerBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_challenger_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSovereignBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_sovereign_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAscendantBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ascendant_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExilePerandusBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_perandus_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileProphecyBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_prophecy_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileMinotaurBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_minotaur_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileHydraBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_hydra_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileChimeraBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_chimera_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExilePhoenixBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_phoenix_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileBreachBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_breach_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCelestialBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_celestial_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileClassicLightningBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_classiclightning_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileClassicBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_classic_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileLegacyBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_legacy_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileOriathBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_oriath_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileLioneyeBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_lioneye_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileLegionBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_legion_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileEclipseBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_eclipse_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileBeastBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_beast_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileKitavaBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_kitava_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileTwitchBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_twitch_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExilePureLightBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_purelight_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileUltimateChaosBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ultimatechaos_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDuskBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_dusk_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileHarbingerBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_harbinger_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileFireBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_fire_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileIceBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ice_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileVagabondBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_vagabond_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSeekerBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_seeker_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileScholarBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_scholar_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileRedeemerBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_redeemer_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSubjugatorBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_subjugator_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDominatorBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_dominator_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAbyssalImpBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_abyssalimp_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAbyssalLichBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_abyssallich_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExilePestilenceBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_pestilence_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSinBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_sin_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileInnocenceBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_innocence_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileHarpyBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_harpy_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileKrakenBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_kraken_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileManticoreBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_manticore_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCouncilBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_council_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileConquestBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_conquest_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileWastelandBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_wasteland_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAutomatonBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_automaton_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileBloodGuardBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_bloodguard_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileFaithGuardBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_faithguard_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileForgeBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_forge_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileStalkerBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_stalker_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDragonHunterBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_dragonhunter_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileMysticBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_mystic_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCorsairBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_corsair_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileUndertakerBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_undertaker_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSoulstealerBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_soulstealer_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExilePitfighterBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_pitfighter_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAssassinBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_assassin_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileVanguardBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_vanguard_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileEmpyreanBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_empyrean_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCrucibleBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_crucible_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCrimsonSeraphBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_crimsonseraph_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSunstoneBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_sunstone_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDoomcrowBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_doomcrow_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileMadcapBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_madcap_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileHuntsmanBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_huntsman_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCultofDarknessBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_cultofdarkness_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileBloodKnightBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_bloodknight_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileWildBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_wild_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileWranglerBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_wrangler_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileIllusionistBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_illusionist_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileWaterElementalBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_waterelemental_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileLichBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_lich_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSentinelBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_sentinel_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileRingmasterBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ringmaster_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileHarlequinBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_harlequin_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileChiyouBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_chiyou_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileBasiliskBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_basilisk_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCrusaderBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_crusader_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileEyrieBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_eyrie_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileJudicatorBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_judicator_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileOrionBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_orion_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDamnationBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_damnation_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSanctumBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_sanctum_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileMetamorphBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_metamorph_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileBlackBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_black_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileWhite2BodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_white2_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDarkprismBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_darkprism_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileStygianBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_stygian_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDarkseerBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_darkseer_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileFateweaverBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_fateweaver_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileProjectBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_project_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileScientistBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_scientist_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDreadspireBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_dreadspire_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDarkMagicBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_darkmagic_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileInsatiableMaliceBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_insatiablemalice_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDivineBenevolenceBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_divinebenevolence_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAngelicBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_angelic_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDemonicBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_demonic_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileVoidBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_void_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileGoddessBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_goddess_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileGoddessBlueBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_goddessblue_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileNightwatchBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_nightwatch_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileWinterDragonBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_winterdragon_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSunriseBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_sunrise_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileNightfallBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_nightfall_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSavageEthercraftBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_savageethercraft_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileEnragedEthercraftBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_enragedethercraft_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileTranquilEthercraftBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_tranquilethercraft_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileChaoticEthercraftBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_chaoticethercraft_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileTempleBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_temple_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDarkwoodBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_darkwood_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileBrimstoneBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_brimstone_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileOblivionBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_oblivion_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCoreDelveBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_coredelve_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCoreBreachBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_corebreach_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCoreAbyssBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_coreabyss_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCoreHarvestBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_coreharvest_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCoreAtlasBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_coreatlas_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileRitualBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ritual_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSufferingBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_suffering_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileMiseryBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_misery_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileLightbringerBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_lightbringer_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDarkshardBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_darkshard_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileJingweiBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_jingwei_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSoulkeeperBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_soulkeeper_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAesirBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_aesir_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileExpeditionBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_expedition_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileScavengerBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_scavenger_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileOverseerBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_overseer_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileMidnightPactBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_midnightpact_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAuspiciousDragonWeaponEffect1BodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_auspiciousdragonweaponeffect1_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAuspiciousDragonWeaponEffect2BodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_auspiciousdragonweaponeffect2_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAuspiciousDragonWeaponEffect3BodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_auspiciousdragonweaponeffect3_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAuspiciousBlueDragonBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_auspiciousbluedragon_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileNecrolordBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_necrolord_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileStarfallBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_starfall_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileMyrmidonBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_myrmidon_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAstralBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_astral_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSirenBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_siren_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDeepwaterBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_deepwater_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileOnyxOblivionBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_onyxoblivion_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDirebladeBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_direblade_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileImperatorBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_imperator_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileNullifierBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_nullifier_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAnnihilatorBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_annihilator_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileRavagerBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ravager_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileIncineratorBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_incinerator_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileEliteEmberkeepBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_eliteemberkeep_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileHarmonyBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_harmony_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileHeritageBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_heritage_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDivergenceBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_divergence_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileGodofThunderBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_godofthunder_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileBlueGodofThunderBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_bluegodofthunder_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileVulcanBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_vulcan_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileMercurialBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_mercurial_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileHarmoniousBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_harmonious_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileKnightmasterBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_knightmaster_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileIridescentBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_iridescent_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileReaperBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_reaper_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileGoldTreasureHunterBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_goldtreasurehunter_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSilverTreasureHunterBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_silvertreasurehunter_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileBronzeTreasureHunterBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_bronzetreasurehunter_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileGhostflameTreasureHunterBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ghostflametreasurehunter_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExilePhantomBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_phantom_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAristocratBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_aristocrat_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSoulstunningBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_soulstunning_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileBloodcrazedPyromaniacBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_bloodcrazedpyromaniac_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAberrantPyromaniacBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_aberrantpyromaniac_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExilePyromaniacBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_pyromaniac_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileZealousPyromaniacBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_zealouspyromaniac_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileMistWeaponEffect1BodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_mistweaponeffect1_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileMistWeaponEffect2BodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_mistweaponeffect2_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileMistWeaponEffect3BodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_mistweaponeffect3_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileHighTemplarBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_hightemplar_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileBeehiveBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_beehive_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileBloodboilBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_bloodboil_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileLunarBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_lunar_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileGoldenChiyouBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_goldenchiyou_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCosmosBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_cosmos_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileShatteringCrystalBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_shatteringcrystal_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileShatteringJadeBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_shatteringjade_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileShatteringObsidianBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_shatteringobsidian_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExilePaladinBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_paladin_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExilePossessedBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_possessed_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileRunebindBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_runebind_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileWuzhiqiBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_wuzhiqi_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileSoulcoreBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_soulcore_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileZodiacDragonBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_zodiacdragon_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCryptkeeperWeaponEffect1BodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_cryptkeeperweaponeffect1_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCryptkeeperWeaponEffect2BodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_cryptkeeperweaponeffect2_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCryptkeeperWeaponEffect3BodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_cryptkeeperweaponeffect3_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExilePhrecianMagistrateBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_phrecianmagistrate_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileChainsOfTheIncarceratorBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_chainsoftheincarcerator_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileExsanguinatorBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_exsanguinator_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileMirageBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_mirage_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAbyssalBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_abyssal_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAzmeriBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_azmeri_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileRunicBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_runic_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileOriginatorsBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_originators_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileAwakenersBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_awakeners_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileVampiric2BodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_vampiric2_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileVerisiumBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_verisium_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExilePlaguebearerBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_plaguebearer_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileRemidusKnightBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_remidusknight_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileDeepwaterChallengeBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_deepwaterchallenge_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileZarokhsTemporalBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_zarokhstemporal_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileTukohamasJadeBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_tukohamasjade_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCoreofCorruptionBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_coreofcorruption_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileArbiterofDivinityBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_arbiterofdivinity_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileCoreofDivinityBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_coreofdivinity_body_aura","mode":"append"},
-      {"table":"MtxTypes","entryId":"Metadata/Items/MicrotransactionCharacterEffects/LocalExileNightfowlBodyAura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_nightfowl_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_stormcaller_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_infernal_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_arctic_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_ghostflame_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_arcane_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_classic_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_purelight_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_ultimatechaos_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_harbinger_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_boneaura_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_harbingersupporter_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_gore_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_seraph_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_fire_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_ice_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_celestial_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_sin_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_innocence_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_redlantern_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_manticore_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_council_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_wasteland_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_automaton_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_purple_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_ebony_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_pestilence_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_bloodguard_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_faithguard_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_dragonhunter_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_mystic_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_corsair_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_spectre_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_maraketh_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_marakethcharactereffectupgrade1_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_marakethcharactereffectupgrade2_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_marakethcharactereffectupgrade3_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_marakethcharactereffectupgrade4_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_marakethcharactereffectupgrade5_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_marakethcharactereffectupgrade6_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_lightning_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_madcap_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_huntsman_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_radiant_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_plated_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_wild_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_wrangler_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_waterelemental_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_ringmaster_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_harlequin_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_corruptedemperor_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_soulbonded_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_chiyou_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_damnation_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_black_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_white_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_darkprism_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_stygian_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_revenant_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_jinli_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_imaginationcharactereffect1_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_imaginationcharactereffect2_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_imaginationcharactereffect3_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_project_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_scientist_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_heartseeker_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_dreadspire_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_angelic_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_demonic_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_void_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_goddess_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_goddessblue_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_winterdragon_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_spellblade_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_griffin_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_sunrise_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_nightfall_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_twilight_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_celestialtentaclescharactereffect1_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_celestialtentaclescharactereffect2_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_celestialtentaclescharactereffect3_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_temple_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_verdant_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_faithsworn_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_coreatlas_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_ritual_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_suffering_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_misery_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_lightbringer_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_darkshard_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_apollyon_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_jingwei_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_vaalorb_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_necrotic_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_scavenger_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_overseer_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_midnightpact_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_myrmidon_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_oblivion_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_astral_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_siren_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_deepwater_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_illusionist_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_brimstone_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_golden_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_frigid_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_archnemesisfire_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_archnemesisice_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_archnemesislightning_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_archnemesiselemental_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_heritage_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_divergence_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_godofthunder_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_bluegodofthunder_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_mercurial_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_mercurialcharactereffect1_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_mercurialcharactereffect2_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_mercurialcharactereffect3_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_ooze_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_bloodsoaked_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_mist_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_lunar_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_goldenchiyou_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_sandwraithassassincharactereffect1_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_sandwraithassassincharactereffect2_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_sandwraithassassincharactereffect3_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_ghoul_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_demonicghoul_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_ghostflameghoul_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_stygianghoul_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_wuzhiqi_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_zodiacdragon_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_arbiterofashcharactereffect1_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_arbiterofashcharactereffect2_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_arbiterofashcharactereffect3_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_crueltrarthanexecutioner_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_fracturingveil_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_fracturingsleeve_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_fracturing_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_breachhands_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_grandverdantmaguscharactereffect1_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_grandverdantmaguscharactereffect2_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_grandverdantmaguscharactereffect3_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_originators_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_awakeners_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_curatorofwisdomcharactereffect1_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_curatorofwisdomcharactereffect2_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_curatorofwisdomcharactereffect3_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_remidusknight_body_aura","mode":"append"},
-      {"table":"BuffDefinitions","entryId":"localexile_ce_edictofcorruption_body_aura","mode":"append"}
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileFirstBloodBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_firstblood_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileRadiantBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_radiant_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileArcaneBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_arcane_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAcidBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_acid_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileVerdantBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_verdant_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileNecroticBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_necrotic_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileVampiricBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_vampiric_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileTurquoiseBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_turquoise_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileEbonyBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ebony_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileBlueBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_blue_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileGreenBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_green_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExilePurpleBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_purple_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileRedBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_red_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileWhiteBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_white_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileHeartBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_heart_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileHeartWeapon2014BodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_heartweapon2014_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileHeartWeapon2015BodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_heartweapon2015_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileIvoryBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ivory_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileRegalBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_regal_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDivineBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_divine_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileExaltedBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_exalted_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileEternalBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_eternal_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileArcticBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_arctic_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileInfernalBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_infernal_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileLightningBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_lightning_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSeraphBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_seraph_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileGhostFlameBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ghostflame_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCarnageBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_carnage_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSeraphWeaponBlueBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_seraphweaponblue_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAwakeningBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_awakening_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAxiomBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_axiom_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileHighgateBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_highgate_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileLunarisBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_lunaris_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileVaalBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_vaal_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAspirantBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_aspirant_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileChallengerBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_challenger_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSovereignBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_sovereign_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAscendantBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ascendant_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExilePerandusBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_perandus_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileProphecyBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_prophecy_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileMinotaurBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_minotaur_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileHydraBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_hydra_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileChimeraBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_chimera_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExilePhoenixBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_phoenix_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileBreachBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_breach_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCelestialBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_celestial_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileClassicLightningBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_classiclightning_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileClassicBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_classic_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileLegacyBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_legacy_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileOriathBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_oriath_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileLioneyeBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_lioneye_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileLegionBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_legion_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileEclipseBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_eclipse_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileBeastBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_beast_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileKitavaBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_kitava_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileTwitchBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_twitch_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExilePureLightBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_purelight_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileUltimateChaosBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ultimatechaos_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDuskBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_dusk_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileHarbingerBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_harbinger_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileFireBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_fire_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileIceBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ice_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileVagabondBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_vagabond_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSeekerBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_seeker_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileScholarBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_scholar_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileRedeemerBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_redeemer_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSubjugatorBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_subjugator_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDominatorBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_dominator_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAbyssalImpBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_abyssalimp_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAbyssalLichBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_abyssallich_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExilePestilenceBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_pestilence_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSinBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_sin_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileInnocenceBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_innocence_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileHarpyBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_harpy_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileKrakenBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_kraken_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileManticoreBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_manticore_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCouncilBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_council_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileConquestBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_conquest_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileWastelandBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_wasteland_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAutomatonBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_automaton_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileBloodGuardBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_bloodguard_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileFaithGuardBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_faithguard_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileForgeBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_forge_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileStalkerBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_stalker_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDragonHunterBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_dragonhunter_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileMysticBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_mystic_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCorsairBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_corsair_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileUndertakerBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_undertaker_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSoulstealerBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_soulstealer_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExilePitfighterBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_pitfighter_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAssassinBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_assassin_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileVanguardBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_vanguard_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileEmpyreanBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_empyrean_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCrucibleBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_crucible_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCrimsonSeraphBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_crimsonseraph_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSunstoneBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_sunstone_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDoomcrowBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_doomcrow_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileMadcapBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_madcap_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileHuntsmanBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_huntsman_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCultofDarknessBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_cultofdarkness_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileBloodKnightBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_bloodknight_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileWildBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_wild_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileWranglerBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_wrangler_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileIllusionistBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_illusionist_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileWaterElementalBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_waterelemental_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileLichBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_lich_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSentinelBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_sentinel_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileRingmasterBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ringmaster_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileHarlequinBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_harlequin_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileChiyouBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_chiyou_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileBasiliskBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_basilisk_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCrusaderBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_crusader_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileEyrieBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_eyrie_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileJudicatorBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_judicator_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileOrionBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_orion_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDamnationBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_damnation_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSanctumBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_sanctum_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileMetamorphBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_metamorph_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileBlackBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_black_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileWhite2BodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_white2_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDarkprismBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_darkprism_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileStygianBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_stygian_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDarkseerBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_darkseer_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileFateweaverBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_fateweaver_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileProjectBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_project_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileScientistBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_scientist_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDreadspireBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_dreadspire_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDarkMagicBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_darkmagic_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileInsatiableMaliceBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_insatiablemalice_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDivineBenevolenceBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_divinebenevolence_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAngelicBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_angelic_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDemonicBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_demonic_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileVoidBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_void_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileGoddessBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_goddess_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileGoddessBlueBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_goddessblue_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileNightwatchBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_nightwatch_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileWinterDragonBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_winterdragon_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSunriseBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_sunrise_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileNightfallBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_nightfall_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSavageEthercraftBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_savageethercraft_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileEnragedEthercraftBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_enragedethercraft_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileTranquilEthercraftBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_tranquilethercraft_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileChaoticEthercraftBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_chaoticethercraft_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileTempleBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_temple_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDarkwoodBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_darkwood_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileBrimstoneBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_brimstone_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileOblivionBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_oblivion_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCoreDelveBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_coredelve_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCoreBreachBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_corebreach_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCoreAbyssBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_coreabyss_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCoreHarvestBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_coreharvest_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCoreAtlasBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_coreatlas_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileRitualBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ritual_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSufferingBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_suffering_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileMiseryBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_misery_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileLightbringerBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_lightbringer_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDarkshardBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_darkshard_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileJingweiBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_jingwei_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSoulkeeperBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_soulkeeper_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAesirBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_aesir_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileExpeditionBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_expedition_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileScavengerBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_scavenger_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileOverseerBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_overseer_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileMidnightPactBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_midnightpact_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAuspiciousDragonWeaponEffect1BodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_auspiciousdragonweaponeffect1_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAuspiciousDragonWeaponEffect2BodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_auspiciousdragonweaponeffect2_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAuspiciousDragonWeaponEffect3BodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_auspiciousdragonweaponeffect3_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAuspiciousBlueDragonBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_auspiciousbluedragon_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileNecrolordBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_necrolord_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileStarfallBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_starfall_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileMyrmidonBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_myrmidon_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAstralBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_astral_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSirenBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_siren_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDeepwaterBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_deepwater_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileOnyxOblivionBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_onyxoblivion_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDirebladeBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_direblade_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileImperatorBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_imperator_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileNullifierBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_nullifier_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAnnihilatorBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_annihilator_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileRavagerBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ravager_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileIncineratorBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_incinerator_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileEliteEmberkeepBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_eliteemberkeep_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileHarmonyBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_harmony_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileHeritageBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_heritage_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDivergenceBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_divergence_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileGodofThunderBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_godofthunder_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileBlueGodofThunderBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_bluegodofthunder_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileVulcanBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_vulcan_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileMercurialBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_mercurial_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileHarmoniousBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_harmonious_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileKnightmasterBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_knightmaster_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileIridescentBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_iridescent_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileReaperBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_reaper_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileGoldTreasureHunterBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_goldtreasurehunter_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSilverTreasureHunterBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_silvertreasurehunter_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileBronzeTreasureHunterBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_bronzetreasurehunter_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileGhostflameTreasureHunterBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ghostflametreasurehunter_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExilePhantomBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_phantom_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAristocratBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_aristocrat_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSoulstunningBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_soulstunning_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileBloodcrazedPyromaniacBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_bloodcrazedpyromaniac_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAberrantPyromaniacBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_aberrantpyromaniac_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExilePyromaniacBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_pyromaniac_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileZealousPyromaniacBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_zealouspyromaniac_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileMistWeaponEffect1BodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_mistweaponeffect1_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileMistWeaponEffect2BodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_mistweaponeffect2_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileMistWeaponEffect3BodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_mistweaponeffect3_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileHighTemplarBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_hightemplar_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileBeehiveBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_beehive_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileBloodboilBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_bloodboil_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileLunarBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_lunar_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileGoldenChiyouBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_goldenchiyou_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCosmosBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_cosmos_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileShatteringCrystalBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_shatteringcrystal_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileShatteringJadeBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_shatteringjade_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileShatteringObsidianBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_shatteringobsidian_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExilePaladinBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_paladin_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExilePossessedBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_possessed_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileRunebindBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_runebind_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileWuzhiqiBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_wuzhiqi_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileSoulcoreBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_soulcore_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileZodiacDragonBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_zodiacdragon_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCryptkeeperWeaponEffect1BodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_cryptkeeperweaponeffect1_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCryptkeeperWeaponEffect2BodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_cryptkeeperweaponeffect2_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCryptkeeperWeaponEffect3BodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_cryptkeeperweaponeffect3_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExilePhrecianMagistrateBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_phrecianmagistrate_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileChainsOfTheIncarceratorBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_chainsoftheincarcerator_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileExsanguinatorBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_exsanguinator_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileMirageBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_mirage_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAbyssalBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_abyssal_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAzmeriBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_azmeri_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileRunicBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_runic_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileOriginatorsBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_originators_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileAwakenersBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_awakeners_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileVampiric2BodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_vampiric2_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileVerisiumBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_verisium_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExilePlaguebearerBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_plaguebearer_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileRemidusKnightBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_remidusknight_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileDeepwaterChallengeBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_deepwaterchallenge_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileZarokhsTemporalBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_zarokhstemporal_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileTukohamasJadeBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_tukohamasjade_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCoreofCorruptionBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_coreofcorruption_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileArbiterofDivinityBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_arbiterofdivinity_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileCoreofDivinityBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_coreofdivinity_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "MtxTypes",
+        "entryId": "Metadata/Items/MicrotransactionCharacterEffects/LocalExileNightfowlBodyAura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_nightfowl_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_stormcaller_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_infernal_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_arctic_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_ghostflame_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_arcane_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_classic_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_purelight_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_ultimatechaos_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_harbinger_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_boneaura_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_harbingersupporter_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_gore_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_seraph_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_fire_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_ice_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_celestial_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_sin_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_innocence_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_redlantern_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_manticore_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_council_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_wasteland_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_automaton_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_purple_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_ebony_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_pestilence_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_bloodguard_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_faithguard_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_dragonhunter_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_mystic_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_corsair_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_spectre_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_maraketh_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_marakethcharactereffectupgrade1_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_marakethcharactereffectupgrade2_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_marakethcharactereffectupgrade3_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_marakethcharactereffectupgrade4_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_marakethcharactereffectupgrade5_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_marakethcharactereffectupgrade6_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_lightning_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_madcap_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_huntsman_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_radiant_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_plated_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_wild_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_wrangler_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_waterelemental_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_ringmaster_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_harlequin_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_corruptedemperor_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_soulbonded_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_chiyou_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_damnation_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_black_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_white_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_darkprism_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_stygian_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_revenant_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_jinli_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_imaginationcharactereffect1_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_imaginationcharactereffect2_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_imaginationcharactereffect3_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_project_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_scientist_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_heartseeker_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_dreadspire_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_angelic_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_demonic_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_void_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_goddess_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_goddessblue_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_winterdragon_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_spellblade_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_griffin_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_sunrise_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_nightfall_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_twilight_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_celestialtentaclescharactereffect1_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_celestialtentaclescharactereffect2_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_celestialtentaclescharactereffect3_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_temple_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_verdant_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_faithsworn_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_coreatlas_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_ritual_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_suffering_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_misery_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_lightbringer_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_darkshard_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_apollyon_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_jingwei_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_vaalorb_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_necrotic_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_scavenger_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_overseer_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_midnightpact_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_myrmidon_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_oblivion_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_astral_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_siren_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_deepwater_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_illusionist_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_brimstone_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_golden_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_frigid_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_archnemesisfire_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_archnemesisice_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_archnemesislightning_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_archnemesiselemental_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_heritage_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_divergence_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_godofthunder_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_bluegodofthunder_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_mercurial_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_mercurialcharactereffect1_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_mercurialcharactereffect2_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_mercurialcharactereffect3_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_ooze_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_bloodsoaked_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_mist_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_lunar_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_goldenchiyou_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_sandwraithassassincharactereffect1_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_sandwraithassassincharactereffect2_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_sandwraithassassincharactereffect3_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_ghoul_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_demonicghoul_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_ghostflameghoul_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_stygianghoul_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_wuzhiqi_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_zodiacdragon_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_arbiterofashcharactereffect1_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_arbiterofashcharactereffect2_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_arbiterofashcharactereffect3_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_crueltrarthanexecutioner_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_fracturingveil_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_fracturingsleeve_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_fracturing_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_breachhands_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_grandverdantmaguscharactereffect1_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_grandverdantmaguscharactereffect2_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_grandverdantmaguscharactereffect3_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_originators_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_awakeners_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_curatorofwisdomcharactereffect1_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_curatorofwisdomcharactereffect2_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_curatorofwisdomcharactereffect3_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_remidusknight_body_aura",
+        "mode": "append"
+      },
+      {
+        "table": "BuffDefinitions",
+        "entryId": "localexile_ce_edictofcorruption_body_aura",
+        "mode": "append"
+      }
     ],
     "serverHalf": {
       "id": "bodyauras",
       "minVersion": "2.0.0",
       "supportsGracefulFallback": true
     }
-  }
+  },
+  "recommended": [
+    {
+      "id": "cosmeticdrops",
+      "reason": "Locks all 245 Body Auras and drops them alongside their matching weapon effects as unlockable progression."
+    },
+    {
+      "id": "minionsrebuffed",
+      "reason": "Pairs naturally with expanded Spectre and Minion builds so you can style every raised monster and boss spectre."
+    }
+  ],
+  "commands": [
+    {
+      "command": "/aura",
+      "description": "Show your current aura choices for spectres, other minions, pets, totems, traps, mines, and your character, plus your worn Character Effect.",
+      "category": "General"
+    },
+    {
+      "command": "/aura list [words]",
+      "description": "List available Body Auras and Character Effects you own, optionally filtered by keywords.",
+      "category": "General"
+    },
+    {
+      "command": "/aura kinds",
+      "description": "List the minion kinds you have summoned in this session so you can style individual minion types.",
+      "category": "General"
+    },
+    {
+      "command": "/aura <target> <choice>",
+      "description": "Set an aura live for the current character. Targets: me (self/character/player), spectres, minions (everything/all/others), pets, totems, traps, mines, or any summoned minion kind. Choices: off, character (mirrors Character Effect slot; proxies only), default (revert to setting), or an aura key or name.",
+      "category": "Auras"
+    }
+  ]
 }

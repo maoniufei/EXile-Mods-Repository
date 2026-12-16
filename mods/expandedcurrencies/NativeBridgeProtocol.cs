@@ -115,7 +115,8 @@ internal sealed class NativeBridgeProtocol
         int storedKinds,
         long totalUnits,
         IReadOnlyDictionary<string, long> counts,
-        IReadOnlyList<ExpandedSlotMeta>? extraSlots)
+        IReadOnlyList<ExpandedSlotMeta>? extraSlots,
+        string? toggleKeybind = null)
     {
         if (!channel.Connected || channel.Player.Closed || channel.Player.LeavingArea)
             return Task.CompletedTask;
@@ -142,6 +143,8 @@ internal sealed class NativeBridgeProtocol
                     WriteSlotMeta(w, extraSlots[i]);
                 w.WriteEndArray();
             }
+            if (toggleKeybind is not null)
+                w.WriteString("toggleKeybind", toggleKeybind);
             w.WriteEndObject();
         }
 

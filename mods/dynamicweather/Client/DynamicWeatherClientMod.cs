@@ -55,6 +55,8 @@ public sealed class DynamicWeatherClientMod : IClientMod
     ILabel? _chanceLabel;
     ILabel? _weightLabel;
     ILabel? _statusLabel;
+    ILabel? _hintLabel;
+    string? _lastSyncedToggleKey;
 
     readonly ILabel?[] _rowTitles = new ILabel?[PageRows];
     readonly IButton?[] _rowUseBtns = new IButton?[PageRows];
@@ -92,6 +94,7 @@ public sealed class DynamicWeatherClientMod : IClientMod
         ArgumentNullException.ThrowIfNull(context);
         _ctx = context;
         _unloading = false;
+        _lastSyncedToggleKey = null;
 
         IGameServices game = context.Game;
 
@@ -145,7 +148,36 @@ public sealed class DynamicWeatherClientMod : IClientMod
         }
         ClosePanel();
         _sanitizer.Dispose();
+        _lastSyncedToggleKey = null;
         _ctx = null;
+    }
+
+    static void SyncKeybind(IKeybindRegistry keybinds, string bindId, string defaultChordText, string? serverChordText, ref string? lastSynced, IModLogger log)
+    {
+        if (serverChordText is null) return;
+        string trimmed = serverChordText.Trim();
+        if (lastSynced is not null && string.Equals(lastSynced, trimmed, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        KeyChord desired;
+        if (trimmed.Length == 0)
+        {
+            desired = KeyChord.None;
+        }
+        else if (!KeyChord.TryParse(trimmed, out desired))
+        {
+            log.Warn($"dynamicweather: key '{trimmed}' for {bindId} is not a valid keybind");
+            lastSynced = trimmed;
+            return;
+        }
+
+        bool isFirst = lastSynced is null;
+        lastSynced = trimmed;
+        if (isFirst && string.Equals(trimmed, defaultChordText, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        if (keybinds.GetBinding(bindId) != desired)
+            keybinds.Rebind(bindId, desired, out _);
     }
 
     static void ReplaceReg(ref IDisposable? slot, IDisposable? next)
@@ -207,6 +239,9 @@ public sealed class DynamicWeatherClientMod : IClientMod
 
     void OnStateSync(WeatherStateSync sync)
     {
+        if (_ctx is { } ctx)
+            SyncKeybind(ctx.Game.Input.Keybinds, "dynamicweather.toggle", "Ctrl+Shift+W", sync.ToggleKeybind, ref _lastSyncedToggleKey, ctx.Logger);
+
         lock (_dataLock)
         {
             _state = sync;
@@ -421,6 +456,7 @@ public sealed class DynamicWeatherClientMod : IClientMod
         _chanceLabel = null;
         _weightLabel = null;
         _statusLabel = null;
+        _hintLabel = null;
         Array.Clear(_rowTitles);
         Array.Clear(_rowUseBtns);
         Array.Clear(_rowEditBtns);
@@ -437,6 +473,7 @@ public sealed class DynamicWeatherClientMod : IClientMod
         _chanceLabel = w.Find<ILabel>("ch_val");
         _weightLabel = w.Find<ILabel>("wt_val");
         _statusLabel = w.Find<ILabel>("status_label");
+        _hintLabel = w.Find<ILabel>("hint_label");
 
         if (w.Find<IButton>("close_button") is { } closeBtn)
             closeBtn.Clicked += () => { _showPanel = false; ClosePanel(); };
@@ -765,6 +802,12 @@ public sealed class DynamicWeatherClientMod : IClientMod
         {
             string active = s?.ActiveSummary ?? "None";
             _statusLabel.Text = string.IsNullOrEmpty(_toastStatus) ? $"Active now: {active}" : $"{_toastStatus}  |  Active: {active}";
+        }
+        if (_hintLabel is not null)
+        {
+            KeyChord? chord = _ctx?.Game.Input.Keybinds.GetBinding("dynamicweather.toggle");
+            string prefix = chord is { IsEmpty: false } activeChord ? $"{activeChord} or " : "";
+            _hintLabel.Text = $"{prefix}/weather ui to toggle  |  Area presets use Chance %; Global presets roll in areas matching checked Tags";
         }
     }
 

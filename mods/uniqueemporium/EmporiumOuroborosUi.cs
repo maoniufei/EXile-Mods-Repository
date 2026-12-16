@@ -391,7 +391,8 @@ public sealed partial class UniqueEmporiumMod
             TotalMatches: candidatesPool.Count,
             StatusText: status,
             SelectedNodes: selectedDtos,
-            Candidates: pageItems);
+            Candidates: pageItems,
+            ToggleKeybind: (Settings.Keybinds?.OuroborosWheel ?? "Ctrl+Shift+O").Trim());
 
         await SendNmodAsync(channel, OuroborosWheelProtocol.Channel, OuroborosWheelProtocol.StatePushType, JsonSerializer.Serialize(state));
     }

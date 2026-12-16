@@ -32,6 +32,22 @@
       "max": 4,
       "label": "Maximum Exciting Crucible modifiers per weapon/shield tree",
       "description": "Caps how many nodes on a single tree can become Exciting Crucible modifiers so vanilla Crucible nodes remain the majority."
+    },
+    "keybinds": {
+      "type": "group",
+      "label": "Keybinds (LECE)",
+      "description": "Customize Atlas Tree Expansion's LECE hotkey (synced live in-game). Leave blank to unbind.",
+      "settings": {
+        "toggle": {
+          "type": "text",
+          "default": "Ctrl+Shift+G",
+          "minLength": 0,
+          "maxLength": 40,
+          "label": "Toggle Atlas Tree Expansion",
+          "description": "Examples: Ctrl+Shift+G, F11, Alt+G. Leave blank to unbind.",
+          "applies": "now"
+        }
+      }
     }
   }
 }

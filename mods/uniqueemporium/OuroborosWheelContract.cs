@@ -38,7 +38,8 @@ public sealed record OuroborosStateDto(
     int TotalMatches,
     string StatusText,
     List<OuroborosNodeDto> SelectedNodes,
-    List<OuroborosNodeDto> Candidates);
+    List<OuroborosNodeDto> Candidates,
+    string? ToggleKeybind = null);
 
 public sealed record OuroborosActionDto(
     string Kind,

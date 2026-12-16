@@ -1,9 +1,9 @@
 {
   "id": "qol",
   "name": "Quality of Life",
-  "description": "All-in-one Quality of Life suite with optional LECE in-game panels: Stash Open Defaults, Smart Deposit All (F7), Unique Copies overflow, Identify Filter-Shown Ground Loot (F4), Filter Loot Vacuum (F5), Inventory/Tab Sort (F6), Identify Inventory & Stash Tab, Price Popups (F8), Auto-Collect Gold, Auto-Remove Hidden Loot, Auto-Stash Currency/Fragments/Scarabs, Free Portal Keybind, /qol recipes, /qol open, Item Restrictions, LECE Harvest/Gems panels, 65,000 Stacks, Vendor Tab, and Map Upgrade. Works on official LocalExile main (0.8.0-beta+) with LECE.",
+  "description": "All-in-one Quality of Life suite for mapping, looting, stash organisation, mass identifying, currency price popups, and 65,000 stack sizes, with optional native LECE in-game panels.",
   "author": "marshmellion",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],
@@ -35,5 +35,177 @@
       "supportsGracefulFallback": true,
       "channelName": "qol"
     }
-  }
+  },
+  "recommended": [
+    {
+      "id": "statecontrol",
+      "reason": "Run /scon organise_stash confirm to build 9 pre-organised stash folders and affinities tailored for QoL's Deposit All."
+    },
+    {
+      "id": "expandedcurrencies",
+      "reason": "Routes Mod Orbs, Ducats, Runes, Omens, and Tattoos straight into Expanded Currencies during Deposit All and Auto-Stash."
+    },
+    {
+      "id": "le-trade-bridge",
+      "reason": "Connects LE.trade market and Faustus Currency Exchange rates for QoL's currency pickup price popups (F11)."
+    },
+    {
+      "id": "excitingitems",
+      "reason": "Unlocks QoL's LECE Alternate-Quality Gems panel and custom Exciting orb price popups."
+    },
+    {
+      "id": "harvestcrafts",
+      "reason": "Unlocks QoL's LECE Harvest crafting panel for one-click classic Harvest crafts."
+    }
+  ],
+  "overlapsWith": [
+    {
+      "id": "stashqol",
+      "reason": "Both add Deposit All, Vendor Tab, Inventory Sort, and 3-to-1 Map Upgrade actions; running both gives duplicate buttons."
+    },
+    {
+      "id": "deposit",
+      "reason": "Quality of Life already includes Smart Deposit All (F7) with special tabs, affinities, and category routing."
+    },
+    {
+      "id": "loottools",
+      "reason": "Both provide filter-aware loot vacuum/magnet pickup and ground-loot utilities."
+    },
+    {
+      "id": "currencyaura",
+      "reason": "QoL's optional Auto-Stash Currency and Auto-Collect Gold overlap with Currency Aura's automatic currency pickup."
+    },
+    {
+      "id": "petloot",
+      "reason": "QoL's optional Auto-Stash Currency overlaps with Pet Loot's automatic currency collection."
+    }
+  ],
+  "commands": [
+    {
+      "command": "/qol status",
+      "description": "Show active QoL toggles, current loot filter, stash state, and LECE connection status.",
+      "category": "General",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol deposit",
+      "description": "Smart-deposit inventory items (and Rucksack items when enabled) into Special Tabs, affinity tabs, category tabs, or the open tab (Default hotkey: F7).",
+      "category": "Stash",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol vendor",
+      "description": "Vendor every item in the currently open stash tab (press twice to confirm when vendorConfirm is enabled).",
+      "category": "Stash",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol sort",
+      "description": "Stack and sort items in your inventory (and Rucksack grid when enabled) (Default hotkey: F6).",
+      "category": "Inventory",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol sorttab",
+      "description": "Sort and compact items inside the currently open stash tab.",
+      "category": "Stash",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol id",
+      "description": "Identify all unidentified items in your inventory and Rucksack (aliases: /qol identify, /qol idinv).",
+      "category": "Identify",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol idtab",
+      "description": "Identify all unidentified items in the currently open stash tab (alias: /qol identifytab).",
+      "category": "Identify",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol idground",
+      "description": "Identify all filter-shown unidentified items on the ground in your current area (aliases: /qol idloot, /qol identifyground; Default hotkey: F4).",
+      "category": "Identify",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol maps",
+      "description": "Perform 3-to-1 map upgrades inside the open Map Tab.",
+      "category": "Stash",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol loot",
+      "description": "Vacuum filter-shown ground loot and gold to your feet (Default hotkey: F5).",
+      "category": "Loot",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol filter",
+      "description": "Show the active PoE loot filter and re-sweep ground items immediately.",
+      "category": "Loot",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol portal",
+      "description": "Open a town portal without needing or consuming a Portal Scroll (also works via PoE's Use Portal Scroll keybind).",
+      "category": "Utilities",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol open",
+      "description": "Activate an openable non-Atlas Map Device item such as an invitation, Black Barya, or Reliquary Key (alias: /qol openmap).",
+      "category": "Utilities",
+      "scope": "Player"
+    },
+    {
+      "command": "/open [map|<exact item name>]",
+      "description": "Activate a non-Atlas Map Device item, optionally matching an exact item name.",
+      "category": "Utilities",
+      "scope": "Player"
+    },
+    {
+      "command": "/openmap [<exact item name>]",
+      "description": "Shortcut alias for /open to activate non-Atlas Map Device items.",
+      "category": "Utilities",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol recipes",
+      "description": "Unlock all Crafting Bench recipes for the current league and sync live (aliases: /qol crafts, /qol unlockrecipes, /qol unlock).",
+      "category": "Utilities",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol prices [on|off]",
+      "description": "Toggle Chaos/Divine currency pickup price popups for this character (Default hotkey: F11).",
+      "category": "Toggles",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol autogold [on|off]",
+      "description": "Toggle automatic direct-to-stash gold collection when gold drops.",
+      "category": "Toggles",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol autohide [on|off]",
+      "description": "Toggle automatic removal of ground items hidden by your loot filter (excluding gold, quest items, and items you dropped).",
+      "category": "Toggles",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol autostash [on|off]",
+      "description": "Toggle automatic pickup and stashing of dropped currency, fragments, scarabs, and other stackables.",
+      "category": "Toggles",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol rucksack [deposit|sort|id] [on|off]",
+      "description": "Toggle Rucksack support for deposit, sort, or identify individually (or deposit + sort together when sub-option is omitted).",
+      "category": "Toggles",
+      "scope": "Player"
+    }
+  ]
 }

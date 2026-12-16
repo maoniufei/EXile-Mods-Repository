@@ -1,7 +1,7 @@
 {
   "id": "harvestcrafts",
   "name": "Classic Harvest Crafts",
-  "description": "Restores classic pre-3.12 Harvest crafting bench options (Augment, Remove, Remove/Add, Remove Non-X/Add X, Keep Prefixes/Suffixes, Lucky Rerolls, Fracture, and more) via /hc commands at the Horticrafting Station. Works on official LocalExile main (0.8.0-beta+).",
+  "description": "Restores classic pre-3.12 Harvest crafting options—Augment, Remove, Remove/Add, Remove Non-X/Add X, Keep Prefixes/Suffixes, Lucky Rerolls, Fracture, and more—right at your Horticrafting Station.",
   "author": "marshmellion",
   "version": "2.0.0",
   "compatibleClientVersions": [
@@ -10,5 +10,115 @@
   "kind": "feature",
   "depends": [
     "Game"
+  ],
+  "recommended": [
+    {
+      "id": "qol",
+      "reason": "Adds an interactive LECE Harvest crafting panel beside the Horticrafting Station so you can click crafts instead of typing /hc."
+    }
+  ],
+  "commands": [
+    {
+      "command": "/hc",
+      "description": "Show all classic Harvest crafts and usage in chat (alias: /hc help).",
+      "category": "Info",
+      "scope": "Player"
+    },
+    {
+      "command": "/hc cost",
+      "description": "Show the current Lifeforce cost multiplier.",
+      "category": "Info",
+      "scope": "Player"
+    },
+    {
+      "command": "/hc augment <type> [lucky]",
+      "description": "Add a new modifier matching <type> (add lucky to roll values twice and keep the higher).",
+      "category": "Augment",
+      "scope": "Player"
+    },
+    {
+      "command": "/hc augment lucky",
+      "description": "Add any modifier with lucky value rolls.",
+      "category": "Augment",
+      "scope": "Player"
+    },
+    {
+      "command": "/hc remove <type>",
+      "description": "Remove a random modifier matching <type>.",
+      "category": "Remove",
+      "scope": "Player"
+    },
+    {
+      "command": "/hc removeadd <type>",
+      "description": "Remove a random <type> modifier and add a new <type> modifier.",
+      "category": "Remove & Add",
+      "scope": "Player"
+    },
+    {
+      "command": "/hc removenon <type>",
+      "description": "Remove a random non-<type> modifier and add a new <type> modifier.",
+      "category": "Remove & Add",
+      "scope": "Player"
+    },
+    {
+      "command": "/hc randomise <type>",
+      "description": "Reroll numeric values on all modifiers matching <type> (alias: randomize).",
+      "category": "Values",
+      "scope": "Player"
+    },
+    {
+      "command": "/hc lucky <prefixes|suffixes|all>",
+      "description": "Reroll numeric values with lucky rolls (all includes implicits).",
+      "category": "Values",
+      "scope": "Player"
+    },
+    {
+      "command": "/hc reforge <type> [more]",
+      "description": "Reforge a rare item with a guaranteed <type> modifier (add more to keep the best of 3 reforges).",
+      "category": "Reforge",
+      "scope": "Player"
+    },
+    {
+      "command": "/hc reforge keepprefixes",
+      "description": "Reforge suffixes while keeping all prefixes intact.",
+      "category": "Reforge",
+      "scope": "Player"
+    },
+    {
+      "command": "/hc reforge keepsuffixes",
+      "description": "Reforge prefixes while keeping all suffixes intact.",
+      "category": "Reforge",
+      "scope": "Player"
+    },
+    {
+      "command": "/hc reforge best",
+      "description": "Reforge a rare item 10 times and keep the best roll.",
+      "category": "Reforge",
+      "scope": "Player"
+    },
+    {
+      "command": "/hc upgrade normal <1|2>",
+      "description": "Upgrade a Normal item to Magic with 1 or 2 high-tier modifiers.",
+      "category": "Upgrade",
+      "scope": "Player"
+    },
+    {
+      "command": "/hc upgrade magic <2|3|4> [high]",
+      "description": "Upgrade a Magic item to Rare adding 2, 3, or 4 modifiers (add high for highest tiers).",
+      "category": "Upgrade",
+      "scope": "Player"
+    },
+    {
+      "command": "/hc upgrade best",
+      "description": "Upgrade a Normal item 10 times and keep the best roll.",
+      "category": "Upgrade",
+      "scope": "Player"
+    },
+    {
+      "command": "/hc fracture [prefix|suffix]",
+      "description": "Fracture a random modifier, or specifically a prefix or suffix.",
+      "category": "Fracture",
+      "scope": "Player"
+    }
   ]
 }
