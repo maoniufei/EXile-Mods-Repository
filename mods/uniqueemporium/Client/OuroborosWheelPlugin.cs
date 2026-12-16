@@ -721,6 +721,8 @@ public sealed class OuroborosWheelPlugin : IClientMod
     {
         const string statDescPath = "Metadata/StatDescriptions/stat_descriptions.txt";
         const string anchor = "2 display_cast_word_of_reflection_on_kill_% display_cast_word_of_force_on_hit_%";
+        const string oldVarunastraText = "\"Counts as all One Handed Melee Weapon Types\"";
+        const string newAllMeleeText = "\"Counts as all Melee Weapon Types\"";
         try
         {
             IFileOverlayService files = context.Game.Files;
@@ -730,20 +732,38 @@ public sealed class OuroborosWheelPlugin : IClientMod
                 context.Logger.Warn($"uniqueemporium.Client: '{statDescPath}' unavailable; skipping custom stat descriptions.");
                 return;
             }
-            if (source.Contains(anchor, StringComparison.Ordinal))
+
+            string updatedSource = source.Replace(oldVarunastraText, newAllMeleeText, StringComparison.OrdinalIgnoreCase);
+            bool replacedVarunastra = !string.Equals(updatedSource, source, StringComparison.Ordinal);
+
+            if (updatedSource.Contains(anchor, StringComparison.Ordinal))
+            {
+                if (replacedVarunastra)
+                {
+                    context.TrackDisposable(files.RegisterVirtualTextFile(statDescPath, updatedSource, priority: 60));
+                    context.Logger.Info("uniqueemporium.Client: updated stat_descriptions.txt (allMeleeLabel=True).");
+                }
                 return;
+            }
 
             string appendText = ReadEmbedded("emporium_stat_descriptions_append.txt");
             if (string.IsNullOrWhiteSpace(appendText))
+            {
+                if (replacedVarunastra)
+                {
+                    context.TrackDisposable(files.RegisterVirtualTextFile(statDescPath, updatedSource, priority: 60));
+                    context.Logger.Info("uniqueemporium.Client: updated stat_descriptions.txt (allMeleeLabel=True).");
+                }
                 return;
+            }
 
-            string trimmedSource = source.TrimEnd('\r', '\n');
+            string trimmedSource = updatedSource.TrimEnd('\r', '\n');
             string normalizedAppend = appendText.Replace("\r\n", "\n", StringComparison.Ordinal)
                 .Replace("\r", "\n", StringComparison.Ordinal)
                 .Replace("\n", "\r\n", StringComparison.Ordinal);
             string merged = trimmedSource + "\r\n\r\n" + normalizedAppend.TrimStart('\r', '\n');
             context.TrackDisposable(files.RegisterVirtualTextFile(statDescPath, merged, priority: 60));
-            context.Logger.Info("uniqueemporium.Client: registered 40 custom modifier descriptions in stat_descriptions.txt.");
+            context.Logger.Info($"uniqueemporium.Client: registered 40 custom modifier descriptions in stat_descriptions.txt (allMeleeLabel={replacedVarunastra}).");
         }
         catch (Exception ex)
         {

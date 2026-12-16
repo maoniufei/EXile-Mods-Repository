@@ -132,7 +132,6 @@ public sealed partial class UniqueEmporiumMod
         public int StoredStrikeDamage;
         public ushort LastSkillId;
         public string? LastEffectId;
-        public ushort ReplaySeq;
         public DateTime LastCarveUtc;
         public DateTime LastTeleportUtc;
     }
@@ -1587,6 +1586,7 @@ public sealed partial class UniqueEmporiumMod
 
             double now = Game.AreaTime(player);
             var monsters = player.Area.Monsters.ToArray();
+            ushort actionFlags = (ushort)(player.MonsterOrderFlags | 0x0009);
 
             uint bestMidId = 0;
             (int X, int Y) bestMidPos = mid;
@@ -1615,30 +1615,31 @@ public sealed partial class UniqueEmporiumMod
                 if (player.Closed || player.LeavingArea || player.InstanceNumber != startInstance)
                     return;
 
-                player.Walk.Teleport(mid.X, mid.Y, now);
-                if (mid != bestMidPos)
-                    player.Walk.Face(mid, bestMidPos);
+                var midStand = FindWalkableCellNear(player, bestMidPos, size: 1, maxRadius: 6) ?? mid;
+                player.Walk.Teleport(midStand.X, midStand.Y, now);
+                if (midStand != bestMidPos)
+                    player.Walk.Face(midStand, bestMidPos);
 
-                ushort seqMid = unchecked(++st.ReplaySeq);
+                ushort seqMid = player.NextActionSequence();
                 uint midTarget = bestMidId;
                 await Game.SendWorldRecords(
                     player,
                     player.Id,
                     () =>
                     [
-                        InstanceProtocol.Teleport(player.Id, mid.X, mid.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
-                        InstanceProtocol.ActionStarted(player.Id, mid.X, mid.Y, bestMidPos.X, bestMidPos.Y, replaySkillId, seqMid, flags: 1, targetObjectId: midTarget),
+                        InstanceProtocol.Teleport(player.Id, midStand.X, midStand.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
+                        InstanceProtocol.ActionStarted(player.Id, midStand.X, midStand.Y, bestMidPos.X, bestMidPos.Y, replaySkillId, seqMid, flags: actionFlags, targetObjectId: midTarget),
                         InstanceProtocol.ActionEnded(player.Id),
                     ],
                     "Sunderer of the Atlas midpoint teleport + skill replay");
 
                 _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_shockwave.ao", origin, 0.7, 0.85f);
-                _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_cast.ao", mid, 0.65, 0.85f);
+                _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_cast.ao", midStand, 0.65, 0.85f);
 
                 await Game.LaunchProjectile(
                     player,
                     replaySkillId,
-                    mid,
+                    midStand,
                     bestMidPos,
                     player.ActionInterruptionGeneration,
                     targetId: midTarget,
@@ -1707,11 +1708,19 @@ public sealed partial class UniqueEmporiumMod
                 targetDestId = 0;
             }
 
-            player.Walk.Teleport(dest.X, dest.Y, now2);
-            if (dest != aimDest)
-                player.Walk.Face(dest, aimDest);
+            var destStand = dest;
+            if (canReplay && bestDestId != 0)
+            {
+                int distToBestSq = DistSq(dest.X, dest.Y, bestDestPos.X, bestDestPos.Y);
+                if (distToBestSq > 12 * 12 && distToBestSq <= 28 * 28)
+                    destStand = FindWalkableCellNear(player, bestDestPos, size: 1, maxRadius: 6) ?? dest;
+            }
 
-            ushort seqDest = unchecked(++st.ReplaySeq);
+            player.Walk.Teleport(destStand.X, destStand.Y, now2);
+            if (destStand != aimDest)
+                player.Walk.Face(destStand, aimDest);
+
+            ushort seqDest = player.NextActionSequence();
             if (canReplay)
             {
                 uint? packetTarget = targetDestId == 0 ? null : targetDestId;
@@ -1720,8 +1729,8 @@ public sealed partial class UniqueEmporiumMod
                     player.Id,
                     () =>
                     [
-                        InstanceProtocol.Teleport(player.Id, dest.X, dest.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
-                        InstanceProtocol.ActionStarted(player.Id, dest.X, dest.Y, aimDest.X, aimDest.Y, replaySkillId, seqDest, flags: 1, targetObjectId: packetTarget),
+                        InstanceProtocol.Teleport(player.Id, destStand.X, destStand.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
+                        InstanceProtocol.ActionStarted(player.Id, destStand.X, destStand.Y, aimDest.X, aimDest.Y, replaySkillId, seqDest, flags: actionFlags, targetObjectId: packetTarget),
                         InstanceProtocol.ActionEnded(player.Id),
                     ],
                     "Sunderer of the Atlas rift teleport + skill replay");
@@ -1731,20 +1740,20 @@ public sealed partial class UniqueEmporiumMod
                 await Game.SendWorldRecord(
                     player,
                     player.Id,
-                    InstanceProtocol.Teleport(player.Id, dest.X, dest.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
+                    InstanceProtocol.Teleport(player.Id, destStand.X, destStand.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
                     "Sunderer of the Atlas rift teleport");
             }
 
             if (!doMidStop)
                 _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_shockwave.ao", origin, 0.7, 0.85f);
-            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_shockwave.ao", dest, 0.8, 1.0f);
+            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_shockwave.ao", destStand, 0.8, 1.0f);
 
             if (canReplay)
             {
                 await Game.LaunchProjectile(
                     player,
                     replaySkillId,
-                    dest,
+                    destStand,
                     aimDest,
                     player.ActionInterruptionGeneration,
                     targetId: targetDestId,

@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Reflection;
 using GameServer.Core;
 using GameServer.Core.Protocol.Instance;
 
@@ -62,6 +63,18 @@ public sealed partial class UniqueEmporiumMod
     static void RegisterStatsHooks(string owner)
     {
         LoadAncestralChiefData();
+        EnsureTwoHandMeleeWeaponClassesEnabled();
+
+        GameEvents.Stats.Add(owner, sheet =>
+        {
+            var (mhSunderer, ohSunderer) = SundererEquippedHands(sheet.Player);
+            if (!mhSunderer && !ohSunderer) return;
+            sheet.Add(Stat.IgnoreSkillWeaponRestrictions, 1);
+            if (mhSunderer) sheet.Add(Stat.MainHandVarunastraWeaponCountsAsAll1hMeleeWeaponTypes, 1);
+            if (ohSunderer) sheet.Add(Stat.OffHandVarunastraWeaponCountsAsAll1hMeleeWeaponTypes, 1);
+        });
+
+        GameEvents.PlayerEntered.Add(owner, EnsureSundererImplicitAsync);
 
         GameEvents.PlayerStatSources.Add(owner, (player, raw) =>
         {
@@ -468,6 +481,34 @@ public sealed partial class UniqueEmporiumMod
                 stats[Stat.KeystoneChaosInoculation] = 1;
                 stats[Stat.BaseMaximumEnergyShield] = 0;
                 stats[Stat.MaximumEnergyShieldPlusPct] = -1000;
+            }
+
+            // Sunderer of the Atlas: count as all 1H & 2H melee weapon types (shield-compatible) + mirror 2H/Staff melee passives
+            var (mhSunderer, ohSunderer) = SundererEquippedHands(player);
+            if (mhSunderer || ohSunderer)
+            {
+                stats[Stat.IgnoreSkillWeaponRestrictions] = 1;
+                if (mhSunderer) stats[Stat.MainHandVarunastraWeaponCountsAsAll1hMeleeWeaponTypes] = 1;
+                if (ohSunderer) stats[Stat.OffHandVarunastraWeaponCountsAsAll1hMeleeWeaponTypes] = 1;
+
+                int dmg2h = stats.GetValueOrDefault(Stat.DamagePlusPctWithTwoHandedWeapons) + stats.GetValueOrDefault(Stat.StaffDamagePlusPct);
+                if (dmg2h != 0) AddStat(stats, Stat.MeleeDamagePlusPct, dmg2h);
+
+                int phys2h = stats.GetValueOrDefault(Stat.TwoHandedMeleePhysicalDamagePlusPct) + stats.GetValueOrDefault(Stat.PhysicalStaffDamagePlusPct);
+                if (phys2h != 0) AddStat(stats, Stat.MeleePhysicalDamagePlusPct, phys2h);
+
+                int spd2h = stats.GetValueOrDefault(Stat.TwoHandedMeleeAttackSpeedPlusPct);
+                if (spd2h != 0) AddStat(stats, Stat.MeleeAttackSpeedPlusPct, spd2h);
+
+                int crit2h = stats.GetValueOrDefault(Stat.TwoHandedMeleeCriticalStrikeChancePlusPct);
+                if (crit2h != 0) AddStat(stats, Stat.MeleeCriticalStrikeChancePlusPct, crit2h);
+
+                int multi2h = stats.GetValueOrDefault(Stat.TwoHandedMeleeCriticalStrikeMultiplierPlus);
+                if (multi2h != 0) AddStat(stats, Stat.MeleeWeaponCriticalStrikeMultiplierPlus, multi2h);
+
+                int ail2h = stats.GetValueOrDefault(Stat.TwoHandedWeaponAilmentDamagePlusPct)
+                    + stats.GetValueOrDefault(Stat.AttackAilmentDamagePlusPctWhileWieldingTwoHandedWeapon);
+                if (ail2h != 0) AddStat(stats, Stat.AttackAilmentDamagePlusPctWhileWieldingOneHandedWeapon, ail2h);
             }
 
             // Void Sunder: Lock Attack and Cast Speed at 1.00 & propagate MainHand Varunastra alias
@@ -1064,5 +1105,69 @@ public sealed partial class UniqueEmporiumMod
             File.WriteAllText(path, System.Text.Json.JsonSerializer.Serialize(AncestralChiefNodes));
         }
         catch { }
+    }
+
+    static (bool Main, bool Off) SundererEquippedHands(Player player)
+    {
+        var inv = Game.ItemsOf(player);
+        var mh = inv.Items(PlayerInventories.Weapon1).FirstOrDefault()?.Item;
+        var oh = inv.Items(PlayerInventories.Offhand1).FirstOrDefault()?.Item;
+        return (EmporiumNameOf(mh) == Uniques.SundererAtlas, EmporiumNameOf(oh) == Uniques.SundererAtlas);
+    }
+
+    static void EnsureTwoHandMeleeWeaponClassesEnabled()
+    {
+        try
+        {
+            if (!ClientTables.Has("ItemClasses")) return;
+            var field = typeof(WeaponIdentity).GetField("OneHandMeleeRows", BindingFlags.NonPublic | BindingFlags.Static);
+            if (field?.GetValue(null) is not HashSet<int> rows) return;
+            var table = ClientTables.Table("ItemClasses");
+            for (int i = 0; i < table.Count; i++)
+            {
+                if (table[i].Text("Id") is "Staff" or "Two Hand Sword" or "Two Hand Axe" or "Two Hand Mace" or "Warstaff")
+                    rows.Add(i);
+            }
+        }
+        catch
+        {
+        }
+    }
+
+    static async Task EnsureSundererImplicitAsync(Player player)
+    {
+        try
+        {
+            var inv = Game.ItemsOf(player);
+            var catalog = Game.ItemsFor(player);
+            if (catalog.Mods.ById("WeaponCountsAsAllOneHandedWeapons__1") is not { } vMod) return;
+            bool changedAny = false;
+            foreach (byte row in AllOwnedRows)
+            {
+                foreach (var entry in inv.Items(row).ToArray())
+                {
+                    if (EmporiumNameOf(entry.Item) != Uniques.SundererAtlas) continue;
+                    if (entry.Item.Mods.Any(m => m.Hash == vMod.Hash)) continue;
+
+                    var updatedMods = new List<ItemMod>(entry.Item.Mods.Count + 1);
+                    updatedMods.Add(new ItemMod(ModSection.Implicit, vMod.Hash, [.. vMod.MaxValues()]));
+                    updatedMods.AddRange(entry.Item.Mods);
+                    var updatedItem = entry.Item with { Mods = updatedMods };
+
+                    inv.Remove(row, entry.Id);
+                    var placed = inv.Add(row, entry.X, entry.Y, updatedItem);
+                    await Program.Send(
+                        player,
+                        InstanceItems.InventoryChange(PlayerInventories.InventoryId(row), inv.NextRevision(row), [entry.Id], [placed]),
+                        "sunderer: migrate all-melee implicit");
+                    changedAny = true;
+                }
+            }
+            if (changedAny)
+                player.Character.StatsChanged?.Invoke(StatInput.Items);
+        }
+        catch
+        {
+        }
     }
 }

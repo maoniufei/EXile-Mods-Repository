@@ -389,6 +389,17 @@ public sealed partial class UniqueEmporiumMod
         {
             return item with { Corrupted = true };
         }
+        if (name == Uniques.SundererAtlas)
+        {
+            if (catalog.Mods.ById("WeaponCountsAsAllOneHandedWeapons__1") is { } vMod
+                && !item.Mods.Any(m => m.Hash == vMod.Hash))
+            {
+                var updatedMods = new List<ItemMod>(item.Mods.Count + 1);
+                updatedMods.Add(new ItemMod(ModSection.Implicit, vMod.Hash, [.. vMod.MaxValues()]));
+                updatedMods.AddRange(item.Mods);
+                return item with { Mods = updatedMods };
+            }
+        }
         if (name == Uniques.MegalomaniasMirror && catalog.ByHash(item.TypeHash) is { Cluster: { } largeCluster })
         {
             var body = item.Mods.Where(m => m.Section != ModSection.Enchant
@@ -634,7 +645,8 @@ public sealed partial class UniqueEmporiumMod
             "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/OneHandSword21", "OneHandSword7",
             ["LocalExileEmporium_SundererAtlas", "LocalIncreasedPhysicalDamagePercent7", "LocalAddedPhysicalDamageEssenceNew7", "LocalIncreasedAttackSpeed8", "LocalAddedColdDamage10__", "WeaponPhysicalAddedAsChaos1h2"],
             "Cut the world cleanly, and both sides of the wound become a doorway.",
-            "Attacks carve a persistent Rift along your strike arc. Stepping through teleports across the rift and repeats strikes performed inside across every enemy touching it.",
+            "Counts as all Melee Weapon Types (can be used with a Shield). Non-channelling melee attacks carve a persistent Void Rift; stepping through warps across it and replays the skill ignoring cooldown.",
+            implicits: ["WeaponCountsAsAllOneHandedWeapons__1"],
             ranges: [new("WeaponPhysicalAddedAsChaos1h2", 0, 10, 10)],
             dropWeight: 0.00165),
 
