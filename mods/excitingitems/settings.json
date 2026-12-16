@@ -2984,6 +2984,14 @@
           "label": "Saresh drops a Mirage unique: 1 in",
           "description": "One of the 13, as likely as each drops elsewhere (Screams of the Desiccated and The Sands of Time the rarest)."
         },
+        "sareshScreams": {
+          "type": "integer",
+          "default": 5,
+          "min": 0,
+          "max": 1000000,
+          "label": "Saresh drops Screams of the Desiccated: 1 in",
+          "description": "Dedicated chance on Saresh's Mirage unique drop (default 1 in 5 = 20%). 0: use normal global unique weight (~1 in 143)."
+        },
         "bossMirageUnique": {
           "type": "integer",
           "default": 0,

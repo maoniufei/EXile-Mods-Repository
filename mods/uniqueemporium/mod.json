@@ -3,7 +3,7 @@
   "name": "LootSloots Wonderous Community Unique Antiques Emporium",
   "description": "Adds 33 original endgame chase uniques with custom PoE-style 2D art, authentic custom blue explicit modifiers, full Exciting Items compatibility (Exciting implicits, Empowered mods, Radiant Orbs, Twisted Replicas), LECE native UI Ouroboros Wheel passive picker, and spectral weapon companions.",
   "author": "marshmellion",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],

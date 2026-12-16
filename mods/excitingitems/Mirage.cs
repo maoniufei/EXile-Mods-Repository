@@ -6,13 +6,14 @@ using GameServer.Core.Protocol.Instance;
 /// one offensive and one other. With AnyShrines (on by default) they are any two of the thirteen; Divine Shrine was
 /// never one of them.</summary>
 sealed record MirageChoices(bool Enabled = true, bool MapsOnly = true, int BaryaBosses = 50, int BaryaRare = 3000, int BaryaStrongboxes = 150,
-    int BaryaFaridunExiles = 5, int SareshUnique = 1, int BossMirageUnique = 0, bool ScreamsTwoShrines = true, bool AnyShrines = true,
+    int BaryaFaridunExiles = 5, int SareshUnique = 1, int SareshScreams = 5, int BossMirageUnique = 0, bool ScreamsTwoShrines = true, bool AnyShrines = true,
     bool Announce = true);
 
 public sealed partial class ExcitingItemsMod
 {
     const string Barya = "The Black Barya";
     const string BaryaId = "Metadata/Items/MapFragments/CurrencyFaridunBossKey";
+    const string ScreamsName = "Screams of the Desiccated";
 
     static ItemCatalog.BaseType? FindBaryaType(Player player)
     {
@@ -70,8 +71,8 @@ public sealed partial class ExcitingItemsMod
         d.Changes.Add((drop, rng) => WithTwoShrines(player, drop.Item, rng) is { } two ? [drop with { Item = two }] : [drop]);
         bool saresh = d.Monster.VarietyId.Contains("FaridunSareshBoss", StringComparison.Ordinal);
         var rarity = EffectiveRarity(player, d.Monster);
-        if (saresh && c.SareshUnique > 0 && Random.Shared.Next(c.SareshUnique) == 0) DropMirageUnique(d);
-        else if (!saresh && rarity == MonsterRarity.Unique && c.BossMirageUnique > 0 && Random.Shared.Next(c.BossMirageUnique) == 0) DropMirageUnique(d);
+        if (saresh && c.SareshUnique > 0 && Random.Shared.Next(c.SareshUnique) == 0) DropMirageUnique(d, isSaresh: true);
+        else if (!saresh && rarity == MonsterRarity.Unique && c.BossMirageUnique > 0 && Random.Shared.Next(c.BossMirageUnique) == 0) DropMirageUnique(d, isSaresh: false);
         if (c.MapsOnly && Game.MapRunOf(player) is not { Atlas: true }) return;
         int chance = d.Monster.VarietyId.Contains("Faridun", StringComparison.Ordinal) && !saresh ? c.BaryaFaridunExiles
             : rarity switch { MonsterRarity.Unique => c.BaryaBosses, MonsterRarity.Rare => c.BaryaRare, _ => 0 };
@@ -85,20 +86,42 @@ public sealed partial class ExcitingItemsMod
         }
     }
 
-    void DropMirageUnique(DropRoll d)
+    void DropMirageUnique(DropRoll d, bool isSaresh)
     {
+        var c = _choices.Mirage ?? new();
         var uniques = Game.UniquesFor(d.Player);
         var drops = Game.DropsFor(d.Player);
         var pool = MirageUniques.Select(n => uniques.Find(n)).OfType<UniqueCatalog.Definition>().ToList();
         if (pool.Count == 0) return;
-        // As likely as each drops elsewhere: Screams of the Desiccated and The Sands of Time are the rarest.
-        double total = pool.Sum(u => Math.Max(0.001, drops.UniqueWeight(u.Name)));
-        double at = Random.Shared.NextDouble() * total;
-        var pick = pool.First(u => (at -= Math.Max(0.001, drops.UniqueWeight(u.Name))) <= 0 || ReferenceEquals(u, pool[^1]));
+
+        UniqueCatalog.Definition pick;
+        if (isSaresh && c.SareshScreams > 0 && uniques.Find(ScreamsName) is { } screamsDef)
+        {
+            if (Random.Shared.Next(c.SareshScreams) == 0)
+            {
+                pick = screamsDef;
+            }
+            else
+            {
+                var others = pool.Where(u => !string.Equals(u.Name, ScreamsName, StringComparison.Ordinal)).ToList();
+                var rollPool = others.Count > 0 ? others : pool;
+                double total = rollPool.Sum(u => Math.Max(0.001, drops.UniqueWeight(u.Name)));
+                double at = Random.Shared.NextDouble() * total;
+                pick = rollPool.First(u => (at -= Math.Max(0.001, drops.UniqueWeight(u.Name))) <= 0 || ReferenceEquals(u, rollPool[^1]));
+            }
+        }
+        else
+        {
+            // As likely as each drops elsewhere: Screams of the Desiccated and The Sands of Time are the rarest.
+            double total = pool.Sum(u => Math.Max(0.001, drops.UniqueWeight(u.Name)));
+            double at = Random.Shared.NextDouble() * total;
+            pick = pool.First(u => (at -= Math.Max(0.001, drops.UniqueWeight(u.Name))) <= 0 || ReferenceEquals(u, pool[^1]));
+        }
+
         if (uniques.Create(pick, Random.Shared) is not { } item) return;
         item = WithTwoShrines(d.Player, item, Random.Shared) ?? item;
         d.Made.Add(item);
-        if ((_choices.Mirage ?? new()).Announce) Tell(d.Player, $"* A Mirage unique dropped: {pick.Name}.");
+        if (c.Announce) Tell(d.Player, $"* A Mirage unique dropped: {pick.Name}.");
     }
 
     void MirageChests(Player player, string kind, string id, List<ItemDrops.Drop> drops)

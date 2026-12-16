@@ -21,7 +21,7 @@ description
 		24 # "Movement Speed is uncapped and scales with cursor distance; above {1}% leaves Spatial Rifts that freeze damage until you stop"
 		25 # "Damage over Time stores as Torment instead of killing; when Torment exceeds Life, enemies implode spreading {1}% excess within 4m"
 		26 # "+{1} to Level of all Gems per different Influence or special item type equipped across your gear"
-		27 # "Attacks carve a Rift; stepping through teleports across the Rift and repeats strikes on every enemy touching it"
+		27 # "Non-Channelling Melee Attacks open a Rift and Teleport you forward every 0.3 seconds, repeating the Attack halfway and at the end"
 		28 # "Arrows bounce infinitely for 4s and tether enemies; Movement Skills snap threads together dealing {1}% more Damage per link"
 		29 # "Limited to 1; Allocated Minor Passives in Large Radius become {1}% copies of the nearest scalable allocated Notable"
 		30 # "Limited to 1; Allocated Minor Passives in Large Radius become {1}% copies of the allocated Notable nearest this Jewel Socket"

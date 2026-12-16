@@ -295,7 +295,7 @@
       "stat2Row": 3412,
       "stat2Min": 1,
       "stat2Max": 1,
-      "description": "Attacks carve a Rift; stepping through teleports across the Rift and repeats strikes on every enemy touching it"
+      "description": "Non-Channelling Melee Attacks open a Rift and Teleport you forward every 0.3 seconds, repeating the Attack halfway and at the end"
     },
     {
       "index": 28,

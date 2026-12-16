@@ -645,7 +645,7 @@ public sealed partial class UniqueEmporiumMod
             "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/OneHandSword21", "OneHandSword7",
             ["LocalExileEmporium_SundererAtlas", "LocalIncreasedPhysicalDamagePercent7", "LocalAddedPhysicalDamageEssenceNew7", "LocalIncreasedAttackSpeed8", "LocalAddedColdDamage10__", "WeaponPhysicalAddedAsChaos1h2"],
             "Cut the world cleanly, and both sides of the wound become a doorway.",
-            "Counts as all Melee Weapon Types (can be used with a Shield). Non-channelling melee attacks carve a persistent Void Rift; stepping through warps across it and replays the skill ignoring cooldown.",
+            "Counts as all Melee Weapon Types (can be used with a Shield). Non-channelling melee attacks open a Void Rift and teleport you forward (0.3s cooldown), repeating the attack halfway and at the end.",
             implicits: ["WeaponCountsAsAllOneHandedWeapons__1"],
             ranges: [new("WeaponPhysicalAddedAsChaos1h2", 0, 10, 10)],
             dropWeight: 0.00165),

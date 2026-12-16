@@ -92,35 +92,20 @@ public sealed partial class UniqueEmporiumMod
         public readonly ConcurrentDictionary<uint, int> FrozenDamage = new();
     }
 
-    // Sunderer of the Atlas: persistent void strike rifts, bidirectional teleport, & segment strike replay
+    // Sunderer of the Atlas: short-lived visual Void Rift trail entities
     static readonly ConcurrentDictionary<string, SundererState> SundererStates = new(StringComparer.OrdinalIgnoreCase);
     static ushort? _sundererVoidBeamRow;
 
     sealed class SundererRift(
         double until,
-        double armedAt,
-        int x1,
-        int y1,
-        int x2,
-        int y2,
         uint portal1Id,
         uint portal2Id,
-        uint beamId,
-        ushort skillId,
-        string effectId)
+        uint beamId)
     {
         public double Until { get; } = until;
-        public double ArmedAt { get; } = armedAt;
-        public int X1 { get; } = x1;
-        public int Y1 { get; } = y1;
-        public int X2 { get; } = x2;
-        public int Y2 { get; } = y2;
         public uint Portal1Id { get; set; } = portal1Id;
         public uint Portal2Id { get; set; } = portal2Id;
         public uint BeamId { get; set; } = beamId;
-        public ushort SkillId { get; } = skillId;
-        public string EffectId { get; } = effectId;
-        public int UsesRemaining { get; set; } = 2;
     }
 
     sealed class SundererState
@@ -129,11 +114,8 @@ public sealed partial class UniqueEmporiumMod
         public bool Busy;
         public bool Replaying;
         public readonly List<SundererRift> Rifts = [];
-        public int StoredStrikeDamage;
-        public ushort LastSkillId;
-        public string? LastEffectId;
-        public DateTime LastCarveUtc;
-        public DateTime LastTeleportUtc;
+        public readonly List<(uint Id, double Until)> Echoes = [];
+        public DateTime LastWarpUtc;
     }
 
     static bool IsSundererMeleeSkill(SkillCatalog skills, int sRow, string? effectId) =>
@@ -142,6 +124,7 @@ public sealed partial class UniqueEmporiumMod
         && skills.IsAttack(sRow)
         && skills.IsMelee(sRow)
         && !skills.IsChannelled(sRow)
+        && !skills.IsMovement(sRow)
         && !skills.HasType(sRow, "Totem")
         && !skills.HasType(sRow, "Vaal");
 
@@ -273,17 +256,6 @@ public sealed partial class UniqueEmporiumMod
                 if (HorizonStates.TryGetValue(charName, out var hs) && hs.FrozenDamage.ContainsKey(hit.TargetId))
                 {
                     hs.FrozenDamage.AddOrUpdate(hit.TargetId, hit.Damage, (_, prev) => Math.Min(int.MaxValue / 2, prev + hit.Damage));
-                }
-            }
-
-            if (HasEquippedEmporium(player, Uniques.SundererAtlas) && hit.DirectPlayerHit && hit.Damage > 0)
-            {
-                var sState = SundererStates.GetOrAdd(charName, _ => new SundererState());
-                sState.StoredStrikeDamage = Math.Max(sState.StoredStrikeDamage, hit.Damage);
-                if (!sState.Replaying && sState.Rifts.Count == 0 && sState.LastSkillId != 0 && !string.IsNullOrEmpty(sState.LastEffectId))
-                {
-                    var mPos = hit.Target.Walk.Position(hit.Now);
-                    _ = CarveSundererRiftAsync(player, charName, mPos, hit.Now, sState.LastSkillId, sState.LastEffectId);
                 }
             }
 
@@ -425,19 +397,17 @@ public sealed partial class UniqueEmporiumMod
                 _ = TriggerBellWarcryShatterAsync(player, Game.AreaTime(player));
             }
 
-            // Sunderer of the Atlas: any non-channelling melee skill carves a persistent visible Void Rift
-            if (HasEquippedEmporium(player, Uniques.SundererAtlas) && !string.IsNullOrEmpty(effectId) && !_reentryGuard)
+            // Sunderer of the Atlas: non-channelling melee attack opens a Void Rift and warps forward (0.3s cooldown)
+            if (HasEquippedEmporium(player, Uniques.SundererAtlas) && !string.IsNullOrEmpty(effectId) && !_reentryGuard && !Game.InTown(player))
             {
                 var sState = SundererStates.GetOrAdd(charName, _ => new SundererState());
-                if (!sState.Replaying)
+                if (!sState.Replaying && !sState.Busy && (DateTime.UtcNow - sState.LastWarpUtc).TotalSeconds >= 0.30)
                 {
                     var skills = Game.SkillsFor(player);
                     int sRow = skills.EffectRow(effectId);
-                    if (IsSundererMeleeSkill(skills, sRow, effectId))
+                    if (IsSundererMeleeSkill(skills, sRow, effectId) && !IsMovementSkill(player, effectId))
                     {
-                        sState.LastSkillId = skillId;
-                        sState.LastEffectId = effectId;
-                        _ = CarveSundererRiftAsync(player, charName, aim, Game.AreaTime(player), skillId, effectId);
+                        _ = ExecuteSundererRiftWarpAsync(player, charName, aim, Game.AreaTime(player), skillId, effectId);
                     }
                 }
             }
@@ -532,10 +502,10 @@ public sealed partial class UniqueEmporiumMod
                 Game.MarkPlayerStats(player, PlayerStatStep.Sources);
             }
 
-            // Sunderer of the Atlas: stepping through a rift teleports across it & replays stored strikes across touching monsters
+            // Sunderer of the Atlas: clean up expired visual Void Rift trails
             if (HasEquippedEmporium(player, Uniques.SundererAtlas))
             {
-                await TickSundererAsync(player, charName, pos, now);
+                await TickSundererAsync(player, charName, now);
             }
             else if (SundererStates.TryRemove(charName, out var oldSunderer))
             {
@@ -559,7 +529,18 @@ public sealed partial class UniqueEmporiumMod
             {
                 LoomStates.TryRemove(charName, out LoomState? _);
                 SpindleTrails.TryRemove(charName, out SpindleState? _);
-                SundererStates.TryRemove(charName, out SundererState? _);
+                if (SundererStates.TryRemove(charName, out var leavingSunderer))
+                {
+                    lock (leavingSunderer.Echoes)
+                    {
+                        foreach (var (echoId, _) in leavingSunderer.Echoes)
+                        {
+                            player.Area.Monsters.Remove(echoId);
+                            player.RetiredCombatObjects.Add(echoId);
+                        }
+                        leavingSunderer.Echoes.Clear();
+                    }
+                }
             }
             return Task.CompletedTask;
         });
@@ -1331,26 +1312,201 @@ public sealed partial class UniqueEmporiumMod
 
     static async Task RemoveSundererRiftAsync(Player player, SundererRift rift, bool sendRemovals)
     {
-        uint beamId = rift.BeamId;
-        uint p1 = rift.Portal1Id;
-        uint p2 = rift.Portal2Id;
-        rift.BeamId = 0;
-        rift.Portal1Id = 0;
-        rift.Portal2Id = 0;
+        uint beamId, p1, p2;
+        lock (rift)
+        {
+            beamId = rift.BeamId;
+            p1 = rift.Portal1Id;
+            p2 = rift.Portal2Id;
+            rift.BeamId = 0;
+            rift.Portal1Id = 0;
+            rift.Portal2Id = 0;
+        }
         if (!sendRemovals) return;
         await RemoveSundererEntityAsync(player, beamId);
         await RemoveSundererEntityAsync(player, p1);
         await RemoveSundererEntityAsync(player, p2);
     }
 
+    static async Task ExpireSundererRiftSoonAsync(
+        Player player,
+        SundererState st,
+        SundererRift rift,
+        ulong startInstance,
+        int delayMs)
+    {
+        try
+        {
+            await Task.Delay(delayMs);
+            bool removed;
+            lock (st.Rifts)
+                removed = st.Rifts.Remove(rift);
+            if (removed)
+            {
+                bool send = !player.Closed && !player.LeavingArea && player.InstanceNumber == startInstance;
+                await RemoveSundererRiftAsync(player, rift, sendRemovals: send);
+            }
+        }
+        catch (Exception)
+        {
+        }
+    }
+
+    static async Task RemoveSundererEchoAsync(Player player, uint echoId, bool sendRemoval)
+    {
+        if (echoId == 0) return;
+        player.Area.Monsters.Remove(echoId);
+        player.RetiredCombatObjects.Add(echoId);
+        if (!sendRemoval || player.Closed) return;
+        try
+        {
+            await Game.SendWorldRemoval(player, echoId, $"Sunderer echo 0x{echoId:x} vanishes");
+        }
+        catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException)
+        {
+        }
+    }
+
     static async Task ClearSundererRiftsAsync(Player player, SundererState st, bool sendRemovals)
     {
-        if (st.Rifts.Count == 0) return;
-        var snapshot = st.Rifts.ToArray();
-        st.Rifts.Clear();
-        if (!sendRemovals) return;
-        foreach (var r in snapshot)
-            await RemoveSundererRiftAsync(player, r, sendRemovals: true);
+        SundererRift[] riftSnapshot;
+        lock (st.Rifts)
+        {
+            riftSnapshot = st.Rifts.Count > 0 ? st.Rifts.ToArray() : [];
+            st.Rifts.Clear();
+        }
+        (uint Id, double Until)[] echoSnapshot;
+        lock (st.Echoes)
+        {
+            echoSnapshot = st.Echoes.Count > 0 ? st.Echoes.ToArray() : [];
+            st.Echoes.Clear();
+        }
+        if (sendRemovals)
+        {
+            foreach (var r in riftSnapshot)
+                await RemoveSundererRiftAsync(player, r, sendRemovals: true);
+        }
+        foreach (var (echoId, _) in echoSnapshot)
+            await RemoveSundererEchoAsync(player, echoId, sendRemoval: sendRemovals);
+    }
+
+    static async Task SpawnSundererEchoAttackAsync(
+        Player player,
+        SundererState st,
+        (int X, int Y) pos,
+        (int X, int Y) aim,
+        ushort skillId,
+        uint targetId,
+        double now)
+    {
+        if (player.Closed || player.LeavingArea || player.PlayerLife == 0) return;
+        string cls = player.Character.ClassRow switch
+        {
+            0 => "Marauder",
+            1 => "Witch",
+            2 => "Scion",
+            3 => "Ranger",
+            4 => "Duelist",
+            5 => "Shadow",
+            _ => "Templar",
+        };
+        var variety = Game.Monsters.Find($"Metadata/Monsters/MirageWarrior/MirageWarrior{cls}")
+            ?? Game.Monsters.Find("Metadata/Monsters/MirageWarrior/MirageWarriorDuelist");
+        if (variety is not { Supported: true }) return;
+
+        var supported = Game.SupportedSkill(player, skillId);
+        var mergedStats = new Dictionary<uint, int>(Game.SupportedStats(player, skillId));
+        mergedStats[Stat.IgnoreSkillWeaponRestrictions] = 1;
+        var actorSkill = Game.SkillsFor(player).FindByRow(skillId, supported.Effect, supported.Level,
+            [.. mergedStats.Select(kv => (kv.Key, kv.Value))]);
+
+        uint echoId = await Game.SpawnMonster(
+            player,
+            variety,
+            (byte)Math.Clamp(player.Pools.Level, 1, 100),
+            MonsterRarity.Normal,
+            pos.X,
+            pos.Y,
+            friendly: true,
+            log: false,
+            scripted: true,
+            nonBlocking: true,
+            placement: Game.MonsterPlacement.Established,
+            extraStats:
+            [
+                (Stat.HideMiniLifeBar, 1),
+                (Stat.IsHiddenMonster, 1),
+                (Stat.VirtualIsHiddenMonster, 1),
+                (Stat.BaseCannotBeDamaged, 1),
+                (Stat.IgnoreSkillWeaponRestrictions, 1),
+                (Stat.MainHandVarunastraWeaponCountsAsAll1hMeleeWeaponTypes, 1),
+                (Stat.OffHandVarunastraWeaponCountsAsAll1hMeleeWeaponTypes, 1),
+                (Stat.AttackSpeedPlusPct, 150),
+            ],
+            ownedLooks: [],
+            ownedSkills: actorSkill is null ? [] : [actorSkill],
+            shape: m => m with { HideMinimapIcon = true },
+            owned: (_, actor) =>
+            {
+                actor.NoRewards = true;
+                actor.EntranceGrace = true;
+                actor.Attack = null;
+            });
+
+        if (echoId == 0) return;
+        if (player.Closed || player.LeavingArea)
+        {
+            await RemoveSundererEchoAsync(player, echoId, sendRemoval: !player.Closed);
+            return;
+        }
+
+        uint? removeOldestId = null;
+        lock (st.Echoes)
+        {
+            st.Echoes.Add((echoId, now + 1.35));
+            if (st.Echoes.Count > 8)
+            {
+                removeOldestId = st.Echoes[0].Id;
+                st.Echoes.RemoveAt(0);
+            }
+        }
+        if (removeOldestId is { } oldId)
+            _ = RemoveSundererEchoAsync(player, oldId, sendRemoval: true);
+
+        try
+        {
+            ushort echoFlags = (ushort)(player.MonsterOrderFlags | 0x0002);
+            await Game.SendWorldRecords(
+                player,
+                echoId,
+                () =>
+                [
+                    InstanceProtocol.ActionStarted(echoId, pos.X, pos.Y, aim.X, aim.Y, skillId, 0xffff, echoFlags, targetObjectId: targetId == 0 ? null : targetId),
+                    InstanceProtocol.ActionEnded(echoId),
+                ],
+                $"Sunderer echo 0x{echoId:x} attack");
+        }
+        catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException)
+        {
+        }
+    }
+
+    static async Task PlaySundererIceCrashVisualAsync(Player player, (int X, int Y) pos, ulong startInstance)
+    {
+        try
+        {
+            if (player.Closed || player.LeavingArea || player.InstanceNumber != startInstance) return;
+            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/ice_crash_02/icecrash_first.ao", pos, 0.9, 1.0f);
+            await Task.Delay(350);
+            if (player.Closed || player.LeavingArea || player.InstanceNumber != startInstance) return;
+            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/ice_crash_02/icecrash_inside.ao", pos, 0.9, 1.0f);
+            await Task.Delay(350);
+            if (player.Closed || player.LeavingArea || player.InstanceNumber != startInstance) return;
+            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/ice_crash_02/icecrash_outside.ao", pos, 0.9, 1.0f);
+        }
+        catch (Exception)
+        {
+        }
     }
 
     static async Task<uint> SpawnSundererPortalAsync(Player player, (int X, int Y) pos)
@@ -1386,111 +1542,386 @@ public sealed partial class UniqueEmporiumMod
         return 0;
     }
 
-    static async Task CarveSundererRiftAsync(Player player, string charName, (int X, int Y) aim, double now, ushort skillId, string effectId)
+    static bool IsSafeSundererCell(Player player, int x, int y, int extraMargin)
     {
-        if (Game.InTown(player) || player.Closed || player.LeavingArea) return;
+        if (player.Layout is not { GridW: > 0, GridH: > 0 } layout)
+            return false;
+        if (x < 0 || y < 0 || x >= layout.GridW || y >= layout.GridH)
+            return false;
+        if (layout.Walkable?.Invoke(x, y) == false || !layout.WalkableFor(x, y, 1 + extraMargin))
+            return false;
+        if (player.Barrier.Contains((x, y)))
+            return false;
+        return !ClientPathfinder.ObjectBlocks(player.PlayerStationaryBlockers, x, y, 2 + extraMargin, 5 + extraMargin);
+    }
+
+    static bool TryComputeSundererPath(
+        Player player,
+        (int X, int Y) origin,
+        double ux,
+        double uy,
+        double desiredDist,
+        out (int X, int Y) mid,
+        out (int X, int Y) dest)
+    {
+        mid = origin;
+        dest = origin;
+
+        if (player.Layout is not { GridW: > 0, GridH: > 0 } layout)
+            return false;
+
+        int maxSteps = Math.Clamp((int)Math.Round(desiredDist), 12, 80);
+        var rayCells = new List<(int X, int Y)>(maxSteps);
+        var prev = origin;
+        bool hitObstacle = false;
+
+        for (int step = 1; step <= maxSteps; step++)
+        {
+            int cx = (int)Math.Round(origin.X + ux * step);
+            int cy = (int)Math.Round(origin.Y + uy * step);
+            if (cx == prev.X && cy == prev.Y)
+                continue;
+
+            if (!IsSafeSundererCell(player, cx, cy, extraMargin: 0))
+            {
+                hitObstacle = true;
+                break;
+            }
+            if (cx != prev.X && cy != prev.Y
+                && !IsSafeSundererCell(player, prev.X, cy, extraMargin: 0)
+                && !IsSafeSundererCell(player, cx, prev.Y, extraMargin: 0))
+            {
+                hitObstacle = true;
+                break;
+            }
+
+            var cell = (X: cx, Y: cy);
+            rayCells.Add(cell);
+            prev = cell;
+        }
+
+        if (rayCells.Count < 10)
+            return false;
+
+        int startScan = hitObstacle ? Math.Max(0, rayCells.Count - 3) : rayCells.Count - 1;
+        int destIndex = -1;
+        for (int idx = startScan; idx >= 0; idx--)
+        {
+            if (IsSafeSundererCell(player, rayCells[idx].X, rayCells[idx].Y, extraMargin: 1))
+            {
+                destIndex = idx;
+                break;
+            }
+        }
+        if (destIndex < 0)
+            destIndex = startScan;
+
+        bool Walkable(int x, int y) => IsSafeSundererCell(player, x, y, extraMargin: 0);
+        bool reached = false;
+        for (int attempt = 0; attempt < 5 && destIndex >= 0; attempt++)
+        {
+            var candidate = rayCells[destIndex];
+            ClientPathfinder.FindPath(
+                origin,
+                candidate,
+                Walkable,
+                layout.GridW,
+                layout.GridH,
+                blockers: player.PlayerStationaryBlockers,
+                moverSize: 1,
+                minRange: 0,
+                maxRange: 0,
+                tolerance: -1,
+                limit: ClientPathfinder.SearchLimit.Expansions1000,
+                out reached);
+            if (reached && DistSq(origin.X, origin.Y, candidate.X, candidate.Y) >= 10 * 10)
+                break;
+            destIndex -= 2;
+            reached = false;
+        }
+
+        if (!reached || destIndex < 0)
+            return false;
+
+        dest = rayCells[destIndex];
+
+        int midTarget = destIndex / 2;
+        int bestMidIdx = midTarget;
+        int bestMidOffset = int.MaxValue;
+        for (int idx = 0; idx <= destIndex; idx++)
+        {
+            var cell = rayCells[idx];
+            if (!IsSafeSundererCell(player, cell.X, cell.Y, extraMargin: 1)) continue;
+            if (DistSq(origin.X, origin.Y, cell.X, cell.Y) < 4 * 4) continue;
+            if (DistSq(cell.X, cell.Y, dest.X, dest.Y) < 4 * 4) continue;
+            int off = Math.Abs(idx - midTarget);
+            if (off < bestMidOffset)
+            {
+                bestMidOffset = off;
+                bestMidIdx = idx;
+            }
+        }
+        mid = rayCells[bestMidIdx];
+        return IsSafeSundererCell(player, mid.X, mid.Y, extraMargin: 0);
+    }
+
+    static ((int X, int Y) Aim, uint TargetId) PickSundererReplayAim(
+        Player player,
+        (int X, int Y) stand,
+        double ux,
+        double uy,
+        double maxMonsterRange,
+        double now)
+    {
+        uint bestId = 0;
+        (int X, int Y) bestPos = stand;
+        double bestDistSq = maxMonsterRange * maxMonsterRange + 1.0;
+
+        foreach (var (mId, m) in player.Area.Monsters.ToArray())
+        {
+            if (!m.Hostile || m.Dead || m.Life == 0) continue;
+            var mp = m.Walk.Position(now);
+            int dSq = DistSq(stand.X, stand.Y, mp.X, mp.Y);
+            if (dSq < bestDistSq)
+            {
+                bestDistSq = dSq;
+                bestId = mId;
+                bestPos = mp;
+            }
+        }
+
+        if (bestId != 0)
+            return (bestPos, bestId);
+
+        var forward = ((int)Math.Round(stand.X + ux * 14.0), (int)Math.Round(stand.Y + uy * 14.0));
+        return (forward, 0);
+    }
+
+    static async Task ExecuteSundererRiftWarpAsync(
+        Player player,
+        string charName,
+        (int X, int Y) aim,
+        double now,
+        ushort skillId,
+        string effectId)
+    {
+        if (Game.InTown(player) || player.Closed || player.LeavingArea || player.PlayerLife == 0) return;
         var st = SundererStates.GetOrAdd(charName, _ => new SundererState());
-        if (st.Busy) return;
-        if ((DateTime.UtcNow - st.LastCarveUtc).TotalSeconds < 0.70) return;
+        if (st.Busy || st.Replaying) return;
+        if ((DateTime.UtcNow - st.LastWarpUtc).TotalSeconds < 0.30) return;
+
+        // Capture cursor direction & distance at cast start before attack-move walks closer
+        var castOrigin = player.Walk.Position(now);
+        double dx0 = aim.X - castOrigin.X;
+        double dy0 = aim.Y - castOrigin.Y;
+        double cursorDist = Math.Sqrt(dx0 * dx0 + dy0 * dy0);
+        double ux, uy;
+        if (cursorDist > 0.5)
+        {
+            ux = dx0 / cursorDist;
+            uy = dy0 / cursorDist;
+        }
+        else
+        {
+            var (fx, fy) = player.Walk.Facing(now);
+            double fLen = Math.Sqrt(fx * fx + fy * fy);
+            ux = fLen > 0.1 ? fx / fLen : 1.0;
+            uy = fLen > 0.1 ? fy / fLen : 0.0;
+        }
+        double desiredDist = cursorDist >= 16.0 ? Math.Min(cursorDist, 80.0) : 60.0;
+        bool isIceCrash = effectId.StartsWith("IceCrash", StringComparison.Ordinal);
+
+        var skills = Game.SkillsFor(player);
+        int effectRow = skills.EffectRow(effectId);
+        double attackSeconds = 0.55;
+        if (effectRow >= 0)
+        {
+            _ = Game.AttackReady(player, skillId, effectRow, 1, out attackSeconds);
+            if (attackSeconds <= 0.05 || double.IsNaN(attackSeconds) || double.IsInfinity(attackSeconds))
+                attackSeconds = 0.55;
+        }
+        double contactDelay = effectRow >= 0
+            ? Game.GemAttackContactDelay(player, effectRow, attackSeconds, out _, out _)
+            : attackSeconds * 0.5;
+        int firstHitWaitMs = Math.Clamp((int)Math.Ceiling(contactDelay * 1000.0) + 45, 75, 550);
+        int startInterruptGen = player.ActionInterruptionGeneration;
 
         st.Busy = true;
+        st.Replaying = true;
+        st.LastWarpUtc = DateTime.UtcNow;
+        ulong startInstance = player.InstanceNumber;
+
         try
         {
-            st.LastCarveUtc = DateTime.UtcNow;
-            if (st.InstanceNumber != player.InstanceNumber)
-            {
-                st.Rifts.Clear();
-                st.InstanceNumber = player.InstanceNumber;
-            }
-
-            var pPos = player.Walk.Position(now);
-            double dx = aim.X - pPos.X;
-            double dy = aim.Y - pPos.Y;
-            double len = Math.Sqrt(dx * dx + dy * dy);
-            double ux = len > 0.5 ? dx / len : 1.0;
-            double uy = len > 0.5 ? dy / len : 0.0;
-
-            var rawStart = (X: (int)Math.Round(pPos.X + ux * 14.0), Y: (int)Math.Round(pPos.Y + uy * 14.0));
-            var r1 = FindWalkableCellNear(player, rawStart, size: 1, maxRadius: 8) ?? rawStart;
-
-            var r2 = r1;
-            for (int step = 28; step <= 68; step += 4)
-            {
-                int cx = (int)Math.Round(pPos.X + ux * step);
-                int cy = (int)Math.Round(pPos.Y + uy * step);
-                if (player.Layout is null || player.Layout.WalkableFor(cx, cy, 0))
-                    r2 = (cx, cy);
-                else
-                    break;
-            }
-            if (DistSq(r1.X, r1.Y, r2.X, r2.Y) < 18 * 18)
-            {
-                var rawEnd = (X: (int)Math.Round(pPos.X + ux * 42.0), Y: (int)Math.Round(pPos.Y + uy * 42.0));
-                if (FindWalkableCellNear(player, rawEnd, size: 1, maxRadius: 10) is { } altEnd)
-                    r2 = altEnd;
-            }
-            if (DistSq(r1.X, r1.Y, r2.X, r2.Y) < 16 * 16)
+            // Step A: Wait for Beat 1's actual attack animation contact to fire before warping
+            await Task.Delay(firstHitWaitMs);
+            if (player.Closed || player.LeavingArea || player.InstanceNumber != startInstance || player.PlayerLife == 0 || player.ActionInterruptionGeneration != startInterruptGen)
                 return;
 
-            while (st.Rifts.Count >= 2)
+            // Step B: Compute geometry-safe path from post-Beat-1 position & open Void Rift
+            double warpNow = Game.AreaTime(player);
+            var origin = player.Walk.Position(warpNow);
+            if (!TryComputeSundererPath(player, origin, ux, uy, desiredDist, out var mid, out var dest))
+                return;
+
+            if (st.InstanceNumber != startInstance)
             {
-                var oldest = st.Rifts[0];
-                st.Rifts.RemoveAt(0);
-                await RemoveSundererRiftAsync(player, oldest, sendRemovals: true);
+                await ClearSundererRiftsAsync(player, st, sendRemovals: false);
+                st.InstanceNumber = startInstance;
             }
 
-            uint p1 = await SpawnSundererPortalAsync(player, r1);
-            uint p2 = await SpawnSundererPortalAsync(player, r2);
-            if (p1 == 0 || p2 == 0)
+            while (true)
+            {
+                SundererRift? oldest = null;
+                lock (st.Rifts)
+                {
+                    if (st.Rifts.Count < 2) break;
+                    oldest = st.Rifts[0];
+                    st.Rifts.RemoveAt(0);
+                }
+                if (oldest is not null)
+                    await RemoveSundererRiftAsync(player, oldest, sendRemovals: true);
+            }
+
+            uint p1 = await SpawnSundererPortalAsync(player, origin);
+            uint p2 = await SpawnSundererPortalAsync(player, dest);
+            uint beamId = 0;
+            if (p1 != 0 && p2 != 0)
+            {
+                beamId = player.TakeObjectId();
+                var beam = new BeamEffectObject(
+                    origin.X,
+                    origin.Y,
+                    p1,
+                    dest.X * BeamEffectObject.WorldPerCell,
+                    dest.Y * BeamEffectObject.WorldPerCell,
+                    p2,
+                    ResolveSundererVoidBeamRow(),
+                    StartBone: "<root>");
+                byte[] beamCreate = InstanceEntities.CreateObject(
+                    beamId,
+                    InstanceEntities.ObjectTypeHash(BeamEffectObject.TypePath),
+                    beam.Blob());
+
+                bool beamCreated = false;
+                try
+                {
+                    beamCreated = await Game.SendWorldCreate(
+                        player,
+                        beamId,
+                        () => beamCreate,
+                        "Sunderer of the Atlas void rift",
+                        wake: true,
+                        awaitBirth: false);
+                }
+                catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException)
+                {
+                }
+
+                if (!beamCreated) beamId = 0;
+            }
+            else
             {
                 await RemoveSundererEntityAsync(player, p1);
                 await RemoveSundererEntityAsync(player, p2);
+                p1 = 0;
+                p2 = 0;
+            }
+
+            if (p1 != 0 || p2 != 0 || beamId != 0)
+            {
+                var rift = new SundererRift(warpNow + 0.25, p1, p2, beamId);
+                lock (st.Rifts)
+                    st.Rifts.Add(rift);
+                _ = ExpireSundererRiftSoonAsync(player, st, rift, startInstance, delayMs: 220);
+            }
+
+            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_cast.ao", origin, 0.7, 0.85f);
+
+            // Step C: Beat 2 (Midpoint, server-side position + ghostly echo attack; no client midpoint stop)
+            if (!IsSafeSundererCell(player, mid.X, mid.Y, extraMargin: 0))
                 return;
-            }
 
-            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_cast.ao", r1, 0.7, 0.85f);
-            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_cast.ao", r2, 0.7, 0.85f);
+            double nowMid = Game.AreaTime(player);
+            var (midAim, midTargetId) = PickSundererReplayAim(player, mid, ux, uy, 36.0, nowMid);
 
-            uint beamId = player.TakeObjectId();
-            var beam = new BeamEffectObject(
-                r1.X,
-                r1.Y,
-                p1,
-                r2.X * BeamEffectObject.WorldPerCell,
-                r2.Y * BeamEffectObject.WorldPerCell,
-                p2,
-                ResolveSundererVoidBeamRow(),
-                StartBone: "<root>");
-            byte[] beamCreate = InstanceEntities.CreateObject(
-                beamId,
-                InstanceEntities.ObjectTypeHash(BeamEffectObject.TypePath),
-                beam.Blob());
+            player.Walk.Teleport(mid.X, mid.Y, nowMid);
+            if (mid != midAim)
+                player.Walk.Face(mid, midAim);
 
-            bool beamCreated = false;
-            try
-            {
-                beamCreated = await Game.SendWorldCreate(
-                    player,
-                    beamId,
-                    () => beamCreate,
-                    "Sunderer of the Atlas void rift",
-                    wake: true,
-                    awaitBirth: false);
-            }
-            catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException)
-            {
-            }
+            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_shockwave.ao", origin, 0.7, 0.85f);
+            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/flicker_strike_new/Flicker_In.ao", mid, 0.55, 0.9f);
+            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_cast.ao", mid, 0.65, 0.85f);
 
-            if (!beamCreated) beamId = 0;
-            st.Rifts.Add(new SundererRift(now + 8.0, now + 0.35, r1.X, r1.Y, r2.X, r2.Y, p1, p2, beamId, skillId, effectId));
+            _ = SpawnSundererEchoAttackAsync(player, st, mid, midAim, skillId, midTargetId, nowMid);
+            if (isIceCrash)
+                _ = PlaySundererIceCrashVisualAsync(player, mid, startInstance);
+
+            ushort seqMid = player.NextActionSequence();
+            _ = Game.LaunchProjectile(
+                player,
+                skillId,
+                mid,
+                midAim,
+                player.ActionInterruptionGeneration,
+                targetId: midTargetId,
+                sequence: seqMid,
+                actionToken: null,
+                cooldownUse: null,
+                swingAt: nowMid - 5.0);
+
+            await Task.Delay(55);
+            if (player.Closed || player.LeavingArea || player.InstanceNumber != startInstance || player.PlayerLife == 0)
+                return;
+
+            // Step D: Beat 3 (Endpoint, single swift blink straight from origin to dest + void-echo attack)
+            if (!IsSafeSundererCell(player, dest.X, dest.Y, extraMargin: 0))
+                return;
+
+            double nowDest = Game.AreaTime(player);
+            var (destAim, destTargetId) = PickSundererReplayAim(player, dest, ux, uy, 42.0, nowDest);
+
+            player.Walk.Teleport(dest.X, dest.Y, nowDest);
+            if (dest != destAim)
+                player.Walk.Face(dest, destAim);
+
+            await Game.SendWorldRecord(
+                player,
+                player.Id,
+                InstanceProtocol.Teleport(player.Id, dest.X, dest.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
+                "Sunderer of the Atlas endpoint teleport");
+
+            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_shockwave.ao", dest, 0.8, 1.0f);
+            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/flicker_strike_new/Flicker_In.ao", dest, 0.6, 0.95f);
+
+            _ = SpawnSundererEchoAttackAsync(player, st, dest, destAim, skillId, destTargetId, nowDest);
+            if (isIceCrash)
+                _ = PlaySundererIceCrashVisualAsync(player, dest, startInstance);
+
+            ushort seqDest = player.NextActionSequence();
+            _ = Game.LaunchProjectile(
+                player,
+                skillId,
+                dest,
+                destAim,
+                player.ActionInterruptionGeneration,
+                targetId: destTargetId,
+                sequence: seqDest,
+                actionToken: null,
+                cooldownUse: null,
+                swingAt: nowDest - 5.0);
+        }
+        catch (Exception)
+        {
         }
         finally
         {
+            st.Replaying = false;
             st.Busy = false;
         }
     }
 
-    static async Task TickSundererAsync(Player player, string charName, (int X, int Y) pos, double now)
+    static async Task TickSundererAsync(Player player, string charName, double now)
     {
         if (!SundererStates.TryGetValue(charName, out var st) || st.Busy) return;
         st.Busy = true;
@@ -1498,292 +1929,69 @@ public sealed partial class UniqueEmporiumMod
         {
             if (st.InstanceNumber != player.InstanceNumber)
             {
-                st.Rifts.Clear();
+                await ClearSundererRiftsAsync(player, st, sendRemovals: false);
                 st.InstanceNumber = player.InstanceNumber;
                 return;
             }
 
             if (Game.InTown(player))
             {
-                if (st.Rifts.Count > 0)
+                bool any;
+                lock (st.Rifts)
+                    any = st.Rifts.Count > 0;
+                if (!any)
+                {
+                    lock (st.Echoes)
+                        any = st.Echoes.Count > 0;
+                }
+                if (any)
                     await ClearSundererRiftsAsync(player, st, sendRemovals: true);
                 return;
             }
 
-            for (int i = st.Rifts.Count - 1; i >= 0; i--)
+            List<SundererRift>? expiredRifts = null;
+            lock (st.Rifts)
             {
-                var r = st.Rifts[i];
-                if (r.Until <= now || now < r.ArmedAt - 1.0 || r.UsesRemaining <= 0)
+                for (int i = st.Rifts.Count - 1; i >= 0; i--)
                 {
-                    st.Rifts.RemoveAt(i);
-                    await RemoveSundererRiftAsync(player, r, sendRemovals: true);
+                    var r = st.Rifts[i];
+                    if (r.Until <= now || now < r.Until - 5.0)
+                    {
+                        st.Rifts.RemoveAt(i);
+                        expiredRifts ??= [];
+                        expiredRifts.Add(r);
+                    }
                 }
             }
-
-            if (st.Rifts.Count == 0 || (DateTime.UtcNow - st.LastTeleportUtc).TotalSeconds < 0.85)
-                return;
-
-            for (int i = 0; i < st.Rifts.Count; i++)
+            if (expiredRifts is not null)
             {
-                var r = st.Rifts[i];
-                if (now < r.ArmedAt) continue;
-
-                bool atStart = DistSq(pos.X, pos.Y, r.X1, r.Y1) <= 13 * 13;
-                bool atEnd = !atStart && DistSq(pos.X, pos.Y, r.X2, r.Y2) <= 13 * 13;
-                if (!atStart && !atEnd) continue;
-
-                var origin = atStart ? (X: r.X1, Y: r.Y1) : (X: r.X2, Y: r.Y2);
-                var dest = atStart ? (X: r.X2, Y: r.Y2) : (X: r.X1, Y: r.Y1);
-                var mid = (X: (r.X1 + r.X2) / 2, Y: (r.Y1 + r.Y2) / 2);
-                ushort replaySkillId = r.SkillId != 0 ? r.SkillId : st.LastSkillId;
-                string replayEffectId = !string.IsNullOrEmpty(r.EffectId) ? r.EffectId : (st.LastEffectId ?? "");
-                var skills = Game.SkillsFor(player);
-                bool canReplay = replaySkillId != 0 && !string.IsNullOrEmpty(replayEffectId) && skills.EffectRow(replayEffectId) >= 0;
-                ulong startInstance = player.InstanceNumber;
-                int x1 = r.X1, y1 = r.Y1, x2 = r.X2, y2 = r.Y2;
-
-                st.LastTeleportUtc = DateTime.UtcNow;
-
-                r.UsesRemaining--;
-                if (r.UsesRemaining <= 0)
-                {
-                    st.Rifts.RemoveAt(i);
+                foreach (var r in expiredRifts)
                     await RemoveSundererRiftAsync(player, r, sendRemovals: true);
-                }
+            }
 
-                _ = ReplaySundererWarpAsync(player, st, startInstance, origin, mid, dest, replaySkillId, replayEffectId, canReplay, x1, y1, x2, y2);
-                break;
+            List<uint>? expiredEchoes = null;
+            lock (st.Echoes)
+            {
+                for (int i = st.Echoes.Count - 1; i >= 0; i--)
+                {
+                    var (eId, eUntil) = st.Echoes[i];
+                    if (eUntil <= now || now < eUntil - 5.0)
+                    {
+                        st.Echoes.RemoveAt(i);
+                        expiredEchoes ??= [];
+                        expiredEchoes.Add(eId);
+                    }
+                }
+            }
+            if (expiredEchoes is not null)
+            {
+                foreach (uint eId in expiredEchoes)
+                    await RemoveSundererEchoAsync(player, eId, sendRemoval: true);
             }
         }
         finally
         {
             st.Busy = false;
-        }
-    }
-
-    static async Task ReplaySundererWarpAsync(
-        Player player,
-        SundererState st,
-        ulong startInstance,
-        (int X, int Y) origin,
-        (int X, int Y) mid,
-        (int X, int Y) dest,
-        ushort replaySkillId,
-        string replayEffectId,
-        bool canReplay,
-        int x1,
-        int y1,
-        int x2,
-        int y2)
-    {
-        try
-        {
-            st.Replaying = true;
-            _reentryGuard = true;
-
-            if (player.Closed || player.LeavingArea || player.InstanceNumber != startInstance)
-                return;
-
-            double now = Game.AreaTime(player);
-            var monsters = player.Area.Monsters.ToArray();
-            ushort actionFlags = (ushort)(player.MonsterOrderFlags | 0x0009);
-
-            uint bestMidId = 0;
-            (int X, int Y) bestMidPos = mid;
-            int bestMidDistSq = 38 * 38 + 1;
-            foreach (var (midId, m) in monsters)
-            {
-                if (!m.Hostile || m.Dead || m.Life == 0) continue;
-                var mp = m.Walk.Position(now);
-                if (DistSqToSegment(mp.X, mp.Y, x1, y1, x2, y2) > 34 * 34) continue;
-                int dMidSq = DistSq(mid.X, mid.Y, mp.X, mp.Y);
-                if (dMidSq < bestMidDistSq)
-                {
-                    bestMidDistSq = dMidSq;
-                    bestMidId = midId;
-                    bestMidPos = mp;
-                }
-            }
-
-            bool doMidStop = canReplay
-                && bestMidId != 0
-                && DistSq(dest.X, dest.Y, bestMidPos.X, bestMidPos.Y) > 18 * 18
-                && !IsMovementSkill(player, replayEffectId);
-
-            if (doMidStop)
-            {
-                if (player.Closed || player.LeavingArea || player.InstanceNumber != startInstance)
-                    return;
-
-                var midStand = FindWalkableCellNear(player, bestMidPos, size: 1, maxRadius: 6) ?? mid;
-                player.Walk.Teleport(midStand.X, midStand.Y, now);
-                if (midStand != bestMidPos)
-                    player.Walk.Face(midStand, bestMidPos);
-
-                ushort seqMid = player.NextActionSequence();
-                uint midTarget = bestMidId;
-                await Game.SendWorldRecords(
-                    player,
-                    player.Id,
-                    () =>
-                    [
-                        InstanceProtocol.Teleport(player.Id, midStand.X, midStand.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
-                        InstanceProtocol.ActionStarted(player.Id, midStand.X, midStand.Y, bestMidPos.X, bestMidPos.Y, replaySkillId, seqMid, flags: actionFlags, targetObjectId: midTarget),
-                        InstanceProtocol.ActionEnded(player.Id),
-                    ],
-                    "Sunderer of the Atlas midpoint teleport + skill replay");
-
-                _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_shockwave.ao", origin, 0.7, 0.85f);
-                _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_cast.ao", midStand, 0.65, 0.85f);
-
-                await Game.LaunchProjectile(
-                    player,
-                    replaySkillId,
-                    midStand,
-                    bestMidPos,
-                    player.ActionInterruptionGeneration,
-                    targetId: midTarget,
-                    sequence: seqMid,
-                    actionToken: null,
-                    cooldownUse: null,
-                    swingAt: now);
-
-                await Task.Delay(95);
-                if (player.Closed || player.LeavingArea || player.InstanceNumber != startInstance)
-                    return;
-            }
-
-            double now2 = Game.AreaTime(player);
-            var monsters2 = player.Area.Monsters.ToArray();
-
-            uint bestDestId = 0;
-            (int X, int Y) bestDestPos = dest;
-            int bestDestDistSq = 52 * 52 + 1;
-
-            uint bestSegId = 0;
-            (int X, int Y) bestSegPos = mid;
-            double bestSegDistSq = 38.0 * 38.0 + 1.0;
-
-            foreach (var (midId, m) in monsters2)
-            {
-                if (!m.Hostile || m.Dead || m.Life == 0) continue;
-                var mp = m.Walk.Position(now2);
-                int dDestSq = DistSq(dest.X, dest.Y, mp.X, mp.Y);
-                if (dDestSq < bestDestDistSq)
-                {
-                    bestDestDistSq = dDestSq;
-                    bestDestId = midId;
-                    bestDestPos = mp;
-                }
-
-                double dSegSq = DistSqToSegment(mp.X, mp.Y, x1, y1, x2, y2);
-                if (dSegSq < bestSegDistSq)
-                {
-                    bestSegDistSq = dSegSq;
-                    bestSegId = midId;
-                    bestSegPos = mp;
-                }
-            }
-
-            (int X, int Y) aimDest;
-            uint targetDestId;
-            if (bestDestId != 0)
-            {
-                aimDest = bestDestPos;
-                targetDestId = bestDestId;
-            }
-            else if (bestSegId != 0)
-            {
-                aimDest = bestSegPos;
-                targetDestId = DistSq(dest.X, dest.Y, bestSegPos.X, bestSegPos.Y) <= 42 * 42 ? bestSegId : 0;
-            }
-            else
-            {
-                double vx = dest.X - origin.X;
-                double vy = dest.Y - origin.Y;
-                double vLen = Math.Sqrt(vx * vx + vy * vy);
-                double uvx = vLen > 0.5 ? vx / vLen : 1.0;
-                double uvy = vLen > 0.5 ? vy / vLen : 0.0;
-                aimDest = ((int)Math.Round(dest.X + uvx * 14.0), (int)Math.Round(dest.Y + uvy * 14.0));
-                targetDestId = 0;
-            }
-
-            var destStand = dest;
-            if (canReplay && bestDestId != 0)
-            {
-                int distToBestSq = DistSq(dest.X, dest.Y, bestDestPos.X, bestDestPos.Y);
-                if (distToBestSq > 12 * 12 && distToBestSq <= 28 * 28)
-                    destStand = FindWalkableCellNear(player, bestDestPos, size: 1, maxRadius: 6) ?? dest;
-            }
-
-            player.Walk.Teleport(destStand.X, destStand.Y, now2);
-            if (destStand != aimDest)
-                player.Walk.Face(destStand, aimDest);
-
-            ushort seqDest = player.NextActionSequence();
-            if (canReplay)
-            {
-                uint? packetTarget = targetDestId == 0 ? null : targetDestId;
-                await Game.SendWorldRecords(
-                    player,
-                    player.Id,
-                    () =>
-                    [
-                        InstanceProtocol.Teleport(player.Id, destStand.X, destStand.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
-                        InstanceProtocol.ActionStarted(player.Id, destStand.X, destStand.Y, aimDest.X, aimDest.Y, replaySkillId, seqDest, flags: actionFlags, targetObjectId: packetTarget),
-                        InstanceProtocol.ActionEnded(player.Id),
-                    ],
-                    "Sunderer of the Atlas rift teleport + skill replay");
-            }
-            else
-            {
-                await Game.SendWorldRecord(
-                    player,
-                    player.Id,
-                    InstanceProtocol.Teleport(player.Id, destStand.X, destStand.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
-                    "Sunderer of the Atlas rift teleport");
-            }
-
-            if (!doMidStop)
-                _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_shockwave.ao", origin, 0.7, 0.85f);
-            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_shockwave.ao", destStand, 0.8, 1.0f);
-
-            if (canReplay)
-            {
-                await Game.LaunchProjectile(
-                    player,
-                    replaySkillId,
-                    destStand,
-                    aimDest,
-                    player.ActionInterruptionGeneration,
-                    targetId: targetDestId,
-                    sequence: seqDest,
-                    actionToken: null,
-                    cooldownUse: null,
-                    swingAt: now2);
-            }
-            else
-            {
-                int burst = Math.Max(st.StoredStrikeDamage, 250 + player.Pools.Level * 45);
-                foreach (var (midId, m) in monsters2)
-                {
-                    if (!m.Hostile || m.Dead || m.Life == 0) continue;
-                    var mp = m.Walk.Position(now2);
-                    if (DistSqToSegment(mp.X, mp.Y, x1, y1, x2, y2) <= 28 * 28)
-                    {
-                        await Game.PlayEffect(player, "Metadata/Effects/Spells/flicker_strike_new/Flicker_In.ao", mp, 0.55, 0.85f);
-                        await Game.HitMonster(player, midId, m, burst, by: "Sunderer of the Atlas", log: false);
-                    }
-                }
-            }
-        }
-        catch (Exception)
-        {
-        }
-        finally
-        {
-            _reentryGuard = false;
-            st.Replaying = false;
         }
     }
 
