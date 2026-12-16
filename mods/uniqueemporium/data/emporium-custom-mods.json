@@ -20,18 +20,18 @@
       "stat2Row": 3412,
       "stat2Min": 1,
       "stat2Max": 1,
-      "description": "Passive Skill Tree travel nodes grant their modifiers to adjacent allocated Notables"
+      "description": "Allocated Travel Nodes grant their stats to adjacent Notables, and grant 1% increased Notable Effect per 2 allocated Travel Nodes"
     },
     {
       "index": 3,
       "key": "mod_localexileemporium_unbornstarkeystones",
       "id": "LocalExileEmporium_UnbornStarKeystones",
       "domain": 1,
-      "stat1Row": 3411,
-      "stat2Row": 3412,
-      "stat2Min": 22,
-      "stat2Max": 28,
-      "description": "Unallocated Keystones within Very Large radius apply to you at {1}% effect"
+      "stat1Row": 3413,
+      "stat2Row": 3414,
+      "stat2Min": 35,
+      "stat2Max": 50,
+      "description": "Unallocated Notable Passive Skills directly connected to your allocated Passive Tree apply to you at {1}% effect"
     },
     {
       "index": 4,
@@ -49,8 +49,8 @@
       "key": "mod_localexileemporium_atlasunboundmaxres",
       "id": "LocalExileEmporium_AtlasUnboundMaxRes",
       "domain": 1,
-      "stat1Row": 3411,
-      "stat2Row": 3412,
+      "stat1Row": 3413,
+      "stat2Row": 3414,
       "stat2Min": 1,
       "stat2Max": 1,
       "description": "+{1}% to all Maximum Elemental Resistances per explicit modifier on your current Map"
@@ -82,8 +82,8 @@
       "key": "mod_localexileemporium_heartconduitgain",
       "id": "LocalExileEmporium_HeartConduitGain",
       "domain": 1,
-      "stat1Row": 3411,
-      "stat2Row": 3412,
+      "stat1Row": 3413,
+      "stat2Row": 3414,
       "stat2Min": 1,
       "stat2Max": 1,
       "description": "Gaining any Charge grants 1 Frenzy, Power, and Endurance Charge; lose all Charges after 4 seconds without gaining one"
@@ -104,8 +104,8 @@
       "key": "mod_localexileemporium_seventhsealnoactive",
       "id": "LocalExileEmporium_SeventhSealNoActive",
       "domain": 1,
-      "stat1Row": 3411,
-      "stat2Row": 3412,
+      "stat1Row": 3413,
+      "stat2Row": 3414,
       "stat2Min": 1,
       "stat2Max": 1,
       "description": "You cannot use Active Skill Gems socketed in this item"
@@ -137,8 +137,8 @@
       "key": "mod_localexileemporium_architectsloupeodd",
       "id": "LocalExileEmporium_ArchitectsLoupeOdd",
       "domain": 1,
-      "stat1Row": 3411,
-      "stat2Row": 3412,
+      "stat1Row": 3413,
+      "stat2Row": 3414,
       "stat2Min": 45,
       "stat2Max": 55,
       "description": "Modifiers on equipped items ending in an odd digit have {1}% reduced effect"
@@ -170,8 +170,8 @@
       "key": "mod_localexileemporium_pariahspeedres",
       "id": "LocalExileEmporium_PariahSpeedRes",
       "domain": 1,
-      "stat1Row": 3411,
-      "stat2Row": 3412,
+      "stat1Row": 3413,
+      "stat2Row": 3414,
       "stat2Min": 9,
       "stat2Max": 12,
       "description": "Gain {1}% increased Action Speed and +2% to all Maximum Resistances per empty Equipment Slot"
@@ -434,8 +434,8 @@
       "key": "mod_localexileemporium_cartographertotemdrops",
       "id": "LocalExileEmporium_CartographerTotemDrops",
       "domain": 1,
-      "stat1Row": 3411,
-      "stat2Row": 3412,
+      "stat1Row": 3413,
+      "stat2Row": 3414,
       "stat2Min": 8,
       "stat2Max": 12,
       "description": "Map Bosses and Unique Monsters have a {1}% chance to duplicate the current Map or drop a tier-matched corrupted Map"

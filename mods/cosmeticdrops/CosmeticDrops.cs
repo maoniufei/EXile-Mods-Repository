@@ -1503,10 +1503,13 @@ public sealed class CosmeticDropsMod : IMod
     {
         try
         {
-            foreach (var npc in player.Area.Npcs.Values)
+            lock (player.Npcs)
             {
-                if (npc.Npc.Id.Equals("Metadata/NPC/League/Sanctum/SanctumNPCMerchant", StringComparison.OrdinalIgnoreCase))
-                    return true;
+                foreach (var npc in player.Npcs.Values)
+                {
+                    if (npc.Npc.Id.Equals("Metadata/NPC/League/Sanctum/SanctumNPCMerchant", StringComparison.OrdinalIgnoreCase))
+                        return true;
+                }
             }
         }
         catch { }

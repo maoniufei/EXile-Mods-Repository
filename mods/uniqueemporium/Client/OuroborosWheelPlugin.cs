@@ -720,7 +720,7 @@ public sealed class OuroborosWheelPlugin : IClientMod
     static void RegisterEmporiumStatDescriptions(IClientContext context)
     {
         const string statDescPath = "Metadata/StatDescriptions/stat_descriptions.txt";
-        const string anchor = "2 display_cast_word_of_flames_on_kill_% display_cast_word_of_blades_on_kill_%";
+        const string anchor = "2 display_cast_word_of_reflection_on_kill_% display_cast_word_of_force_on_hit_%";
         try
         {
             IFileOverlayService files = context.Game.Files;

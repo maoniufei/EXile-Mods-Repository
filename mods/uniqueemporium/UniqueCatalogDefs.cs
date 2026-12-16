@@ -500,7 +500,7 @@ public sealed partial class UniqueEmporiumMod
             "Metadata/Items/Armours/Helmets/HelmetInt11", "HelmetInt11",
             ["LocalExileEmporium_UnbornStarTravel", "LocalExileEmporium_UnbornStarKeystones", "LocalIncreasedEnergyShieldPercent8", "LocalIncreasedEnergyShield11", "AllAttributes9_", "MaximumManaInfluenceMaven"],
             "Even a dead sun bends every constellation in the dark.",
-            "Your Passive Tree travel nodes grant their stats to adjacent allocated Notables. Unallocated Keystones within Very Large radius apply to you at 25% effect.",
+            "Allocated Travel Nodes grant their stats to adjacent Notables and +1% Notable Effect per 2 Travel Nodes. Unallocated Notables directly connected to your tree apply at 35-50% effect.",
             dropWeight: 0.00120),
 
         Make("AtlasUnbound", Uniques.AtlasUnbound,
@@ -632,9 +632,10 @@ public sealed partial class UniqueEmporiumMod
 
         Make("SundererAtlas", Uniques.SundererAtlas,
             "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/OneHandSword21", "OneHandSword7",
-            ["LocalExileEmporium_SundererAtlas", "LocalIncreasedPhysicalDamagePercentAndAccuracyRating8", "LocalAddedPhysicalDamageEssenceNew7", "LocalIncreasedAttackSpeed8", "LocalAddedColdDamage10__"],
+            ["LocalExileEmporium_SundererAtlas", "LocalIncreasedPhysicalDamagePercent7", "LocalAddedPhysicalDamageEssenceNew7", "LocalIncreasedAttackSpeed8", "LocalAddedColdDamage10__", "WeaponPhysicalAddedAsChaos1h2"],
             "Cut the world cleanly, and both sides of the wound become a doorway.",
             "Attacks carve a persistent Rift along your strike arc. Stepping through teleports across the rift and repeats strikes performed inside across every enemy touching it.",
+            ranges: [new("WeaponPhysicalAddedAsChaos1h2", 0, 10, 10)],
             dropWeight: 0.00165),
 
         Make("WeaversLoom", Uniques.WeaversLoom,

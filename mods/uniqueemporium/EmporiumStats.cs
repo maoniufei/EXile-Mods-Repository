@@ -138,36 +138,63 @@ public sealed partial class UniqueEmporiumMod
                 }
             }
 
-            // 2. Crown of the Unborn Star: Travel nodes grant stats to adjacent allocated Notables; Keystones within Very Large radius (2400) apply at rolled %
+            // 2. Crown of the Unborn Star:
+            //    - Travel nodes grant their stats to adjacent allocated Notables
+            //    - Allocated Notables gain +1% increased effect per 2 allocated Travel Nodes
+            //    - Unallocated Notables directly connected to your allocated tree apply at rolled 35-50% effect
             if (hasUnbornStar)
             {
-                double unbornScale = Math.Max(0.05, GetEquippedEmporiumModValue(player, Uniques.CrownUnbornStar, "LocalExileEmporium_UnbornStarKeystones", 25) / 100.0);
+                double unbornScale = Math.Max(0.05, GetEquippedEmporiumModValue(player, Uniques.CrownUnbornStar, "LocalExileEmporium_UnbornStarKeystones", 40) / 100.0);
+                int allocatedTravelCount = 0;
                 foreach (ushort nodeId in allocated)
                 {
-                    if (tree.Find(nodeId) is not { IsNotable: true }) continue;
-                    if (!PassiveLinks.TryGetValue(nodeId, out var neighbors)) continue;
-                    foreach (ushort adjId in neighbors)
+                    if (tree.Find(nodeId) is { IsNotable: false, IsKeystone: false, IsJewelSocket: false,
+                        IsAscendancy: false, IsStart: false, IsMastery: false, IsProxy: false, IsExpansion: false })
                     {
-                        if (allocated.Contains(adjId) && tree.Find(adjId) is { IsNotable: false, IsKeystone: false, IsJewelSocket: false } minor)
+                        allocatedTravelCount++;
+                    }
+                }
+                double highwayBonus = (allocatedTravelCount / 2) / 100.0;
+
+                foreach (ushort nodeId in allocated)
+                {
+                    if (tree.Find(nodeId) is not { IsNotable: true, IsAscendancy: false } notable) continue;
+                    if (PassiveLinks.TryGetValue(nodeId, out var neighbors))
+                    {
+                        foreach (ushort adjId in neighbors)
                         {
-                            foreach (var (k, v) in minor.Stats)
-                                AddStat(stats, k, v);
+                            if (allocated.Contains(adjId) && tree.Find(adjId) is { IsNotable: false, IsKeystone: false, IsJewelSocket: false,
+                                IsAscendancy: false, IsStart: false, IsMastery: false, IsProxy: false, IsExpansion: false } minor)
+                            {
+                                foreach (var (k, v) in minor.Stats)
+                                    AddStat(stats, k, v);
+                            }
+                        }
+                    }
+                    if (highwayBonus > 0)
+                    {
+                        foreach (var (k, v) in notable.Stats)
+                        {
+                            if (Math.Abs(v) <= 1) continue;
+                            int extra = (int)Math.Truncate(v * highwayBonus);
+                            if (extra != 0) AddStat(stats, k, extra);
                         }
                     }
                 }
 
-                // Unallocated Keystones within Very Large radius (2400) of any allocated node apply at rolled % effect
-                var appliedKeystones = new HashSet<ushort>();
+                // Unallocated Notables directly connected to any allocated node apply at rolled % effect
+                var appliedUnallocatedNotables = new HashSet<ushort>();
                 foreach (ushort allocId in allocated)
                 {
-                    foreach (ushort inRad in tree.NodesInRadius(allocId, 2400))
+                    if (!PassiveLinks.TryGetValue(allocId, out var neighbors)) continue;
+                    foreach (ushort adjId in neighbors)
                     {
-                        if (allocated.Contains(inRad) || !appliedKeystones.Add(inRad)) continue;
-                        if (tree.Find(inRad) is { IsKeystone: true } ks)
+                        if (allocated.Contains(adjId) || !appliedUnallocatedNotables.Add(adjId)) continue;
+                        if (tree.Find(adjId) is { IsNotable: true, IsAscendancy: false, IsKeystone: false, IsExpansion: false } adjNotable)
                         {
-                            foreach (var (k, v) in ks.Stats)
+                            foreach (var (k, v) in adjNotable.Stats)
                             {
-                                int scaled = Math.Abs(v) == 1 ? v : (int)Math.Round(v * unbornScale);
+                                int scaled = (int)Math.Truncate(v * unbornScale);
                                 if (scaled != 0) AddStat(stats, k, scaled);
                             }
                         }

@@ -105,7 +105,9 @@ public sealed partial class UniqueEmporiumMod
         int y2,
         uint portal1Id,
         uint portal2Id,
-        uint beamId)
+        uint beamId,
+        ushort skillId,
+        string effectId)
     {
         public double Until { get; } = until;
         public double ArmedAt { get; } = armedAt;
@@ -116,32 +118,52 @@ public sealed partial class UniqueEmporiumMod
         public uint Portal1Id { get; set; } = portal1Id;
         public uint Portal2Id { get; set; } = portal2Id;
         public uint BeamId { get; set; } = beamId;
+        public ushort SkillId { get; } = skillId;
+        public string EffectId { get; } = effectId;
+        public int UsesRemaining { get; set; } = 2;
     }
 
     sealed class SundererState
     {
         public ulong InstanceNumber;
         public bool Busy;
+        public bool Replaying;
         public readonly List<SundererRift> Rifts = [];
         public int StoredStrikeDamage;
+        public ushort LastSkillId;
+        public string? LastEffectId;
+        public ushort ReplaySeq;
         public DateTime LastCarveUtc;
         public DateTime LastTeleportUtc;
     }
 
+    static bool IsSundererMeleeSkill(SkillCatalog skills, int sRow, string? effectId) =>
+        sRow >= 0
+        && !string.IsNullOrEmpty(effectId)
+        && skills.IsAttack(sRow)
+        && skills.IsMelee(sRow)
+        && !skills.IsChannelled(sRow)
+        && !skills.HasType(sRow, "Totem")
+        && !skills.HasType(sRow, "Vaal");
+
     static ushort ResolveSundererVoidBeamRow()
     {
         if (_sundererVoidBeamRow is ushort cached) return cached;
-        foreach (var r in ClientTables.TableOrEmpty("MiscBeams"))
+        var table = ClientTables.TableOrEmpty("MiscBeams");
+        foreach (string preferred in new[] { "FireBeamShaper", "SoulLinkBeam" })
         {
-            if (string.Equals(r.TextOrNull("Id"), "SoulrendCelestialBeam", StringComparison.Ordinal)
-                && r.Index is >= 0 and <= ushort.MaxValue)
+            foreach (var r in table)
             {
-                _sundererVoidBeamRow = (ushort)r.Index;
-                return (ushort)r.Index;
+                if (string.Equals(r.TextOrNull("Id"), preferred, StringComparison.Ordinal)
+                    && r.Index is >= 0 and <= ushort.MaxValue)
+                {
+                    _sundererVoidBeamRow = (ushort)r.Index;
+                    return (ushort)r.Index;
+                }
             }
         }
-        _sundererVoidBeamRow = 182;
-        return 182;
+        _sundererVoidBeamRow = 100;
+        return 100;
     }
 
     // The Weaver's Loom: tethered enemies & Link-skill SoulLinkBeam VFX
@@ -259,10 +281,10 @@ public sealed partial class UniqueEmporiumMod
             {
                 var sState = SundererStates.GetOrAdd(charName, _ => new SundererState());
                 sState.StoredStrikeDamage = Math.Max(sState.StoredStrikeDamage, hit.Damage);
-                if (sState.Rifts.Count == 0)
+                if (!sState.Replaying && sState.Rifts.Count == 0 && sState.LastSkillId != 0 && !string.IsNullOrEmpty(sState.LastEffectId))
                 {
                     var mPos = hit.Target.Walk.Position(hit.Now);
-                    _ = CarveSundererRiftAsync(player, charName, mPos, hit.Now);
+                    _ = CarveSundererRiftAsync(player, charName, mPos, hit.Now, sState.LastSkillId, sState.LastEffectId);
                 }
             }
 
@@ -404,13 +426,21 @@ public sealed partial class UniqueEmporiumMod
                 _ = TriggerBellWarcryShatterAsync(player, Game.AreaTime(player));
             }
 
-            // Sunderer of the Atlas: attacks carve a persistent visible Void Rift across the screen
-            if (HasEquippedEmporium(player, Uniques.SundererAtlas) && !string.IsNullOrEmpty(effectId))
+            // Sunderer of the Atlas: any non-channelling melee skill carves a persistent visible Void Rift
+            if (HasEquippedEmporium(player, Uniques.SundererAtlas) && !string.IsNullOrEmpty(effectId) && !_reentryGuard)
             {
-                var skills = Game.SkillsFor(player);
-                int sRow = skills.EffectRow(effectId);
-                if (sRow >= 0 && skills.IsAttack(sRow) && !IsMovementSkill(player, effectId))
-                    _ = CarveSundererRiftAsync(player, charName, aim, Game.AreaTime(player));
+                var sState = SundererStates.GetOrAdd(charName, _ => new SundererState());
+                if (!sState.Replaying)
+                {
+                    var skills = Game.SkillsFor(player);
+                    int sRow = skills.EffectRow(effectId);
+                    if (IsSundererMeleeSkill(skills, sRow, effectId))
+                    {
+                        sState.LastSkillId = skillId;
+                        sState.LastEffectId = effectId;
+                        _ = CarveSundererRiftAsync(player, charName, aim, Game.AreaTime(player), skillId, effectId);
+                    }
+                }
             }
 
             // The Weaver's Loom: Movement skill snaps all Aether Threads
@@ -1292,6 +1322,7 @@ public sealed partial class UniqueEmporiumMod
         if (entityId == 0 || player.Closed || player.LeavingArea) return;
         try
         {
+            try { player.Area.Objects.RecordDirect(entityId, InstanceProtocol.RemoveObject(entityId), AreaDelta.Kind.Remove, player); } catch { }
             await Game.SendWorldRemoval(player, entityId, $"Sunderer of the Atlas rift entity 0x{entityId:x} removed");
         }
         catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException)
@@ -1327,10 +1358,10 @@ public sealed partial class UniqueEmporiumMod
     {
         if (player.Closed || player.LeavingArea) return 0;
         uint portalId = player.TakeObjectId();
-        var portal = new EffectObject(pos.X, pos.Y, "Metadata/Effects/Spells/black_hole/void.ao")
+        var portal = new EffectObject(pos.X, pos.Y, "Metadata/Effects/Microtransactions/Spells/blight/celestial/black_hole.ao")
         {
             Awake = true,
-            Scale = 0.72f,
+            Scale = 0.78f,
         };
         byte[] packet = InstanceEntities.CreateObject(
             portalId,
@@ -1344,8 +1375,8 @@ public sealed partial class UniqueEmporiumMod
                 portalId,
                 () => packet,
                 "Sunderer of the Atlas rift portal",
-                wake: false,
-                awaitBirth: false))
+                awaitBirth: false,
+                afterCreation: () => [InstanceProtocol.EnterWakeZone(portalId), InstanceProtocol.AnimationUpdate(portalId, 0, 0, 1)]))
             {
                 return portalId;
             }
@@ -1356,7 +1387,7 @@ public sealed partial class UniqueEmporiumMod
         return 0;
     }
 
-    static async Task CarveSundererRiftAsync(Player player, string charName, (int X, int Y) aim, double now)
+    static async Task CarveSundererRiftAsync(Player player, string charName, (int X, int Y) aim, double now, ushort skillId, string effectId)
     {
         if (Game.InTown(player) || player.Closed || player.LeavingArea) return;
         var st = SundererStates.GetOrAdd(charName, _ => new SundererState());
@@ -1402,7 +1433,7 @@ public sealed partial class UniqueEmporiumMod
             if (DistSq(r1.X, r1.Y, r2.X, r2.Y) < 16 * 16)
                 return;
 
-            while (st.Rifts.Count >= 3)
+            while (st.Rifts.Count >= 2)
             {
                 var oldest = st.Rifts[0];
                 st.Rifts.RemoveAt(0);
@@ -1418,6 +1449,9 @@ public sealed partial class UniqueEmporiumMod
                 return;
             }
 
+            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_cast.ao", r1, 0.7, 0.85f);
+            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_cast.ao", r2, 0.7, 0.85f);
+
             uint beamId = player.TakeObjectId();
             var beam = new BeamEffectObject(
                 r1.X,
@@ -1426,7 +1460,8 @@ public sealed partial class UniqueEmporiumMod
                 r2.X * BeamEffectObject.WorldPerCell,
                 r2.Y * BeamEffectObject.WorldPerCell,
                 p2,
-                ResolveSundererVoidBeamRow());
+                ResolveSundererVoidBeamRow(),
+                StartBone: "<root>");
             byte[] beamCreate = InstanceEntities.CreateObject(
                 beamId,
                 InstanceEntities.ObjectTypeHash(BeamEffectObject.TypePath),
@@ -1448,7 +1483,7 @@ public sealed partial class UniqueEmporiumMod
             }
 
             if (!beamCreated) beamId = 0;
-            st.Rifts.Add(new SundererRift(now + 6.0, now + 0.35, r1.X, r1.Y, r2.X, r2.Y, p1, p2, beamId));
+            st.Rifts.Add(new SundererRift(now + 8.0, now + 0.35, r1.X, r1.Y, r2.X, r2.Y, p1, p2, beamId, skillId, effectId));
         }
         finally
         {
@@ -1479,7 +1514,7 @@ public sealed partial class UniqueEmporiumMod
             for (int i = st.Rifts.Count - 1; i >= 0; i--)
             {
                 var r = st.Rifts[i];
-                if (r.Until <= now || now < r.ArmedAt - 1.0)
+                if (r.Until <= now || now < r.ArmedAt - 1.0 || r.UsesRemaining <= 0)
                 {
                     st.Rifts.RemoveAt(i);
                     await RemoveSundererRiftAsync(player, r, sendRemovals: true);
@@ -1489,45 +1524,172 @@ public sealed partial class UniqueEmporiumMod
             if (st.Rifts.Count == 0 || (DateTime.UtcNow - st.LastTeleportUtc).TotalSeconds < 0.85)
                 return;
 
-            foreach (var r in st.Rifts)
+            for (int i = 0; i < st.Rifts.Count; i++)
             {
+                var r = st.Rifts[i];
                 if (now < r.ArmedAt) continue;
 
                 bool atStart = DistSq(pos.X, pos.Y, r.X1, r.Y1) <= 13 * 13;
                 bool atEnd = !atStart && DistSq(pos.X, pos.Y, r.X2, r.Y2) <= 13 * 13;
                 if (!atStart && !atEnd) continue;
 
+                var origin = atStart ? (X: r.X1, Y: r.Y1) : (X: r.X2, Y: r.Y2);
                 var dest = atStart ? (X: r.X2, Y: r.Y2) : (X: r.X1, Y: r.Y1);
+                var mid = (X: (r.X1 + r.X2) / 2, Y: (r.Y1 + r.Y2) / 2);
+                ushort replaySkillId = r.SkillId != 0 ? r.SkillId : st.LastSkillId;
+                string replayEffectId = !string.IsNullOrEmpty(r.EffectId) ? r.EffectId : (st.LastEffectId ?? "");
+                var skills = Game.SkillsFor(player);
+                bool canReplay = replaySkillId != 0 && !string.IsNullOrEmpty(replayEffectId) && skills.EffectRow(replayEffectId) >= 0;
                 st.LastTeleportUtc = DateTime.UtcNow;
 
+                uint bestDestId = 0;
+                (int X, int Y) bestDestPos = dest;
+                int bestDestDistSq = 48 * 48 + 1;
+
+                uint bestMidId = 0;
+                (int X, int Y) bestMidPos = mid;
+                int bestMidDistSq = 32 * 32 + 1;
+
+                var monsters = player.Area.Monsters.ToArray();
+                foreach (var (midId, m) in monsters)
+                {
+                    if (!m.Hostile || m.Dead || m.Life == 0) continue;
+                    var mp = m.Walk.Position(now);
+                    int dDestSq = DistSq(dest.X, dest.Y, mp.X, mp.Y);
+                    if (dDestSq < bestDestDistSq)
+                    {
+                        bestDestDistSq = dDestSq;
+                        bestDestId = midId;
+                        bestDestPos = mp;
+                    }
+
+                    if (dDestSq > 22 * 22)
+                    {
+                        int dMidSq = DistSq(mid.X, mid.Y, mp.X, mp.Y);
+                        if (dMidSq < bestMidDistSq)
+                        {
+                            bestMidDistSq = dMidSq;
+                            bestMidId = midId;
+                            bestMidPos = mp;
+                        }
+                    }
+                }
+
+                (int X, int Y) aimDest;
+                uint targetDestId;
+                if (bestDestId != 0)
+                {
+                    aimDest = bestDestPos;
+                    targetDestId = bestDestId;
+                }
+                else if (bestMidId != 0)
+                {
+                    aimDest = bestMidPos;
+                    targetDestId = DistSq(dest.X, dest.Y, bestMidPos.X, bestMidPos.Y) <= 36 * 36 ? bestMidId : 0;
+                }
+                else
+                {
+                    double vx = dest.X - origin.X;
+                    double vy = dest.Y - origin.Y;
+                    double vLen = Math.Sqrt(vx * vx + vy * vy);
+                    double uvx = vLen > 0.5 ? vx / vLen : 1.0;
+                    double uvy = vLen > 0.5 ? vy / vLen : 0.0;
+                    aimDest = ((int)Math.Round(dest.X + uvx * 14.0), (int)Math.Round(dest.Y + uvy * 14.0));
+                    targetDestId = 0;
+                }
+
                 player.Walk.Teleport(dest.X, dest.Y, now);
-                await Game.SendWorldRecord(
-                    player,
-                    player.Id,
-                    InstanceProtocol.Teleport(player.Id, dest.X, dest.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
-                    "Sunderer of the Atlas rift teleport");
+                if (dest != aimDest)
+                    player.Walk.Face(dest, aimDest);
+
+                ushort seq = unchecked(++st.ReplaySeq);
+                if (canReplay)
+                {
+                    uint? packetTarget = targetDestId == 0 ? null : targetDestId;
+                    await Game.SendWorldRecords(
+                        player,
+                        player.Id,
+                        () =>
+                        [
+                            InstanceProtocol.Teleport(player.Id, dest.X, dest.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
+                            InstanceProtocol.ActionStarted(player.Id, dest.X, dest.Y, aimDest.X, aimDest.Y, replaySkillId, seq, flags: 1, targetObjectId: packetTarget),
+                            InstanceProtocol.ActionEnded(player.Id),
+                        ],
+                        "Sunderer of the Atlas rift teleport + skill replay");
+                }
+                else
+                {
+                    await Game.SendWorldRecord(
+                        player,
+                        player.Id,
+                        InstanceProtocol.Teleport(player.Id, dest.X, dest.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
+                        "Sunderer of the Atlas rift teleport");
+                }
 
                 _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_shockwave.ao", pos, 0.7, 0.85f);
                 _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_shockwave.ao", dest, 0.8, 1.0f);
 
-                int burst = Math.Max(st.StoredStrikeDamage, 250 + player.Pools.Level * 45);
                 try
                 {
+                    st.Replaying = true;
                     _reentryGuard = true;
-                    foreach (var (mid, m) in player.Area.Monsters.ToArray())
+                    if (canReplay)
                     {
-                        if (!m.Hostile || m.Dead || m.Life == 0) continue;
-                        var mp = m.Walk.Position(now);
-                        if (DistSqToSegment(mp.X, mp.Y, r.X1, r.Y1, r.X2, r.Y2) <= 28 * 28)
+                        await Game.LaunchProjectile(
+                            player,
+                            replaySkillId,
+                            dest,
+                            aimDest,
+                            player.ActionInterruptionGeneration,
+                            targetId: targetDestId,
+                            sequence: seq,
+                            actionToken: null,
+                            cooldownUse: null,
+                            swingAt: now);
+
+                        if (bestMidId != 0 && !IsMovementSkill(player, replayEffectId))
                         {
-                            await Game.PlayEffect(player, "Metadata/Effects/Spells/flicker_strike_new/Flicker_In.ao", mp, 0.55, 0.85f);
-                            await Game.HitMonster(player, mid, m, burst, by: "Sunderer of the Atlas", log: false);
+                            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_cast.ao", mid, 0.55, 0.75f);
+                            ushort midSeq = unchecked(++st.ReplaySeq);
+                            await Game.LaunchProjectile(
+                                player,
+                                replaySkillId,
+                                mid,
+                                bestMidPos,
+                                player.ActionInterruptionGeneration,
+                                targetId: bestMidId,
+                                sequence: midSeq,
+                                actionToken: null,
+                                cooldownUse: null,
+                                swingAt: now);
+                        }
+                    }
+                    else
+                    {
+                        int burst = Math.Max(st.StoredStrikeDamage, 250 + player.Pools.Level * 45);
+                        foreach (var (midId, m) in monsters)
+                        {
+                            if (!m.Hostile || m.Dead || m.Life == 0) continue;
+                            var mp = m.Walk.Position(now);
+                            if (DistSqToSegment(mp.X, mp.Y, r.X1, r.Y1, r.X2, r.Y2) <= 28 * 28)
+                            {
+                                await Game.PlayEffect(player, "Metadata/Effects/Spells/flicker_strike_new/Flicker_In.ao", mp, 0.55, 0.85f);
+                                await Game.HitMonster(player, midId, m, burst, by: "Sunderer of the Atlas", log: false);
+                            }
                         }
                     }
                 }
                 finally
                 {
                     _reentryGuard = false;
+                    st.Replaying = false;
+                }
+
+                r.UsesRemaining--;
+                if (r.UsesRemaining <= 0)
+                {
+                    st.Rifts.RemoveAt(i);
+                    await RemoveSundererRiftAsync(player, r, sendRemovals: true);
                 }
                 break;
             }

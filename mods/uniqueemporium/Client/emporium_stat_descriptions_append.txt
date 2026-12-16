@@ -1,22 +1,16 @@
 description
 	2 display_cast_word_of_flames_on_kill_% display_cast_word_of_blades_on_kill_%
-	40
+	33
 		1 # "Abyssal Jewels in your equipped items apply {1}% of their modifiers to you and your Minions, Totems, Traps, and Mines"
-		2 # "Passive Skill Tree travel nodes grant their modifiers to adjacent allocated Notables"
-		3 # "Unallocated Keystones within Very Large radius apply to you at {1}% effect"
+		2 # "Allocated Travel Nodes grant their stats to adjacent Notables, and grant 1% increased Notable Effect per 2 allocated Travel Nodes"
 		4 # "Explicit modifiers on your current Map apply to you at {1}% of their value"
-		5 # "+{1}% to all Maximum Elemental Resistances per explicit modifier on your current Map"
 		6 # "Allocated Keystones within Very Large radius have {1}% increased effect"
 		7 # "Maximum Frenzy, Power, and Endurance Charges equal your highest Maximum Charge count"
-		8 # "Gaining any Charge grants 1 Frenzy, Power, and Endurance Charge; lose all Charges after 4 seconds without gaining one"
 		9 # "Socketed Support Gems also support Skills in your Main Hand, Off-Hand, and Helmet at {1}% effect"
-		10 # "You cannot use Active Skill Gems socketed in this item"
 		11 # "Use captures Rare or Unique monster below {1}% Life near cursor, granting its modifiers and Signature Ability"
 		12 # "Modifiers on equipped items ending in an even digit have {1}% increased effect"
-		13 # "Modifiers on equipped items ending in an odd digit have {1}% reduced effect"
 		14 # "Equipped Weapons are disabled; Animates 4 spectral copies (or 2 of each when dual-wielding) using their local modifiers"
 		15 # "Gain {1}% more Damage per empty Equipment Slot"
-		16 # "Gain {1}% increased Action Speed and +2% to all Maximum Resistances per empty Equipment Slot"
 		17 # "Hits rotate through Physical, Lightning, Cold, Fire, and Chaos, gaining {1}% of previous Hit Damage as extra next Element"
 		18 # "Maximum Life becomes 1; Cannot gain Energy Shield; Account Gold or top-left inventory Currency absorbs Damage as Life"
 		19 # "Leaves a glowing thread behind you for {1} seconds; completing a closed loop detonates enemies inside by perimeter and area"
@@ -40,4 +34,14 @@ description
 		37 # "Converts Resolve into Divine Ward in Maps (20%/s regen if not hit recently); last Sanctum Boons apply at {1}% effect"
 		38 # "Limited to 1; Each distinct League Mechanic present grants +{1}% multiplicative effect and loot scaling to the area"
 		39 # "Limited to 1; Explicit Map and Endless Strand modifiers apply twice"
+
+description
+	2 display_cast_word_of_reflection_on_kill_% display_cast_word_of_force_on_hit_%
+	7
+		3 # "Unallocated Notable Passive Skills directly connected to your allocated Passive Tree apply to you at {1}% effect"
+		5 # "+{1}% to all Maximum Elemental Resistances per explicit modifier on your current Map"
+		8 # "Gaining any Charge grants 1 Frenzy, Power, and Endurance Charge; lose all Charges after 4 seconds without gaining one"
+		10 # "You cannot use Active Skill Gems socketed in this item"
+		13 # "Modifiers on equipped items ending in an odd digit have {1}% reduced effect"
+		16 # "Gain {1}% increased Action Speed and +2% to all Maximum Resistances per empty Equipment Slot"
 		40 # "Map Bosses and Unique Monsters have a {1}% chance to duplicate the current Map or drop a tier-matched corrupted Map"
