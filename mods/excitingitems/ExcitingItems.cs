@@ -965,7 +965,8 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
     /// value is the effect index (must NEVER be scaled) and whose second stat value is the rolled magnitude.</summary>
     static bool IsIndexedMod(ModCatalog.Mod mod) =>
         mod.Id.StartsWith("LocalExileTwistFx", StringComparison.Ordinal)
-        || mod.Id.StartsWith("LocalExileCustom", StringComparison.Ordinal);
+        || mod.Id.StartsWith("LocalExileCustom", StringComparison.Ordinal)
+        || mod.Id.StartsWith("LocalExileEmporium", StringComparison.Ordinal);
 
     /// <summary>One implicit or explicit modifier (a unique implicit this mod added included), every value of it better
     /// than it is by the chosen percent. A modifier with a downside or a value that picks something (a granted gem, a

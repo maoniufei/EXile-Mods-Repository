@@ -1,9 +1,9 @@
 {
   "id": "cosmeticdrops",
   "name": "Cosmetic Drops",
-  "description": "Turns microtransactions and hideouts into target-farmable drops (Sealed Cosmetics & Cosmetic Caches) across bosses, league content, and map tilesets with configurable copy counts and /cosmetics tracking. Works on official LocalExile main (0.8.0-beta+) with LECE.",
+  "description": "Turns microtransactions and hideouts into target-farmable drops (Sealed Cosmetics & Cosmetic Caches) across bosses, league mechanics (Heist Curios, Ritual, Ultimatum, Sanctum with Divinia Merchant button, Bestiary, Harvest, Delirium, Maven Crucible, Blight, Delve, Settlers, Hall of Grandmasters), strongboxes, and map tilesets with native LECE unlock toasts. Works on official LocalExile main (0.8.0-beta+).",
   "author": "marshmellion",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],
@@ -13,11 +13,12 @@
   ],
   "nativeClient": {
     "required": false,
-    "sdkVersionRange": ">=1.2.3 <2.0.0",
+    "sdkVersionRange": ">=1.6.0 <2.0.0",
     "supportedBuilds": [
       "3.29.3d",
       "3.29.3c"
     ],
+    "assembly": "cosmeticdrops.Client.dll",
     "payloadDir": "client-assets",
     "overlays": [
       "Art/2DItems/Currency/Mods/cosmeticdrops/SealedCosmetic.dds",

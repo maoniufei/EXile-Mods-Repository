@@ -1,0 +1,522 @@
+// Unique Emporium: The Ouroboros Wheel Passive Node Picker
+<DEFINITIONS>
+
+begin Frame
+	id = ouroboros_wheel_root;
+	aspect_mode = scaley;
+	size = 1240, 940;
+	float = centre;
+	y = 260;
+	visible = true;
+	accepts_focus = true;
+	mouse_enabled = true;
+	keyboard_enabled = true;
+	propagate_properties = false;
+	background_colour = argb( 244, 12, 13, 18 );
+	pixel_border_colour = rgb( 152, 114, 68 );
+
+	begin StackLayout
+		id = wheel_body;
+		auto_size = true, true;
+		margin = 24, 16, 24, 16;
+		float = centre;
+
+		begin Frame
+			id = wheel_title_bar;
+			size = 1192, 44;
+
+			begin Label
+				id = title_label;
+				location = 0, 0;
+				size = 1140, 44;
+				auto_size = false;
+				text_align = MiddleLeft;
+				font = Fonts.LargeSC;
+				foreground_colour = rgb( 236, 202, 142 );
+				outline_colour = rgb( 0, 0, 0 );
+				text = "The Ouroboros Wheel — Disconnected Passives (Up to 3)";
+			end
+
+			begin BasicButton
+				id = close_button;
+				location = 1152, 2;
+				size = 40, 40;
+				mouse_enabled = true;
+				background = "Art/2DArt/UIImages/Common/ButtonCloseNormal", stretch;
+			end
+		end
+
+		begin Frame
+			id = wheel_sp_1;
+			size = 10, 6;
+		end
+
+		begin Frame
+			id = wheel_divider;
+			size = 1192, 2;
+			background_colour = rgb( 132, 98, 58 );
+		end
+
+		begin Frame
+			id = wheel_sp_2;
+			size = 10, 8;
+		end
+
+		begin Label
+			id = status_label;
+			size = 1192, 32;
+			auto_size = false;
+			text_align = MiddleLeft;
+			font = Fonts.Normal;
+			foreground_colour = rgb( 185, 232, 175 );
+			outline_colour = rgb( 0, 0, 0 );
+			text = "Waiting for server...";
+		end
+
+		begin Frame
+			id = wheel_sp_3;
+			size = 10, 6;
+		end
+
+		begin Frame
+			id = selected_bar;
+			size = 1192, 44;
+
+			begin Button
+				id = sel_0;
+				location = 0, 2;
+				size = 388, 40;
+				text = "Slot 1: (empty)";
+			end
+
+			begin Button
+				id = sel_1;
+				location = 402, 2;
+				size = 388, 40;
+				text = "Slot 2: (empty)";
+			end
+
+			begin Button
+				id = sel_2;
+				location = 804, 2;
+				size = 388, 40;
+				text = "Slot 3: (empty)";
+			end
+		end
+
+		begin Frame
+			id = wheel_sp_4;
+			size = 10, 8;
+		end
+
+		begin Frame
+			id = search_bar;
+			size = 1192, 44;
+
+			begin Label
+				id = search_label;
+				location = 0, 2;
+				size = 110, 40;
+				auto_size = false;
+				text_align = MiddleLeft;
+				font = Fonts.NormalSC;
+				foreground_colour = rgb( 227, 194, 146 );
+				outline_colour = rgb( 0, 0, 0 );
+				text = "Search:";
+			end
+
+			begin Frame
+				id = search_box;
+				location = 116, 2;
+				size = 780, 40;
+				background_colour = argb( 235, 8, 9, 13 );
+				pixel_border_colour = rgb( 148, 118, 78 );
+
+				begin Label
+					id = search_text;
+					location = 12, 0;
+					size = 756, 40;
+					auto_size = false;
+					text_align = MiddleLeft;
+					font = Fonts.Normal;
+					foreground_colour = rgb( 245, 245, 245 );
+					outline_colour = rgb( 0, 0, 0 );
+					text = "Click or Ctrl+F to search by name or stat...";
+				end
+			end
+
+			begin Button
+				id = search_clear_button;
+				location = 908, 2;
+				size = 136, 40;
+				text = "Clear Search";
+			end
+
+			begin Button
+				id = clear_button;
+				location = 1054, 2;
+				size = 138, 40;
+				text = "Unlink All";
+			end
+		end
+
+		begin Frame
+			id = wheel_sp_5;
+			size = 10, 8;
+		end
+
+		begin Frame
+			id = filter_bar;
+			size = 1192, 44;
+
+			begin Button
+				id = filter_all;
+				location = 0, 2;
+				size = 288, 40;
+				text = "All";
+			end
+
+			begin Button
+				id = filter_notables;
+				location = 301, 2;
+				size = 288, 40;
+				text = "[Notables]";
+			end
+
+			begin Button
+				id = filter_small;
+				location = 602, 2;
+				size = 288, 40;
+				text = "Small Passives";
+			end
+
+			begin Button
+				id = filter_selected;
+				location = 904, 2;
+				size = 288, 40;
+				text = "Linked (3 max)";
+			end
+		end
+
+		begin Frame
+			id = wheel_sp_6;
+			size = 10, 10;
+		end
+
+		begin Frame
+			id = row_frame_0;
+			size = 1192, 46;
+			begin Button
+				id = row_0;
+				location = 0, 3;
+				size = 380, 40;
+				text = "-";
+			end
+			begin Label
+				id = row_desc_0;
+				location = 394, 3;
+				size = 798, 40;
+				auto_size = false;
+				text_align = MiddleLeft;
+				font = Fonts.Normal;
+				foreground_colour = rgb( 185, 206, 232 );
+				outline_colour = rgb( 0, 0, 0 );
+				text = "";
+			end
+		end
+
+		begin Frame
+			id = row_frame_1;
+			size = 1192, 46;
+			begin Button
+				id = row_1;
+				location = 0, 3;
+				size = 380, 40;
+				text = "-";
+			end
+			begin Label
+				id = row_desc_1;
+				location = 394, 3;
+				size = 798, 40;
+				auto_size = false;
+				text_align = MiddleLeft;
+				font = Fonts.Normal;
+				foreground_colour = rgb( 185, 206, 232 );
+				outline_colour = rgb( 0, 0, 0 );
+				text = "";
+			end
+		end
+
+		begin Frame
+			id = row_frame_2;
+			size = 1192, 46;
+			begin Button
+				id = row_2;
+				location = 0, 3;
+				size = 380, 40;
+				text = "-";
+			end
+			begin Label
+				id = row_desc_2;
+				location = 394, 3;
+				size = 798, 40;
+				auto_size = false;
+				text_align = MiddleLeft;
+				font = Fonts.Normal;
+				foreground_colour = rgb( 185, 206, 232 );
+				outline_colour = rgb( 0, 0, 0 );
+				text = "";
+			end
+		end
+
+		begin Frame
+			id = row_frame_3;
+			size = 1192, 46;
+			begin Button
+				id = row_3;
+				location = 0, 3;
+				size = 380, 40;
+				text = "-";
+			end
+			begin Label
+				id = row_desc_3;
+				location = 394, 3;
+				size = 798, 40;
+				auto_size = false;
+				text_align = MiddleLeft;
+				font = Fonts.Normal;
+				foreground_colour = rgb( 185, 206, 232 );
+				outline_colour = rgb( 0, 0, 0 );
+				text = "";
+			end
+		end
+
+		begin Frame
+			id = row_frame_4;
+			size = 1192, 46;
+			begin Button
+				id = row_4;
+				location = 0, 3;
+				size = 380, 40;
+				text = "-";
+			end
+			begin Label
+				id = row_desc_4;
+				location = 394, 3;
+				size = 798, 40;
+				auto_size = false;
+				text_align = MiddleLeft;
+				font = Fonts.Normal;
+				foreground_colour = rgb( 185, 206, 232 );
+				outline_colour = rgb( 0, 0, 0 );
+				text = "";
+			end
+		end
+
+		begin Frame
+			id = row_frame_5;
+			size = 1192, 46;
+			begin Button
+				id = row_5;
+				location = 0, 3;
+				size = 380, 40;
+				text = "-";
+			end
+			begin Label
+				id = row_desc_5;
+				location = 394, 3;
+				size = 798, 40;
+				auto_size = false;
+				text_align = MiddleLeft;
+				font = Fonts.Normal;
+				foreground_colour = rgb( 185, 206, 232 );
+				outline_colour = rgb( 0, 0, 0 );
+				text = "";
+			end
+		end
+
+		begin Frame
+			id = row_frame_6;
+			size = 1192, 46;
+			begin Button
+				id = row_6;
+				location = 0, 3;
+				size = 380, 40;
+				text = "-";
+			end
+			begin Label
+				id = row_desc_6;
+				location = 394, 3;
+				size = 798, 40;
+				auto_size = false;
+				text_align = MiddleLeft;
+				font = Fonts.Normal;
+				foreground_colour = rgb( 185, 206, 232 );
+				outline_colour = rgb( 0, 0, 0 );
+				text = "";
+			end
+		end
+
+		begin Frame
+			id = row_frame_7;
+			size = 1192, 46;
+			begin Button
+				id = row_7;
+				location = 0, 3;
+				size = 380, 40;
+				text = "-";
+			end
+			begin Label
+				id = row_desc_7;
+				location = 394, 3;
+				size = 798, 40;
+				auto_size = false;
+				text_align = MiddleLeft;
+				font = Fonts.Normal;
+				foreground_colour = rgb( 185, 206, 232 );
+				outline_colour = rgb( 0, 0, 0 );
+				text = "";
+			end
+		end
+
+		begin Frame
+			id = row_frame_8;
+			size = 1192, 46;
+			begin Button
+				id = row_8;
+				location = 0, 3;
+				size = 380, 40;
+				text = "-";
+			end
+			begin Label
+				id = row_desc_8;
+				location = 394, 3;
+				size = 798, 40;
+				auto_size = false;
+				text_align = MiddleLeft;
+				font = Fonts.Normal;
+				foreground_colour = rgb( 185, 206, 232 );
+				outline_colour = rgb( 0, 0, 0 );
+				text = "";
+			end
+		end
+
+		begin Frame
+			id = row_frame_9;
+			size = 1192, 46;
+			begin Button
+				id = row_9;
+				location = 0, 3;
+				size = 380, 40;
+				text = "-";
+			end
+			begin Label
+				id = row_desc_9;
+				location = 394, 3;
+				size = 798, 40;
+				auto_size = false;
+				text_align = MiddleLeft;
+				font = Fonts.Normal;
+				foreground_colour = rgb( 185, 206, 232 );
+				outline_colour = rgb( 0, 0, 0 );
+				text = "";
+			end
+		end
+
+		begin Frame
+			id = row_frame_10;
+			size = 1192, 46;
+			begin Button
+				id = row_10;
+				location = 0, 3;
+				size = 380, 40;
+				text = "-";
+			end
+			begin Label
+				id = row_desc_10;
+				location = 394, 3;
+				size = 798, 40;
+				auto_size = false;
+				text_align = MiddleLeft;
+				font = Fonts.Normal;
+				foreground_colour = rgb( 185, 206, 232 );
+				outline_colour = rgb( 0, 0, 0 );
+				text = "";
+			end
+		end
+
+		begin Frame
+			id = row_frame_11;
+			size = 1192, 46;
+			begin Button
+				id = row_11;
+				location = 0, 3;
+				size = 380, 40;
+				text = "-";
+			end
+			begin Label
+				id = row_desc_11;
+				location = 394, 3;
+				size = 798, 40;
+				auto_size = false;
+				text_align = MiddleLeft;
+				font = Fonts.Normal;
+				foreground_colour = rgb( 185, 206, 232 );
+				outline_colour = rgb( 0, 0, 0 );
+				text = "";
+			end
+		end
+
+		begin Frame
+			id = wheel_sp_7;
+			size = 10, 8;
+		end
+
+		begin Frame
+			id = page_bar;
+			size = 1192, 46;
+
+			begin Button
+				id = prev_button;
+				location = 0, 3;
+				size = 180, 40;
+				text = "Prev Page";
+			end
+
+			begin Label
+				id = page_label;
+				location = 190, 3;
+				size = 812, 40;
+				auto_size = false;
+				text_align = MiddleCentre;
+				font = Fonts.Normal;
+				foreground_colour = rgb( 212, 198, 168 );
+				outline_colour = rgb( 0, 0, 0 );
+				text = "Page 1 / 1";
+			end
+
+			begin Button
+				id = next_button;
+				location = 1012, 3;
+				size = 180, 40;
+				text = "Next Page";
+			end
+		end
+
+		begin Frame
+			id = wheel_sp_8;
+			size = 10, 4;
+		end
+
+		begin Label
+			id = hint_label;
+			size = 1192, 28;
+			auto_size = false;
+			text_align = MiddleCentre;
+			font = Fonts.SmallNormal;
+			foreground_colour = rgb( 150, 208, 162 );
+			outline_colour = rgb( 0, 0, 0 );
+			text = "Click any passive button to link/unlink (up to 3)   |   Click Search or press Ctrl+F to filter   |   Esc or X to close";
+		end
+	end
+end

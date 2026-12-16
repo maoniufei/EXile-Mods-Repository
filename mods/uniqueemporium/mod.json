@@ -1,0 +1,443 @@
+{
+  "id": "uniqueemporium",
+  "name": "LootSloots Wonderous Community Unique Antiques Emporium",
+  "description": "Adds 33 original endgame chase uniques with custom PoE-style 2D art, authentic custom blue explicit modifiers, full Exciting Items compatibility (Exciting implicits, Empowered mods, Radiant Orbs, Twisted Replicas), LECE native UI Ouroboros Wheel passive picker, and spectral weapon companions.",
+  "author": "marshmellion",
+  "version": "1.0.0",
+  "compatibleClientVersions": [
+    "0.8.0-beta"
+  ],
+  "kind": "feature",
+  "depends": [
+    "Game"
+  ],
+  "nativeClient": {
+    "required": false,
+    "sdkVersionRange": ">=1.6.0 <2.0.0",
+    "supportedBuilds": [
+      "3.29.3d",
+      "3.29.3c"
+    ],
+    "assembly": "uniqueemporium.Client.dll",
+    "payloadDir": "client-assets",
+    "overlays": [
+      "Art/2DItems/Uniques/Mods/uniqueemporium/OuroborosCoil.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/OuroborosCoil.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/CrownUnbornStar.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/CrownUnbornStar.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/AtlasUnbound.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/AtlasUnbound.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/PrismFracturedSelf.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/PrismFracturedSelf.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/HeartConduit.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/HeartConduit.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/SeventhSeal.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/SeventhSeal.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/VesselNameless.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/VesselNameless.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/ArchitectsLoupe.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/ArchitectsLoupe.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/RuckusSack.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/RuckusSack.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/PariahsCovenant.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/PariahsCovenant.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/KaleidoscopeFirstLight.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/KaleidoscopeFirstLight.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/UndertakersAbacus.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/UndertakersAbacus.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/SpindleFate.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/SpindleFate.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/VoidSunder.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/VoidSunder.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/MirrorUnmade.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/MirrorUnmade.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/ChronophagesMaw.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/ChronophagesMaw.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/BellHollow.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/BellHollow.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/TreadsHorizon.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/TreadsHorizon.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/VesselWoe.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/VesselWoe.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/CrownFirstSovereign.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/CrownFirstSovereign.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/SundererAtlas.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/SundererAtlas.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/WeaversLoom.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/WeaversLoom.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/ShardFracturedMonolith.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/ShardFracturedMonolith.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/ShardShatteredMonolith.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/ShardShatteredMonolith.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/HeartLeviathan.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/HeartLeviathan.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/CoinFerryman.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/CoinFerryman.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/MastermindsSkeletonKey.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/MastermindsSkeletonKey.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/TattooAncestralChief.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/TattooAncestralChief.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/MegalomaniasMirror.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/MegalomaniasMirror.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/OuroborosWheel.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/OuroborosWheel.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/CenserApostate.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/CenserApostate.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/IdolForgottenPantheon.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/IdolForgottenPantheon.dds.header",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/CartographersTotem.dds",
+      "Art/2DItems/Uniques/Mods/uniqueemporium/CartographersTotem.dds.header"
+    ],
+    "replaces": [],
+    "datPatches": [
+      "patches/uniqueemporium.datpatch.json"
+    ],
+    "rawAccess": false,
+    "customOpcodes": [],
+    "gealBuiltins": [],
+    "customControls": [],
+    "contentRegistries": [
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_OuroborosCoil",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_CrownUnbornStar",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_AtlasUnbound",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_PrismFracturedSelf",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_HeartConduit",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_SeventhSeal",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_VesselNameless",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_ArchitectsLoupe",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_RuckusSack",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_PariahsCovenant",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_KaleidoscopeFirstLight",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_UndertakersAbacus",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_SpindleFate",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_VoidSunder",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_MirrorUnmade",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_ChronophagesMaw",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_BellHollow",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_TreadsHorizon",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_VesselWoe",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_CrownFirstSovereign",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_SundererAtlas",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_WeaversLoom",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_ShardFracturedMonolith",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_ShardShatteredMonolith",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_HeartLeviathan",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_CoinFerryman",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_MastermindsSkeletonKey",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_TattooAncestralChief",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_MegalomaniasMirror",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_OuroborosWheel",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_CenserApostate",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_IdolForgottenPantheon",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "LocalExileEmporium_CartographersTotem",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Ouroboros, Coil of the First Wyrm",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Crown of the Unborn Star",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "The Atlas Unbound",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Prism of the Fractured Self",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Heart of the Conduit",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "The Seventh Seal",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Vessel of the Nameless",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "The Architect's Loupe",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "The Ruckus Sack",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "The Pariah's Covenant",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Kaleidoscope of the First Light",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "The Undertaker's Abacus",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Spindle of Fate",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Void Sunder",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Mirror of the Unmade",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "The Chronophage's Maw",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Bell of the Hollow",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Treads of the Horizon",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "The Vessel of Woe",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Crown of the First Sovereign",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Sunderer of the Atlas",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "The Weaver's Loom",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Shard of the Fractured Monolith",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Shard of the Shattered Monolith",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Heart of the Leviathan",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Coin of the Ferryman",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "The Mastermind's Skeleton Key",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Tattoo of the Ancestral Chief",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Megalomania's Mirror",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "The Ouroboros Wheel",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Censer of the Apostate",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "Idol of the Forgotten Pantheon",
+        "mode": "append"
+      },
+      {
+        "table": "Words",
+        "entryId": "The Cartographer's Totem",
+        "mode": "append"
+      },
+      {
+        "table": "ModType",
+        "entryId": "LocalExileEmporium",
+        "mode": "append"
+      }
+    ],
+    "serverHalf": {
+      "id": "uniqueemporium",
+      "minVersion": "1.0.0",
+      "supportsGracefulFallback": true,
+      "channelName": "uniqueemporium"
+    }
+  }
+}

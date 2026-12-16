@@ -66,6 +66,91 @@
           "label": "Strongboxes: 1 in",
           "description": "Strongbox cosmetics, else the tileset's."
         },
+        "leagueBoss": {
+          "type": "integer",
+          "default": 8,
+          "min": 0,
+          "max": 1000000000,
+          "label": "League bosses (Kosis, Oshabi, T4 Harvest, Aul, Trialmaster, Lycia, King in the Mists, Olroth, Catarina, Blight bosses): 1 in"
+        },
+        "heistCurio": {
+          "type": "integer",
+          "default": 5,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Heist Blueprint Curio displays: 1 in"
+        },
+        "ritualWindow": {
+          "type": "integer",
+          "default": 4,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Ritual Tribute window offer (per Ritual map): 1 in"
+        },
+        "ultimatumReward": {
+          "type": "integer",
+          "default": 4,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Ultimatum trial waves: 1 in"
+        },
+        "beastcraft": {
+          "type": "integer",
+          "default": 3,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Einhar Blood Altar Beastcrafts: 1 in"
+        },
+        "mavenCrucible": {
+          "type": "integer",
+          "default": 2,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Maven's Crucible (10-way & Void Invitations completion): 1 in"
+        },
+        "delveNode": {
+          "type": "integer",
+          "default": 5,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Delve node completion: 1 in"
+        },
+        "grandmastersChest": {
+          "type": "integer",
+          "default": 3,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Hall of Grandmasters strongboxes (ExileCon hideouts & PvP): 1 in"
+        },
+        "blightChest": {
+          "type": "integer",
+          "default": 12,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Blight chests / encounter rewards: 1 in"
+        },
+        "mercenaryDuel": {
+          "type": "integer",
+          "default": 5,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Mercenary duels won: 1 in"
+        },
+        "sanctumMerchant": {
+          "type": "integer",
+          "default": 2,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Sanctum Divinia Merchant rooms carrying a cosmetic: 1 in",
+          "description": "When Divinia spawns with a cosmetic, a purchase button appears under her Sanctum Merchant trades. 1: always; 0: never."
+        },
+        "sanctumAureusCost": {
+          "type": "integer",
+          "default": 250,
+          "min": 0,
+          "max": 100000,
+          "label": "Sanctum Divinia cosmetic price in Aureus (0: off)"
+        },
         "leagueMonsters": {
           "type": "number",
           "default": 3.0,
@@ -119,6 +204,9 @@
             "atziri",
             "kitava",
             "guardians",
+            "labyrinth",
+            "maven_crucible",
+            "hall_of_grandmasters",
             "mapbosses",
             "legion",
             "breach",
@@ -135,6 +223,7 @@
             "expedition",
             "ritual",
             "ultimatum",
+            "settlers",
             "azmeri",
             "necropolis",
             "crucible",
@@ -182,6 +271,9 @@
               "atziri",
               "kitava",
               "guardians",
+              "labyrinth",
+              "maven_crucible",
+              "hall_of_grandmasters",
               "mapbosses",
               "legion",
               "breach",
@@ -198,6 +290,7 @@
               "expedition",
               "ritual",
               "ultimatum",
+              "settlers",
               "azmeri",
               "necropolis",
               "crucible",
@@ -479,8 +572,8 @@
         "rewardToast": {
           "type": "bool",
           "default": true,
-          "label": "The game's reward pop-up with the cosmetic's picture",
-          "description": "On the right of the screen, as for a league challenge reward: \"New cosmetic: <name> (Complete)\" and \"<name> unlocked!\" with its icon. Needs the game's challenge notifications on in its options."
+          "label": "Native unlock toast pop-up with cosmetic picture",
+          "description": "PoE-style right-side reward popup showing the cosmetic's icon (or hideout artwork), name, and source via LECE (and legacy challenge toasts if present)."
         },
         "banner": {
           "type": "bool",

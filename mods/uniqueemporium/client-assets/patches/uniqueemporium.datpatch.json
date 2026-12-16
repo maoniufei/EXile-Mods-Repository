@@ -1,0 +1,2216 @@
+{
+  "schemaVersion": 1,
+  "modId": "uniqueemporium",
+  "tables": {
+    "ItemVisualIdentity": {
+      "append": [
+        {
+          "key": "vis_localexileemporium_ouroboroscoil",
+          "cloneFromId": "BeltAbyss",
+          "fields": {
+            "Id": "LocalExileEmporium_OuroborosCoil",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/OuroborosCoil.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_crownunbornstar",
+          "cloneFromId": "HelmetInt11",
+          "fields": {
+            "Id": "LocalExileEmporium_CrownUnbornStar",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/CrownUnbornStar.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_atlasunbound",
+          "cloneFromId": "Belt5",
+          "fields": {
+            "Id": "LocalExileEmporium_AtlasUnbound",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/AtlasUnbound.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_prismfracturedself",
+          "cloneFromId": "UniqueJewelLabyrinth4",
+          "fields": {
+            "Id": "LocalExileEmporium_PrismFracturedSelf",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/PrismFracturedSelf.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_heartconduit",
+          "cloneFromId": "Amulet7",
+          "fields": {
+            "Id": "LocalExileEmporium_HeartConduit",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/HeartConduit.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_seventhseal",
+          "cloneFromId": "BodyInt1A",
+          "fields": {
+            "Id": "LocalExileEmporium_SeventhSeal",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/SeventhSeal.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_vesselnameless",
+          "cloneFromId": "FlaskUtilityRuby",
+          "fields": {
+            "Id": "LocalExileEmporium_VesselNameless",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/VesselNameless.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_architectsloupe",
+          "cloneFromId": "Amulet6",
+          "fields": {
+            "Id": "LocalExileEmporium_ArchitectsLoupe",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/ArchitectsLoupe.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_ruckussack",
+          "cloneFromId": "BodyStr1C",
+          "fields": {
+            "Id": "LocalExileEmporium_RuckusSack",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/RuckusSack.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_pariahscovenant",
+          "cloneFromId": "Belt3",
+          "fields": {
+            "Id": "LocalExileEmporium_PariahsCovenant",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/PariahsCovenant.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_kaleidoscopefirstlight",
+          "cloneFromId": "UniqueJewelLabyrinth4",
+          "fields": {
+            "Id": "LocalExileEmporium_KaleidoscopeFirstLight",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/KaleidoscopeFirstLight.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_undertakersabacus",
+          "cloneFromId": "ShieldInt3",
+          "fields": {
+            "Id": "LocalExileEmporium_UndertakersAbacus",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/UndertakersAbacus.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_spindlefate",
+          "cloneFromId": "BootsInt4",
+          "fields": {
+            "Id": "LocalExileEmporium_SpindleFate",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/SpindleFate.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_voidsunder",
+          "cloneFromId": "Wand6",
+          "fields": {
+            "Id": "LocalExileEmporium_VoidSunder",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/VoidSunder.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_mirrorunmade",
+          "cloneFromId": "ShieldStr6",
+          "fields": {
+            "Id": "LocalExileEmporium_MirrorUnmade",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/MirrorUnmade.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_chronophagesmaw",
+          "cloneFromId": "BodyStrDexInt1C",
+          "fields": {
+            "Id": "LocalExileEmporium_ChronophagesMaw",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/ChronophagesMaw.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_bellhollow",
+          "cloneFromId": "TwoHandAxe2",
+          "fields": {
+            "Id": "LocalExileEmporium_BellHollow",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/BellHollow.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_treadshorizon",
+          "cloneFromId": "BootsDexInt4",
+          "fields": {
+            "Id": "LocalExileEmporium_TreadsHorizon",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/TreadsHorizon.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_vesselwoe",
+          "cloneFromId": "BeltAbyss",
+          "fields": {
+            "Id": "LocalExileEmporium_VesselWoe",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/VesselWoe.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_crownfirstsovereign",
+          "cloneFromId": "HelmetStr10",
+          "fields": {
+            "Id": "LocalExileEmporium_CrownFirstSovereign",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/CrownFirstSovereign.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_sundereratlas",
+          "cloneFromId": "OneHandSword7",
+          "fields": {
+            "Id": "LocalExileEmporium_SundererAtlas",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/SundererAtlas.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_weaversloom",
+          "cloneFromId": "Bow7",
+          "fields": {
+            "Id": "LocalExileEmporium_WeaversLoom",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/WeaversLoom.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_shardfracturedmonolith",
+          "cloneFromId": "JewelStr",
+          "fields": {
+            "Id": "LocalExileEmporium_ShardFracturedMonolith",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/ShardFracturedMonolith.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_shardshatteredmonolith",
+          "cloneFromId": "JewelInt",
+          "fields": {
+            "Id": "LocalExileEmporium_ShardShatteredMonolith",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/ShardShatteredMonolith.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_heartleviathan",
+          "cloneFromId": "Amulet7",
+          "fields": {
+            "Id": "LocalExileEmporium_HeartLeviathan",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/HeartLeviathan.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_coinferryman",
+          "cloneFromId": "Trinket1",
+          "fields": {
+            "Id": "LocalExileEmporium_CoinFerryman",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/CoinFerryman.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_mastermindsskeletonkey",
+          "cloneFromId": "Trinket1",
+          "fields": {
+            "Id": "LocalExileEmporium_MastermindsSkeletonKey",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/MastermindsSkeletonKey.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_tattooancestralchief",
+          "cloneFromId": "CurrencyAncestralTattooStrength__",
+          "fields": {
+            "Id": "LocalExileEmporium_TattooAncestralChief",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/TattooAncestralChief.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_megalomaniasmirror",
+          "cloneFromId": "ClusterJewelLarge",
+          "fields": {
+            "Id": "LocalExileEmporium_MegalomaniasMirror",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/MegalomaniasMirror.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_ouroboroswheel",
+          "cloneFromId": "ClusterJewelMedium",
+          "fields": {
+            "Id": "LocalExileEmporium_OuroborosWheel",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/OuroborosWheel.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_censerapostate",
+          "cloneFromId": "SanctumSpecialRelic",
+          "fields": {
+            "Id": "LocalExileEmporium_CenserApostate",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/CenserApostate.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_idolforgottenpantheon",
+          "cloneFromId": "AtlasRelic2x2",
+          "fields": {
+            "Id": "LocalExileEmporium_IdolForgottenPantheon",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/IdolForgottenPantheon.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        },
+        {
+          "key": "vis_localexileemporium_cartographerstotem",
+          "cloneFromId": "AtlasRelic1x2_",
+          "fields": {
+            "Id": "LocalExileEmporium_CartographersTotem",
+            "DDSFile": "Art/2DItems/Uniques/Mods/uniqueemporium/CartographersTotem.dds",
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        }
+      ]
+    },
+    "Words": {
+      "append": [
+        {
+          "key": "word_ouroboroscoil",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Ouroboros, Coil of the First Wyrm",
+            "Text2": "Ouroboros, Coil of the First Wyrm",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_crownunbornstar",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Crown of the Unborn Star",
+            "Text2": "Crown of the Unborn Star",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_atlasunbound",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "The Atlas Unbound",
+            "Text2": "The Atlas Unbound",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_prismfracturedself",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Prism of the Fractured Self",
+            "Text2": "Prism of the Fractured Self",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_heartconduit",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Heart of the Conduit",
+            "Text2": "Heart of the Conduit",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_seventhseal",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "The Seventh Seal",
+            "Text2": "The Seventh Seal",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_vesselnameless",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Vessel of the Nameless",
+            "Text2": "Vessel of the Nameless",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_architectsloupe",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "The Architect's Loupe",
+            "Text2": "The Architect's Loupe",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_ruckussack",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "The Ruckus Sack",
+            "Text2": "The Ruckus Sack",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_pariahscovenant",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "The Pariah's Covenant",
+            "Text2": "The Pariah's Covenant",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_kaleidoscopefirstlight",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Kaleidoscope of the First Light",
+            "Text2": "Kaleidoscope of the First Light",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_undertakersabacus",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "The Undertaker's Abacus",
+            "Text2": "The Undertaker's Abacus",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_spindlefate",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Spindle of Fate",
+            "Text2": "Spindle of Fate",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_voidsunder",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Void Sunder",
+            "Text2": "Void Sunder",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_mirrorunmade",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Mirror of the Unmade",
+            "Text2": "Mirror of the Unmade",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_chronophagesmaw",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "The Chronophage's Maw",
+            "Text2": "The Chronophage's Maw",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_bellhollow",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Bell of the Hollow",
+            "Text2": "Bell of the Hollow",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_treadshorizon",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Treads of the Horizon",
+            "Text2": "Treads of the Horizon",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_vesselwoe",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "The Vessel of Woe",
+            "Text2": "The Vessel of Woe",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_crownfirstsovereign",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Crown of the First Sovereign",
+            "Text2": "Crown of the First Sovereign",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_sundereratlas",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Sunderer of the Atlas",
+            "Text2": "Sunderer of the Atlas",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_weaversloom",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "The Weaver's Loom",
+            "Text2": "The Weaver's Loom",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_shardfracturedmonolith",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Shard of the Fractured Monolith",
+            "Text2": "Shard of the Fractured Monolith",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_shardshatteredmonolith",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Shard of the Shattered Monolith",
+            "Text2": "Shard of the Shattered Monolith",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_heartleviathan",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Heart of the Leviathan",
+            "Text2": "Heart of the Leviathan",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_coinferryman",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Coin of the Ferryman",
+            "Text2": "Coin of the Ferryman",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_mastermindsskeletonkey",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "The Mastermind's Skeleton Key",
+            "Text2": "The Mastermind's Skeleton Key",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_tattooancestralchief",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Tattoo of the Ancestral Chief",
+            "Text2": "Tattoo of the Ancestral Chief",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_megalomaniasmirror",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Megalomania's Mirror",
+            "Text2": "Megalomania's Mirror",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_ouroboroswheel",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "The Ouroboros Wheel",
+            "Text2": "The Ouroboros Wheel",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_censerapostate",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Censer of the Apostate",
+            "Text2": "Censer of the Apostate",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_idolforgottenpantheon",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "Idol of the Forgotten Pantheon",
+            "Text2": "Idol of the Forgotten Pantheon",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        },
+        {
+          "key": "word_cartographerstotem",
+          "cloneFromId": "Kaom's Primacy",
+          "fields": {
+            "Wordlist": 6,
+            "Text": "The Cartographer's Totem",
+            "Text2": "The Cartographer's Totem",
+            "SpawnWeight_Tags": [],
+            "SpawnWeight_Values": [],
+            "Inflection": ""
+          }
+        }
+      ]
+    },
+    "ModType": {
+      "append": [
+        {
+          "key": "mt_localexileemporium",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Name": "LocalExileEmporium",
+            "Stats": [],
+            "ModSellPriceTypesKeys": []
+          }
+        }
+      ]
+    },
+    "Mods": {
+      "append": [
+        {
+          "key": "mod_localexileemporium_ouroboroscoil",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_OuroborosCoil",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 1,
+            "Stat1Max": 1,
+            "StatsKey2": 3412,
+            "Stat2Min": 90,
+            "Stat2Max": 110,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_unbornstartravel",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_UnbornStarTravel",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 2,
+            "Stat1Max": 2,
+            "StatsKey2": 3412,
+            "Stat2Min": 1,
+            "Stat2Max": 1,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_unbornstarkeystones",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_UnbornStarKeystones",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 3,
+            "Stat1Max": 3,
+            "StatsKey2": 3412,
+            "Stat2Min": 22,
+            "Stat2Max": 28,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_atlasunboundmods",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_AtlasUnboundMods",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 4,
+            "Stat1Max": 4,
+            "StatsKey2": 3412,
+            "Stat2Min": 27,
+            "Stat2Max": 33,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_atlasunboundmaxres",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_AtlasUnboundMaxRes",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 5,
+            "Stat1Max": 5,
+            "StatsKey2": 3412,
+            "Stat2Min": 1,
+            "Stat2Max": 1,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_prismkeystones",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_PrismKeystones",
+            "Name": "",
+            "Level": 1,
+            "Domain": 10,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 6,
+            "Stat1Max": 6,
+            "StatsKey2": 3412,
+            "Stat2Min": 90,
+            "Stat2Max": 110,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_heartconduitmax",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_HeartConduitMax",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 7,
+            "Stat1Max": 7,
+            "StatsKey2": 3412,
+            "Stat2Min": 1,
+            "Stat2Max": 1,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_heartconduitgain",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_HeartConduitGain",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 8,
+            "Stat1Max": 8,
+            "StatsKey2": 3412,
+            "Stat2Min": 1,
+            "Stat2Max": 1,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_seventhsealsupport",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_SeventhSealSupport",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 9,
+            "Stat1Max": 9,
+            "StatsKey2": 3412,
+            "Stat2Min": 65,
+            "Stat2Max": 75,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_seventhsealnoactive",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_SeventhSealNoActive",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 10,
+            "Stat1Max": 10,
+            "StatsKey2": 3412,
+            "Stat2Min": 1,
+            "Stat2Max": 1,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_vesselnamelesscapture",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_VesselNamelessCapture",
+            "Name": "",
+            "Level": 1,
+            "Domain": 2,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 11,
+            "Stat1Max": 11,
+            "StatsKey2": 3412,
+            "Stat2Min": 10,
+            "Stat2Max": 15,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_architectsloupeeven",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_ArchitectsLoupeEven",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 12,
+            "Stat1Max": 12,
+            "StatsKey2": 3412,
+            "Stat2Min": 45,
+            "Stat2Max": 55,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_architectsloupeodd",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_ArchitectsLoupeOdd",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 13,
+            "Stat1Max": 13,
+            "StatsKey2": 3412,
+            "Stat2Min": 45,
+            "Stat2Max": 55,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_ruckussacknoweapons",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_RuckusSackNoWeapons",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 14,
+            "Stat1Max": 14,
+            "StatsKey2": 3412,
+            "Stat2Min": 1,
+            "Stat2Max": 1,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_pariahdamage",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_PariahDamage",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 15,
+            "Stat1Max": 15,
+            "StatsKey2": 3412,
+            "Stat2Min": 13,
+            "Stat2Max": 17,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_pariahspeedres",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_PariahSpeedRes",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 16,
+            "Stat1Max": 16,
+            "StatsKey2": 3412,
+            "Stat2Min": 9,
+            "Stat2Max": 12,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_kaleidoscoperotate",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_KaleidoscopeRotate",
+            "Name": "",
+            "Level": 1,
+            "Domain": 10,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 17,
+            "Stat1Max": 17,
+            "StatsKey2": 3412,
+            "Stat2Min": 35,
+            "Stat2Max": 45,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_abacuslifepool",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_AbacusLifePool",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 18,
+            "Stat1Max": 18,
+            "StatsKey2": 3412,
+            "Stat2Min": 1,
+            "Stat2Max": 1,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_spindlefatetrail",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_SpindleFateTrail",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 19,
+            "Stat1Max": 19,
+            "StatsKey2": 3412,
+            "Stat2Min": 5,
+            "Stat2Max": 7,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_voidsunderlock",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_VoidSunderLock",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 20,
+            "Stat1Max": 20,
+            "StatsKey2": 3412,
+            "Stat2Min": 140,
+            "Stat2Max": 160,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_mirrorunmadereflect",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_MirrorUnmadeReflect",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 21,
+            "Stat1Max": 21,
+            "StatsKey2": 3412,
+            "Stat2Min": 275,
+            "Stat2Max": 325,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_chronophagemaw",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_ChronophageMaw",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 22,
+            "Stat1Max": 22,
+            "StatsKey2": 3412,
+            "Stat2Min": 22,
+            "Stat2Max": 28,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_bellhollowshatter",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_BellHollowShatter",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 23,
+            "Stat1Max": 23,
+            "StatsKey2": 3412,
+            "Stat2Min": 90,
+            "Stat2Max": 110,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_treadshorizonspeed",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_TreadsHorizonSpeed",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 24,
+            "Stat1Max": 24,
+            "StatsKey2": 3412,
+            "Stat2Min": 280,
+            "Stat2Max": 320,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_vesselwoetorment",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_VesselWoeTorment",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 25,
+            "Stat1Max": 25,
+            "StatsKey2": 3412,
+            "Stat2Min": 90,
+            "Stat2Max": 110,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_crownsovereign",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_CrownSovereign",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 26,
+            "Stat1Max": 26,
+            "StatsKey2": 3412,
+            "Stat2Min": 1,
+            "Stat2Max": 1,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_sundereratlas",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_SundererAtlas",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 27,
+            "Stat1Max": 27,
+            "StatsKey2": 3412,
+            "Stat2Min": 1,
+            "Stat2Max": 1,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_weaversloom",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_WeaversLoom",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 28,
+            "Stat1Max": 28,
+            "StatsKey2": 3412,
+            "Stat2Min": 75,
+            "Stat2Max": 85,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_fracturedmonolith",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_FracturedMonolith",
+            "Name": "",
+            "Level": 1,
+            "Domain": 10,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 29,
+            "Stat1Max": 29,
+            "StatsKey2": 3412,
+            "Stat2Min": 36,
+            "Stat2Max": 44,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_shatteredmonolith",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_ShatteredMonolith",
+            "Name": "",
+            "Level": 1,
+            "Domain": 10,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 30,
+            "Stat1Max": 30,
+            "StatsKey2": 3412,
+            "Stat2Min": 22,
+            "Stat2Max": 28,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_heartleviathan",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_HeartLeviathan",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 31,
+            "Stat1Max": 31,
+            "StatsKey2": 3412,
+            "Stat2Min": 2,
+            "Stat2Max": 3,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_coinferryman",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_CoinFerryman",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 32,
+            "Stat1Max": 32,
+            "StatsKey2": 3412,
+            "Stat2Min": 1,
+            "Stat2Max": 1,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_skeletonkey",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_SkeletonKey",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 33,
+            "Stat1Max": 33,
+            "StatsKey2": 3412,
+            "Stat2Min": 45,
+            "Stat2Max": 55,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_ancestralchief",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_AncestralChief",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 34,
+            "Stat1Max": 34,
+            "StatsKey2": 3412,
+            "Stat2Min": 90,
+            "Stat2Max": 110,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_megalomaniamirror",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_MegalomaniaMirror",
+            "Name": "",
+            "Level": 1,
+            "Domain": 10,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 35,
+            "Stat1Max": 35,
+            "StatsKey2": 3412,
+            "Stat2Min": 45,
+            "Stat2Max": 55,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_ouroboroswheel",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_OuroborosWheel",
+            "Name": "",
+            "Level": 1,
+            "Domain": 10,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 36,
+            "Stat1Max": 36,
+            "StatsKey2": 3412,
+            "Stat2Min": 3,
+            "Stat2Max": 3,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_censerapostate",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_CenserApostate",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 37,
+            "Stat1Max": 37,
+            "StatsKey2": 3412,
+            "Stat2Min": 22,
+            "Stat2Max": 28,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_forgottenpantheon",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_ForgottenPantheon",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 38,
+            "Stat1Max": 38,
+            "StatsKey2": 3412,
+            "Stat2Min": 14,
+            "Stat2Max": 16,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_cartographertotemmods",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_CartographerTotemMods",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 39,
+            "Stat1Max": 39,
+            "StatsKey2": 3412,
+            "Stat2Min": 1,
+            "Stat2Max": 1,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporium_cartographertotemdrops",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporium_CartographerTotemDrops",
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporium",
+            "StatsKey1": 3411,
+            "Stat1Min": 40,
+            "Stat1Max": 40,
+            "StatsKey2": 3412,
+            "Stat2Min": 8,
+            "Stat2Max": 12,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        }
+      ]
+    }
+  }
+}

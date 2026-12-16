@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "settings": {
+    "drops": {
+      "type": "group",
+      "label": "Chase Unique Drop Rates",
+      "description": "Calibrated by default to match Tier 1 to Tier 0 chase uniques (Headhunter, Mageblood, The Squire, Bino's Kitchen Knife) and compatible with Exciting Items drop effects.",
+      "settings": {
+        "enabled": {
+          "type": "bool",
+          "default": true,
+          "label": "Enable natural world drops for Emporium uniques"
+        },
+        "dropRateMultiplier": {
+          "type": "number",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 100.0,
+          "step": 0.1,
+          "format": "multiplier",
+          "label": "Drop rate multiplier",
+          "description": "Scales both UniqueCatalog drop weights and direct chase rolls (1.0 = T1-T0 parity)."
+        },
+        "directChaseChance": {
+          "type": "number",
+          "default": 0.0012,
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.0001,
+          "label": "Base direct chase drop chance on Boss / Unique kills",
+          "description": "Scaled by monster rarity (Boss/Unique 1.0x, Rare 0.15x, Magic 0.03x, Normal 0.005x), Item Quantity, and Drop rate multiplier. Ensures non-standard bases (Idols, Trinkets, Clusters, Relic, Tattoo) can drop too."
+        },
+        "minAreaLevel": {
+          "type": "integer",
+          "default": 68,
+          "min": 1,
+          "max": 100,
+          "label": "Minimum area level for Emporium drops"
+        },
+        "unidentifiedOnDrop": {
+          "type": "bool",
+          "default": true,
+          "label": "Drop naturally found Emporium uniques unidentified",
+          "description": "Matches standard PoE unique drops and lets Exciting Items empower/corrupt/implicit mods roll naturally on drop."
+        }
+      }
+    }
+  }
+}

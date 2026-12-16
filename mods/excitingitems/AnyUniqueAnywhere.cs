@@ -554,6 +554,11 @@ public sealed partial class ExcitingItemsMod
         if (_skipAnyUnique.TryGetValue(item, out _)) return null;
 
         var catalog = Game.ItemsFor(player);
+        if (item.Mods.Any(m => catalog.Mods.ByHash(m.Hash) is { Id: { } id } && id.StartsWith("LocalExileEmporium", StringComparison.Ordinal)))
+        {
+            _skipAnyUnique.AddOrUpdate(item, new object());
+            return null;
+        }
         if (catalog.ByHash(item.TypeHash) is not { } type || ExcludedAnyUniqueClasses.Contains(type.Class))
             return null;
 

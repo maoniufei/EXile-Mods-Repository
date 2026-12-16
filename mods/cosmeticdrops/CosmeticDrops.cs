@@ -1,5 +1,11 @@
+using System.Buffers;
+using System.Buffers.Binary;
 using System.Collections.Concurrent;
+using System.Reflection;
+using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using GameServer.Core;
 using GameServer.Core.Protocol.Instance;
 
@@ -18,7 +24,10 @@ public sealed class CosmeticDropsMod : IMod
     sealed record Choices(bool Enabled = true, string Mode = "hybrid", TargetChoices? Target = null, BoxChoices? Box = null,
         OwnershipChoices? Ownership = null, NoticeChoices? Notices = null, bool TestCommands = true);
     sealed record TargetChoices(int Pinnacle = 4, int MapBoss = 50, int Rare = 1500, int Magic = 8000, int Normal = 30000,
-        int Strongbox = 25, double LeagueMonsters = 3.0, bool OnlyNew = true, bool FallbackUnbuilt = true, bool TilesetForOtherMaps = true,
+        int Strongbox = 25, double LeagueMonsters = 3.0, int LeagueBoss = 8, int HeistCurio = 5, int RitualWindow = 4,
+        int UltimatumReward = 4, int Beastcraft = 3, int MavenCrucible = 2, int DelveNode = 5, int GrandmastersChest = 3,
+        int BlightChest = 12, int MercenaryDuel = 5, int SanctumMerchant = 2, int SanctumAureusCost = 250,
+        bool OnlyNew = true, bool FallbackUnbuilt = true, bool TilesetForOtherMaps = true,
         bool SealedItem = true, bool SealedNote = true, Dictionary<string, double>? Sources = null, Dictionary<string, string>? Moves = null);
     sealed record BoxChoices(int Bosses = 20, int Rare = 800, int Magic = 5000, int Normal = 20000, int Strongbox = 10, bool OnlyNew = true,
         bool Hideouts = true, bool PriceWeights = true, double PriceStrength = 1.0);
@@ -29,7 +38,23 @@ public sealed class CosmeticDropsMod : IMod
     sealed record NoticeChoices(bool Chat = true, bool Overlay = true, bool Sound = true, bool InGame = true, bool AnnounceDrops = true,
         bool Banner = true, bool RewardToast = true);
 
-    sealed record Source(string Id, string Label, string Kind, string[] Match, string? Fallback);
+    sealed record Source(string Id, string Label, string Kind, string[] Match, string[] BossMatch, string? Fallback);
+    sealed class SanctumOfferState
+    {
+        public static readonly SanctumOfferState None = new(0, "", "", false, 0) { Purchased = true };
+        public int Code { get; }
+        public string Name { get; }
+        public string Icon { get; }
+        public bool IsUiImage { get; }
+        public int Price { get; }
+        public bool Purchasing { get; set; }
+        public bool Purchased { get; set; }
+        public SanctumOfferState(int code, string name, string icon, bool isUiImage, int price)
+        {
+            Code = code; Name = name; Icon = icon; IsUiImage = isUiImage; Price = price;
+        }
+    }
+    sealed record RitualDeferredEntry(Guid Key, CharacterSaves.SavedItem Item, int BuyCost, int OriginalCost, int CooldownMaps, int MissedCount);
     sealed class Cosmetic
     {
         public int Index; public uint Hash; public string Name = ""; public string Kind = ""; public string Set = "";
@@ -46,7 +71,10 @@ public sealed class CosmeticDropsMod : IMod
 
     const string SealedId = "Metadata/Items/Currency/LocalExileSealedCosmetic";
     const string CacheId = "Metadata/Items/Currency/LocalExileCosmeticCache";
+    const string DefaultSealedIcon = "Art/2DItems/Currency/Mods/cosmeticdrops/SealedCosmetic.dds";
+    const string UnlockSoundPath = "Audio/Sound Effects/UI/Challenge/ChallengeComplete.ogg";
     const string OpenMysteryBoxHookKey = "localexile.cosmeticdrops.openMysteryBox";
+    const string NativeChannel = "cosmeticdrops";
     const int HideoutCode = 1_000_000;
     const uint LocalShopIds = 0x100000;
 
@@ -87,7 +115,32 @@ public sealed class CosmeticDropsMod : IMod
     readonly Dictionary<string, ushort> _banners = new(StringComparer.Ordinal);
     // The cosmetics' challenge steps, whose completion (S->C 0x125) brings the game's reward toast with the cosmetic's icon.
     readonly Dictionary<string, ushort> _steps = new(StringComparer.Ordinal);
+    readonly Dictionary<uint, string> _iconByHash = [];
+    readonly Dictionary<int, string> _hideoutImageByRow = [];
     readonly ConcurrentDictionary<string, Save> _saves = new(StringComparer.OrdinalIgnoreCase);
+    readonly ConcurrentDictionary<string, bool> _toastPlugins = new(StringComparer.Ordinal);
+    readonly ConcurrentDictionary<ulong, byte> _ritualRolled = new();
+    readonly ConcurrentDictionary<ulong, byte> _mavenRolled = new();
+    readonly ConcurrentDictionary<ulong, byte> _delveRolled = new();
+    readonly ConcurrentDictionary<ulong, bool> _delveWasInProgress = new();
+    readonly ConcurrentDictionary<ulong, int> _ultimatumKills = new();
+    readonly ConcurrentDictionary<ulong, byte> _blightInstances = new();
+    readonly ConcurrentDictionary<ulong, DateTime> _blightCooldown = new();
+    readonly ConcurrentDictionary<ulong, SanctumOfferState> _sanctumRoomOffers = new();
+    readonly ConcurrentDictionary<ulong, (bool Available, int Aureus)> _sanctumLastSent = new();
+    readonly ConcurrentDictionary<string, DateTime> _beastcraftCooldown = new(StringComparer.OrdinalIgnoreCase);
+    readonly object _sanctumBuyLock = new();
+    bool _sanctumRefResolved;
+    object? _sanctumEncounter;
+    MethodInfo? _sanctumSessionOf;
+    MethodInfo? _sanctumLoadRun;
+    MethodInfo? _sanctumSaveRun;
+    MethodInfo? _sanctumFlushRun;
+    MethodInfo? _sanctumSyncCombatHud;
+    PropertyInfo? _sanctumRunAureusProp;
+    PropertyInfo? _sanctumSessionRewardTypeProp;
+    PropertyInfo? _sanctumSessionClearedProp;
+    long _nmodSeq;
     string _folder = "";
     string _savesFolder = "";
     Action<string> _log = _ => { };
@@ -130,10 +183,32 @@ public sealed class CosmeticDropsMod : IMod
                 row++;
             }
         }
+        if (ClientTables.TableOrNull("MtxTypeGameSpecific") is { } mtxSpecific)
+        {
+            foreach (var m in mtxSpecific)
+            {
+                uint h = m.UInt("HASH32");
+                string? dds = m.TextOrNull("DDSFile");
+                if (h != 0 && !string.IsNullOrWhiteSpace(dds))
+                    _iconByHash[h] = dds.Replace('\\', '/');
+            }
+        }
+        if (ClientTables.TableOrNull("Hideouts") is { } hoTable)
+        {
+            int hRow = 0;
+            foreach (var hr in hoTable)
+            {
+                string? img = hr.TextOrNull("HideoutImage");
+                if (!string.IsNullOrWhiteSpace(img))
+                    _hideoutImageByRow[hRow] = img.Replace('\\', '/');
+                hRow++;
+            }
+        }
         if (_banners.Count == 0 && File.Exists(Path.Combine(mod.Folder, "content", "cosmeticnotices.json")))
-            mod.Log("no unlock banners in the game data yet (the content pack applies at the next start)");
+            mod.Log("cosmeticdrops: using native LECE NMOD reward toasts (and no legacy challenge banners in base client.db)");
         mod.Log($"{_cosmetics.Count} cosmetics and {_hideouts.Count} hideouts from {_sources.Count} sources; mode {_c.Mode}{(_c.Enabled ? "" : " (off: everything owned)")}");
 
+        RegisterToastHandshake(id);
         if (typeof(GameEvents).GetField("OwnedCosmetics")?.GetValue(null) is GameEvent<Func<Player, IReadOnlyList<InstanceMicrotransactions.Record>, IReadOnlyList<InstanceMicrotransactions.Record>>> owned)
             owned.Add(id, OwnedCosmetics);
         else mod.Log("this server has no GameEvents.OwnedCosmetics (the modding API's): every cosmetic stays owned");
@@ -143,13 +218,34 @@ public sealed class CosmeticDropsMod : IMod
         GameEvents.ItemUse.Add(id, Use);
         if (typeof(GameEvents).GetField("ChestDrops")?.GetValue(null) is GameEvent<Action<Player, string, string, List<ItemDrops.Drop>>> chests)
             chests.Add(id, Chests);
+        GameEvents.HeistCurioRoll.Add(id, OnHeistCurioRoll);
+        GameEvents.MonsterKilled.Add(id, OnMonsterKilled);
+        GameEvents.AreaTick.Add(id, GameEvents.Always(OnAreaTick));
+        GameEvents.GroundItemPreparing.Add(id, OnGroundItemPreparing);
+        GameEvents.MercenaryDuelResolved.Add(id, OnMercenaryDuelResolved);
+        GameEvents.PlayerLeaving.Add(id, async (player, _) =>
+        {
+            ulong inst = player.InstanceNumber;
+            _ritualRolled.TryRemove(inst, out var _);
+            _mavenRolled.TryRemove(inst, out var _);
+            _delveRolled.TryRemove(inst, out var _);
+            _delveWasInProgress.TryRemove(inst, out var _);
+            _ultimatumKills.TryRemove(inst, out var _);
+            _blightInstances.TryRemove(inst, out var _);
+            _blightCooldown.TryRemove(inst, out var _);
+            _sanctumRoomOffers.TryRemove(inst, out var _);
+            if (_sanctumLastSent.TryRemove(inst, out var prev) && prev.Available && player.HasClient && !player.Closed)
+            {
+                try { await PushSanctumOfferAsync(player, null, 0); } catch { }
+            }
+        });
         Func<Player, uint, Task<bool>> openBox = OpenMysteryBox;
         if (typeof(GameEvents).GetField("OpenMysteryBox")?.GetValue(null) is GameEvent<Func<Player, uint, Task<bool>>> openBoxEvent)
             openBoxEvent.Add(id, openBox);
         AppDomain.CurrentDomain.SetData(OpenMysteryBoxHookKey, openBox);
         GameEventOwners.Own(id, new DelegateRegistration(OpenMysteryBoxHookKey, openBox));
         GameEvents.Command(id, "cosmetics",
-            "/cosmetics (what you own) | where <name> | sources | source <id> | owned [words] | missing [source] | give <name> | sealed <name> | cache [n] | unlock <name>|all | lock <name>|all",
+            "/cosmetics (what you own) | where <name> | sources | source <id> | owned [words] | missing [source] | sanctum | toast [name] | give <name> | sealed <name> | cache [n] | unlock <name>|all | lock <name>|all",
             Command);
     }
 
@@ -310,8 +406,14 @@ public sealed class CosmeticDropsMod : IMod
         using var doc = JsonDocument.Parse(File.ReadAllText(file));
         var root = doc.RootElement;
         foreach (var s in root.GetProperty("sources").EnumerateArray())
-            _sources.Add(new(s.GetProperty("id").GetString()!, s.GetProperty("label").GetString()!, s.GetProperty("kind").GetString()!,
+            _sources.Add(new(
+                s.GetProperty("id").GetString()!,
+                s.GetProperty("label").GetString()!,
+                s.GetProperty("kind").GetString()!,
                 [.. s.GetProperty("match").EnumerateArray().Select(m => m.GetString()!)],
+                s.TryGetProperty("bossMatch", out var bm) && bm.ValueKind == JsonValueKind.Array
+                    ? [.. bm.EnumerateArray().Select(m => m.GetString()!)]
+                    : [],
                 s.TryGetProperty("fallback", out var f) ? f.GetString() : null));
         foreach (var e in root.GetProperty("cosmetics").EnumerateArray())
         {
@@ -579,10 +681,14 @@ public sealed class CosmeticDropsMod : IMod
                 await Program.Send(player, InstanceMicrotransactions.RecordUpsert(record with { Id = CopyId(c, k) }, false, false, revealCopy), $"cosmeticdrops: copy {k} of {c.Name}");
             }
         }
+        string heading = mysteryBox ? "MYSTERY BOX"
+            : stackableDecoration ? $"DECORATION{(gained == 1 ? "" : "S")} x{gained}"
+            : fresh ? "COSMETIC UNLOCKED" : "ALREADY OWNED";
         string title = mysteryBox ? $"Mystery Box: {c.Name}{(now > 1 ? $" ({now} owned)" : "")}"
             : stackableDecoration ? $"Decoration{(gained == 1 ? "" : "s")}: {c.Name} x{gained}{(now > gained ? $" ({now} in all)" : "")}"
             : fresh ? $"Cosmetic unlocked: {c.Name}{(now > 1 ? $" (x{now})" : "")}" : $"Already owned: {c.Name}";
-        await Notice(player, title, $"{c.Kind} - {how}", $"LocalExileCosmetic{c.Index}");
+        string icon = _iconByHash.TryGetValue(c.Hash, out var dds) ? dds : DefaultSealedIcon;
+        await Notice(player, heading, c.Name, title, $"{c.Kind} - {how}", icon, isUiImage: false, $"LocalExileCosmetic{c.Index}");
     }
 
     /// <summary>Opens a Mystery Box owned through Cosmetic Drops: consumes one copy from this account's save,
@@ -646,25 +752,178 @@ public sealed class CosmeticDropsMod : IMod
         if (HideoutCatalog.Hideouts.FirstOrDefault(x => x.Row == h.Row) is { } ch && !HideoutCatalog.IsMtx(h.Row))
             await Game.UnlockHideoutForPlayer(player, ch.AreaId, $"cosmeticdrops: {how}");
         await Program.Send(player, InstanceMicrotransactions.Hideouts(GameEvents.HideoutsOwnedBy(player, Game.AccountSelectableHideoutRows(player))), $"cosmeticdrops: unlocked {h.Name}");
-        await Notice(player, fresh ? $"Hideout unlocked: {h.Name}" : $"Already owned: {h.Name}", $"Hideout - {how}", $"LocalExileHideout{h.Row}");
+        string heading = fresh ? "HIDEOUT UNLOCKED" : "HIDEOUT ALREADY OWNED";
+        string img = _hideoutImageByRow.TryGetValue(h.Row, out var hoImg) ? hoImg : DefaultSealedIcon;
+        await Notice(player, heading, h.Name, fresh ? $"Hideout unlocked: {h.Name}" : $"Already owned: {h.Name}", $"Hideout - {how}", img, _hideoutImageByRow.ContainsKey(h.Row), $"LocalExileHideout{h.Row}");
     }
 
-    async Task Notice(Player player, string title, string detail, string? banner = null)
+    async Task Notice(Player player, string heading, string itemName, string title, string detail, string icon, bool isUiImage, string? banner = null)
     {
-        // A cosmetic: the game's reward toast on the right of the screen, with the cosmetic's own icon (its challenge step
-        // completes: "New cosmetic: <name> (Complete)" and "<name> unlocked!"). Needs the game's challenge notifications on.
-        bool toasted = false;
-        if (N.RewardToast && banner is not null && _steps.TryGetValue(banner.Replace("LocalExileCosmetic", "LocalExileCosmeticItem"), out ushort step))
+        bool pluginToasted = false;
+        var ch = Client.For(player);
+        if (N.RewardToast && ch.Connected)
+        {
+            try
+            {
+                string payload = JsonSerializer.Serialize(new
+                {
+                    heading,
+                    name = itemName,
+                    detail,
+                    icon,
+                    isUiImage,
+                    sound = N.Sound ? UnlockSoundPath : "",
+                    durationSec = 6.0,
+                });
+                await SendNmodAsync(ch, NativeChannel, "UnlockToast", payload);
+                pluginToasted = _toastPlugins.ContainsKey(ch.ConnectionId);
+            }
+            catch (Exception e) { _log($"toast send failed: {e.Message}"); }
+        }
+
+        // Legacy ContentPatch reward toast / banner fallback (if client data has LocalExileCosmetic* rows).
+        bool legacyToasted = false;
+        if (N.RewardToast && !pluginToasted && banner is not null && _steps.TryGetValue(banner.Replace("LocalExileCosmetic", "LocalExileCosmeticItem"), out ushort step))
         {
             await Program.Send(player, InstanceAchievements.AchievementItemComplete(step), $"cosmeticdrops: reward toast {banner}");
-            toasted = true;
+            legacyToasted = true;
         }
-        // A hideout (or a cosmetic without the toast): the "Challenge Complete!" banner with its name.
-        if (N.Banner && !toasted && banner is not null && _banners.TryGetValue(banner, out ushort row))
+        if (N.Banner && !pluginToasted && !legacyToasted && banner is not null && _banners.TryGetValue(banner, out ushort row))
             await Program.Send(player, InstanceAchievements.AchievementComplete(row), $"cosmeticdrops: banner {banner}");
         if (N.Chat) await Program.PlayerOf(player).Tell($"* {title} ({detail})");
-        if (N.Overlay && AppDomain.CurrentDomain.GetData("localexile.qol.toast") is Action<Player, string, string?> toast)
-            toast(player, $"{title}\n{detail}", N.Sound ? Path.Combine(_folder, "unlock.wav") : null);
+        if (N.Overlay && !pluginToasted && AppDomain.CurrentDomain.GetData("localexile.qol.toast") is Action<Player, string, string?> toast)
+            toast(player, $"{title}\n{detail}", N.Sound ? UnlockSoundPath : null);
+    }
+
+    void RegisterToastHandshake(string owner)
+    {
+        Client.OnRuleset(owner, Client.DefaultRulesetId, async (channel, payload) =>
+        {
+            if (!TryDecodeNmod(payload.Span, out string envChannel, out string messageType, out string json))
+                return false;
+            if (envChannel == "__host" && messageType == "ClientHandshake")
+            {
+                if (HasToastPluginInHandshake(json))
+                    _toastPlugins[channel.ConnectionId] = true;
+
+                if (!HasExternalGatewayBus())
+                {
+                    string ack = JsonSerializer.Serialize(new
+                    {
+                        bridgeVersion = "1.3.0",
+                        protocolVersion = 1,
+                        hostRulesetId = Client.DefaultRulesetId,
+                        preferredTransport = 1,
+                        requiredMods = Array.Empty<string>(),
+                        serverCapabilities = new[] { NativeChannel },
+                        expectedContentRowMapDigest = (string?)null,
+                    });
+                    await SendNmodAsync(channel, "__host", "ServerHandshake", ack);
+                }
+
+                // If reconnecting / handshake finishes inside an active Divinia Merchant room, sync offer right away.
+                var p = channel.Player;
+                if (_sanctumRoomOffers.TryGetValue(p.InstanceNumber, out var pendingOffer)
+                    && pendingOffer.Code != 0 && !pendingOffer.Purchased && IsDiviniaMerchantPresent(p))
+                {
+                    int aureus = ReadLiveSanctumAureus(p);
+                    _sanctumLastSent[p.InstanceNumber] = (true, aureus);
+                    await PushSanctumOfferAsync(p, pendingOffer, aureus);
+                }
+                return false;
+            }
+
+            if (envChannel == NativeChannel && messageType == "SanctumBuy")
+            {
+                await HandleSanctumButtonBuyAsync(channel.Player);
+                return true;
+            }
+            return false;
+        });
+    }
+
+    static bool HasExternalGatewayBus()
+    {
+        try
+        {
+            if (AppDomain.CurrentDomain.GetData("LocalExile.NativeMods.GatewayBus.v1") is not { } bus)
+                return false;
+            var prop = bus.GetType().GetProperty("Participants") ?? bus.GetType().GetProperty("Count");
+            if (prop?.GetValue(bus) is int count) return count > 0;
+            if (prop?.GetValue(bus) is System.Collections.ICollection col) return col.Count > 0;
+            return true;
+        }
+        catch { return false; }
+    }
+
+    static bool HasToastPluginInHandshake(string json)
+    {
+        if (string.IsNullOrWhiteSpace(json)) return false;
+        try
+        {
+            using var doc = JsonDocument.Parse(json);
+            if (doc.RootElement.ValueKind != JsonValueKind.Object) return false;
+            if (doc.RootElement.TryGetProperty("installedMods", out var mods) && mods.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var entry in mods.EnumerateArray())
+                {
+                    if (entry.ValueKind == JsonValueKind.Object
+                        && entry.TryGetProperty("id", out var idProp)
+                        && idProp.ValueKind == JsonValueKind.String
+                        && string.Equals(idProp.GetString(), NativeChannel, StringComparison.OrdinalIgnoreCase))
+                        return true;
+                }
+            }
+            return false;
+        }
+        catch { return false; }
+    }
+
+    static bool TryDecodeNmod(ReadOnlySpan<byte> payload, out string envChannel, out string messageType, out string json)
+    {
+        envChannel = "";
+        messageType = "";
+        json = "";
+        if (payload.Length < 22) return false;
+        if (BinaryPrimitives.ReadUInt32BigEndian(payload.Slice(0, 4)) != 0x4E4D4F44u) return false;
+        int offset = 6; // skip magic(4) + version(2)
+
+        int chanLen = BinaryPrimitives.ReadUInt16BigEndian(payload.Slice(offset, 2)); offset += 2;
+        if (offset + chanLen + 2 > payload.Length) return false;
+        envChannel = Encoding.UTF8.GetString(payload.Slice(offset, chanLen)); offset += chanLen;
+
+        int typeLen = BinaryPrimitives.ReadUInt16BigEndian(payload.Slice(offset, 2)); offset += 2;
+        if (offset + typeLen + 4 > payload.Length) return false;
+        messageType = Encoding.UTF8.GetString(payload.Slice(offset, typeLen)); offset += typeLen;
+
+        uint jsonLen = BinaryPrimitives.ReadUInt32BigEndian(payload.Slice(offset, 4)); offset += 4;
+        if (jsonLen > int.MaxValue || offset + (int)jsonLen + 8 > payload.Length) return false;
+        json = Encoding.UTF8.GetString(payload.Slice(offset, (int)jsonLen));
+        return true;
+    }
+
+    Task SendNmodAsync(IClientChannel channel, string envChannel, string messageType, string json)
+    {
+        if (!channel.Connected || channel.Player.Closed || channel.Player.LeavingArea)
+            return Task.CompletedTask;
+        long seq = Interlocked.Increment(ref _nmodSeq);
+        byte[] chanBytes = Encoding.UTF8.GetBytes(envChannel);
+        byte[] typeBytes = Encoding.UTF8.GetBytes(messageType);
+        byte[] jsonBytes = Encoding.UTF8.GetBytes(json);
+        int total = 4 + 2 + 2 + chanBytes.Length + 2 + typeBytes.Length + 4 + jsonBytes.Length + 8;
+        byte[] packet = new byte[total];
+        Span<byte> span = packet.AsSpan();
+        int offset = 0;
+        BinaryPrimitives.WriteUInt32BigEndian(span.Slice(offset, 4), 0x4E4D4F44u); offset += 4;
+        BinaryPrimitives.WriteUInt16BigEndian(span.Slice(offset, 2), 1); offset += 2;
+        BinaryPrimitives.WriteUInt16BigEndian(span.Slice(offset, 2), (ushort)chanBytes.Length); offset += 2;
+        chanBytes.CopyTo(span.Slice(offset, chanBytes.Length)); offset += chanBytes.Length;
+        BinaryPrimitives.WriteUInt16BigEndian(span.Slice(offset, 2), (ushort)typeBytes.Length); offset += 2;
+        typeBytes.CopyTo(span.Slice(offset, typeBytes.Length)); offset += typeBytes.Length;
+        BinaryPrimitives.WriteUInt32BigEndian(span.Slice(offset, 4), (uint)jsonBytes.Length); offset += 4;
+        jsonBytes.CopyTo(span.Slice(offset, jsonBytes.Length)); offset += jsonBytes.Length;
+        BinaryPrimitives.WriteInt64BigEndian(span.Slice(offset, 8), seq);
+        return channel.SendRuleset(Client.DefaultRulesetId, packet, $"cosmeticdrops: {messageType}");
     }
 
     void Say(Player player, string text) => _ = Task.Run(async () =>
@@ -694,6 +953,9 @@ public sealed class CosmeticDropsMod : IMod
             double oneIn = s.Kind switch
             {
                 "boss" when boss && s.Match.Any(m => variety.Contains(m, StringComparison.OrdinalIgnoreCase)) => T.Pinnacle,
+                "special" when boss && s.Id == "maven_crucible" && areaId.Equals("MavenHub", StringComparison.OrdinalIgnoreCase) => Math.Max(1, T.LeagueBoss * 2.0),
+                "monster" when boss && MatchesBoss(variety, s.BossMatch) => T.LeagueBoss > 0 ? T.LeagueBoss : ByRarity(),
+                "area" when boss && MatchesBoss(variety, s.BossMatch) => T.LeagueBoss > 0 ? T.LeagueBoss : ByRarity(),
                 "monster" when s.Match.Any(m => variety.Contains(m, StringComparison.OrdinalIgnoreCase)) => ByRarity() / Math.Max(0.01, T.LeagueMonsters),
                 "area" when s.Match.Any(m => areaId.Contains(m, StringComparison.OrdinalIgnoreCase) || areaName.Contains(m, StringComparison.OrdinalIgnoreCase)) => ByRarity(),
                 "mapboss" when boss && inMap => T.MapBoss,
@@ -717,6 +979,27 @@ public sealed class CosmeticDropsMod : IMod
     }
 
     double Multiplier(string source) => T.Sources is { } m && m.TryGetValue(source, out double x) ? Math.Max(0, x) : 1.0;
+
+    static bool MatchesBoss(string variety, string[] patterns)
+    {
+        if (patterns.Length == 0 || string.IsNullOrEmpty(variety)) return false;
+        if (variety.Contains("Daemon", StringComparison.OrdinalIgnoreCase)
+            || variety.Contains("Totem", StringComparison.OrdinalIgnoreCase)
+            || variety.Contains("Minion", StringComparison.OrdinalIgnoreCase))
+            return false;
+        foreach (string pat in patterns)
+        {
+            if (pat.Contains(".*"))
+            {
+                if (Regex.IsMatch(variety, pat, RegexOptions.IgnoreCase)) return true;
+            }
+            else if (variety.Contains(pat, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
 
     static uint StableHash(string s)
     {
@@ -857,23 +1140,595 @@ public sealed class CosmeticDropsMod : IMod
 
     void Chests(Player player, string kind, string id, List<ItemDrops.Drop> drops)
     {
-        if (!_c.Enabled || !kind.EndsWith("strongbox", StringComparison.Ordinal)) return;
+        if (!_c.Enabled) return;
         var rng = Random.Shared;
-        double sbMult = Multiplier("strongboxes");
-        if (Targeting && T.Strongbox > 0 && sbMult > 0 && rng.NextDouble() * (T.Strongbox / sbMult) < 1.0)
+
+        if (kind.EndsWith("strongbox", StringComparison.Ordinal))
         {
-            int code = PickFrom(player, "strongboxes", T.OnlyNew, rng);
-            if (code == 0) code = PickFrom(player, TilesetHere(player), T.OnlyNew, rng);
-            var made = new List<Item>();
-            if (code != 0) Deliver(player, code, made, "from the strongbox");
-            foreach (var item in made)
-                if (Game.ItemsFor(player).ByHash(item.TypeHash) is { } type) drops.Add(new ItemDrops.Drop(item, type));
+            string areaId = AreaId(player), areaName = AreaName(player);
+            bool inHogm = areaId.Contains("PromenadeUnique", StringComparison.OrdinalIgnoreCase)
+                || areaId.Contains("Tier4_6Unique", StringComparison.OrdinalIgnoreCase)
+                || areaName.Contains("Hall of Grandmasters", StringComparison.OrdinalIgnoreCase);
+
+            if (inHogm && Targeting && T.GrandmastersChest > 0)
+            {
+                double hogmMult = Multiplier("hall_of_grandmasters");
+                if (hogmMult > 0 && rng.NextDouble() * (T.GrandmastersChest / hogmMult) < 1.0)
+                {
+                    int code = PickFrom(player, "hall_of_grandmasters", T.OnlyNew, rng);
+                    if (code == 0) code = PickFrom(player, "strongboxes", T.OnlyNew, rng);
+                    var made = new List<Item>();
+                    if (code != 0) Deliver(player, code, made, "from the Hall of Grandmasters vault", "Reward Chest in The Hall of Grandmasters.");
+                    foreach (var item in made)
+                        if (Game.ItemsFor(player).ByHash(item.TypeHash) is { } type) drops.Add(new ItemDrops.Drop(item, type));
+                }
+            }
+            else
+            {
+                double sbMult = Multiplier("strongboxes");
+                if (Targeting && T.Strongbox > 0 && sbMult > 0 && rng.NextDouble() * (T.Strongbox / sbMult) < 1.0)
+                {
+                    int code = PickFrom(player, "strongboxes", T.OnlyNew, rng);
+                    if (code == 0) code = PickFrom(player, TilesetHere(player), T.OnlyNew, rng);
+                    var made = new List<Item>();
+                    if (code != 0) Deliver(player, code, made, "from the strongbox", "Found inside a Strongbox.");
+                    foreach (var item in made)
+                        if (Game.ItemsFor(player).ByHash(item.TypeHash) is { } type) drops.Add(new ItemDrops.Drop(item, type));
+                }
+            }
+
+            if (Boxes && B.Strongbox > 0 && rng.Next(B.Strongbox) == 0 && Cache(player) is { } cache && Game.ItemsFor(player).ByHash(cache.TypeHash) is { } ct)
+            {
+                drops.Add(new ItemDrops.Drop(cache, ct));
+                if (N.AnnounceDrops) Say(player, "* A Cosmetic Cache was in the strongbox.");
+            }
+            return;
         }
-        if (Boxes && B.Strongbox > 0 && rng.Next(B.Strongbox) == 0 && Cache(player) is { } cache && Game.ItemsFor(player).ByHash(cache.TypeHash) is { } ct)
+
+        if (!Targeting || T.Strongbox <= 0) return;
+        string? chestSource = kind switch
         {
-            drops.Add(new ItemDrops.Drop(cache, ct));
-            if (N.AnnounceDrops) Say(player, "* A Cosmetic Cache was in the strongbox.");
+            "heist_cache" => "heist",
+            "vaal_vessel" => "atziri",
+            "chest" when AreaId(player).Contains("Deepwater", StringComparison.OrdinalIgnoreCase) => "deepwater",
+            "chest" when AreaId(player).Contains("Labyrinth", StringComparison.OrdinalIgnoreCase) => "labyrinth",
+            _ => null,
+        };
+        if (chestSource is null) return;
+        double mult = Multiplier(chestSource);
+        if (mult > 0 && rng.NextDouble() * (T.Strongbox / mult) < 1.0)
+        {
+            int code = PickFrom(player, chestSource, T.OnlyNew, rng);
+            if (code != 0)
+            {
+                var made = new List<Item>();
+                Deliver(player, code, made, $"from {SourceById(chestSource)?.Label ?? chestSource}");
+                foreach (var item in made)
+                    if (Game.ItemsFor(player).ByHash(item.TypeHash) is { } type) drops.Add(new ItemDrops.Drop(item, type));
+            }
         }
+    }
+
+    // ---- Additional League & Boss Mechanic Hooks ----
+
+    void OnHeistCurioRoll(HeistCurioRollContext ctx)
+    {
+        if (!_c.Enabled || !Targeting || T.HeistCurio <= 0 || ctx.Offers.Count == 0) return;
+        double mult = Multiplier("heist");
+        if (mult <= 0 || ctx.Random.NextDouble() * (T.HeistCurio / mult) >= 1.0) return;
+
+        int code = PickFrom(ctx.Player, "heist", T.OnlyNew, ctx.Random);
+        if (code == 0) return;
+        if (Sealed(ctx.Player, code) is not { } item) return;
+        var sealedType = Game.ItemsFor(ctx.Player).ByHash(item.TypeHash);
+        if (sealedType is null) return;
+
+        if (T.SealedNote)
+            item = item with { Note = $"Grand Heist Curio Display: {NameOf(code)}" };
+
+        var offer = ctx.Offers[0];
+        offer.Item = item;
+        offer.Type = sealedType;
+        offer.Category = "Cosmetic";
+        offer.Label = $"Sealed Cosmetic ({NameOf(code)})";
+    }
+
+    async Task OnMonsterKilled(MonsterKill kill)
+    {
+        if (!_c.Enabled || !Targeting || _cosmetics.Count == 0) return;
+        var player = kill.Player;
+        if (!player.HasClient) return;
+        var m = kill.Monster;
+        string variety = m.VarietyId ?? "";
+        string areaId = AreaId(player);
+        ulong inst = player.InstanceNumber;
+
+        // Track Blight encounters for Blight chest ground drops
+        if (variety.Contains("LeagueBlight", StringComparison.OrdinalIgnoreCase))
+            _blightInstances[inst] = 1;
+
+        // 1. Ritual Tribute window injection (once per Ritual map/instance)
+        if (T.RitualWindow > 0 && (variety.Contains("LeagueRitual", StringComparison.OrdinalIgnoreCase) || variety.Contains("VoodooKingBoss", StringComparison.OrdinalIgnoreCase)))
+        {
+            if (_ritualRolled.TryAdd(inst, 1))
+            {
+                double rMult = Multiplier("ritual");
+                if (rMult > 0 && Random.Shared.NextDouble() * (T.RitualWindow / rMult) < 1.0)
+                    TryInjectRitualCosmetic(player);
+            }
+        }
+
+        // 2. Ultimatum wave batch rewards (regular Ultimatum waves cancel Drops)
+        if (T.UltimatumReward > 0 && variety.Contains("LeagueUltimatum", StringComparison.OrdinalIgnoreCase) && !variety.Contains("TrialMasterBoss", StringComparison.OrdinalIgnoreCase))
+        {
+            int count = _ultimatumKills.AddOrUpdate(inst, 1, (_, prev) => prev + 1);
+            if (count % 15 == 0)
+            {
+                double uMult = Multiplier("ultimatum");
+                if (uMult > 0 && Random.Shared.NextDouble() * (T.UltimatumReward / uMult) < 1.0)
+                    await DropSpecialAtPlayerAsync(player, "ultimatum", "from the Ultimatum Trial", "Claimed during an Ultimatum Trial.");
+            }
+        }
+
+        // 3. Einhar Blood Altar Beastcraft completion (Menagerie_Hub arena cleared)
+        if (T.Beastcraft > 0 && areaId.Equals("Menagerie_Hub", StringComparison.OrdinalIgnoreCase))
+        {
+            bool anyLivingHostile = player.Area.Monsters.Values.Any(mon => mon.Hostile && !mon.Dead);
+            if (!anyLivingHostile)
+            {
+                string charKey = Program.CharacterName(player);
+                var now = DateTime.UtcNow;
+                bool cooledDown = !_beastcraftCooldown.TryGetValue(charKey, out var last) || (now - last).TotalSeconds >= 3.0;
+                if (cooledDown)
+                {
+                    _beastcraftCooldown[charKey] = now;
+                    double bMult = Multiplier("bestiary");
+                    if (bMult > 0 && Random.Shared.NextDouble() * (T.Beastcraft / bMult) < 1.0)
+                        await DropSpecialAtPlayerAsync(player, "bestiary", "from Einhar's Blood Altar", "Rewarded by Einhar for a Blood Altar Beastcraft.");
+                }
+            }
+        }
+
+        // 4. Maven's Crucible completion (last Unique boss in MavenHub defeated)
+        if (T.MavenCrucible > 0 && areaId.Equals("MavenHub", StringComparison.OrdinalIgnoreCase) && m.Rarity == MonsterRarity.Unique)
+        {
+            bool anyLivingBoss = player.Area.Monsters.Values.Any(mon => mon.Rarity == MonsterRarity.Unique && !mon.Dead);
+            if (!anyLivingBoss && _mavenRolled.TryAdd(inst, 1))
+            {
+                double mMult = Multiplier("maven_crucible");
+                if (mMult > 0 && Random.Shared.NextDouble() * (T.MavenCrucible / mMult) < 1.0)
+                {
+                    string? invId = MapBossFights.Current.InvitationOf(Game.MapRunOf(player)?.ItemRow ?? -1)?.Id;
+                    string invLabel = invId switch
+                    {
+                        "Atlas5" => "10-Way Crucible",
+                        "Void1" => "The Formed",
+                        "Void2" => "The Twisted",
+                        "Void3" => "The Forgotten",
+                        "Void4" => "The Remembered",
+                        "Void5" => "The Feared",
+                        "Void6" => "The Elderslayers",
+                        _ => "Maven's Crucible",
+                    };
+                    await DropSpecialAtPlayerAsync(player, "maven_crucible", $"from {invLabel}", $"Awarded upon completing {invLabel}.");
+                }
+            }
+        }
+    }
+
+    async Task OnAreaTick(Player player, double dt)
+    {
+        if (!_c.Enabled || !Targeting || !player.HasClient) return;
+        string areaId = AreaId(player);
+        ulong inst = player.InstanceNumber;
+
+        // Delve node completion detection in Delve_Main
+        if (T.DelveNode > 0 && areaId.Equals("Delve_Main", StringComparison.OrdinalIgnoreCase))
+        {
+            bool inProgress = Game.ClientHasQuestFlag(player, "DelveInProgress");
+            bool pathComplete = Game.ClientHasQuestFlag(player, "DelvePathComplete");
+            bool wasInProgress = _delveWasInProgress.GetValueOrDefault(inst);
+            if (inProgress) _delveWasInProgress[inst] = true;
+
+            if ((pathComplete || (wasInProgress && !inProgress)) && _delveRolled.TryAdd(inst, 1))
+            {
+                double dMult = Multiplier("delve");
+                if (dMult > 0 && Random.Shared.NextDouble() * (T.DelveNode / dMult) < 1.0)
+                    await DropSpecialAtPlayerAsync(player, "delve", "from the Azurite Mine", "Uncovered upon completing a Delve node.");
+            }
+        }
+
+        // Sanctum Divinia Merchant room offer: roll once per merchant room and sync native LECE button under her trades
+        if (T.SanctumAureusCost > 0 && T.SanctumMerchant > 0
+            && areaId.Contains("Sanctum", StringComparison.OrdinalIgnoreCase)
+            && !areaId.Contains("SanctumFoyer", StringComparison.OrdinalIgnoreCase)
+            && !areaId.Equals("SanctumLycia2", StringComparison.OrdinalIgnoreCase)
+            && IsDiviniaMerchantPresent(player))
+        {
+            var offer = _sanctumRoomOffers.GetOrAdd(inst, _ => RollSanctumMerchantOffer(player));
+            if (offer.Code != 0 && !offer.Purchased)
+            {
+                int aureus = ReadLiveSanctumAureus(player);
+                if (!_sanctumLastSent.TryGetValue(inst, out var prev) || !prev.Available || prev.Aureus != aureus)
+                {
+                    _sanctumLastSent[inst] = (true, aureus);
+                    await PushSanctumOfferAsync(player, offer, aureus);
+                }
+            }
+            else if (_sanctumLastSent.TryGetValue(inst, out var prev) && prev.Available)
+            {
+                _sanctumLastSent[inst] = (false, 0);
+                await PushSanctumOfferAsync(player, null, 0);
+            }
+        }
+    }
+
+    Item OnGroundItemPreparing(Player player, Item item)
+    {
+        if (!_c.Enabled || !Targeting || T.BlightChest <= 0 || !player.HasClient) return item;
+        ulong inst = player.InstanceNumber;
+        if (!_blightInstances.ContainsKey(inst) && !AreaId(player).Contains("Blight", StringComparison.OrdinalIgnoreCase))
+            return item;
+        if (Game.ItemsFor(player).ByHash(item.TypeHash)?.Id is SealedId or CacheId)
+            return item;
+
+        var now = DateTime.UtcNow;
+        if (_blightCooldown.TryGetValue(inst, out var last) && (now - last).TotalSeconds < 4.0)
+            return item;
+        _blightCooldown[inst] = now;
+
+        double blMult = Multiplier("blight");
+        if (blMult > 0 && Random.Shared.NextDouble() * (T.BlightChest / blMult) < 1.0)
+            _ = Task.Run(() => DropSpecialAtPlayerAsync(player, "blight", "from a Blight chest", "Recovered from a Blight reward cyst."));
+        return item;
+    }
+
+    async Task OnMercenaryDuelResolved(MercenaryDuelOutcome outcome)
+    {
+        if (!_c.Enabled || !Targeting || T.MercenaryDuel <= 0 || !outcome.Won) return;
+        double mmMult = Multiplier("mercenaries");
+        if (mmMult > 0 && Random.Shared.NextDouble() * (T.MercenaryDuel / mmMult) < 1.0)
+            await DropSpecialAtPlayerAsync(outcome.Player, "mercenaries", $"from Mercenary {outcome.DisplayName}", $"Claimed after defeating {outcome.DisplayName}.");
+    }
+
+    async Task DropSpecialAtPlayerAsync(Player player, string sourceId, string how, string? note)
+    {
+        try
+        {
+            int code = PickFrom(player, sourceId, T.OnlyNew, Random.Shared);
+            if (code == 0) return;
+            if (T.SealedItem && Sealed(player, code) is { } item)
+            {
+                if (T.SealedNote && !string.IsNullOrEmpty(note))
+                {
+                    var (owned, total) = Collection(player, sourceId);
+                    item = item with { Note = $"{note} Its collection: {total} cosmetics, {owned} unlocked before this one" };
+                }
+                var (x, y) = Program.PlayerOf(player).Position;
+                var lying = new WorldItemObject(x, y, item);
+                uint groundId = player.Instance.Ground.Add(lying, player);
+                await Game.SendGroundItem(player, groundId, lying, $"cosmeticdrops: 0x02bb {sourceId} drop 0x{groundId:x}", justDropped: true);
+                if (N.AnnounceDrops) Say(player, $"* A Sealed Cosmetic dropped {how}.");
+            }
+            else
+            {
+                await UnlockCode(player, code, how);
+            }
+        }
+        catch (Exception ex) { _log($"special drop failed ({sourceId}): {ex.Message}"); }
+    }
+
+    void TryInjectRitualCosmetic(Player player)
+    {
+        try
+        {
+            int code = PickFrom(player, "ritual", T.OnlyNew, Random.Shared);
+            if (code == 0) return;
+            if (Sealed(player, code) is not { } sealedItem) return;
+            if (T.SealedNote)
+            {
+                var (owned, total) = Collection(player, "ritual");
+                sealedItem = sealedItem with { Note = $"Ritual Altar Tribute Offering ({NameOf(code)}). Collection: {owned}/{total} owned." };
+            }
+
+            var stash = Game.PersonalStashOf(player);
+            string? raw = stash.ModuleData("ritual.deferred");
+            var list = string.IsNullOrWhiteSpace(raw)
+                ? new List<RitualDeferredEntry>()
+                : (JsonSerializer.Deserialize<List<RitualDeferredEntry>>(raw, CharacterSaves.Opts) ?? []);
+
+            uint sealedHash = Game.ItemsFor(player).ByHash(sealedItem.TypeHash)?.Hash ?? sealedItem.TypeHash;
+            if (list.Any(e => e.Item.Type == sealedHash)) return; // Already one waiting in Ritual window
+
+            var savedItem = CharacterSaves.ToSaved(sealedItem, Game.ItemsFor(player).Mods);
+            list.Add(new RitualDeferredEntry(Guid.NewGuid(), savedItem, 2200, 2200, CooldownMaps: 0, MissedCount: 0));
+            string encoded = JsonSerializer.Serialize(list, CharacterSaves.Opts);
+            stash.ChangeModuleData("ritual.deferred", _ => encoded);
+            if (N.AnnounceDrops) Say(player, "* A Sealed Cosmetic has been offered in your Ritual Tribute window (2,200 Tribute)!");
+        }
+        catch (Exception ex) { _log($"ritual offer inject failed: {ex.Message}"); }
+    }
+
+    (string Icon, bool IsUiImage) ResolveCosmeticVisual(int code)
+    {
+        if (code >= HideoutCode && _hideoutByRow.TryGetValue(code - HideoutCode, out var h))
+            return _hideoutImageByRow.TryGetValue(h.Row, out var hoImg) ? (hoImg, true) : (DefaultSealedIcon, false);
+        if (code > 0 && code <= _cosmetics.Count)
+        {
+            var c = _cosmetics[code - 1];
+            return (_iconByHash.TryGetValue(c.Hash, out var dds) ? dds : DefaultSealedIcon, false);
+        }
+        return (DefaultSealedIcon, false);
+    }
+
+    SanctumOfferState RollSanctumMerchantOffer(Player player)
+    {
+        if (T.SanctumAureusCost <= 0 || T.SanctumMerchant <= 0) return SanctumOfferState.None;
+        double sMult = Multiplier("sanctum");
+        if (sMult <= 0 || Random.Shared.NextDouble() * (T.SanctumMerchant / sMult) >= 1.0)
+            return SanctumOfferState.None;
+        int code = PickFrom(player, "sanctum", T.OnlyNew, Random.Shared);
+        if (code == 0) return SanctumOfferState.None;
+        var (icon, isUiImage) = ResolveCosmeticVisual(code);
+        return new SanctumOfferState(code, NameOf(code), icon, isUiImage, T.SanctumAureusCost);
+    }
+
+    void EnsureSanctumReflection()
+    {
+        if (_sanctumRefResolved) return;
+        foreach (var d in GameEvents.NpcTalk.All)
+        {
+            var target = d.Target;
+            if (target is null) continue;
+            var t = target.GetType();
+            if (t.FullName != "GameServer.Modules.Sanctum.SanctumEncounter") continue;
+            _sanctumEncounter = target;
+            _sanctumSessionOf = t.GetMethod("SessionOf", BindingFlags.Instance | BindingFlags.Public);
+            _sanctumLoadRun = t.GetMethod("LoadRun", BindingFlags.Instance | BindingFlags.Public);
+            _sanctumSaveRun = t.GetMethod("SaveRun", BindingFlags.Instance | BindingFlags.Public);
+            _sanctumFlushRun = t.GetMethod("FlushRun", BindingFlags.Instance | BindingFlags.Public);
+            var wireType = t.Assembly.GetType("GameServer.Modules.Sanctum.SanctumWire");
+            _sanctumSyncCombatHud = wireType?.GetMethod("SyncCombatHud", BindingFlags.Static | BindingFlags.Public);
+            var runType = t.Assembly.GetType("GameServer.Modules.Sanctum.SanctumRun");
+            _sanctumRunAureusProp = runType?.GetProperty("Aureus", BindingFlags.Instance | BindingFlags.Public);
+            var sessionType = t.Assembly.GetType("GameServer.Modules.Sanctum.SanctumEncounter+RoomSession");
+            _sanctumSessionRewardTypeProp = sessionType?.GetProperty("RewardType", BindingFlags.Instance | BindingFlags.Public);
+            _sanctumSessionClearedProp = sessionType?.GetProperty("Cleared", BindingFlags.Instance | BindingFlags.Public);
+            _sanctumRefResolved = true;
+            return;
+        }
+    }
+
+    bool IsDiviniaMerchantPresent(Player player)
+    {
+        try
+        {
+            foreach (var npc in player.Area.Npcs.Values)
+            {
+                if (npc.Npc.Id.Equals("Metadata/NPC/League/Sanctum/SanctumNPCMerchant", StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+        }
+        catch { }
+
+        EnsureSanctumReflection();
+        if (_sanctumEncounter is not null && _sanctumSessionOf is not null
+            && _sanctumSessionRewardTypeProp is not null && _sanctumSessionClearedProp is not null)
+        {
+            try
+            {
+                var session = _sanctumSessionOf.Invoke(_sanctumEncounter, [player]);
+                if (session is not null
+                    && _sanctumSessionRewardTypeProp.GetValue(session) is int rewardType && rewardType == 9
+                    && _sanctumSessionClearedProp.GetValue(session) is bool cleared && cleared)
+                    return true;
+            }
+            catch { }
+        }
+        return false;
+    }
+
+    int ReadLiveSanctumAureus(Player player)
+    {
+        EnsureSanctumReflection();
+        if (_sanctumEncounter is not null && _sanctumLoadRun is not null && _sanctumRunAureusProp is not null)
+        {
+            try
+            {
+                var run = _sanctumLoadRun.Invoke(_sanctumEncounter, [player]);
+                if (run is not null && _sanctumRunAureusProp.GetValue(run) is int aureus)
+                    return aureus;
+            }
+            catch { }
+        }
+        return ReadSanctumAureus(player);
+    }
+
+    static int ReadSanctumAureus(Player player)
+    {
+        try
+        {
+            var entry = Game.ItemsOf(player).Items(82).FirstOrDefault();
+            if (entry?.Item.ContentData is null || !entry.Item.ContentData.TryGetValue("SanctumRun", out string? json))
+                return 0;
+            using var doc = JsonDocument.Parse(json);
+            return doc.RootElement.TryGetProperty("Aureus", out var a) ? a.GetInt32() : 0;
+        }
+        catch { return 0; }
+    }
+
+    async Task<int?> TrySpendSanctumAureusAsync(Player player, int cost)
+    {
+        EnsureSanctumReflection();
+        if (_sanctumEncounter is not null && _sanctumLoadRun is not null && _sanctumRunAureusProp is not null)
+        {
+            try
+            {
+                var run = _sanctumLoadRun.Invoke(_sanctumEncounter, [player]);
+                if (run is not null && _sanctumRunAureusProp.GetValue(run) is int cur)
+                {
+                    if (cur < cost) return -1;
+                    int next = cur - cost;
+                    _sanctumRunAureusProp.SetValue(run, next);
+                    _sanctumSaveRun?.Invoke(_sanctumEncounter, [player, run]);
+                    _sanctumFlushRun?.Invoke(_sanctumEncounter, [player, true]);
+                    if (_sanctumSyncCombatHud?.Invoke(null, [player, run, false, false]) is Task t)
+                        await t;
+                    return next;
+                }
+            }
+            catch (Exception ex) { _log($"sanctum live aureus spend failed: {ex.Message}"); }
+        }
+
+        var inv = Game.ItemsOf(player);
+        var tome = inv.Items(82).FirstOrDefault();
+        if (tome is null || tome.Item.ContentData is null || !tome.Item.ContentData.TryGetValue("SanctumRun", out string? runJson))
+            return null;
+
+        var rootNode = JsonNode.Parse(runJson) as JsonObject;
+        int aureus = rootNode?["Aureus"]?.GetValue<int>() ?? 0;
+        if (aureus < cost) return -1;
+
+        int remaining = aureus - cost;
+        rootNode!["Aureus"] = remaining;
+        var nextData = new Dictionary<string, string>(tome.Item.ContentData, StringComparer.Ordinal)
+        {
+            ["SanctumRun"] = rootNode.ToJsonString(),
+        };
+        var updatedTome = tome.Item with { ContentData = nextData };
+        inv.Remove(82, tome.Id);
+        var placedTome = inv.Add(82, tome.X, tome.Y, updatedTome);
+        await Program.Send(player, InstanceItems.InventoryChange(PlayerInventories.InventoryId(82), inv.NextRevision(82), [tome.Id], [placedTome]),
+            $"cosmeticdrops: sanctum spend {cost} Aureus");
+        return remaining;
+    }
+
+    async Task PushSanctumOfferAsync(Player player, SanctumOfferState? offer, int aureus)
+    {
+        if (!player.HasClient || player.Closed) return;
+        var ch = Client.For(player);
+        if (!ch.Connected) return;
+        bool avail = offer is not null && offer.Code != 0 && !offer.Purchased;
+        string payload = avail
+            ? JsonSerializer.Serialize(new
+            {
+                available = true,
+                heading = "DIVINIA'S SEALED COSMETIC",
+                name = offer!.Name,
+                icon = offer.Icon,
+                isUiImage = offer.IsUiImage,
+                price = offer.Price,
+                aureus,
+            })
+            : JsonSerializer.Serialize(new
+            {
+                available = false,
+                heading = "",
+                name = "",
+                icon = "",
+                isUiImage = false,
+                price = 0,
+                aureus,
+            });
+        await SendNmodAsync(ch, NativeChannel, "SanctumOffer", payload);
+    }
+
+    async Task HandleSanctumButtonBuyAsync(Player player)
+    {
+        ulong inst = player.InstanceNumber;
+        if (!_sanctumRoomOffers.TryGetValue(inst, out var offer) || !IsDiviniaMerchantPresent(player))
+        {
+            await PushSanctumOfferAsync(player, null, 0);
+            return;
+        }
+        lock (_sanctumBuyLock)
+        {
+            if (offer.Code == 0 || offer.Purchased || offer.Purchasing)
+                return;
+            offer.Purchasing = true;
+        }
+
+        int? spent = await TrySpendSanctumAureusAsync(player, offer.Price);
+        if (spent is null)
+        {
+            lock (_sanctumBuyLock) offer.Purchasing = false;
+            _sanctumLastSent[inst] = (false, 0);
+            await PushSanctumOfferAsync(player, null, 0);
+            return;
+        }
+        if (spent.Value < 0)
+        {
+            lock (_sanctumBuyLock) offer.Purchasing = false;
+            int cur = ReadLiveSanctumAureus(player);
+            _sanctumLastSent[inst] = (true, cur);
+            await PushSanctumOfferAsync(player, offer, cur);
+            await Program.PlayerOf(player).Tell($"Not enough Aureus ({cur} / {offer.Price} needed) to buy Divinia's Sealed Cosmetic.");
+            return;
+        }
+
+        int remaining = spent.Value;
+        lock (_sanctumBuyLock)
+        {
+            offer.Purchased = true;
+            offer.Purchasing = false;
+        }
+        _sanctumLastSent[inst] = (false, remaining);
+        await PushSanctumOfferAsync(player, null, remaining);
+
+        if (T.SealedItem && Sealed(player, offer.Code) is { } sealedItem)
+        {
+            if (T.SealedNote)
+            {
+                var (owned, total) = Collection(player, "sanctum");
+                sealedItem = sealedItem with { Note = $"Purchased from Divinia for {offer.Price} Aureus. Collection: {owned}/{total} owned." };
+            }
+            await Give(player, sealedItem, "a Sanctum Sealed Cosmetic");
+        }
+        else
+        {
+            await UnlockCode(player, offer.Code, "from Divinia in the Sanctum");
+        }
+        await Program.PlayerOf(player).Tell($"Purchased {offer.Name} from Divinia for {offer.Price} Aureus ({remaining} remaining)!");
+    }
+
+    async Task BuySanctumCosmeticAsync(Player player)
+    {
+        if (_sanctumRoomOffers.TryGetValue(player.InstanceNumber, out var offer)
+            && offer.Code != 0 && !offer.Purchased && IsDiviniaMerchantPresent(player))
+        {
+            await HandleSanctumButtonBuyAsync(player);
+            return;
+        }
+
+        var who = Program.PlayerOf(player);
+        int cost = T.SanctumAureusCost;
+        if (cost <= 0) { await who.Tell("Sanctum Divinia cosmetic purchases are disabled in settings."); return; }
+
+        int code = PickFrom(player, "sanctum", T.OnlyNew, Random.Shared);
+        if (code == 0) { await who.Tell("You already own every Sanctum cosmetic!"); return; }
+        if (Sealed(player, code) is not { } sealedItem) { await who.Tell("Could not create Sealed Cosmetic item."); return; }
+
+        int? spent = await TrySpendSanctumAureusAsync(player, cost);
+        if (spent is null)
+        {
+            await who.Tell("No active Sanctum Tome in the Relic Altar. Start a Forbidden Sanctum run first.");
+            return;
+        }
+        if (spent.Value < 0)
+        {
+            int cur = ReadLiveSanctumAureus(player);
+            await who.Tell($"Not enough Aureus ({cur} / {cost} needed) to buy a Sanctum Sealed Cosmetic from Divinia.");
+            return;
+        }
+
+        int remaining = spent.Value;
+        if (T.SealedNote)
+        {
+            var (owned, total) = Collection(player, "sanctum");
+            sealedItem = sealedItem with { Note = $"Purchased from Divinia for {cost} Aureus. Collection: {owned}/{total} owned." };
+        }
+        await Give(player, sealedItem, "a Sanctum Sealed Cosmetic");
+        await who.Tell($"Purchased a Sanctum Sealed Cosmetic from Divinia for {cost} Aureus ({remaining} remaining)!");
     }
 
     /// <summary>The tileset of the area the player is in (a strongbox there falls back to it).</summary>
@@ -959,6 +1814,32 @@ public sealed class CosmeticDropsMod : IMod
                 List<string> names;
                 lock (save) names = [.. _cosmetics.Where(c => save.Cosmetics.Contains(c.Hash) && c.Name.Contains(rest, StringComparison.OrdinalIgnoreCase)).Select(c => c.Name)];
                 await who.Tell($"{names.Count} owned{(rest.Length > 0 ? $" like \"{rest}\"" : "")}: " + string.Join(", ", names.Take(25)) + (names.Count > 25 ? " ..." : ""));
+                return;
+            }
+            case "sanctum":
+            {
+                await BuySanctumCosmeticAsync(player);
+                return;
+            }
+            case "toast":
+            {
+                int code = rest.Length > 0 ? Find(rest) : 1;
+                if (code == 0 && _cosmetics.Count > 0) code = 1;
+                if (code >= HideoutCode && _hideoutByRow.TryGetValue(code - HideoutCode, out var th))
+                {
+                    string img = _hideoutImageByRow.TryGetValue(th.Row, out var hoImg) ? hoImg : DefaultSealedIcon;
+                    await Notice(player, "HIDEOUT UNLOCKED", th.Name, $"Test Toast: {th.Name}", $"Hideout - {SourceById(th.Source)?.Label ?? th.Source}", img, _hideoutImageByRow.ContainsKey(th.Row), null);
+                }
+                else if (code > 0 && code <= _cosmetics.Count)
+                {
+                    var tc = _cosmetics[code - 1];
+                    string icon = _iconByHash.TryGetValue(tc.Hash, out var dds) ? dds : DefaultSealedIcon;
+                    await Notice(player, "COSMETIC UNLOCKED", tc.Name, $"Test Toast: {tc.Name}", $"{tc.Kind} - {SourceById(tc.Source ?? "")?.Label ?? "Test Command"}", icon, isUiImage: false, null);
+                }
+                else
+                {
+                    await who.Tell("No matching cosmetic or hideout for toast test.");
+                }
                 return;
             }
         }
