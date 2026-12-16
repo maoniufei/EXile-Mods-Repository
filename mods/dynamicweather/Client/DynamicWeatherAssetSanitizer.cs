@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -17,6 +19,7 @@ namespace LocalExile.Mods.DynamicWeather.Client;
 internal sealed class DynamicWeatherAssetSanitizer : IDisposable
 {
     const int OverlayPriority = 60;
+    const string CacheVersion = "v1";
 
     static readonly JsonSerializerOptions PrettyJson = new() { WriteIndented = true };
 
@@ -103,21 +106,55 @@ internal sealed class DynamicWeatherAssetSanitizer : IDisposable
     {
         if (IsInstalled) return true;
 
+        var sw = Stopwatch.StartNew();
         IFileOverlayService files = context.Game.Files;
+        string stamp = ComputeCacheStamp(context.Manifest.Version);
+        string cacheRoot = Path.Combine(context.ModDataDirectory, "sanitizer-cache");
+        string stampFile = Path.Combine(cacheRoot, "stamp.txt");
+        string filesDir = Path.Combine(cacheRoot, "files");
+        string tempDir = Path.Combine(cacheRoot, "files.tmp");
+
+        try
+        {
+            if (Directory.Exists(filesDir) && File.Exists(stampFile) && File.ReadAllText(stampFile).Trim() == stamp)
+            {
+                IDisposable reg = files.RegisterDirectory(filesDir, OverlayPriority);
+                _registrations.Add(reg);
+                context.TrackDisposable(reg);
+                foreach (string path in FxGraphPaths)
+                {
+                    _registeredPaths.Add(path);
+                    try { files.InvalidateCachedAsset(path); }
+                    catch (Exception) { }
+                }
+                IsInstalled = true;
+                context.Logger.Info($"dynamicweather: mounted cached runtime asset sanitizer via RegisterDirectory in {sw.ElapsedMilliseconds}ms.");
+                return true;
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            context.Logger.Warn($"dynamicweather: sanitizer cache probe failed ({ex.Message}); rebuilding overlays.");
+        }
+
         // Probe one stock asset first: during early Load() before bundles finish mounting, defer cleanly and retry in OnFrame/OnAreaEntered.
         if (ReadStockOrOverlay(files, FxGraphPaths[0]) is null && ReadStockOrOverlay(files, HideoutAndEncounterEnvPaths[0]) is null)
             return false;
 
+        var generated = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+        var patchedFxPaths = new List<string>();
+
         int fxCount = 0;
         foreach (string path in FxGraphPaths)
         {
-            if (_registeredPaths.Contains(path)) continue;
+            if (_registeredPaths.Contains(path) || generated.ContainsKey(path)) continue;
             byte[]? raw = ReadStockOrOverlay(files, path);
             if (raw is null) continue;
             string text = ClientTextEncoding.DecodeText(raw);
             if (PatchScreenspaceFogFxGraph(text) is { } patched)
             {
-                RegisterUtf16(context, files, path, patched);
+                generated[path] = ClientTextEncoding.EncodeUtf16LeBomCrlf(patched);
+                patchedFxPaths.Add(path);
                 fxCount++;
             }
         }
@@ -125,26 +162,26 @@ internal sealed class DynamicWeatherAssetSanitizer : IDisposable
         int envCount = 0;
         foreach (string path in HideoutAndEncounterEnvPaths)
         {
-            if (_registeredPaths.Contains(path)) continue;
+            if (_registeredPaths.Contains(path) || generated.ContainsKey(path)) continue;
             byte[]? raw = ReadStockOrOverlay(files, path);
             if (raw is null) continue;
             string text = ClientTextEncoding.DecodeText(raw);
             if (SanitizeEnv(text, hideoutMode: true) is { } patched)
             {
-                RegisterUtf16(context, files, path, patched);
+                generated[path] = ClientTextEncoding.EncodeUtf16LeBomCrlf(patched);
                 envCount++;
             }
         }
 
         foreach (string path in MapAndCampaignEnvPaths)
         {
-            if (_registeredPaths.Contains(path)) continue;
+            if (_registeredPaths.Contains(path) || generated.ContainsKey(path)) continue;
             byte[]? raw = ReadStockOrOverlay(files, path);
             if (raw is null) continue;
             string text = ClientTextEncoding.DecodeText(raw);
             if (SanitizeEnv(text, hideoutMode: false) is { } patched)
             {
-                RegisterUtf16(context, files, path, patched);
+                generated[path] = ClientTextEncoding.EncodeUtf16LeBomCrlf(patched);
                 envCount++;
             }
         }
@@ -152,22 +189,97 @@ internal sealed class DynamicWeatherAssetSanitizer : IDisposable
         int aoCount = 0;
         foreach (CleanAoSpec spec in CleanAoSpecs)
         {
-            if (_registeredPaths.Contains(spec.TargetPath)) continue;
+            if (_registeredPaths.Contains(spec.TargetPath) || generated.ContainsKey(spec.TargetPath)) continue;
             byte[]? raw = ReadStockOrOverlay(files, spec.SourcePath);
             if (raw is null) continue;
             string text = ClientTextEncoding.DecodeText(raw);
             string patched = TransformAo(text, spec);
-            RegisterUtf16(context, files, spec.TargetPath, patched);
+            generated[spec.TargetPath] = ClientTextEncoding.EncodeUtf16LeBomCrlf(patched);
             aoCount++;
+        }
+
+        if (generated.Count > 0)
+        {
+            bool mountedFromDisk = false;
+            try
+            {
+                Directory.CreateDirectory(cacheRoot);
+                if (Directory.Exists(tempDir)) Directory.Delete(tempDir, recursive: true);
+                Directory.CreateDirectory(tempDir);
+
+                foreach (var (virtualPath, bytes) in generated)
+                {
+                    string rel = virtualPath.TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
+                    string dst = Path.Combine(tempDir, rel);
+                    string? dir = Path.GetDirectoryName(dst);
+                    if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+                    File.WriteAllBytes(dst, bytes);
+                }
+
+                if (Directory.Exists(filesDir)) Directory.Delete(filesDir, recursive: true);
+                Directory.Move(tempDir, filesDir);
+                File.WriteAllText(stampFile, stamp, Encoding.UTF8);
+
+                IDisposable reg = files.RegisterDirectory(filesDir, OverlayPriority);
+                _registrations.Add(reg);
+                context.TrackDisposable(reg);
+                mountedFromDisk = true;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                context.Logger.Warn($"dynamicweather: sanitizer cache write failed ({ex.Message}); falling back to virtual registrations.");
+            }
+
+            if (mountedFromDisk)
+            {
+                foreach (string path in generated.Keys)
+                    _registeredPaths.Add(path);
+            }
+            else
+            {
+                foreach (var (virtualPath, bytes) in generated)
+                {
+                    IDisposable reg = files.RegisterVirtualFile(virtualPath, bytes, OverlayPriority);
+                    _registrations.Add(reg);
+                    _registeredPaths.Add(virtualPath);
+                    context.TrackDisposable(reg);
+                }
+            }
+
+            foreach (string fxPath in patchedFxPaths)
+            {
+                try { files.InvalidateCachedAsset(fxPath); }
+                catch (Exception) { }
+            }
         }
 
         IsInstalled = fxCount > 0 || envCount > 0 || aoCount > 0;
         if (IsInstalled)
         {
             context.Logger.Info(
-                $"dynamicweather: installed runtime asset sanitizer ({fxCount} fog shader(s), {envCount} blended .env(s), {aoCount} clean particle .ao(s)).");
+                $"dynamicweather: installed runtime asset sanitizer ({fxCount} fog shader(s), {envCount} blended .env(s), {aoCount} clean particle .ao(s)) in {sw.ElapsedMilliseconds}ms.");
         }
         return IsInstalled;
+    }
+
+    static string ComputeCacheStamp(string modVersion)
+    {
+        var sb = new StringBuilder();
+        sb.Append(CacheVersion).Append('|').Append(modVersion).Append('\n');
+        foreach (string p in FxGraphPaths) sb.Append("fx:").Append(p).Append('\n');
+        foreach (string p in HideoutAndEncounterEnvPaths) sb.Append("henv:").Append(p).Append('\n');
+        foreach (string p in MapAndCampaignEnvPaths) sb.Append("menv:").Append(p).Append('\n');
+        foreach (CleanAoSpec s in CleanAoSpecs)
+        {
+            sb.Append("ao:").Append(s.SourcePath).Append("->").Append(s.TargetPath)
+              .Append('|').Append(s.StripAttached)
+              .Append('|').Append(s.StripRenderPasses)
+              .Append('|').Append(s.StripLights)
+              .Append('|').Append(s.ClearSkinMesh)
+              .Append('\n');
+        }
+        string hash = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(sb.ToString())))[..16];
+        return $"{CacheVersion}|{modVersion}|{hash}";
     }
 
     public void Dispose()
@@ -186,17 +298,6 @@ internal sealed class DynamicWeatherAssetSanitizer : IDisposable
     {
         try { return files.ReadStockGameFile(path) ?? files.ReadAllBytes(path); }
         catch (Exception) { return null; }
-    }
-
-    void RegisterUtf16(IClientContext context, IFileOverlayService files, string virtualPath, string text)
-    {
-        byte[] encoded = ClientTextEncoding.EncodeUtf16LeBomCrlf(text);
-        IDisposable reg = files.RegisterVirtualFile(virtualPath, encoded, OverlayPriority);
-        _registrations.Add(reg);
-        _registeredPaths.Add(virtualPath);
-        context.TrackDisposable(reg);
-        try { files.InvalidateCachedAsset(virtualPath); }
-        catch (Exception) { }
     }
 
     internal static string? PatchScreenspaceFogFxGraph(string text)

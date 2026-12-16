@@ -538,7 +538,7 @@ public sealed class CosmeticDropsClientMod : IClientMod
             int seq = ++_merchantSeq;
             string rootId = $"cosmeticdrops_sanctum_p{seq}";
             string vpath = $"Metadata/UI/Mods/CosmeticDrops/m{seq}/SanctumMerchantButton.ui";
-            string uiText = BuildSanctumMerchantButtonUi(rootId, offer, x, y, _buyPending);
+            string uiText = BuildSanctumMerchantButtonUi(rootId, offer, x, y, _buyPending, ctx.Game.Files);
 
             ReplaceReg(ref _merchantUiReg, ctx.Game.Files.RegisterVirtualTextFile(vpath, uiText, priority: 60));
 
@@ -594,19 +594,22 @@ public sealed class CosmeticDropsClientMod : IClientMod
         }
     }
 
-    static string BuildSanctumMerchantButtonUi(string rootId, SanctumOfferDto offer, int x, int y, bool buyPending)
+    static string BuildSanctumMerchantButtonUi(string rootId, SanctumOfferDto offer, int x, int y, bool buyPending, IFileOverlayService files)
     {
         bool canAfford = offer.Aureus >= offer.Price;
         string borderColour = canAfford ? "rgb( 198, 156, 78 )" : "rgb( 128, 92, 64 )";
         string heading = EscapeUi(string.IsNullOrWhiteSpace(offer.Heading) ? "DIVINIA'S SEALED COSMETIC" : offer.Heading);
         string name = EscapeUi(Truncate(offer.Name, 32));
-        string icon = EscapeUi(string.IsNullOrWhiteSpace(offer.Icon) ? DefaultIcon : offer.Icon);
+        string rawIcon = offer.Icon;
+        if (!offer.IsUiImage && (string.IsNullOrWhiteSpace(rawIcon) || !SafeFileExists(files, rawIcon)))
+            rawIcon = DefaultIcon;
+        string icon = EscapeUi(string.IsNullOrWhiteSpace(rawIcon) ? DefaultIcon : rawIcon);
         string btnText = buyPending ? "Purchasing..."
             : canAfford ? $"Purchase ({offer.Price})"
             : $"{offer.Aureus} / {offer.Price}";
 
         var sb = new StringBuilder(1024);
-        sb.Append("<DEFINITIONS>\r\n\r\n");
+        sb.Append("// CosmeticDrops Sanctum Merchant\r\n<DEFINITIONS>\r\n\r\n");
         sb.Append("begin Frame\r\n");
         sb.Append($"\tid = {rootId};\r\n");
         sb.Append($"\tlocation = {x}, {y};\r\n");
@@ -649,7 +652,7 @@ public sealed class CosmeticDropsClientMod : IClientMod
         sb.Append("\t\tsize = 278, 22;\r\n");
         sb.Append("\t\tauto_size = false;\r\n");
         sb.Append("\t\ttext_align = MiddleLeft;\r\n");
-        sb.Append("\t\tfont = Fonts.SmallSC;\r\n");
+        sb.Append("\t\tfont = Fonts.NormalSC;\r\n");
         sb.Append("\t\tforeground_colour = rgb( 232, 188, 96 );\r\n");
         sb.Append("\t\toutline_colour = rgb( 0, 0, 0 );\r\n");
         sb.Append($"\t\ttext = \"{heading}\";\r\n");
@@ -661,7 +664,7 @@ public sealed class CosmeticDropsClientMod : IClientMod
         sb.Append("\t\tsize = 278, 32;\r\n");
         sb.Append("\t\tauto_size = false;\r\n");
         sb.Append("\t\ttext_align = MiddleLeft;\r\n");
-        sb.Append("\t\tfont = Fonts.NormalNormal;\r\n");
+        sb.Append("\t\tfont = Fonts.Normal;\r\n");
         sb.Append("\t\tforeground_colour = rgb( 250, 242, 224 );\r\n");
         sb.Append("\t\toutline_colour = rgb( 0, 0, 0 );\r\n");
         sb.Append($"\t\ttext = \"{name}\";\r\n");
@@ -706,7 +709,7 @@ public sealed class CosmeticDropsClientMod : IClientMod
             int seq = ++_seq;
             string rootId = $"cosmeticdrops_toast_p{seq}";
             string vpath = $"Metadata/UI/Mods/CosmeticDrops/p{seq}/UnlockToast.ui";
-            string uiText = BuildToastUi(rootId, dto, hudRect);
+            string uiText = BuildToastUi(rootId, dto, hudRect, ctx.Game.Files);
 
             ReplaceReg(ref _uiFileReg, ctx.Game.Files.RegisterVirtualTextFile(vpath, uiText, priority: 60));
 
@@ -746,7 +749,7 @@ public sealed class CosmeticDropsClientMod : IClientMod
         }
     }
 
-    static string BuildToastUi(string rootId, UnlockToastDto dto, UiRect hudRect)
+    static string BuildToastUi(string rootId, UnlockToastDto dto, UiRect hudRect, IFileOverlayService files)
     {
         const int toastW = 580;
         const int toastH = 142;
@@ -756,10 +759,13 @@ public sealed class CosmeticDropsClientMod : IClientMod
         string heading = EscapeUi(string.IsNullOrWhiteSpace(dto.Heading) ? "COSMETIC UNLOCKED" : dto.Heading.ToUpperInvariant());
         string name = EscapeUi(Truncate(dto.Name, 44));
         string detail = EscapeUi(Truncate(dto.Detail, 56));
-        string icon = EscapeUi(string.IsNullOrWhiteSpace(dto.Icon) ? DefaultIcon : dto.Icon);
+        string rawIcon = dto.Icon;
+        if (!dto.IsUiImage && (string.IsNullOrWhiteSpace(rawIcon) || !SafeFileExists(files, rawIcon)))
+            rawIcon = DefaultIcon;
+        string icon = EscapeUi(string.IsNullOrWhiteSpace(rawIcon) ? DefaultIcon : rawIcon);
 
         var sb = new StringBuilder(1024);
-        sb.Append("<DEFINITIONS>\r\n\r\n");
+        sb.Append("// CosmeticDrops Unlock Toast\r\n<DEFINITIONS>\r\n\r\n");
         sb.Append("begin Frame\r\n");
         sb.Append($"\tid = {rootId};\r\n");
         sb.Append($"\tlocation = {x}, {y};\r\n");
@@ -804,7 +810,7 @@ public sealed class CosmeticDropsClientMod : IClientMod
         sb.Append("\t\tsize = 396, 26;\r\n");
         sb.Append("\t\tauto_size = false;\r\n");
         sb.Append("\t\ttext_align = MiddleLeft;\r\n");
-        sb.Append("\t\tfont = Fonts.SmallSC;\r\n");
+        sb.Append("\t\tfont = Fonts.NormalSC;\r\n");
         sb.Append("\t\tforeground_colour = rgb( 232, 188, 96 );\r\n");
         sb.Append("\t\toutline_colour = rgb( 0, 0, 0 );\r\n");
         sb.Append($"\t\ttext = \"{heading}\";\r\n");
@@ -856,7 +862,18 @@ public sealed class CosmeticDropsClientMod : IClientMod
     static void PlayToastSound(IClientContext ctx, string soundPath)
     {
         if (string.IsNullOrWhiteSpace(soundPath)) return;
-        try { ctx.Game.Audio.PlaySoundFile(soundPath, 1.0f); } catch { }
+        try
+        {
+            if (ctx.Game.Files.Exists(soundPath))
+                ctx.Game.Audio.PlaySoundFile(soundPath, 1.0f);
+        }
+        catch { }
+    }
+
+    static bool SafeFileExists(IFileOverlayService files, string path)
+    {
+        try { return files.Exists(path); }
+        catch { return false; }
     }
 
     void CloseToastWindow()

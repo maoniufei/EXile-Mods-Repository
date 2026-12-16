@@ -3,7 +3,7 @@
   "name": "Dynamic Weather & Time",
   "description": "Adds configurable per-area chances for time-of-day lighting, global .env weather, and world-space .ao particle weather layers with indoor/outdoor, biome, and hot/cold vibe coherence plus an in-game LECE preset studio GUI. Works on official LocalExile main (0.8.0-beta+).",
   "author": "marshmellion",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],

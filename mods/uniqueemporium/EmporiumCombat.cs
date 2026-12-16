@@ -1540,150 +1540,10 @@ public sealed partial class UniqueEmporiumMod
                 string replayEffectId = !string.IsNullOrEmpty(r.EffectId) ? r.EffectId : (st.LastEffectId ?? "");
                 var skills = Game.SkillsFor(player);
                 bool canReplay = replaySkillId != 0 && !string.IsNullOrEmpty(replayEffectId) && skills.EffectRow(replayEffectId) >= 0;
+                ulong startInstance = player.InstanceNumber;
+                int x1 = r.X1, y1 = r.Y1, x2 = r.X2, y2 = r.Y2;
+
                 st.LastTeleportUtc = DateTime.UtcNow;
-
-                uint bestDestId = 0;
-                (int X, int Y) bestDestPos = dest;
-                int bestDestDistSq = 48 * 48 + 1;
-
-                uint bestMidId = 0;
-                (int X, int Y) bestMidPos = mid;
-                int bestMidDistSq = 32 * 32 + 1;
-
-                var monsters = player.Area.Monsters.ToArray();
-                foreach (var (midId, m) in monsters)
-                {
-                    if (!m.Hostile || m.Dead || m.Life == 0) continue;
-                    var mp = m.Walk.Position(now);
-                    int dDestSq = DistSq(dest.X, dest.Y, mp.X, mp.Y);
-                    if (dDestSq < bestDestDistSq)
-                    {
-                        bestDestDistSq = dDestSq;
-                        bestDestId = midId;
-                        bestDestPos = mp;
-                    }
-
-                    if (dDestSq > 22 * 22)
-                    {
-                        int dMidSq = DistSq(mid.X, mid.Y, mp.X, mp.Y);
-                        if (dMidSq < bestMidDistSq)
-                        {
-                            bestMidDistSq = dMidSq;
-                            bestMidId = midId;
-                            bestMidPos = mp;
-                        }
-                    }
-                }
-
-                (int X, int Y) aimDest;
-                uint targetDestId;
-                if (bestDestId != 0)
-                {
-                    aimDest = bestDestPos;
-                    targetDestId = bestDestId;
-                }
-                else if (bestMidId != 0)
-                {
-                    aimDest = bestMidPos;
-                    targetDestId = DistSq(dest.X, dest.Y, bestMidPos.X, bestMidPos.Y) <= 36 * 36 ? bestMidId : 0;
-                }
-                else
-                {
-                    double vx = dest.X - origin.X;
-                    double vy = dest.Y - origin.Y;
-                    double vLen = Math.Sqrt(vx * vx + vy * vy);
-                    double uvx = vLen > 0.5 ? vx / vLen : 1.0;
-                    double uvy = vLen > 0.5 ? vy / vLen : 0.0;
-                    aimDest = ((int)Math.Round(dest.X + uvx * 14.0), (int)Math.Round(dest.Y + uvy * 14.0));
-                    targetDestId = 0;
-                }
-
-                player.Walk.Teleport(dest.X, dest.Y, now);
-                if (dest != aimDest)
-                    player.Walk.Face(dest, aimDest);
-
-                ushort seq = unchecked(++st.ReplaySeq);
-                if (canReplay)
-                {
-                    uint? packetTarget = targetDestId == 0 ? null : targetDestId;
-                    await Game.SendWorldRecords(
-                        player,
-                        player.Id,
-                        () =>
-                        [
-                            InstanceProtocol.Teleport(player.Id, dest.X, dest.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
-                            InstanceProtocol.ActionStarted(player.Id, dest.X, dest.Y, aimDest.X, aimDest.Y, replaySkillId, seq, flags: 1, targetObjectId: packetTarget),
-                            InstanceProtocol.ActionEnded(player.Id),
-                        ],
-                        "Sunderer of the Atlas rift teleport + skill replay");
-                }
-                else
-                {
-                    await Game.SendWorldRecord(
-                        player,
-                        player.Id,
-                        InstanceProtocol.Teleport(player.Id, dest.X, dest.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
-                        "Sunderer of the Atlas rift teleport");
-                }
-
-                _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_shockwave.ao", pos, 0.7, 0.85f);
-                _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_shockwave.ao", dest, 0.8, 1.0f);
-
-                try
-                {
-                    st.Replaying = true;
-                    _reentryGuard = true;
-                    if (canReplay)
-                    {
-                        await Game.LaunchProjectile(
-                            player,
-                            replaySkillId,
-                            dest,
-                            aimDest,
-                            player.ActionInterruptionGeneration,
-                            targetId: targetDestId,
-                            sequence: seq,
-                            actionToken: null,
-                            cooldownUse: null,
-                            swingAt: now);
-
-                        if (bestMidId != 0 && !IsMovementSkill(player, replayEffectId))
-                        {
-                            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_cast.ao", mid, 0.55, 0.75f);
-                            ushort midSeq = unchecked(++st.ReplaySeq);
-                            await Game.LaunchProjectile(
-                                player,
-                                replaySkillId,
-                                mid,
-                                bestMidPos,
-                                player.ActionInterruptionGeneration,
-                                targetId: bestMidId,
-                                sequence: midSeq,
-                                actionToken: null,
-                                cooldownUse: null,
-                                swingAt: now);
-                        }
-                    }
-                    else
-                    {
-                        int burst = Math.Max(st.StoredStrikeDamage, 250 + player.Pools.Level * 45);
-                        foreach (var (midId, m) in monsters)
-                        {
-                            if (!m.Hostile || m.Dead || m.Life == 0) continue;
-                            var mp = m.Walk.Position(now);
-                            if (DistSqToSegment(mp.X, mp.Y, r.X1, r.Y1, r.X2, r.Y2) <= 28 * 28)
-                            {
-                                await Game.PlayEffect(player, "Metadata/Effects/Spells/flicker_strike_new/Flicker_In.ao", mp, 0.55, 0.85f);
-                                await Game.HitMonster(player, midId, m, burst, by: "Sunderer of the Atlas", log: false);
-                            }
-                        }
-                    }
-                }
-                finally
-                {
-                    _reentryGuard = false;
-                    st.Replaying = false;
-                }
 
                 r.UsesRemaining--;
                 if (r.UsesRemaining <= 0)
@@ -1691,12 +1551,230 @@ public sealed partial class UniqueEmporiumMod
                     st.Rifts.RemoveAt(i);
                     await RemoveSundererRiftAsync(player, r, sendRemovals: true);
                 }
+
+                _ = ReplaySundererWarpAsync(player, st, startInstance, origin, mid, dest, replaySkillId, replayEffectId, canReplay, x1, y1, x2, y2);
                 break;
             }
         }
         finally
         {
             st.Busy = false;
+        }
+    }
+
+    static async Task ReplaySundererWarpAsync(
+        Player player,
+        SundererState st,
+        ulong startInstance,
+        (int X, int Y) origin,
+        (int X, int Y) mid,
+        (int X, int Y) dest,
+        ushort replaySkillId,
+        string replayEffectId,
+        bool canReplay,
+        int x1,
+        int y1,
+        int x2,
+        int y2)
+    {
+        try
+        {
+            st.Replaying = true;
+            _reentryGuard = true;
+
+            if (player.Closed || player.LeavingArea || player.InstanceNumber != startInstance)
+                return;
+
+            double now = Game.AreaTime(player);
+            var monsters = player.Area.Monsters.ToArray();
+
+            uint bestMidId = 0;
+            (int X, int Y) bestMidPos = mid;
+            int bestMidDistSq = 38 * 38 + 1;
+            foreach (var (midId, m) in monsters)
+            {
+                if (!m.Hostile || m.Dead || m.Life == 0) continue;
+                var mp = m.Walk.Position(now);
+                if (DistSqToSegment(mp.X, mp.Y, x1, y1, x2, y2) > 34 * 34) continue;
+                int dMidSq = DistSq(mid.X, mid.Y, mp.X, mp.Y);
+                if (dMidSq < bestMidDistSq)
+                {
+                    bestMidDistSq = dMidSq;
+                    bestMidId = midId;
+                    bestMidPos = mp;
+                }
+            }
+
+            bool doMidStop = canReplay
+                && bestMidId != 0
+                && DistSq(dest.X, dest.Y, bestMidPos.X, bestMidPos.Y) > 18 * 18
+                && !IsMovementSkill(player, replayEffectId);
+
+            if (doMidStop)
+            {
+                if (player.Closed || player.LeavingArea || player.InstanceNumber != startInstance)
+                    return;
+
+                player.Walk.Teleport(mid.X, mid.Y, now);
+                if (mid != bestMidPos)
+                    player.Walk.Face(mid, bestMidPos);
+
+                ushort seqMid = unchecked(++st.ReplaySeq);
+                uint midTarget = bestMidId;
+                await Game.SendWorldRecords(
+                    player,
+                    player.Id,
+                    () =>
+                    [
+                        InstanceProtocol.Teleport(player.Id, mid.X, mid.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
+                        InstanceProtocol.ActionStarted(player.Id, mid.X, mid.Y, bestMidPos.X, bestMidPos.Y, replaySkillId, seqMid, flags: 1, targetObjectId: midTarget),
+                        InstanceProtocol.ActionEnded(player.Id),
+                    ],
+                    "Sunderer of the Atlas midpoint teleport + skill replay");
+
+                _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_shockwave.ao", origin, 0.7, 0.85f);
+                _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_cast.ao", mid, 0.65, 0.85f);
+
+                await Game.LaunchProjectile(
+                    player,
+                    replaySkillId,
+                    mid,
+                    bestMidPos,
+                    player.ActionInterruptionGeneration,
+                    targetId: midTarget,
+                    sequence: seqMid,
+                    actionToken: null,
+                    cooldownUse: null,
+                    swingAt: now);
+
+                await Task.Delay(95);
+                if (player.Closed || player.LeavingArea || player.InstanceNumber != startInstance)
+                    return;
+            }
+
+            double now2 = Game.AreaTime(player);
+            var monsters2 = player.Area.Monsters.ToArray();
+
+            uint bestDestId = 0;
+            (int X, int Y) bestDestPos = dest;
+            int bestDestDistSq = 52 * 52 + 1;
+
+            uint bestSegId = 0;
+            (int X, int Y) bestSegPos = mid;
+            double bestSegDistSq = 38.0 * 38.0 + 1.0;
+
+            foreach (var (midId, m) in monsters2)
+            {
+                if (!m.Hostile || m.Dead || m.Life == 0) continue;
+                var mp = m.Walk.Position(now2);
+                int dDestSq = DistSq(dest.X, dest.Y, mp.X, mp.Y);
+                if (dDestSq < bestDestDistSq)
+                {
+                    bestDestDistSq = dDestSq;
+                    bestDestId = midId;
+                    bestDestPos = mp;
+                }
+
+                double dSegSq = DistSqToSegment(mp.X, mp.Y, x1, y1, x2, y2);
+                if (dSegSq < bestSegDistSq)
+                {
+                    bestSegDistSq = dSegSq;
+                    bestSegId = midId;
+                    bestSegPos = mp;
+                }
+            }
+
+            (int X, int Y) aimDest;
+            uint targetDestId;
+            if (bestDestId != 0)
+            {
+                aimDest = bestDestPos;
+                targetDestId = bestDestId;
+            }
+            else if (bestSegId != 0)
+            {
+                aimDest = bestSegPos;
+                targetDestId = DistSq(dest.X, dest.Y, bestSegPos.X, bestSegPos.Y) <= 42 * 42 ? bestSegId : 0;
+            }
+            else
+            {
+                double vx = dest.X - origin.X;
+                double vy = dest.Y - origin.Y;
+                double vLen = Math.Sqrt(vx * vx + vy * vy);
+                double uvx = vLen > 0.5 ? vx / vLen : 1.0;
+                double uvy = vLen > 0.5 ? vy / vLen : 0.0;
+                aimDest = ((int)Math.Round(dest.X + uvx * 14.0), (int)Math.Round(dest.Y + uvy * 14.0));
+                targetDestId = 0;
+            }
+
+            player.Walk.Teleport(dest.X, dest.Y, now2);
+            if (dest != aimDest)
+                player.Walk.Face(dest, aimDest);
+
+            ushort seqDest = unchecked(++st.ReplaySeq);
+            if (canReplay)
+            {
+                uint? packetTarget = targetDestId == 0 ? null : targetDestId;
+                await Game.SendWorldRecords(
+                    player,
+                    player.Id,
+                    () =>
+                    [
+                        InstanceProtocol.Teleport(player.Id, dest.X, dest.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
+                        InstanceProtocol.ActionStarted(player.Id, dest.X, dest.Y, aimDest.X, aimDest.Y, replaySkillId, seqDest, flags: 1, targetObjectId: packetTarget),
+                        InstanceProtocol.ActionEnded(player.Id),
+                    ],
+                    "Sunderer of the Atlas rift teleport + skill replay");
+            }
+            else
+            {
+                await Game.SendWorldRecord(
+                    player,
+                    player.Id,
+                    InstanceProtocol.Teleport(player.Id, dest.X, dest.Y, 0x7fffffff, InstanceProtocol.FollowTerrainZ),
+                    "Sunderer of the Atlas rift teleport");
+            }
+
+            if (!doMidStop)
+                _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_shockwave.ao", origin, 0.7, 0.85f);
+            _ = Game.PlayEffect(player, "Metadata/Effects/Spells/black_hole/void_shockwave.ao", dest, 0.8, 1.0f);
+
+            if (canReplay)
+            {
+                await Game.LaunchProjectile(
+                    player,
+                    replaySkillId,
+                    dest,
+                    aimDest,
+                    player.ActionInterruptionGeneration,
+                    targetId: targetDestId,
+                    sequence: seqDest,
+                    actionToken: null,
+                    cooldownUse: null,
+                    swingAt: now2);
+            }
+            else
+            {
+                int burst = Math.Max(st.StoredStrikeDamage, 250 + player.Pools.Level * 45);
+                foreach (var (midId, m) in monsters2)
+                {
+                    if (!m.Hostile || m.Dead || m.Life == 0) continue;
+                    var mp = m.Walk.Position(now2);
+                    if (DistSqToSegment(mp.X, mp.Y, x1, y1, x2, y2) <= 28 * 28)
+                    {
+                        await Game.PlayEffect(player, "Metadata/Effects/Spells/flicker_strike_new/Flicker_In.ao", mp, 0.55, 0.85f);
+                        await Game.HitMonster(player, midId, m, burst, by: "Sunderer of the Atlas", log: false);
+                    }
+                }
+            }
+        }
+        catch (Exception)
+        {
+        }
+        finally
+        {
+            _reentryGuard = false;
+            st.Replaying = false;
         }
     }
 

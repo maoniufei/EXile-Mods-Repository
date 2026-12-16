@@ -863,20 +863,34 @@ public sealed class CosmeticDropsMod : IMod
         {
             using var doc = JsonDocument.Parse(json);
             if (doc.RootElement.ValueKind != JsonValueKind.Object) return false;
-            if (doc.RootElement.TryGetProperty("installedMods", out var mods) && mods.ValueKind == JsonValueKind.Array)
+            if (!TryGetPropertyIgnoreCase(doc.RootElement, "installedMods", out var mods) || mods.ValueKind != JsonValueKind.Array)
+                return false;
+            foreach (var entry in mods.EnumerateArray())
             {
-                foreach (var entry in mods.EnumerateArray())
-                {
-                    if (entry.ValueKind == JsonValueKind.Object
-                        && entry.TryGetProperty("id", out var idProp)
-                        && idProp.ValueKind == JsonValueKind.String
-                        && string.Equals(idProp.GetString(), NativeChannel, StringComparison.OrdinalIgnoreCase))
-                        return true;
-                }
+                if (entry.ValueKind == JsonValueKind.Object
+                    && TryGetPropertyIgnoreCase(entry, "id", out var idProp)
+                    && idProp.ValueKind == JsonValueKind.String
+                    && string.Equals(idProp.GetString(), NativeChannel, StringComparison.OrdinalIgnoreCase))
+                    return true;
             }
             return false;
         }
         catch { return false; }
+    }
+
+    static bool TryGetPropertyIgnoreCase(JsonElement obj, string name, out JsonElement value)
+    {
+        if (obj.TryGetProperty(name, out value)) return true;
+        foreach (var prop in obj.EnumerateObject())
+        {
+            if (prop.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
+            {
+                value = prop.Value;
+                return true;
+            }
+        }
+        value = default;
+        return false;
     }
 
     static bool TryDecodeNmod(ReadOnlySpan<byte> payload, out string envChannel, out string messageType, out string json)

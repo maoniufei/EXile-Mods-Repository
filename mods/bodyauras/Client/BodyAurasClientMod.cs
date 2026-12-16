@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
@@ -17,6 +18,7 @@ namespace LocalExile.BodyAuras.Client;
 public sealed partial class BodyAurasClientMod : IClientMod
 {
     private const string OutDir = "Metadata/Effects/Mods/bodyauras";
+    private const string CacheVersion = "v1";
     private const string MonsterGroup = "frameupper";
     private const double BodyEmitScale = 1.0;
     private const double BodyRate = 3.0;
@@ -40,6 +42,7 @@ public sealed partial class BodyAurasClientMod : IClientMod
     public void Load(IClientContext context)
     {
         ArgumentNullException.ThrowIfNull(context);
+        var sw = Stopwatch.StartNew();
         IFileOverlayService files = context.Game.Files;
 
         string json = ReadEmbeddedResource("bodyauras-client-manifest.json");
@@ -49,11 +52,34 @@ public sealed partial class BodyAurasClientMod : IClientMod
             return;
         }
 
+        string manifestHash = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(json)))[..16];
+        string stamp = $"{CacheVersion}|{context.Manifest.Version}|{manifestHash}";
+
+        string cacheRoot = Path.Combine(context.ModDataDirectory, "overlay-cache");
+        string stampFile = Path.Combine(cacheRoot, "stamp.txt");
+        string filesDir = Path.Combine(cacheRoot, "files");
+        string tempDir = Path.Combine(cacheRoot, "files.tmp");
+
+        try
+        {
+            if (Directory.Exists(filesDir) && File.Exists(stampFile) && File.ReadAllText(stampFile).Trim() == stamp)
+            {
+                context.TrackDisposable(files.RegisterDirectory(filesDir, priority: 50));
+                context.Logger.Info($"bodyauras: mounted cached overlays via RegisterDirectory in {sw.ElapsedMilliseconds}ms.");
+                return;
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            context.Logger.Warn($"bodyauras: cache probe failed ({ex.Message}); rebuilding overlays.");
+        }
+
         using JsonDocument doc = JsonDocument.Parse(json);
         if (!doc.RootElement.TryGetProperty("auras", out JsonElement aurasEl) || aurasEl.ValueKind != JsonValueKind.Array)
             return;
 
         var petCache = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var generated = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
         int epkCount = 0;
 
         string? TryReadText(string path)
@@ -79,7 +105,7 @@ public sealed partial class BodyAurasClientMod : IClientMod
             string virtualPath = $"{OutDir}/p_{hashHex}_{fileName}";
             string transformed = TransformPetForBody(rawPet);
 
-            context.TrackDisposable(files.RegisterVirtualTextFile(virtualPath, transformed, priority: 50));
+            generated[virtualPath] = ClientTextEncoding.EncodeTextForPath(virtualPath, transformed);
             petCache[srcPet] = virtualPath;
             return virtualPath;
         }
@@ -112,13 +138,13 @@ public sealed partial class BodyAurasClientMod : IClientMod
                 foreach (string trail in trails)
                     foreach (string g in PlayerTrails)
                         sbPlayer.Append("TrailEffect \"").Append(g).Append("\" \"").Append(trail).Append("\"\r\n");
-                context.TrackDisposable(files.RegisterVirtualTextFile(playerEpk, sbPlayer.ToString(), priority: 50));
+                generated[playerEpk] = ClientTextEncoding.EncodeTextForPath(playerEpk, sbPlayer.ToString());
                 epkCount++;
 
                 var sbMonster = new StringBuilder(passBlock);
                 foreach (string pet in pets)
                     sbMonster.Append("ParticleEffect \"").Append(MonsterGroup).Append("\" \"").Append(pet).Append("\"\r\n");
-                context.TrackDisposable(files.RegisterVirtualTextFile(monsterEpk, sbMonster.ToString(), priority: 50));
+                generated[monsterEpk] = ClientTextEncoding.EncodeTextForPath(monsterEpk, sbMonster.ToString());
                 epkCount++;
             }
             else
@@ -135,12 +161,40 @@ public sealed partial class BodyAurasClientMod : IClientMod
                     if (!string.IsNullOrEmpty(line.Rest)) sbMonster.Append(' ').Append(line.Rest);
                     sbMonster.Append("\r\n");
                 }
-                context.TrackDisposable(files.RegisterVirtualTextFile(monsterEpk, sbMonster.ToString(), priority: 50));
+                generated[monsterEpk] = ClientTextEncoding.EncodeTextForPath(monsterEpk, sbMonster.ToString());
                 epkCount++;
             }
         }
 
-        context.Logger.Info($"bodyauras: registered {epkCount} virtual .epk overlays and {petCache.Count} virtual .pet overlays.");
+        try
+        {
+            Directory.CreateDirectory(cacheRoot);
+            if (Directory.Exists(tempDir)) Directory.Delete(tempDir, recursive: true);
+            Directory.CreateDirectory(tempDir);
+
+            foreach (var (virtualPath, bytes) in generated)
+            {
+                string rel = virtualPath.TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
+                string dst = Path.Combine(tempDir, rel);
+                string? dir = Path.GetDirectoryName(dst);
+                if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+                File.WriteAllBytes(dst, bytes);
+            }
+
+            if (Directory.Exists(filesDir)) Directory.Delete(filesDir, recursive: true);
+            Directory.Move(tempDir, filesDir);
+            File.WriteAllText(stampFile, stamp, Encoding.UTF8);
+
+            context.TrackDisposable(files.RegisterDirectory(filesDir, priority: 50));
+            context.Logger.Info($"bodyauras: built and mounted {epkCount} .epk and {petCache.Count} .pet overlays to disk cache in {sw.ElapsedMilliseconds}ms.");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            context.Logger.Warn($"bodyauras: disk cache write failed ({ex.Message}); falling back to virtual registrations.");
+            foreach (var kv in generated)
+                context.TrackDisposable(files.RegisterVirtualFile(kv.Key, kv.Value, priority: 50));
+            context.Logger.Info($"bodyauras: registered {epkCount} virtual .epk overlays and {petCache.Count} virtual .pet overlays in {sw.ElapsedMilliseconds}ms.");
+        }
     }
 
     private sealed record EpkEntry(string Kind, string Group, string Number, string File, string Rest);

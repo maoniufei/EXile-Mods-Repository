@@ -3,7 +3,7 @@
   "name": "Body Auras",
   "description": "Wear any of the game's 245 weapon effects as a full-body Character Effect aura, and dress your Spectres, Minions, Pets, Totems, Traps, and Mines with Body Auras or Character Effects via settings or /aura. Works on official LocalExile main (0.8.0-beta+) with LECE.",
   "author": "marshmellion",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],
