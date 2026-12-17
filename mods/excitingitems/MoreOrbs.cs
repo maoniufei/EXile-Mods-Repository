@@ -63,8 +63,18 @@ public sealed partial class ExcitingItemsMod
         });
     }
 
-    static ItemMod Stronger(ItemMod mod, double factor) =>
-        mod with { Values = [.. mod.Values.Select(v => (int)Math.Round(v * factor, MidpointRounding.AwayFromZero))] };
+    static ItemMod Stronger(ModCatalog mods, ItemMod mod, double factor)
+    {
+        var def = mods.ByHash(mod.Hash);
+        bool indexed = def is not null && IsIndexedMod(def);
+        return mod with
+        {
+            Values = [.. mod.Values.Select((v, s) =>
+                IsProtectedStat(indexed ? def : null, s, def is not null && s < def.Stats.Count ? StatName(def.Stats[s].Id) : null)
+                    ? v
+                    : SafeScale(v, factor))],
+        };
+    }
 
     Item UsurpationUse(Player player, Item target, Random random, CraftOrbChoices c)
     {
@@ -111,10 +121,10 @@ public sealed partial class ExcitingItemsMod
         }
         else
         {
-            list[replaced.Value] = Stronger(new ItemMod(ModSection.Explicit, def.Hash, [.. def.MaxValues()]), 1 + Math.Max(0, c.UsurpationElevatedPercent) / 100.0);
+            list[replaced.Value] = Stronger(mods, new ItemMod(ModSection.Explicit, def.Hash, [.. def.MaxValues()]), 1 + Math.Max(0, c.UsurpationElevatedPercent) / 100.0);
             Tell(player, $"{name}: {def.Name} was stolen, replaced {was} and became Elevated ({c.UsurpationElevatedPercent}% past its best).");
         }
-        return target with { Mods = list, RequiredLevel = null };
+        return SanitizeItemBounds(catalog, catalog.ByHash(target.TypeHash), target with { Mods = list, RequiredLevel = null }, out _);
     }
 
     HashSet<uint>? _ordinaryStats;
@@ -199,13 +209,15 @@ public sealed partial class ExcitingItemsMod
         if (split.Count < 2) { Tell(player, $"{name}: the item needs at least two modifiers to split."); return target; }
         var mine = split.Take((split.Count + 1) / 2).ToHashSet();
         var theirs = split.Skip((split.Count + 1) / 2).ToHashSet();
+        var catalog = Game.ItemsFor(player);
+        var type = catalog.ByHash(target.TypeHash);
         double factor = Math.Max(0, c.TwinSoulPercent) / 100.0;
         List<ItemMod> Half(HashSet<int> keep, HashSet<int> drop) =>
-            [.. target.Mods.Select((m, i) => (m, i)).Where(p => !drop.Contains(p.i)).Select(p => keep.Contains(p.i) ? Stronger(p.m, factor) : p.m)];
-        var twin = target with { Mods = Half(theirs, mine), Corrupted = true, Mirrored = true, RequiredLevel = null };
+            [.. target.Mods.Select((m, i) => (m, i)).Where(p => !drop.Contains(p.i)).Select(p => keep.Contains(p.i) ? Stronger(catalog.Mods, p.m, factor) : p.m)];
+        var twin = SanitizeItemBounds(catalog, type, target with { Mods = Half(theirs, mine), Corrupted = true, Mirrored = true, RequiredLevel = null }, out _);
         _ = Task.Run(async () => { await Task.Delay(300); await GiveItem(player, twin, "the twin"); });
         Tell(player, $"{name}: the item split in two; each half holds {mine.Count} and {theirs.Count} modifiers at {c.TwinSoulPercent}%, and both are corrupted.");
-        return target with { Mods = Half(mine, theirs), Corrupted = true, RequiredLevel = null };
+        return SanitizeItemBounds(catalog, type, target with { Mods = Half(mine, theirs), Corrupted = true, RequiredLevel = null }, out _);
     }
 
     readonly ConditionalWeakTable<Player, StrongBox<int>> _vialSocket = new();
@@ -220,7 +232,8 @@ public sealed partial class ExcitingItemsMod
     Item VialUse(Player player, Item target, Random random, CraftOrbChoices c)
     {
         const string name = "Vial of Symbiosis";
-        var mods = Game.ItemsFor(player).Mods;
+        var catalog = Game.ItemsFor(player);
+        var mods = catalog.Mods;
         if (target.Sockets.Count == 0) { Tell(player, $"{name}: use it on an item with sockets."); return target; }
         int wanted = _vialSocket.TryGetValue(player, out var box) ? box.Value : 0;
         int at = wanted > 0 ? wanted - 1 : Enumerable.Range(0, target.Sockets.Count).LastOrDefault(i => target.Sockets[i].Gem is null && target.Sockets[i].Colour <= SocketColour.White, -1);
@@ -237,12 +250,12 @@ public sealed partial class ExcitingItemsMod
         };
         if (choices.Length == 0) { Tell(player, $"{name}: that kind of socket cannot be sealed."); return target; }
         var (stat, value, text) = choices[random.Next(choices.Length)];
-        value = (int)Math.Round(value * Math.Max(0, c.VialPercent) / 100.0, MidpointRounding.AwayFromZero);
+        value = SafeScale(value, Math.Max(0, c.VialPercent) / 100.0);
         var def = mods.All.Where(m => m.Stats.Count == 1 && m.Stats[0].Id == stat).OrderBy(m => m.Domain == 1 ? 0 : 1).ThenBy(m => m.Row).FirstOrDefault();
         if (def is null) { Tell(player, $"{name}: the game data has no modifier for that bonus."); return target; }
         var list = target.Mods.ToList();
         int had = list.FindIndex(m => m.Section == ModSection.Implicit && m.Hash == def.Hash);
-        if (had >= 0) list[had] = list[had] with { Values = [list[had].Values[0] + value] };
+        if (had >= 0) list[had] = list[had] with { Values = [(int)Math.Clamp((long)list[had].Values[0] + value, -MaxStatMagnitude, MaxStatMagnitude)] };
         else list.Insert(list.FindLastIndex(m => m.Section == ModSection.Implicit) + 1, new ItemMod(ModSection.Implicit, def.Hash, [value]));
         // Sealed: the socket is gone for good; its link group shrinks by one.
         var sockets = target.Sockets.ToList();
@@ -257,7 +270,7 @@ public sealed partial class ExcitingItemsMod
         string note = SealNote.IsMatch(target.Note ?? "") ? SealNote.Replace(target.Note!, seal) : string.IsNullOrEmpty(target.Note) ? seal : target.Note + "\n" + seal;
         target = target with { Note = note };
         Tell(player, $"{name}: sealed the {socket.Colour.ToString().ToLowerInvariant()} socket {at + 1}; the item gained {(c.VialPercent == 100 ? text : $"{value} of: {text}")}.");
-        return target with { Mods = list, Sockets = sockets, Links = links };
+        return SanitizeItemBounds(catalog, catalog.ByHash(target.TypeHash), target with { Mods = list, Sockets = sockets, Links = links }, out _);
     }
 
     static readonly System.Text.RegularExpressions.Regex SealNote = new(@"Sealed sockets: (\d+) \(at most (\d+) sockets\)");

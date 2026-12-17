@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.1.4] - 2026-12-17
+
+- Added underflow and overflow protection (`StatBounds.cs`) across all modifier-value scaling paths (Empowered affixes, Reflecting Mist, Eldritch Overclock, Orb of Usurpation, Orb of the Twin-Soul, Vial of Symbiosis, Cartographer's Pendulum, Custom Implicits, and Twisted Replicas): prevents flask charge cost underflow (`429466` / infinite flask uses), negative local defences (`4294967...`), sub-zero added weapon damage, >100% cost/requirement/damage-taken reductions, and `int32` scaling overflows while preserving stock ranges and seed/index stats.
+- Added automatic login/inventory repair for existing out-of-bounds items in inventory, flask slots, jewels, and equipped gear.
+
 ## [2.1.3] - 2026-12-16
 
 - Hardened LECE runtime overlay registration (`LeceOverlays.cs`): require valid `content-row-map.json` entries instead of fabricating synthetic rows or `FallbackHash16` values (preserving graceful fallback when LECE is disabled/unmerged), and automatically re-sync overlays when `content-row-map.json` changes on disk to prevent Radiant Orb / Exciting Marker client crashes.

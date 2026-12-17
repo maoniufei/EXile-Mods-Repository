@@ -166,7 +166,7 @@ public sealed partial class ExcitingItemsMod
             var rolled = chosen.Mod!.Roll(ModSection.Implicit, rng);
             // The modifier's first value says which implicit it is; only the second, its roll, is scaled.
             if (c.ValueScale != 100 && rolled.Values.Count > 1)
-                rolled = rolled with { Values = [rolled.Values[0], .. rolled.Values.Skip(1).Select(v => Math.Max(1, (int)Math.Round(v * c.ValueScale / 100.0)))] };
+                rolled = rolled with { Values = [rolled.Values[0], .. rolled.Values.Skip(1).Select(v => Math.Max(1, SafeScale(v, c.ValueScale / 100.0)))] };
             int place = mods.FindLastIndex(m => m.Section == ModSection.Implicit) + 1;
             if (place == 0) place = mods.FindIndex(m => m.Section == ModSection.Explicit) is int first and >= 0 ? first : mods.Count;
             mods.Insert(place, rolled);

@@ -284,6 +284,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
             {
                 FoilKeep(player);
                 CheckDivinationTwisted(player);
+                SanitizeHeldItems(player);
             }
             await Scan(player);
             await VolatileTick(player);
@@ -295,8 +296,9 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
         GameEvents.CurrencyRefusal.Add(id, SealRefusal);
         GameEvents.CurrencyRefusal.Add(id, VolatileRefusal);
         GameEvents.InventoryChanged.Add(id, SealKeep);
-        GameEvents.InventoryChanged.Add(id, (player, _) =>
+        GameEvents.InventoryChanged.Add(id, (player, row) =>
         {
+            SanitizeHeldItems(player, row);
             MarkSymbioticDirty(player);
             MarkVolatileHeldDirty(player);
             return Task.CompletedTask;
@@ -700,6 +702,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
         if (custom && WithCustomImplicit(player, now, rng, log) is { } withCustom) { now = withCustom; gotCustom = true; }
         if (empowered && WithEmpowered(player, now, rng, log) is { } withEmpowered) { now = withEmpowered; gotEmpowered = true; }
         if (ReferenceEquals(now, item)) return null;
+        now = SanitizeItemBounds(Game.ItemsFor(player), type, now, out _);
         effects = string.Join(", ", new[] { gotCustom ? "a custom implicit" : "", gotEmpowered ? "an empowered modifier" : "" }.Where(e => e.Length > 0));
         return c.Mark ? Marked(Game.ItemsFor(player), now) : now;
     }
@@ -976,7 +979,9 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
     /// is scaled so the effect index (index 0) is never corrupted.</summary>
     Item? WithEmpowered(Player player, Item item, Random rng, List<string> log)
     {
-        var mods = Game.ItemsFor(player).Mods;
+        var catalog = Game.ItemsFor(player);
+        var type = catalog.ByHash(item.TypeHash);
+        var mods = catalog.Mods;
         var own = Game.UniquesFor(player).RollsOf(item);
         // A value its modifier cannot roll otherwise (a fixed 1) is a switch: "has no sockets", "cannot leech".
         bool Switch(ModCatalog.Mod mod, ModSection section, int stat, int value) =>
@@ -991,18 +996,29 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     && (v == 0 || (v > 0) != LessIsBetter(Program.Stats.Name(mod.Stats[s].Id)))).All(ok => ok);
         }
         var candidates = item.Mods.Select((m, i) => (m, i)).Where(p => p.m.Section is ModSection.Explicit or ModSection.Implicit
-            && mods.ByHash(p.m.Hash) is { } mod && Eligible(p.m, mod)).ToList();
+            && mods.ByHash(p.m.Hash) is { } mod && Eligible(p.m, mod)).OrderBy(_ => rng.Next()).ToList();
         if (candidates.Count == 0) return null;
-        var (chosen, index) = candidates[rng.Next(candidates.Count)];
-        var chosenDef = mods.ByHash(chosen.Hash)!;
-        bool indexed = IsIndexedMod(chosenDef);
         int percent = rng.Next(Low(_choices), High(_choices) + 1);
-        var values = chosen.Values.Select((v, s) => (indexed && s == 0) || v == 0 ? v
-            : (int)Math.Clamp(Math.Round(v * (1 + percent / 100.0), MidpointRounding.AwayFromZero) is var x && x == v ? v + Math.Sign(v) : x, int.MinValue, int.MaxValue)).ToList();
-        var changed = item.Mods.ToList();
-        changed[index] = chosen with { Values = values };
-        log.Add($"empowered +{percent}%: \"{mods.Describe(chosen)}\" -> {string.Join(", ", values)}");
-        return item with { Mods = changed };
+        double factor = 1 + percent / 100.0;
+        foreach (var (chosen, index) in candidates)
+        {
+            var chosenDef = mods.ByHash(chosen.Hash)!;
+            bool indexed = IsIndexedMod(chosenDef);
+            var values = chosen.Values.Select((v, s) =>
+            {
+                if ((indexed && s == 0) || v == 0) return v;
+                int x = SafeScale(v, factor);
+                if (x == v) x = SafeScale(v + Math.Sign(v), 1.0);
+                return x;
+            }).ToList();
+            var changed = item.Mods.ToList();
+            changed[index] = chosen with { Values = values };
+            var next = SanitizeItemBounds(catalog, type, item with { Mods = changed }, out _);
+            if (next.Mods[index].Values.SequenceEqual(chosen.Values)) continue;
+            log.Add($"empowered +{percent}%: \"{mods.Describe(chosen)}\" -> {string.Join(", ", next.Mods[index].Values)}");
+            return next;
+        }
+        return null;
     }
 
     /// <summary>One modifier more than the item could have, and its side fractured: a rare (or magic item) is first
@@ -1195,6 +1211,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
         // Last, so it can land on any of them, a unique implicit just added included.
         if (empowered && WithEmpowered(player, now, rng, log) is { } withEmpowered) { now = withEmpowered; gotEmpowered = true; }
         if (ReferenceEquals(now, item)) return null;
+        now = SanitizeItemBounds(Game.ItemsFor(player), type, now, out _);
         effectCount = (gotImplicits > 0 ? 1 : 0) + (gotEmpowered ? 1 : 0) + (gotExtra ? 1 : 0) + (gotCustom ? 1 : 0) + (gotLegacy ? 1 : 0);
         isJackpot = jackpot > 0 || (fromDrop && effectCount >= 2);
         effects = string.Join(", ", new[] { Effects(gotImplicits, gotEmpowered, gotExtra), gotCustom ? "a custom implicit" : "", gotLegacy ? "a legacy affix" : "" }.Where(e => e.Length > 0));

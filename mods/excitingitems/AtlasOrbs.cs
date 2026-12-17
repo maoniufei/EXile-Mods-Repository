@@ -238,14 +238,14 @@ public sealed partial class ExcitingItemsMod
         if (target.Mods.Any(m => m.Hash == carrier.Hash)) { Tell(player, $"{name}: that map has swung already."); return target; }
         int more = random.Next(Math.Min(c.PendulumMin, c.PendulumMax), Math.Max(c.PendulumMin, c.PendulumMax) + 1);
         double harsher = Math.Max(100, c.PendulumModPercent) / 100.0;
-        var list = target.Mods.Select(m => m.Section == ModSection.Explicit ? Stronger(m, harsher) : m).ToList();
+        var list = target.Mods.Select(m => m.Section == ModSection.Explicit ? Stronger(catalog.Mods, m, harsher) : m).ToList();
         list.Insert(0, new ItemMod(ModSection.Enchant, carrier.Hash, [more]));
         Tell(player, $"{name}: Atlas Notables have {more}% more effect in this map; its modifiers are {c.PendulumModPercent}% of what they were.");
-        return target with
+        return SanitizeItemBounds(catalog, targetType, target with
         {
             Mods = list,
             Note = WithLine(target.Note, $"Pendulum: Atlas Notables have {more}% more effect in this map"),
-        };
+        }, out _);
     }
 
     /// <summary>The Pendulum only drops in the highest maps: from monsters of the level, more often from their unique

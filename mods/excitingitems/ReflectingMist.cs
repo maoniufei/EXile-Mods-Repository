@@ -69,24 +69,40 @@ public sealed partial class ExcitingItemsMod
             var order = Enumerable.Range(0, explicits.Count).OrderBy(_ => random.Next()).ToList();
             for (int k = 0; k < order.Count; k++) positiveOnFirst[order[k]] = k % 2 == 0;
         }
-        ItemMod Positive(ItemMod m) => m with { Values = [.. m.Values.Select(v => (int)Math.Floor(v * percent / 100.0))] };
+        ItemMod Positive(ItemMod m)
+        {
+            var def = catalog.Mods.ByHash(m.Hash);
+            bool indexed = def is not null && IsIndexedMod(def);
+            return m with
+            {
+                Values = [.. m.Values.Select((v, s) =>
+                    (indexed && s == 0) || (def is not null && s < def.Stats.Count && StatName(def.Stats[s].Id) is { } sn && PicksSomething(sn))
+                        ? v
+                        : SafeScale(v, percent / 100.0, floor: true))],
+            };
+        }
         ItemMod Reflected(ItemMod m)
         {
             var def = catalog.Mods.ByHash(m.Hash);
-            if (def is null) return Positive(m);
+            if (def is null || IsIndexedMod(def)) return Positive(m);
             // Some modifiers have no negative form of their own: an Inverted modifier stands in (added damage to hits
             // against you, life loss ...). Its values are the scaled ones, as they are.
             if ((catalog.Mods.ById(def.Id + "Inverted") ?? catalog.Mods.ById(def.Id.TrimEnd('_') + "Inverted")) is { } inverted
                 && inverted.Stats.Count == m.Values.Count)
-                return new ItemMod(ModSection.Explicit, inverted.Hash, [.. m.Values.Select(v => (int)Math.Floor(v * percent / 100.0))]);
+                return new ItemMod(ModSection.Explicit, inverted.Hash, [.. m.Values.Select((v, s) =>
+                    s < def.Stats.Count && StatName(def.Stats[s].Id) is { } sn && PicksSomething(sn) ? v : SafeScale(v, percent / 100.0, floor: true))]);
             // A modifier that only picks something (an aspect, a metamod) stays as it is.
-            if (def.Stats.All(s => s.Min == s.Max)) return m;
+            if (def.Stats.All(s => s.Min == s.Max || (StatName(s.Id) is { } sn && PicksSomething(sn)))) return m;
             // Added damage has no negative of its own ("Adds -116 to -158" means nothing to the game): without an Inverted
             // modifier it stays as it is on both halves.
             if (def.Stats.Any(st => StatName(st.Id) is { } n && (n.Contains("minimum_added", StringComparison.Ordinal)
                 || n.Contains("maximum_added", StringComparison.Ordinal) || n.Contains("added_damage", StringComparison.Ordinal))))
                 return Positive(m);
-            return m with { Values = [.. m.Values.Select(v => -(int)Math.Floor(v * percent / 100.0))] };
+            return m with
+            {
+                Values = [.. m.Values.Select((v, s) =>
+                    s < def.Stats.Count && StatName(def.Stats[s].Id) is { } sn && PicksSomething(sn) ? v : -SafeScale(v, percent / 100.0, floor: true))],
+            };
         }
         Item Half(bool first)
         {
@@ -106,7 +122,7 @@ public sealed partial class ExcitingItemsMod
             }
             foreach (var (_, mod, _) in halves) Budget(mod, add: true);
             foreach (var (i, mod, reflected) in halves) mods[i] = reflected ? Budget(mod, add: false) : mod;
-            return target with { Mods = mods, Mirrored = true, RequiredLevel = null };
+            return SanitizeItemBounds(catalog, type, target with { Mods = mods, Mirrored = true, RequiredLevel = null }, out _);
 
             ItemMod Budget(ItemMod mod, bool add)
             {

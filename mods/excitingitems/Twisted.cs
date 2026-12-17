@@ -200,11 +200,20 @@ public sealed partial class ExcitingItemsMod
     static readonly string[] SynergyWords = ["fire", "cold", "lightning", "chaos", "physical", "minion", "curse", "critical", "bleed", "poison", "totem", "trap", "mine",
         "aura", "flask", "block", "life", "energy_shield", "mana", "attack", "spell", "projectile", "melee", "charge", "ailment", "ignite", "shock", "freeze", "leech", "regeneration"];
 
-    static (int Min, int Max) Wider((int Min, int Max) range, int percent)
+    static (int Min, int Max) Wider((int Min, int Max) range, int percent, uint? statId = null)
     {
         if (Math.Abs(range.Min) <= 1 && Math.Abs(range.Max) <= 1) return range;   // a flag
         int low = Math.Min(range.Min, range.Max), high = Math.Max(range.Min, range.Max);
-        return ((int)Math.Floor(low - Math.Abs(low) * percent / 100.0), (int)Math.Ceiling(high + Math.Abs(high) * percent / 100.0));
+        double wLow = Math.Floor(low - Math.Abs(low) * (double)percent / 100.0);
+        double wHigh = Math.Ceiling(high + Math.Abs(high) * (double)percent / 100.0);
+        int cLow = double.IsFinite(wLow) ? (int)Math.Clamp(wLow, -MaxStatMagnitude, MaxStatMagnitude) : -MaxStatMagnitude;
+        int cHigh = double.IsFinite(wHigh) ? (int)Math.Clamp(wHigh, -MaxStatMagnitude, MaxStatMagnitude) : MaxStatMagnitude;
+        if (statId is uint sid && StatName(sid) is { } sn)
+        {
+            cLow = ClampStatValue(sid, sn, cLow);
+            cHigh = ClampStatValue(sid, sn, cHigh);
+        }
+        return cLow <= cHigh ? (cLow, cHigh) : (cHigh, cLow);
     }
 
     /// <summary>Resolves an FX mod ID to Pair A (first custom FX line on the item) or Pair B (second custom FX line on
@@ -316,7 +325,7 @@ public sealed partial class ExcitingItemsMod
                     range = had is not null ? (had.Min, had.Max) : s < source.Stats.Count ? (source.Stats[s].Min, source.Stats[s].Max) : (mod.Stats[s].Min, mod.Stats[s].Max);
                 }
                 if (widened && c.BlueprintWiderPercent > 0)
-                    range = Wider(range, c.BlueprintWiderPercent);
+                    range = Wider(range, c.BlueprintWiderPercent, mod.Stats[s].Id);
                 ranges.Add(new UniqueCatalog.RollRange(mod.Id, s, range.Item1, range.Item2));
             }
         }
@@ -557,7 +566,7 @@ public sealed partial class ExcitingItemsMod
                 finalMods.Add(em);
 
         var look = Enum.TryParse<ItemInfluence>(c.BlueprintLook, true, out var influence) ? influence : ItemInfluence.None;
-        return target with
+        var result = target with
         {
             Influences = target.Influences | look,
             RelicStyle = look == ItemInfluence.None ? FoilStyle(c.BlueprintLook) ?? target.RelicStyle : target.RelicStyle,
@@ -566,6 +575,7 @@ public sealed partial class ExcitingItemsMod
             Mods = finalMods,
             Note = WithLine(target.Note, noteLine),
         };
+        return SanitizeItemBounds(catalog, catalog.ByHash(result.TypeHash), result, out _);
     }
 
     Item BlueprintUse(Player player, Item target, Random random, CraftOrbChoices c)

@@ -480,7 +480,9 @@ public sealed partial class ExcitingItemsMod
     {
         const string name = "Eldritch Overclock";
         const string Curse = "HellscapeDownsideCursedWith";
-        var mods = Game.ItemsFor(player).Mods;
+        var catalog = Game.ItemsFor(player);
+        var type = catalog.ByHash(target.TypeHash);
+        var mods = catalog.Mods;
         var list = target.Mods.ToList();
         if (list.Any(m => m.Section == ModSection.Implicit && mods.ByHash(m.Hash) is { } d && d.Id.StartsWith(Curse, StringComparison.Ordinal)))
         { Tell(player, $"{name}: that item is overclocked already."); return target; }
@@ -488,7 +490,10 @@ public sealed partial class ExcitingItemsMod
             .Where(p => p.m.Section == ModSection.Implicit && p.Def is { GenerationType: ItemRolls.ExarchImplicit or ItemRolls.EaterImplicit }).ToList();
         if (eldritch.Count == 0) { Tell(player, $"{name}: use it on an item with a Searing Exarch or Eater of Worlds implicit."); return target; }
         var fractured = target.FracturedIndexes();
-        var explicits = list.Select((m, i) => (m, i)).Where(p => p.m.Section == ModSection.Explicit && !fractured.Contains(p.i) && p.m.Values.Any(v => v != 0)).ToList();
+        var explicits = list.Select((m, i) => (m, i)).Where(p => p.m.Section == ModSection.Explicit
+            && !fractured.Contains(p.i)
+            && p.m.Values.Any(v => v != 0)
+            && (mods.ByHash(p.m.Hash) is not { } d || (!IsIndexedMod(d) && d.Stats.Any(s => StatName(s.Id) is not { } sn || !PicksSomething(sn))))).ToList();
         if (c.OverclockFlipPercent > 0 && explicits.Count == 0) { Tell(player, $"{name}: the item needs a modifier to pay with."); return target; }
         var notes = new List<string>();
         foreach (var (mod, at, def) in eldritch)
@@ -508,15 +513,34 @@ public sealed partial class ExcitingItemsMod
             var rolled = reached == tier ? mod : best.Roll(ModSection.Implicit, random);
             int beyond = wanted - reached;
             if (beyond > 0 && c.OverclockBeyondPercent > 0)
-                rolled = rolled with { Values = [.. rolled.Values.Select(v => (int)Math.Round(v * (1 + beyond * c.OverclockBeyondPercent / 100.0), MidpointRounding.AwayFromZero))] };
+            {
+                double beyondFactor = 1 + beyond * c.OverclockBeyondPercent / 100.0;
+                bool indexed = IsIndexedMod(best);
+                rolled = rolled with
+                {
+                    Values = [.. rolled.Values.Select((v, s) =>
+                        IsProtectedStat(indexed ? best : null, s, s < best.Stats.Count ? StatName(best.Stats[s].Id) : null)
+                            ? v
+                            : SafeScale(v, beyondFactor))],
+                };
+            }
             list[at] = rolled;
             notes.Add(beyond > 0 ? $"an implicit went to tier {reached} and {beyond * c.OverclockBeyondPercent}% past it" : $"an implicit went to tier {reached}");
         }
         if (c.OverclockFlipPercent > 0)
         {
             var (mod, at) = explicits[random.Next(explicits.Count)];
-            list[at] = mod with { Values = [.. mod.Values.Select(v => (int)Math.Round(-v * c.OverclockFlipPercent / 100.0, MidpointRounding.AwayFromZero))] };
-            notes.Add($"{mods.ByHash(mod.Hash)?.Name ?? "a modifier"} turned against you");
+            var def = mods.ByHash(mod.Hash);
+            bool indexed = def is not null && IsIndexedMod(def);
+            double flipFactor = -c.OverclockFlipPercent / 100.0;
+            list[at] = mod with
+            {
+                Values = [.. mod.Values.Select((v, s) =>
+                    IsProtectedStat(indexed ? def : null, s, def is not null && s < def.Stats.Count ? StatName(def.Stats[s].Id) : null)
+                        ? v
+                        : SafeScale(v, flipFactor))],
+            };
+            notes.Add($"{def?.Name ?? "a modifier"} turned against you");
         }
         if (c.OverclockCurse)
         {
@@ -529,7 +553,7 @@ public sealed partial class ExcitingItemsMod
             }
         }
         Tell(player, $"{name}: {string.Join("; ", notes)}.");
-        return target with { Mods = list, RequiredLevel = null };
+        return SanitizeItemBounds(catalog, type, target with { Mods = list, RequiredLevel = null }, out _);
     }
 
     /// <summary>This mod's orbs stack to 20, or to what the QoL mod sets every stack to when it is installed (its
