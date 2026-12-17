@@ -267,7 +267,7 @@ public sealed partial class QolMod
         long collected = 0;
         for (int i = drops.Count - 1; i >= 0; i--)
         {
-            if (drops[i].Type.Class != ItemDrops.GoldClass) continue;
+            if (drops[i].Type.Class != ItemDrops.GoldClass || IsContraband(drops[i].Item)) continue;
             collected += Math.Max(1, (int)drops[i].Item.StackSize);
             drops.RemoveAt(i);
         }
@@ -295,7 +295,7 @@ public sealed partial class QolMod
             List<uint>? removed = null;
             foreach (var (id, lying) in ground.All())
             {
-                if (lying.PlayerDropped || !Game.IsGold(lying)) continue;
+                if (lying.PlayerDropped || IsContraband(lying.Item) || !Game.IsGold(lying)) continue;
                 if (!CanAutoTake(ground, player, id, hasPeers)) continue;
                 if (ground.Take(id, lying) is null) continue;
                 added += Math.Max(1, (int)lying.Item.StackSize);
@@ -330,9 +330,11 @@ public sealed partial class QolMod
         (_choices.Loot.AutoRemoveKeepUniques && item.Rarity == ItemRarity.Unique)
         || (_choices.Loot.AutoRemoveKeepGems && (type.Class is "Active Skill Gem" or "Support Skill Gem" || type.Components.Contains("SkillGem")));
 
+    static bool IsContraband(Item item) => item.Stolen || (item.HeaderFlags & 2) != 0;
+
     static bool IsAutoStashCurrencyStyle(ItemCatalog.BaseType type, Item item)
     {
-        if (type.Class == ItemDrops.GoldClass || type.Class == "QuestItem" || item.Components.Contains("Quest"))
+        if (IsContraband(item) || type.Class == ItemDrops.GoldClass || type.Class == "QuestItem" || item.Components.Contains("Quest"))
             return false;
         return type.Class is
             "StackableCurrency"
@@ -506,6 +508,7 @@ public sealed partial class QolMod
 
             if (removeHidden && filter is not null
                 && (!hasPeers || !shared)
+                && lying.Item.Reservation is null
                 && !KeepFromAutoRemove(type, lying.Item)
                 && !IsShown())
             {

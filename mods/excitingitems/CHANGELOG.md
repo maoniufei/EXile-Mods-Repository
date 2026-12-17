@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.1.3] - 2026-12-16
+
+- Hardened LECE runtime overlay registration (`LeceOverlays.cs`): require valid `content-row-map.json` entries instead of fabricating synthetic rows or `FallbackHash16` values (preserving graceful fallback when LECE is disabled/unmerged), and automatically re-sync overlays when `content-row-map.json` changes on disk to prevent Radiant Orb / Exciting Marker client crashes.
+
 ## [2.1.2] - 2026-12-16
 
 - Added a dedicated 1-in-5 drop roll (`sareshScreams`) for *Screams of the Desiccated* on Saresh, of the Weeping Black.

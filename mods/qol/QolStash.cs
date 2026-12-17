@@ -116,7 +116,7 @@ public sealed partial class QolMod
             candidates.AddRange(items.Items(Expanded));
         foreach (var it in candidates)
         {
-            if (catalog.ByHash(it.Item.TypeHash) is not { } type || keep.Contains(type.Name)) continue;
+            if (catalog.ByHash(it.Item.TypeHash) is not { } type || keep.Contains(type.Name) || IsContraband(it.Item)) continue;
             // The Allflame league's Chart Locker (the Sovereign's deck) holds charts and Dead Man's Sulphur, in tabs of its own.
             if (await IntoChartLocker(player, it, type))
             {

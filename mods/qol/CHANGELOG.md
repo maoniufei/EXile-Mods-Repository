@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.0.4] - 2026-12-16
+
+- Fixed Heist contraband currency and items being auto-stashed, auto-picked up, or swept by Deposit All / Auto-Remove Hidden (`QolLoot.cs`, `QolStash.cs`), so contraband items remain intact in inventory until escaped.
+
 ## [2.0.3] - 2026-12-16
 
 - Added customizable `keybinds.*` settings in Waypoint for all 12 LECE actions (`identifyGround`, `loot`, `sort`, `deposit`, `prices`, `hide`, `gems`, `identify`, `identifyTab`, `sortTab`, `vendor`, `maps`), synced live to the client.

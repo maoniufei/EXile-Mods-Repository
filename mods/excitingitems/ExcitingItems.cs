@@ -163,6 +163,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
 
     public void Dispose()
     {
+        DisposeLeceOverlays();
         UnregisterExpandedCurrencies();
         _legacy?.Dispose();
         _legacy = null;
@@ -276,6 +277,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
         catch (Exception e) { mod.Log($"loot filters not updated: {e.Message}"); }
         GameEvents.AreaTick.Add(id, GameEvents.Always(async (player, _) =>
         {
+            RefreshLeceOverlaysIfStale();
             if (_told.TryGetValue(player, out var queue))
                 while (queue.TryDequeue(out string? text)) await Program.PlayerOf(player).Tell(text);
             if (player.Connection.PlayerSent && !player.Closed)
@@ -1349,6 +1351,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
     /// rerolled an exciting item's numbers).</summary>
     Item? OrbUse(Player player, Item target, uint currency, Item? used, Random random)
     {
+        RefreshLeceOverlaysIfStale(force: true);
         var items = Game.ItemsFor(player);
         if (items.Find(OrbId) is not { } orb || currency != orb.Hash) return null;
         var o = _choices.RadiantOrb ?? new();
