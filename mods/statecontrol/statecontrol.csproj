@@ -3,4 +3,8 @@
   <!-- State Control: save and load a character and the stash, and stash and character tools (README.md). Everything else is
        in Directory.Build.props. -->
 
+  <ItemGroup>
+    <None Update="icon.png" Condition="Exists('icon.png')" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

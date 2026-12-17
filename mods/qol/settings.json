@@ -79,6 +79,13 @@
           "default": true,
           "label": "Bring gold too"
         },
+        "mergeStacks": {
+          "type": "bool",
+          "default": true,
+          "label": "Merge stackable items when bringing loot",
+          "description": "When on, the Loot button combines separate stacks of the same currency, scroll, fragment, card, or gold into merged stacks at your feet.",
+          "applies": "now"
+        },
         "autoCollectGold": {
           "type": "bool",
           "default": false,

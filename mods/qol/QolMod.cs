@@ -18,7 +18,8 @@ public sealed partial class QolMod : IMod, IDisposable
     sealed record LootChoices(int MaxItems = 250, bool Gold = true, bool AutoCollectGold = false,
         bool AutoRemoveHidden = false, bool AutoRemoveKeepUniques = true, bool AutoRemoveKeepGems = true,
         bool AutoStashCurrency = false, bool AutoStashFilterOnly = true, double AutoLootIntervalSeconds = 1.5,
-        bool PlayerDropped = false, int LeaveWithin = 12, string FilterFolder = "", bool IgnoreFilter = false);
+        bool PlayerDropped = false, int LeaveWithin = 12, string FilterFolder = "", bool IgnoreFilter = false,
+        bool MergeStacks = true);
     sealed record DepositChoices(string[] Keep, bool ShownTabLast = true, bool ChartLocker = true, bool SulphurToLocker = true);
     sealed record StashOpenChoices(bool DefaultLeftmost = true, bool ShiftOpensCurrency = true, bool CollapseTabList = true);
     sealed record RucksackChoices(bool Identify = true, bool Deposit = true, bool Sort = true);

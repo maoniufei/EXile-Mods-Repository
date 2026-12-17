@@ -142,6 +142,25 @@ public sealed partial class QolMod
 
     // ---- bring the loot the filter shows to the player's feet ----
 
+    sealed record BringCandidate(uint Id, WorldItemObject Lying, object? By, bool Shared, GroundAllocation? Alloc, bool Near);
+
+    sealed class StackBucket(BringCandidate first, int maxStack)
+    {
+        public BringCandidate Representative { get; } = first;
+        public int MaxStack { get; } = maxStack;
+        public object? AllocOwner => Representative.Alloc?.Owner;
+        public bool Shared => Representative.Shared;
+        public bool PlayerDropped => Representative.Lying.PlayerDropped;
+        public List<BringCandidate> Entries { get; } = [first];
+
+        public bool Matches(BringCandidate candidate) =>
+            Shared == candidate.Shared
+            && ReferenceEquals(AllocOwner, candidate.Alloc?.Owner)
+            && PlayerDropped == candidate.Lying.PlayerDropped
+            && Representative.Lying.Item.HeaderFlags == candidate.Lying.Item.HeaderFlags
+            && PlayerInventories.CanStackTogether(Representative.Lying.Item, candidate.Lying.Item);
+    }
+
     async Task BringLoot(Player player)
     {
         string why = "";
@@ -154,11 +173,14 @@ public sealed partial class QolMod
         int areaLevel = AreaLevelOf(player);
         var rng = Game.AreaRng(player);
         bool hasPeers = HasPeers(player);
-        var moved = new List<(uint Old, uint New, WorldItemObject Item)>();
+        double leaveSq = (double)_choices.Loot.LeaveWithin * _choices.Loot.LeaveWithin;
+
+        var buckets = new List<StackBucket>();
+        var singles = new List<BringCandidate>();
         int hidden = 0;
+
         foreach (var (id, lying) in ground.All())
         {
-            if (moved.Count >= _choices.Loot.MaxItems) break;
             if (catalog.ByHash(lying.Item.TypeHash) is not { } type) continue;
             if (!CanAutoTake(ground, player, id, hasPeers)) continue;
             var (by, shared) = ground.Origin(id);
@@ -166,26 +188,117 @@ public sealed partial class QolMod
             bool gold = type.Class == ItemDrops.GoldClass;
             if (gold && !_choices.Loot.Gold) continue;
             double dx = lying.GridX - me.X, dy = lying.GridY - me.Y;
-            if (dx * dx + dy * dy <= _choices.Loot.LeaveWithin * _choices.Loot.LeaveWithin) continue;
+            bool near = dx * dx + dy * dy <= leaveSq;
+
             if (filter is not null && !filter.Shows(FactsOf(player, type, lying.Item, areaLevel, MapTier(stash, type.Hash) ?? 0)))
             {
-                hidden++;
+                if (!near) hidden++;
                 continue;
             }
+
+            int rawCap = gold ? Math.Max((int)type.MaxStack, (int)ushort.MaxValue) : (int)type.MaxStack;
+            int mergeCap = type.FullStackRow >= 0 && rawCap > 1
+                ? Math.Min(rawCap - 1, (int)ushort.MaxValue)
+                : Math.Min(rawCap, (int)ushort.MaxValue);
+            bool canMerge = _choices.Loot.MergeStacks && mergeCap > 1
+                && lying.Item.Reservation is null && !lying.Item.Corrupted && !lying.Item.Mirrored
+                && lying.Item.Quality == 0 && lying.Item.Mods.Count == 0 && lying.Item.Sockets.Count == 0
+                && PlayerInventories.CanStackTogether(lying.Item, lying.Item);
+
             var alloc = ground.AllocationOf(id);
-            if (ground.Take(id, lying) is null) continue;
-            var (x, y) = Game.ScatterDropPosition(player, me, rng);
-            var there = lying with { GridX = x, GridY = y };
-            uint newId = ground.Redrop(there, by, shared, alloc);
-            moved.Add((id, newId, there));
+            var candidate = new BringCandidate(id, lying, by, shared, alloc, near);
+            if (!canMerge)
+            {
+                if (!near) singles.Add(candidate);
+                continue;
+            }
+
+            var match = buckets.FirstOrDefault(b => b.Matches(candidate));
+            if (match is not null) match.Entries.Add(candidate);
+            else buckets.Add(new StackBucket(candidate, mergeCap));
         }
-        foreach (var (old, newId, there) in moved)
+
+        var spawned = new List<(uint NewId, WorldItemObject Item)>();
+        var removed = new List<uint>();
+        int mergedSources = 0, mergedOutputs = 0;
+
+        foreach (var bucket in buckets)
         {
-            await Game.SendGroundItem(player, newId, there, $"qol: loot 0x{old:x} -> 0x{newId:x} at the player's feet", justDropped: true);
-            await Game.SendWorldRemoval(player, old, $"qol: loot 0x{old:x} brought to the player");
+            if (spawned.Count >= _choices.Loot.MaxItems) break;
+
+            var far = bucket.Entries.Where(e => !e.Near).ToList();
+            var nearPartial = bucket.Entries.Where(e => e.Near && Math.Max(1, (int)e.Lying.Item.StackSize) < bucket.MaxStack).ToList();
+            var toTake = new List<BringCandidate>(far);
+            if (far.Count > 0 || nearPartial.Count >= 2)
+                toTake.AddRange(nearPartial);
+            if (toTake.Count == 0) continue;
+
+            var taken = new List<BringCandidate>(toTake.Count);
+            foreach (var entry in toTake)
+            {
+                if (ground.Take(entry.Id, entry.Lying) is not null)
+                    taken.Add(entry);
+            }
+            if (taken.Count == 0) continue;
+
+            foreach (var entry in taken)
+                removed.Add(entry.Id);
+
+            if (taken.Count == 1)
+            {
+                var only = taken[0];
+                var (x, y) = Game.ScatterDropPosition(player, me, rng);
+                var there = only.Lying with { GridX = x, GridY = y };
+                uint newId = ground.Redrop(there, only.By, only.Shared, only.Alloc);
+                spawned.Add((newId, there));
+                continue;
+            }
+
+            long total = 0;
+            string? note = null;
+            foreach (var entry in taken)
+            {
+                total += Math.Max(1, (int)entry.Lying.Item.StackSize);
+                note = PlayerInventories.CombineStackNotes(note, entry.Lying.Item.Note);
+            }
+            var first = taken[0];
+            var baseItem = first.Lying.Item with { Note = note };
+            int chunksEmitted = 0;
+            while (total > 0)
+            {
+                ushort chunk = (ushort)Math.Min(total, bucket.MaxStack);
+                total -= chunk;
+                var (x, y) = Game.ScatterDropPosition(player, me, rng);
+                var there = first.Lying with { GridX = x, GridY = y, Item = baseItem with { StackSize = chunk } };
+                uint newId = ground.Redrop(there, first.By, first.Shared, first.Alloc);
+                spawned.Add((newId, there));
+                chunksEmitted++;
+            }
+            mergedSources += taken.Count;
+            mergedOutputs += chunksEmitted;
         }
-        Tell(player, moved.Count == 0 ? "no loot to bring" + (hidden > 0 ? $" ({hidden} hidden by the filter)" : "")
-            : $"brought {moved.Count} item(s)" + (hidden > 0 ? $", left {hidden} the filter hides" : ""));
+
+        foreach (var entry in singles)
+        {
+            if (spawned.Count >= _choices.Loot.MaxItems) break;
+            if (ground.Take(entry.Id, entry.Lying) is null) continue;
+            var (x, y) = Game.ScatterDropPosition(player, me, rng);
+            var there = entry.Lying with { GridX = x, GridY = y };
+            uint newId = ground.Redrop(there, entry.By, entry.Shared, entry.Alloc);
+            removed.Add(entry.Id);
+            spawned.Add((newId, there));
+        }
+
+        foreach (var (newId, there) in spawned)
+            await Game.SendGroundItem(player, newId, there, $"qol: loot -> 0x{newId:x} at the player's feet", justDropped: true);
+        foreach (uint oldId in removed)
+            await Game.SendWorldRemoval(player, oldId, $"qol: loot 0x{oldId:x} brought to the player");
+
+        string hiddenNote = hidden > 0 ? $" ({hidden} hidden by the filter)" : "";
+        string mergeNote = mergedSources > mergedOutputs ? $" (merged {mergedSources} stacks into {mergedOutputs})" : "";
+        Tell(player, spawned.Count == 0
+            ? "no loot to bring" + hiddenNote
+            : $"brought {spawned.Count} item(s){mergeNote}" + (hidden > 0 ? $", left {hidden} the filter hides" : ""));
     }
 
     // ---- identify all filter-shown unidentified items on the ground in the current area/map ----

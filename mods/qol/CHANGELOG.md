@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.0.5] - 2026-12-16
+
+- Added stack merging to the Loot vacuum button (`BringLoot`, configurable via `loot.mergeStacks`, on by default): separate stacks of compatible currencies, scrolls, fragments, cards, shards, and gold merge into combined stacks at your feet.
+- Added the shared neon bunny / golden door Waypoint mod icon (`icon.png`).
+
 ## [2.0.4] - 2026-12-16
 
 - Fixed Heist contraband currency and items being auto-stashed, auto-picked up, or swept by Deposit All / Auto-Remove Hidden (`QolLoot.cs`, `QolStash.cs`), so contraband items remain intact in inventory until escaped.
