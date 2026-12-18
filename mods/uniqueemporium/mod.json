@@ -3,7 +3,7 @@
   "name": "LootSloots Wonderous Community Unique Antiques Emporium",
   "description": "Adds 33 original endgame Tier 1 and Tier 0 chase uniques with custom PoE-style 2D art, authentic custom explicit modifiers, spectral weapon companions, and a native LECE Ouroboros Wheel passive picker.",
   "author": "marshmellion",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],
@@ -86,11 +86,23 @@
       "Art/2DItems/Uniques/Mods/uniqueemporium/IdolForgottenPantheon.dds",
       "Art/2DItems/Uniques/Mods/uniqueemporium/IdolForgottenPantheon.dds.header",
       "Art/2DItems/Uniques/Mods/uniqueemporium/CartographersTotem.dds",
-      "Art/2DItems/Uniques/Mods/uniqueemporium/CartographersTotem.dds.header"
+      "Art/2DItems/Uniques/Mods/uniqueemporium/CartographersTotem.dds.header",
+      "Art/2DArt/Mods/uniqueemporium/EmporiumSymbol.dds",
+      "Art/2DArt/Mods/uniqueemporium/EmporiumSymbol.dds.header"
     ],
     "replaces": [],
     "datPatches": [
       "patches/uniqueemporium.datpatch.json"
+    ],
+    "spritePatches": [
+      {
+        "name": "Art/2DArt/UIImages/InGame/LocalExileEmporiumSymbol",
+        "texture": "Art/2DArt/Mods/uniqueemporium/EmporiumSymbol.dds",
+        "x1": 0,
+        "y1": 0,
+        "x2": 43,
+        "y2": 43
+      }
     ],
     "rawAccess": false,
     "customOpcodes": [],
@@ -430,6 +442,16 @@
       {
         "table": "ModType",
         "entryId": "LocalExileEmporium",
+        "mode": "append"
+      },
+      {
+        "table": "ModType",
+        "entryId": "LocalExileEmporiumMarker",
+        "mode": "append"
+      },
+      {
+        "table": "Mods",
+        "entryId": "LocalExileEmporiumMarker",
         "mode": "append"
       }
     ],

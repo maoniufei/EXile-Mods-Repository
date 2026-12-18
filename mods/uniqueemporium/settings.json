@@ -45,6 +45,36 @@
         }
       }
     },
+    "lootFilter": {
+      "type": "group",
+      "label": "Loot Filter & Ground Symbol",
+      "description": "Always show dropped Emporium uniques even in strict loot filters and mark them on the ground with the custom Emporium emblem.",
+      "settings": {
+        "bypassLootFilter": {
+          "type": "bool",
+          "default": true,
+          "label": "Bypass loot filter for Emporium uniques",
+          "description": "Marks dropped Emporium uniques with the Emporium enchantment and adds a top-priority Show rule to your loot filters (and Exciting/online copies).",
+          "applies": "now"
+        },
+        "showGroundSymbol": {
+          "type": "bool",
+          "default": true,
+          "label": "Show custom Emporium symbol on ground labels (LECE)",
+          "description": "Displays the custom Emporium crest emblem beside dropped Unique Emporium item labels when LECE is active.",
+          "applies": "now"
+        },
+        "filterFolder": {
+          "type": "text",
+          "default": "",
+          "minLength": 0,
+          "maxLength": 260,
+          "label": "Loot filter folder",
+          "description": "Leave blank to use your default Documents\\My Games\\Path of Exile filter folder.",
+          "applies": "now"
+        }
+      }
+    },
     "keybinds": {
       "type": "group",
       "label": "Keybinds (LECE)",

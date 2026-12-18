@@ -15,7 +15,15 @@ public sealed partial class UniqueEmporiumMod : IMod
     public sealed class EmporiumSettings
     {
         public DropSettings Drops { get; set; } = new();
+        public LootFilterSettings LootFilter { get; set; } = new();
         public KeybindSettings Keybinds { get; set; } = new();
+    }
+
+    public sealed class LootFilterSettings
+    {
+        public bool BypassLootFilter { get; set; } = true;
+        public bool ShowGroundSymbol { get; set; } = true;
+        public string FilterFolder { get; set; } = "";
     }
 
     public sealed class KeybindSettings
@@ -40,7 +48,9 @@ public sealed partial class UniqueEmporiumMod : IMod
             var loaded = ModContext.Settings<EmporiumSettings>();
             Settings = loaded ?? new EmporiumSettings();
             Settings.Drops ??= new DropSettings();
+            Settings.LootFilter ??= new LootFilterSettings();
             Settings.Keybinds ??= new KeybindSettings();
+            Settings.LootFilter.FilterFolder ??= "";
             Settings.Drops.DropRateMultiplier = Math.Clamp(Settings.Drops.DropRateMultiplier, 0.0, 100.0);
             Settings.Drops.DirectChaseChance = Math.Clamp(Settings.Drops.DirectChaseChance, 0.0, 1.0);
             Settings.Drops.MinAreaLevel = Math.Clamp(Settings.Drops.MinAreaLevel, 1, 100);
@@ -51,6 +61,8 @@ public sealed partial class UniqueEmporiumMod : IMod
             Settings = new EmporiumSettings();
         }
         ReregisterDropWeights(ModContext.Manifest.Id);
+        Log(SyncLootFilters());
+        LastGroundSymbolSignature.Clear();
     }
 
     public void Load(IModContext mod)
@@ -67,6 +79,7 @@ public sealed partial class UniqueEmporiumMod : IMod
         RegisterLeagueContentHooks(owner);
         RegisterOuroborosUiHooks(owner);
         RegisterCommands(owner);
+        Log(SyncLootFilters());
 
         Log($"LootSloots Wonderous Community Unique Antiques Emporium loaded ({AllEntries.Count} T1-T0 uniques registered via UniqueCatalog overlays, drop mult={Settings.Drops.DropRateMultiplier:F2}x).");
     }

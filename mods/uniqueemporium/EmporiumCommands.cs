@@ -38,15 +38,18 @@ public sealed partial class UniqueEmporiumMod
         if (sub == "rates")
         {
             var ds = Settings.Drops;
+            var lf = Settings.LootFilter;
             double mult = ds.Enabled ? ds.DropRateMultiplier : 0.0;
-            Tell(player, $"Emporium Drops: enabled={ds.Enabled}, multiplier={ds.DropRateMultiplier:F2}x (effective weight {0.0014 * mult:F5}; HH/MB parity ~0.00112), directChaseChance={ds.DirectChaseChance:P3} on Unique/Boss, minAreaLevel={ds.MinAreaLevel}, unidentifiedOnDrop={ds.UnidentifiedOnDrop}.");
+            Tell(player, $"Emporium Drops: enabled={ds.Enabled}, multiplier={ds.DropRateMultiplier:F2}x (effective weight {0.0014 * mult:F5}; HH/MB parity ~0.00112), directChaseChance={ds.DirectChaseChance:P3} on Unique/Boss, minAreaLevel={ds.MinAreaLevel}, unidentifiedOnDrop={ds.UnidentifiedOnDrop}, bypassLootFilter={lf.BypassLootFilter}, showGroundSymbol={lf.ShowGroundSymbol}.");
             return;
         }
         if (sub == "reloadsettings")
         {
             ReloadSettings();
             var ds = Settings.Drops;
-            Tell(player, $"Reloaded Unique Emporium settings: enabled={ds.Enabled}, multiplier={ds.DropRateMultiplier:F2}x, directChaseChance={ds.DirectChaseChance:P3}, minAreaLevel={ds.MinAreaLevel}, unidentifiedOnDrop={ds.UnidentifiedOnDrop}.");
+            var lf = Settings.LootFilter;
+            await PushGroundSymbolsIfChangedAsync(player, force: true);
+            Tell(player, $"Reloaded Unique Emporium settings: enabled={ds.Enabled}, multiplier={ds.DropRateMultiplier:F2}x, directChaseChance={ds.DirectChaseChance:P3}, minAreaLevel={ds.MinAreaLevel}, unidentifiedOnDrop={ds.UnidentifiedOnDrop}, bypassLootFilter={lf.BypassLootFilter}, showGroundSymbol={lf.ShowGroundSymbol}.");
             return;
         }
         if (sub is "vs" or "voidsunder")

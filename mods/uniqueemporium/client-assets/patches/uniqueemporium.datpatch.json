@@ -845,6 +845,15 @@
             "Stats": [],
             "ModSellPriceTypesKeys": []
           }
+        },
+        {
+          "key": "mt_localexileemporiummarker",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Name": "LocalExileEmporiumMarker",
+            "Stats": [],
+            "ModSellPriceTypesKeys": []
+          }
         }
       ]
     },
@@ -2192,6 +2201,36 @@
             "StatsKey2": 3414,
             "Stat2Min": 8,
             "Stat2Max": 12,
+            "StatsKey3": null,
+            "StatsKey4": null,
+            "StatsKey5": null,
+            "StatsKey6": null,
+            "StatsKey7": null,
+            "StatsKey8": null,
+            "Families": [],
+            "TagsKeys": [],
+            "ImplicitTagsKeys": [],
+            "GrantedEffectsPerLevelKeys": [],
+            "SpawnWeight_TagsKeys": [],
+            "SpawnWeight_Values": [],
+            "GenerationWeight_TagsKeys": [],
+            "GenerationWeight_Values": [],
+            "CraftingItemClassRestrictions": [],
+            "HasHardmodeStatValues": false
+          }
+        },
+        {
+          "key": "mod_localexileemporiummarker",
+          "cloneFromId": "SocketedCursesUncastableUnique",
+          "fields": {
+            "Id": "LocalExileEmporiumMarker",
+            "Name": "Emporium",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 10,
+            "ModTypeKey": "$ref:ModType:mt_localexileemporiummarker",
+            "StatsKey1": null,
+            "StatsKey2": null,
             "StatsKey3": null,
             "StatsKey4": null,
             "StatsKey5": null,

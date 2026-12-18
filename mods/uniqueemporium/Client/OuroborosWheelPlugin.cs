@@ -38,8 +38,26 @@ public sealed class OuroborosWheelPlugin : IClientMod
     bool _searchDirty;
     string? _lastSyncedToggleKey;
 
+    const string EmporiumSymbolTexturePath = "Art/2DArt/Mods/uniqueemporium/EmporiumSymbol.dds";
+    const string EmporiumSymbolSpritePath = "Art/2DArt/UIImages/InGame/LocalExileEmporiumSymbol";
+
+    sealed class GroundSymbolPair(IPicture left, IPicture right)
+    {
+        public IPicture Left { get; } = left;
+        public IPicture Right { get; } = right;
+        public float LastLeftX = float.NaN;
+        public float LastRightX = float.NaN;
+        public float LastY = float.NaN;
+        public float LastSize = float.NaN;
+    }
+
     readonly Dictionary<uint, MegalomaniaMirrorInfoDto> _mirrorJewels = [];
     readonly Dictionary<uint, MonolithInfoDto> _monolithJewels = [];
+    readonly Dictionary<uint, GroundSymbolItemDto> _groundEmporiumItems = [];
+    readonly List<GroundSymbolPair> _groundSymbolPool = [];
+    bool _groundSymbolsEnabled = true;
+    bool _hasNativeItemSymbol;
+    nint _groundSymbolParentHandle;
 
     public void Load(IClientContext context)
     {
@@ -96,6 +114,21 @@ public sealed class OuroborosWheelPlugin : IClientMod
             }),
             OuroborosWheelProtocol.MonolithPushType));
 
+        context.TrackDisposable(context.Net.On<GroundSymbolsStateDto>(
+            push => context.Scheduler.RunOnGameThread(() =>
+            {
+                if (_unloading || push is null) return;
+                _groundSymbolsEnabled = push.Enabled;
+                _groundEmporiumItems.Clear();
+                if (push.Items is not null)
+                {
+                    foreach (var it in push.Items)
+                        _groundEmporiumItems[it.EntityId] = it;
+                }
+            }),
+            OuroborosWheelProtocol.GroundSymbolsPushType));
+
+        TryRegisterEmporiumItemSymbol(context);
         context.TrackDisposable(context.Game.Tooltips.RegisterItemTooltipAugmenter(AugmentEmporiumTooltips, priority: 20));
         RegisterEmporiumStatDescriptions(context);
 
@@ -121,12 +154,16 @@ public sealed class OuroborosWheelPlugin : IClientMod
             ctx.Game.Lifecycle.Disconnected -= OnDisconnected;
         }
         CloseWindow();
+        DestroyGroundSymbols();
+        _groundEmporiumItems.Clear();
         _ctx = null;
     }
 
     void OnAreaEntered(AreaEventArgs _)
     {
         _failed = false;
+        _groundEmporiumItems.Clear();
+        DestroyGroundSymbols();
         try { _ctx?.Net.Send(new { Poll = true }, OuroborosWheelProtocol.PollType); } catch { }
     }
 
@@ -134,6 +171,8 @@ public sealed class OuroborosWheelPlugin : IClientMod
     {
         _searchFocused = false;
         _searchDirty = false;
+        _groundEmporiumItems.Clear();
+        DestroyGroundSymbols();
         CloseWindow();
     }
 
@@ -142,6 +181,8 @@ public sealed class OuroborosWheelPlugin : IClientMod
         _searchFocused = false;
         _searchDirty = false;
         _state = null;
+        _groundEmporiumItems.Clear();
+        DestroyGroundSymbols();
         CloseWindow();
     }
 
@@ -160,6 +201,8 @@ public sealed class OuroborosWheelPlugin : IClientMod
                 SendSearchNow();
             }
         }
+
+        UpdateGroundSymbols(ctx);
 
         if (_state is not { } st) return;
         if (st.Visible && _window is { IsOpen: true })
@@ -747,6 +790,152 @@ public sealed class OuroborosWheelPlugin : IClientMod
         }
 
         return [];
+    }
+
+    void TryRegisterEmporiumItemSymbol(IClientContext context)
+    {
+        try
+        {
+            ITooltipService? tooltips = context.Game.Tooltips;
+            if (tooltips is null) return;
+
+            MethodInfo? register =
+                typeof(ITooltipService).GetMethod("RegisterItemSymbol", [typeof(string), typeof(string)]) ??
+                tooltips.GetType().GetMethod("RegisterItemSymbol", [typeof(string), typeof(string)]);
+            if (register is null) return;
+
+            if (register.Invoke(tooltips, ["LocalExileEmporiumMarker", EmporiumSymbolSpritePath]) is IDisposable handle)
+            {
+                context.TrackDisposable(handle);
+                _hasNativeItemSymbol = true;
+                context.Logger.Info("uniqueemporium.Client: registered LocalExileEmporiumMarker ground emblem.");
+            }
+        }
+        catch
+        {
+            // Fallback Picture label overlay handles ground symbols on hosts without RegisterItemSymbol.
+        }
+    }
+
+    void UpdateGroundSymbols(IClientContext ctx)
+    {
+        if (!_groundSymbolsEnabled || _hasNativeItemSymbol || _groundEmporiumItems.Count == 0)
+        {
+            HideAllGroundSymbols();
+            return;
+        }
+
+        try
+        {
+            if (ctx.Game.Screens.IsPanelOpen(GamePanel.PassiveTree) || ctx.Game.Screens.IsPanelOpen(GamePanel.AtlasPassiveTree))
+            {
+                HideAllGroundSymbols();
+                return;
+            }
+
+            IUiControl? hud = ctx.Game.Screens.GetPanelControl(GamePanel.Hud);
+            if (hud is null || hud.NativeHandle == 0 || hud.Rect.Width <= 100f || hud.Rect.Height <= 100f)
+            {
+                DestroyGroundSymbols();
+                return;
+            }
+
+            if (_groundSymbolParentHandle != hud.NativeHandle)
+            {
+                DestroyGroundSymbols();
+                _groundSymbolParentHandle = hud.NativeHandle;
+            }
+
+            int used = 0;
+            foreach (uint entityId in _groundEmporiumItems.Keys)
+            {
+                ItemFilterResult res = ctx.Game.ItemFilter.GetWorldItemResult(entityId);
+                if (!res.IsVisible || res.LabelRect is not { Width: > 4f, Height: > 4f } rect)
+                    continue;
+                if (rect.X + rect.Width < -40f || rect.Y + rect.Height < -40f || rect.Y > 1680f || rect.X > 4600f)
+                    continue;
+
+                GroundSymbolPair pair;
+                if (used < _groundSymbolPool.Count)
+                {
+                    pair = _groundSymbolPool[used];
+                }
+                else
+                {
+                    var left = (IPicture)ctx.Game.Ui.CreateControl(hud, UiControlKind.Picture, $"emp_gsym_{used}_l");
+                    left.SetTexture(EmporiumSymbolTexturePath, resizeToImage: false);
+                    var right = (IPicture)ctx.Game.Ui.CreateControl(hud, UiControlKind.Picture, $"emp_gsym_{used}_r");
+                    right.SetTexture(EmporiumSymbolTexturePath, resizeToImage: false);
+                    pair = new GroundSymbolPair(left, right);
+                    _groundSymbolPool.Add(pair);
+                }
+
+                float size = Math.Clamp(rect.Height * 0.92f, 20f, 44f);
+                float y = rect.Y + (rect.Height - size) * 0.5f;
+                float leftX = rect.X - size - 4f;
+                float rightX = rect.X + rect.Width + 4f;
+
+                if (!pair.Left.Visible) pair.Left.Visible = true;
+                if (!pair.Right.Visible) pair.Right.Visible = true;
+
+                if (float.IsNaN(pair.LastSize) || MathF.Abs(pair.LastSize - size) > 0.25f)
+                {
+                    pair.Left.SetSize(size, size);
+                    pair.Right.SetSize(size, size);
+                    pair.LastSize = size;
+                }
+
+                if (float.IsNaN(pair.LastY) || float.IsNaN(pair.LastLeftX)
+                    || MathF.Abs(pair.LastLeftX - leftX) > 1.0f || MathF.Abs(pair.LastY - y) > 1.0f)
+                {
+                    pair.Left.MoveTo(leftX, y);
+                    pair.LastLeftX = leftX;
+                }
+
+                if (float.IsNaN(pair.LastY) || float.IsNaN(pair.LastRightX)
+                    || MathF.Abs(pair.LastRightX - rightX) > 1.0f || MathF.Abs(pair.LastY - y) > 1.0f)
+                {
+                    pair.Right.MoveTo(rightX, y);
+                    pair.LastRightX = rightX;
+                }
+
+                pair.LastY = y;
+                used++;
+            }
+
+            for (int i = used; i < _groundSymbolPool.Count; i++)
+            {
+                var p = _groundSymbolPool[i];
+                if (p.Left.Visible) p.Left.Visible = false;
+                if (p.Right.Visible) p.Right.Visible = false;
+            }
+        }
+        catch
+        {
+            HideAllGroundSymbols();
+        }
+    }
+
+    void HideAllGroundSymbols()
+    {
+        for (int i = 0; i < _groundSymbolPool.Count; i++)
+        {
+            var p = _groundSymbolPool[i];
+            try { if (p.Left.Visible) p.Left.Visible = false; } catch { }
+            try { if (p.Right.Visible) p.Right.Visible = false; } catch { }
+        }
+    }
+
+    void DestroyGroundSymbols()
+    {
+        for (int i = 0; i < _groundSymbolPool.Count; i++)
+        {
+            var p = _groundSymbolPool[i];
+            try { p.Left.Destroy(); } catch { }
+            try { p.Right.Destroy(); } catch { }
+        }
+        _groundSymbolPool.Clear();
+        _groundSymbolParentHandle = 0;
     }
 
     static string ReadEmbedded(string logicalName)

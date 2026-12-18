@@ -143,6 +143,8 @@ public sealed partial class UniqueEmporiumMod
 
         if (added > 0)
             Log($"uniqueemporium: registered {added} custom LocalExileEmporium explicit mod overlays.");
+
+        RegisterEmporiumMarkerOverlay(owner, rowMap);
     }
 
     internal static bool HasLocalExileEmporiumMod(Item? item, ModCatalog mods)
@@ -150,7 +152,7 @@ public sealed partial class UniqueEmporiumMod
         if (item is null) return false;
         foreach (var im in item.Mods)
         {
-            if (mods.ByHash(im.Hash) is { Id: { } id } && id.StartsWith("LocalExileEmporium", StringComparison.Ordinal))
+            if (mods.ByHash(im.Hash) is { Id: { } id } && id.StartsWith("LocalExileEmporium_", StringComparison.Ordinal))
                 return true;
         }
         return false;
@@ -371,25 +373,25 @@ public sealed partial class UniqueEmporiumMod
     {
         if (name == Uniques.SeventhSeal)
         {
-            return item with
+            item = item with
             {
                 Sockets = Enumerable.Repeat(new ItemSocket(SocketColour.White), 6).ToArray(),
                 Links = [6],
             };
         }
-        if (name == Uniques.OuroborosCoil)
+        else if (name == Uniques.OuroborosCoil)
         {
-            return item with
+            item = item with
             {
                 Sockets = Enumerable.Repeat(new ItemSocket(SocketColour.Abyss), 4).ToArray(),
                 Links = null,
             };
         }
-        if (name == Uniques.MastermindsSkeletonKey)
+        else if (name == Uniques.MastermindsSkeletonKey)
         {
-            return item with { Corrupted = true };
+            item = item with { Corrupted = true };
         }
-        if (name == Uniques.SundererAtlas)
+        else if (name == Uniques.SundererAtlas)
         {
             if (catalog.Mods.ById("WeaponCountsAsAllOneHandedWeapons__1") is { } vMod
                 && !item.Mods.Any(m => m.Hash == vMod.Hash))
@@ -397,10 +399,10 @@ public sealed partial class UniqueEmporiumMod
                 var updatedMods = new List<ItemMod>(item.Mods.Count + 1);
                 updatedMods.Add(new ItemMod(ModSection.Implicit, vMod.Hash, [.. vMod.MaxValues()]));
                 updatedMods.AddRange(item.Mods);
-                return item with { Mods = updatedMods };
+                item = item with { Mods = updatedMods };
             }
         }
-        if (name == Uniques.MegalomaniasMirror && catalog.ByHash(item.TypeHash) is { Cluster: { } largeCluster })
+        else if (name == Uniques.MegalomaniasMirror && catalog.ByHash(item.TypeHash) is { Cluster: { } largeCluster })
         {
             var body = item.Mods.Where(m => m.Section != ModSection.Enchant
                 && catalog.Mods.ByHash(m.Hash)?.Id is not ("JewelExpansionPassiveNodes" or "JewelExpansionJewelNodesLarge1" or "JewelExpansionJewelNodesLarge2___"))
@@ -450,15 +452,19 @@ public sealed partial class UniqueEmporiumMod
                 }
             }
 
-            return item with { Mods = [.. largeCluster.Enchants(theme: null, passives: 12, sockets: 2), .. body] };
+            var existingCustomEnchants = item.Mods.Where(m => m.Section == ModSection.Enchant
+                && string.Equals(catalog.Mods.ByHash(m.Hash)?.Id, EmporiumMarkerId, StringComparison.Ordinal));
+            item = item with { Mods = [.. largeCluster.Enchants(theme: null, passives: 12, sockets: 2), .. existingCustomEnchants, .. body] };
         }
-        if (name == Uniques.OuroborosWheel && catalog.ByHash(item.TypeHash) is { Cluster: { } medCluster })
+        else if (name == Uniques.OuroborosWheel && catalog.ByHash(item.TypeHash) is { Cluster: { } medCluster })
         {
             var body = item.Mods.Where(m => m.Section != ModSection.Enchant
                 && catalog.Mods.ByHash(m.Hash)?.Id is not ("JewelExpansionPassiveNodes" or "JewelExpansionJewelNodesMedium"));
-            return item with { Mods = [.. medCluster.Enchants(theme: null, passives: 6, sockets: 1), .. body] };
+            var existingCustomEnchants = item.Mods.Where(m => m.Section == ModSection.Enchant
+                && string.Equals(catalog.Mods.ByHash(m.Hash)?.Id, EmporiumMarkerId, StringComparison.Ordinal));
+            item = item with { Mods = [.. medCluster.Enchants(theme: null, passives: 6, sockets: 1), .. existingCustomEnchants, .. body] };
         }
-        return item;
+        return ApplyEmporiumMarker(item, catalog);
     }
 
     static EmporiumEntry Make(

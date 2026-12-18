@@ -1,6 +1,7 @@
 using System.Buffers;
 using System.Buffers.Binary;
 using System.Collections.Concurrent;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using LocalExile.UniqueEmporium;
@@ -11,6 +12,7 @@ public sealed partial class UniqueEmporiumMod
     static readonly ConcurrentDictionary<string, (bool Visible, string Filter, string Search, int Page)> OuroborosUiPrefs = new(StringComparer.OrdinalIgnoreCase);
     static readonly ConcurrentDictionary<string, IClientChannel> OuroborosChannels = new(StringComparer.Ordinal);
     static readonly ConcurrentDictionary<string, bool> OuroborosPlugins = new(StringComparer.Ordinal);
+    static readonly ConditionalWeakTable<Player, StrongBox<long>> LastGroundSymbolPollTick = new();
     static readonly JsonSerializerOptions JsonReadOptions = new() { PropertyNameCaseInsensitive = true };
     static long _nmodSeq;
 
@@ -42,6 +44,7 @@ public sealed partial class UniqueEmporiumMod
                     await PushOuroborosStateAsync(channel.Player, channel);
                     await PushMegalomaniaMirrorStateAsync(channel.Player, channel);
                     await PushMonolithStateAsync(channel.Player, channel);
+                    await PushGroundSymbolsIfChangedAsync(channel.Player, channel, force: true);
                 }
                 return false; // Let other mods also observe handshake
             }
@@ -57,6 +60,7 @@ public sealed partial class UniqueEmporiumMod
                 await PushOuroborosStateAsync(channel.Player, channel);
                 await PushMegalomaniaMirrorStateAsync(channel.Player, channel);
                 await PushMonolithStateAsync(channel.Player, channel);
+                await PushGroundSymbolsIfChangedAsync(channel.Player, channel, force: true);
                 return true;
             }
 
@@ -73,6 +77,7 @@ public sealed partial class UniqueEmporiumMod
 
         GameEvents.PlayerEntered.Add(owner, async player =>
         {
+            EnsureFiltersSyncedOnEnter();
             var ch = Client.For(player);
             if (ch.Connected && OuroborosPlugins.ContainsKey(ch.ConnectionId))
             {
@@ -80,6 +85,7 @@ public sealed partial class UniqueEmporiumMod
                 await PushOuroborosStateAsync(player, ch);
                 await PushMegalomaniaMirrorStateAsync(player, ch);
                 await PushMonolithStateAsync(player, ch);
+                await PushGroundSymbolsIfChangedAsync(player, ch, force: true);
             }
             if (IsOuroborosWheelActive(player) && GetOuroborosSelectedNodes(player).Count > 0)
             {
@@ -88,6 +94,16 @@ public sealed partial class UniqueEmporiumMod
                 await SendOuroborosPassivesAsync(player);
             }
         });
+
+        GameEvents.AreaTick.Add(owner, GameEvents.Always(async (player, _) =>
+        {
+            if (player.Closed || player.LeavingArea || !player.Connection.PlayerSent) return;
+            var box = LastGroundSymbolPollTick.GetOrCreateValue(player);
+            long now = Environment.TickCount64;
+            if (now - box.Value < 250) return;
+            box.Value = now;
+            await PushGroundSymbolsIfChangedAsync(player);
+        }));
     }
 
     internal static bool IsOuroborosWheelActive(Player player)

@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.6] - 2026-12-17
+
+- Added a default-on loot filter bypass (`lootFilter.bypassLootFilter`): marks dropped Unique Emporium items with the `LocalExileEmporiumMarker` (`HasEnchantment "Emporium"`) enchantment and automatically adds a top-priority `Show` rule across local and online/`.filter` files (including Exciting Items filter copies).
+- Added a custom antique-gold and amethyst Emporium crest emblem (`EmporiumSymbol.dds`) registered via `spritePatches` and rendered beside dropped Emporium item ground labels via the LECE client plugin (`lootFilter.showGroundSymbol`, on by default).
+
 ## [1.0.5] - 2026-12-16
 
 - Replaced the socketed trap modifier on **Ouroboros, Coil of the First Wyrm** with `TrapDamageUniqueBelt6` (`30-40% increased Trap Damage`), plus automatic login migration for existing Ouroboros belts.

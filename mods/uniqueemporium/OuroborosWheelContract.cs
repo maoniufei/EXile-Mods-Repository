@@ -17,6 +17,7 @@ public static class OuroborosWheelProtocol
     public const string StatePushType = "WheelStatePush";
     public const string MirrorPushType = "MirrorStatePush";
     public const string MonolithPushType = "MonolithStatePush";
+    public const string GroundSymbolsPushType = "GroundSymbolsPush";
     public const int MaxSelectedNodes = 3;
 }
 
@@ -73,3 +74,13 @@ public sealed record MonolithInfoDto(
 
 public sealed record MonolithStateDto(
     List<MonolithInfoDto> Jewels);
+
+public sealed record GroundSymbolItemDto(
+    uint EntityId,
+    string Name,
+    int GridX,
+    int GridY);
+
+public sealed record GroundSymbolsStateDto(
+    bool Enabled,
+    List<GroundSymbolItemDto> Items);
