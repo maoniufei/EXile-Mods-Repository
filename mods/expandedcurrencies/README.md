@@ -35,6 +35,15 @@ If you play without the LECE client plugin or prefer chat shortcuts, all `/ec` c
 - **`keep`** (default `[]`): List of currency display names to leave in your inventory when using **Deposit All**.
 - **`keybinds.toggle`** (default `""`, unbound): Optional LECE hotkey to toggle the Expanded Currencies panel (for example `Ctrl+Shift+E`, `Alt+E`, or `F11`), customizable directly in Waypoint's mod **Settings** and synced live in-game.
 
+## Simplified Chinese Localization
+
+The bundled player-facing copy is Simplified Chinese (`zh-CN`): panel labels and hints, search and category filters, settings labels and descriptions, chat replies, and the catalog of supported currencies.
+
+- `ExpandedCurrenciesZh.cs` maps stable `Metadata/Items/...` IDs to Chinese display names and descriptions for the built-in catalog and the known unregistered stackable currencies added by other installed mods (currently Forbidden Crafting). Item identity, protocol values and stored balances continue to use the original IDs and hashes.
+- Custom currencies registered through the AppDomain hooks keep the display name, category and description supplied by their registering mod. The `excitingitems` localization registers Chinese text for its orbs.
+- The panel search accepts Chinese IME input and Unicode clipboard text. `/ec list` and `/ec catalog` accept Chinese display names and categories as well as the original English values; `/ec take` accepts Chinese display names and original English names. The `keep` setting also accepts both names.
+- `/ec` command keywords, setting keys, low-level category keys and the `expandedcurrencies.toggle` keybind ID are unchanged.
+
 ## For Mod Authors: Registering Custom Currencies
 
 Any server mod can register custom currencies regardless of load order via `AppDomain.CurrentDomain` with no compile-time dependency:

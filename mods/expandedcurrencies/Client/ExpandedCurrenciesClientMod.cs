@@ -41,7 +41,7 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
     const uint ExpandedInventoryId = 85;
 
     static readonly string[] Categories =
-        ["All", "Mod Orbs", "Ducats", "Special", "Reports", "Runes", "Omens", "Tattoos"];
+        ["全部", "模组宝珠", "纪念币", "特殊", "侦查报告", "符文", "预兆", "文身"];
 
     sealed record DisplaySlot(
         string Id,
@@ -141,17 +141,18 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
         _lastSyncedToggleKey = null;
         IGameServices game = context.Game;
 
-        _btnUiTemplate = BuildButtonTemplate("Expanded", BtnW, BtnH);
+        _btnUiTemplate = BuildButtonTemplate("扩展", BtnW, BtnH);
 
         context.TrackDisposable(game.Input.Keybinds.Register(
             "expandedcurrencies.toggle",
-            "Expanded Currencies: toggle panel",
+            "扩展通货：开关面板",
             KeyChord.None,
             TogglePanel,
             allowWhenTextInputFocused: false,
             suppressGameInput: false));
 
         context.TrackDisposable(game.Input.OnKey(OnKey, priority: -100, allowWhenTextInputFocused: true));
+        context.TrackDisposable(game.Input.OnChar(OnChar, priority: -100, allowWhenTextInputFocused: true));
         context.TrackDisposable(game.Input.OnMouse(OnMouse, priority: 20, allowWhenTextInputFocused: false));
 
         context.TrackDisposable(context.Net.On<ExpandedCatalogChunk>(
@@ -599,7 +600,7 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
 
         int storedKinds;
         lock (_dataLock) storedKinds = _storedKinds;
-        string btnLabel = storedKinds > 0 ? $"Expanded ({storedKinds})" : "Expanded";
+        string btnLabel = storedKinds > 0 ? $"扩展 ({storedKinds})" : "扩展";
         SyncCurrencyTabButton(currencyTab, stashPanel, stashRect, btnLabel);
 
         if (!stashPanelOpen)
@@ -702,7 +703,7 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
                 _btnFace.Clicked += TogglePanel;
                 _btnParentHandle = stashPanel.NativeHandle;
                 _btnSetX = _btnSetY = float.NaN;
-                _btnText = "Expanded";
+                _btnText = "扩展";
             }
             catch (Exception e)
             {
@@ -856,7 +857,7 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
         string text = _searchFocused
             ? $"{_searchPending}|"
             : string.IsNullOrEmpty(_searchPending)
-                ? "Click or Ctrl+F to search..."
+                ? "点击或按 Ctrl+F 搜索……"
                 : _searchPending;
         if (_searchLabel.Text != text)
             _searchLabel.Text = text;
@@ -883,52 +884,6 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
 
     static bool IsModifierVirtualKey(int vk) =>
         vk is 0x10 or 0x11 or 0x12 or 0x14 or (>= 0xA0 and <= 0xA5);
-
-    static bool TryMapVirtualKeyToChar(int vk, bool shift, out char ch)
-    {
-        if (vk == 0x20) { ch = ' '; return true; }
-        if (vk is >= 0x41 and <= 0x5A)
-        {
-            ch = (char)(shift ? vk : vk + 32);
-            return true;
-        }
-        if (vk is >= 0x30 and <= 0x39)
-        {
-            if (!shift) { ch = (char)vk; return true; }
-            ch = (vk - 0x30) switch
-            {
-                0 => ')',
-                1 => '!',
-                2 => '@',
-                3 => '#',
-                4 => '$',
-                5 => '%',
-                6 => '^',
-                7 => '&',
-                8 => '*',
-                9 => '(',
-                _ => '\0',
-            };
-            return ch != '\0';
-        }
-        if (vk is >= 0x60 and <= 0x69) { ch = (char)('0' + (vk - 0x60)); return true; }
-        ch = vk switch
-        {
-            0x6B => '+',
-            0x6D => '-',
-            0x6E => '.',
-            0x6F => '/',
-            0xBA => shift ? ':' : ';',
-            0xBB => shift ? '+' : '=',
-            0xBC => shift ? '<' : ',',
-            0xBD => shift ? '_' : '-',
-            0xBE => shift ? '>' : '.',
-            0xBF => shift ? '?' : '/',
-            0xDE => shift ? '"' : '\'',
-            _ => '\0',
-        };
-        return ch != '\0';
-    }
 
     void OnKey(KeyEventArgs e)
     {
@@ -1009,7 +964,9 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
                         for (int i = 0; i < clip.Length && sb.Length < 64; i++)
                         {
                             char c = clip[i];
-                            if (c is >= ' ' and <= '~')
+                            if (c is '\r' or '\n' or '\t')
+                                c = ' ';
+                            if (!char.IsControl(c))
                                 sb.Append(c);
                         }
                         _searchPending = sb.ToString();
@@ -1032,12 +989,19 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
         }
 
         if (alt) return;
+    }
 
-        if (_searchPending.Length < 64 && TryMapVirtualKeyToChar(vk, shift, out char ch))
-        {
-            _searchPending += ch;
-            ScheduleSearchUpdate();
-        }
+    // All printable input, including Chinese IME composition results, arrives here as WM_CHAR.
+    // Keeping this separate from OnKey avoids injecting raw pinyin letters while the IME is composing.
+    void OnChar(CharEventArgs e)
+    {
+        if (_unloading || !_showPanel || !_stashOpen || !_searchFocused) return;
+        e.Handled = true;
+        char ch = e.Character;
+        if (char.IsControl(ch)) return;
+        if (_searchPending.Length >= 64) return;
+        _searchPending += ch;
+        ScheduleSearchUpdate();
     }
 
     int HitTestCell(float mouseX, float mouseY)
@@ -1157,7 +1121,7 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
 
         if (slot.Count <= 0)
         {
-            SetInfo($"{slot.Name}  (0 stored)", "None stored yet — right-click this slot (or Shift+RMB in inventory) to deposit.");
+            SetInfo($"{slot.Name}（已存 0 个）", "尚未存入——右键点击此槽位（或在背包中按住 Shift 并右键点击）即可存入。");
             return;
         }
 
@@ -1174,10 +1138,10 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
 
     void ShowSlotInfo(DisplaySlot slot)
     {
-        string title = $"{slot.Name}  —  {slot.Count:N0} stored  ({slot.Category})";
+        string title = $"{slot.Name}  —  已存 {slot.Count:N0} 个（{slot.Category}）";
         string desc = !string.IsNullOrWhiteSpace(slot.Description)
             ? slot.Description
-            : "Right-click to deposit from inventory, or left-click to withdraw into inventory.";
+            : "右键点击可从背包存入，左键点击可取出至背包。";
         SetInfo(title, desc);
     }
 
@@ -1248,16 +1212,16 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
     string BuildPanelShellUi(int totalKinds, int storedKinds, long totalUnits, int totalPages, int filteredCount)
     {
         var sb = new StringBuilder(8192);
-        string sumText = EscapeUiString($"{storedKinds} / {totalKinds} kinds ({totalUnits:N0} total)");
-        string pageText = EscapeUiString($"Page {_page + 1} of {totalPages} ({filteredCount})");
-        string heldText = _heldOnly ? "Held: On" : "Held: Off";
+        string sumText = EscapeUiString($"已存 {storedKinds} / {totalKinds} 种（共 {totalUnits:N0} 个）");
+        string pageText = EscapeUiString($"第 {_page + 1} / {totalPages} 页（{filteredCount} 项）");
+        string heldText = _heldOnly ? "仅显示已存：开" : "仅显示已存：关";
         string searchText = EscapeUiString(_searchFocused
             ? $"{_searchPending}|"
             : string.IsNullOrEmpty(_searchPending)
-                ? "Click or Ctrl+F to search..."
+                ? "点击或按 Ctrl+F 搜索……"
                 : _searchPending);
 
-        sb.Append("// Expanded Currencies static panel shell\r\n");
+        sb.Append("// 扩展通货静态面板\r\n");
         sb.Append("<DEFINITIONS>\r\n\r\n");
         sb.Append("begin Frame\r\n");
         sb.Append("\tid = ec_panel_p__SEQ__;\r\n");
@@ -1280,7 +1244,7 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
 
         // Title bar
         sb.Append("\t\tbegin Frame\r\n\t\t\tid = ec_title_bar;\r\n\t\t\tsize = 780, 42;\r\n");
-        sb.Append("\t\t\tbegin Label\r\n\t\t\t\tid = title_label;\r\n\t\t\t\tlocation = 0, 0;\r\n\t\t\t\tsize = 390, 42;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleLeft;\r\n\t\t\t\tfont = Fonts.LargeSC;\r\n\t\t\t\tforeground_colour = rgb( 236, 202, 142 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"Expanded Currencies\";\r\n\t\t\tend\r\n");
+        sb.Append("\t\t\tbegin Label\r\n\t\t\t\tid = title_label;\r\n\t\t\t\tlocation = 0, 0;\r\n\t\t\t\tsize = 390, 42;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleLeft;\r\n\t\t\t\tfont = Fonts.LargeSC;\r\n\t\t\t\tforeground_colour = rgb( 236, 202, 142 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"扩展通货\";\r\n\t\t\tend\r\n");
         sb.Append($"\t\t\tbegin Label\r\n\t\t\t\tid = summary_label;\r\n\t\t\t\tlocation = 394, 0;\r\n\t\t\t\tsize = 338, 42;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleRight;\r\n\t\t\t\tfont = Fonts.SmallNormal;\r\n\t\t\t\tforeground_colour = rgb( 196, 212, 224 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"{sumText}\";\r\n\t\t\tend\r\n");
         sb.Append("\t\t\tbegin BasicButton\r\n\t\t\t\tid = close_button;\r\n\t\t\t\tlocation = 740, 1;\r\n\t\t\t\tsize = 40, 40;\r\n\t\t\t\tmouse_enabled = true;\r\n\t\t\t\tbackground = \"Art/2DArt/UIImages/Common/ButtonCloseNormal\", stretch;\r\n\t\t\tend\r\n");
         sb.Append("\t\tend\r\n");
@@ -1291,11 +1255,11 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
 
         // Search bar (managed keybind-proof input box backed by IInputService.OnKey)
         sb.Append("\t\tbegin Frame\r\n\t\t\tid = ec_search_bar;\r\n\t\t\tsize = 780, 42;\r\n");
-        sb.Append("\t\t\tbegin Label\r\n\t\t\t\tid = search_label;\r\n\t\t\t\tlocation = 0, 0;\r\n\t\t\t\tsize = 114, 40;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleLeft;\r\n\t\t\t\tfont = Fonts.NormalSC;\r\n\t\t\t\tforeground_colour = rgb( 227, 194, 146 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"Search:\";\r\n\t\t\tend\r\n");
+        sb.Append("\t\t\tbegin Label\r\n\t\t\t\tid = search_label;\r\n\t\t\t\tlocation = 0, 0;\r\n\t\t\t\tsize = 114, 40;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleLeft;\r\n\t\t\t\tfont = Fonts.NormalSC;\r\n\t\t\t\tforeground_colour = rgb( 227, 194, 146 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"搜索：\";\r\n\t\t\tend\r\n");
         sb.Append("\t\t\tbegin Frame\r\n\t\t\t\tid = search_box;\r\n\t\t\t\tlocation = 118, 2;\r\n\t\t\t\tsize = 382, 38;\r\n\t\t\t\tbackground_colour = argb( 235, 8, 9, 13 );\r\n\t\t\t\tpixel_border_colour = rgb( 148, 118, 78 );\r\n");
         sb.Append($"\t\t\t\tbegin Label\r\n\t\t\t\t\tid = search_text;\r\n\t\t\t\t\tlocation = 10, 0;\r\n\t\t\t\t\tsize = 362, 38;\r\n\t\t\t\t\tauto_size = false;\r\n\t\t\t\t\ttext_align = MiddleLeft;\r\n\t\t\t\t\tfont = Fonts.Normal;\r\n\t\t\t\t\tforeground_colour = rgb( 245, 245, 245 );\r\n\t\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\t\ttext = \"{searchText}\";\r\n\t\t\t\tend\r\n");
         sb.Append("\t\t\tend\r\n");
-        sb.Append("\t\t\tbegin Button\r\n\t\t\t\tid = clear_button;\r\n\t\t\t\tlocation = 510, 1;\r\n\t\t\t\tsize = 120, 40;\r\n\t\t\t\ttext = \"Clear\";\r\n\t\t\tend\r\n");
+        sb.Append("\t\t\tbegin Button\r\n\t\t\t\tid = clear_button;\r\n\t\t\t\tlocation = 510, 1;\r\n\t\t\t\tsize = 120, 40;\r\n\t\t\t\ttext = \"清空\";\r\n\t\t\tend\r\n");
         sb.Append($"\t\t\tbegin Button\r\n\t\t\t\tid = held_button;\r\n\t\t\t\tlocation = 640, 1;\r\n\t\t\t\tsize = 140, 40;\r\n\t\t\t\ttext = \"{heldText}\";\r\n\t\t\tend\r\n");
         sb.Append("\t\tend\r\n");
 
@@ -1330,27 +1294,27 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
 
         // Info box (108px high)
         sb.Append("\t\tbegin Frame\r\n\t\t\tid = ec_info_box;\r\n\t\t\tsize = 780, 108;\r\n\t\t\tbackground_colour = argb( 228, 14, 16, 23 );\r\n\t\t\tpixel_border_colour = rgb( 92, 74, 52 );\r\n");
-        sb.Append("\t\t\tbegin Label\r\n\t\t\t\tid = info_title;\r\n\t\t\t\tlocation = 12, 6;\r\n\t\t\t\tsize = 756, 28;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleLeft;\r\n\t\t\t\tfont = Fonts.Normal;\r\n\t\t\t\tforeground_colour = rgb( 242, 212, 142 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"Hover any currency slot to inspect\";\r\n\t\t\tend\r\n");
-        sb.Append("\t\t\tbegin Label\r\n\t\t\t\tid = info_desc;\r\n\t\t\t\tlocation = 12, 36;\r\n\t\t\t\tsize = 756, 66;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = TopLeft;\r\n\t\t\t\tfont = Fonts.SmallNormal;\r\n\t\t\t\tforeground_colour = rgb( 192, 208, 224 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"Right-click a slot to deposit from inventory, or Shift+RMB any registered orb in inventory.\";\r\n\t\t\tend\r\n");
+        sb.Append("\t\t\tbegin Label\r\n\t\t\t\tid = info_title;\r\n\t\t\t\tlocation = 12, 6;\r\n\t\t\t\tsize = 756, 28;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleLeft;\r\n\t\t\t\tfont = Fonts.Normal;\r\n\t\t\t\tforeground_colour = rgb( 242, 212, 142 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"将鼠标移至通货槽位可查看详情\";\r\n\t\t\tend\r\n");
+        sb.Append("\t\t\tbegin Label\r\n\t\t\t\tid = info_desc;\r\n\t\t\t\tlocation = 12, 36;\r\n\t\t\t\tsize = 756, 66;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = TopLeft;\r\n\t\t\t\tfont = Fonts.SmallNormal;\r\n\t\t\t\tforeground_colour = rgb( 192, 208, 224 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"右键点击槽位可从背包存入；在背包中按住 Shift 并右键点击已登记的宝珠也可快速存入。\";\r\n\t\t\tend\r\n");
         sb.Append("\t\tend\r\n");
 
         sb.Append("\t\tbegin Frame\r\n\t\t\tid = ec_sp_7;\r\n\t\t\tsize = 10, 8;\r\n\t\tend\r\n");
 
         // Footer buttons
         sb.Append("\t\tbegin Frame\r\n\t\t\tid = ec_footer;\r\n\t\t\tsize = 780, 42;\r\n");
-        sb.Append("\t\t\tbegin Button\r\n\t\t\t\tid = prev_button;\r\n\t\t\t\tlocation = 0, 1;\r\n\t\t\t\tsize = 130, 40;\r\n\t\t\t\ttext = \"Prev\";\r\n\t\t\tend\r\n");
+        sb.Append("\t\t\tbegin Button\r\n\t\t\t\tid = prev_button;\r\n\t\t\t\tlocation = 0, 1;\r\n\t\t\t\tsize = 130, 40;\r\n\t\t\t\ttext = \"上一页\";\r\n\t\t\tend\r\n");
         sb.Append($"\t\t\tbegin Label\r\n\t\t\t\tid = page_label;\r\n\t\t\t\tlocation = 136, 1;\r\n\t\t\t\tsize = 216, 40;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleCentre;\r\n\t\t\t\tfont = Fonts.Normal;\r\n\t\t\t\tforeground_colour = rgb( 212, 198, 168 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"{pageText}\";\r\n\t\t\tend\r\n");
-        sb.Append("\t\t\tbegin Button\r\n\t\t\t\tid = next_button;\r\n\t\t\t\tlocation = 358, 1;\r\n\t\t\t\tsize = 130, 40;\r\n\t\t\t\ttext = \"Next\";\r\n\t\t\tend\r\n");
-        sb.Append("\t\t\tbegin Button\r\n\t\t\t\tid = deposit_button;\r\n\t\t\t\tlocation = 508, 1;\r\n\t\t\t\tsize = 160, 40;\r\n\t\t\t\ttext = \"Deposit All\";\r\n\t\t\tend\r\n");
-        sb.Append("\t\t\tbegin Button\r\n\t\t\t\tid = refresh_button;\r\n\t\t\t\tlocation = 678, 1;\r\n\t\t\t\tsize = 102, 40;\r\n\t\t\t\ttext = \"Sync\";\r\n\t\t\tend\r\n");
+        sb.Append("\t\t\tbegin Button\r\n\t\t\t\tid = next_button;\r\n\t\t\t\tlocation = 358, 1;\r\n\t\t\t\tsize = 130, 40;\r\n\t\t\t\ttext = \"下一页\";\r\n\t\t\tend\r\n");
+        sb.Append("\t\t\tbegin Button\r\n\t\t\t\tid = deposit_button;\r\n\t\t\t\tlocation = 508, 1;\r\n\t\t\t\tsize = 160, 40;\r\n\t\t\t\ttext = \"全部存入\";\r\n\t\t\tend\r\n");
+        sb.Append("\t\t\tbegin Button\r\n\t\t\t\tid = refresh_button;\r\n\t\t\t\tlocation = 678, 1;\r\n\t\t\t\tsize = 102, 40;\r\n\t\t\t\ttext = \"同步\";\r\n\t\t\tend\r\n");
         sb.Append("\t\tend\r\n");
 
         sb.Append("\t\tbegin Frame\r\n\t\t\tid = ec_sp_8;\r\n\t\t\tsize = 10, 6;\r\n\t\tend\r\n");
 
         // Controls hint bar cleanly below footer (generous 34px spacing between lines)
         sb.Append("\t\tbegin Frame\r\n\t\t\tid = ec_controls_bar;\r\n\t\t\tsize = 780, 74;\r\n");
-        sb.Append("\t\t\tbegin Label\r\n\t\t\t\tid = info_hint_1;\r\n\t\t\t\tlocation = 0, 4;\r\n\t\t\t\tsize = 780, 30;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleCentre;\r\n\t\t\t\tfont = Fonts.SmallNormal;\r\n\t\t\t\tforeground_colour = rgb( 150, 208, 162 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"LMB: Take 1   |   Shift+LMB: Take 10   |   Ctrl+LMB: Take 20\";\r\n\t\t\tend\r\n");
-        sb.Append("\t\t\tbegin Label\r\n\t\t\t\tid = info_hint_2;\r\n\t\t\t\tlocation = 0, 38;\r\n\t\t\t\tsize = 780, 30;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleCentre;\r\n\t\t\t\tfont = Fonts.SmallNormal;\r\n\t\t\t\tforeground_colour = rgb( 150, 208, 162 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"RMB: Deposit Stack   |   Shift+RMB: Deposit All (Slot / Inv)\";\r\n\t\t\tend\r\n");
+        sb.Append("\t\t\tbegin Label\r\n\t\t\t\tid = info_hint_1;\r\n\t\t\t\tlocation = 0, 4;\r\n\t\t\t\tsize = 780, 30;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleCentre;\r\n\t\t\t\tfont = Fonts.SmallNormal;\r\n\t\t\t\tforeground_colour = rgb( 150, 208, 162 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"左键：取 1 个   |   Shift+左键：取 10 个   |   Ctrl+左键：取 20 个\";\r\n\t\t\tend\r\n");
+        sb.Append("\t\t\tbegin Label\r\n\t\t\t\tid = info_hint_2;\r\n\t\t\t\tlocation = 0, 38;\r\n\t\t\t\tsize = 780, 30;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleCentre;\r\n\t\t\t\tfont = Fonts.SmallNormal;\r\n\t\t\t\tforeground_colour = rgb( 150, 208, 162 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"右键：存入一组   |   Shift+右键：全部存入（槽位／背包）\";\r\n\t\t\tend\r\n");
         sb.Append("\t\tend\r\n");
 
         sb.Append("\t\tend\r\n");
@@ -1361,7 +1325,7 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
     static string BuildGridUi(List<DisplaySlot> pageSlots)
     {
         var sb = new StringBuilder(12288);
-        sb.Append("// Expanded Currencies dynamic slot grid\r\n");
+        sb.Append("// 扩展通货动态槽位网格\r\n");
         sb.Append("<DEFINITIONS>\r\n\r\n");
         sb.Append("begin Frame\r\n");
         sb.Append("\tid = ec_grid_p__SEQ__;\r\n");
@@ -1468,17 +1432,17 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
         // Update static shell labels & filter button states in place (zero flicker, preserves search focus).
         if (_summaryLabel is not null)
         {
-            string sum = $"{storedKinds} / {all.Count} kinds ({totalUnits:N0} total)";
+            string sum = $"已存 {storedKinds} / {all.Count} 种（共 {totalUnits:N0} 个）";
             if (_summaryLabel.Text != sum) _summaryLabel.Text = sum;
         }
         if (_pageLabel is not null)
         {
-            string pt = $"Page {_page + 1} of {totalPages} ({_filteredScratch.Count})";
+            string pt = $"第 {_page + 1} / {totalPages} 页（{_filteredScratch.Count} 项）";
             if (_pageLabel.Text != pt) _pageLabel.Text = pt;
         }
         if (_heldBtn is not null)
         {
-            string ht = _heldOnly ? "Held: On" : "Held: Off";
+            string ht = _heldOnly ? "仅显示已存：开" : "仅显示已存：关";
             if (_heldBtn.Text != ht) _heldBtn.Text = ht;
         }
         for (int i = 0; i < Categories.Length; i++)

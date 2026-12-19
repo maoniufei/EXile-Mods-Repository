@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.0] - 2026-12-19
+
+- Added a bundled Simplified Chinese (`zh-CN`) localization for the LECE panel, chat commands, toast messages, settings and 253 supported currency names with 108 item descriptions.
+- Added Chinese IME input and Unicode clipboard support to the panel search box.
+- Kept metadata IDs, protocol values, setting keys, stash balances and legacy English `keep` names compatible.
+
 ## [2.0.1] - 2026-12-16
 
 - Added customizable `keybinds.toggle` setting in Waypoint (unbound by default), synced live to the LECE panel toggle keybind.

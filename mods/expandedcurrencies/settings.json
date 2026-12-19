@@ -4,8 +4,8 @@
     "quickStash": {
       "type": "bool",
       "default": true,
-      "label": "Quick-stash routing",
-      "description": "Route Ctrl+Click and Ctrl+Shift+Click of registered currencies in your personal stash straight into Expanded Currencies."
+      "label": "快速存仓路由",
+      "description": "在个人仓库中使用 Ctrl+点击或 Ctrl+Shift+点击已登记的通货时，将其直接存入扩展通货。"
     },
     "keep": {
       "type": "list",
@@ -15,21 +15,21 @@
         "minLength": 1,
         "maxLength": 120
       },
-      "label": "Keep in inventory",
-      "description": "Currency display names left in your inventory during Expanded Currencies Deposit All."
+      "label": "保留在背包中",
+      "description": "使用扩展通货“全部存入”时，保留在背包中的通货显示名称。"
     },
     "keybinds": {
       "type": "group",
-      "label": "Keybinds (LECE)",
-      "description": "Customize LECE hotkeys (synced live in-game). Leave blank to unbind.",
+      "label": "热键（LECE）",
+      "description": "自定义 LECE 热键（在游戏内实时同步）。留空则取消绑定。",
       "settings": {
         "toggle": {
           "type": "text",
           "default": "",
           "minLength": 0,
           "maxLength": 40,
-          "label": "Toggle Expanded Currencies panel",
-          "description": "Examples: Ctrl+Shift+E, Alt+E, F11. Leave blank to unbind.",
+          "label": "开关扩展通货面板",
+          "description": "示例：Ctrl+Shift+E、Alt+E、F11。留空则取消绑定。",
           "applies": "now"
         }
       }

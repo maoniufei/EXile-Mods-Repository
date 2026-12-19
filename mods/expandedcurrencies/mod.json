@@ -1,9 +1,9 @@
 {
   "id": "expandedcurrencies",
-  "name": "Expanded Currencies",
-  "description": "A searchable virtual stash tab for Path of Exile currencies that lack dedicated stash slots, including Ducats, Scouting Reports, Runes, Omens, Tattoos, Recombinators, Reflecting Mists, Scrying Orbs, Reliquary Keys, and custom mod orbs.",
+  "name": "扩展通货",
+  "description": "可搜索的虚拟仓库页，用于存放《流放之路》中没有专属仓库槽位的通货，包括纪念币、侦查报告、符文、预兆、文身、重组器、倒映薄雾、窥视宝珠、圣物钥匙，以及各 mod 的自定义宝珠。",
   "author": "marshmellion",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],
@@ -38,47 +38,47 @@
   "recommended": [
     {
       "id": "excitingitems",
-      "reason": "Registers all 27+ Exciting Items crafting orbs straight into the Mod Orbs category."
+      "reason": "将惊喜装备的全部 27 种以上制作宝珠直接登记到模组宝珠分类中。"
     },
     {
       "id": "qol",
-      "reason": "Connects QoL's Deposit All (F7) and Auto-Stash directly into Expanded Currencies."
+      "reason": "将 QoL 的“全部存入”（F7）和“自动存放”直接接入扩展通货。"
     }
   ],
   "commands": [
     {
       "command": "/ec",
-      "description": "Show stored currency kinds, total stored units, and catalog size (alias for /ec status).",
+      "description": "显示已存储的通货种类、存储总数和目录条目数（/ec status 的别名）。",
       "category": "Info",
       "scope": "Player"
     },
     {
       "command": "/ec status",
-      "description": "Show stored currency kinds, total stored units, and catalog size.",
+      "description": "显示已存储的通货种类、存储总数和目录条目数。",
       "category": "Info",
       "scope": "Player"
     },
     {
       "command": "/ec deposit",
-      "description": "Deposit all matching expanded currencies from your inventory and Wildwood backpack (stash must be open).",
+      "description": "将背包和荒林背包中所有符合条件的扩展通货存入（需先打开仓库）。",
       "category": "Stash",
       "scope": "Player"
     },
     {
       "command": "/ec list [filter]",
-      "description": "List stored currencies matching an optional name or category filter.",
+      "description": "列出已存储的通货，可按名称或分类筛选。",
       "category": "Stash",
       "scope": "Player"
     },
     {
       "command": "/ec take <name> [count|stack]",
-      "description": "Withdraw stored currencies into your inventory (stash must be open; use stack or all for a full stack).",
+      "description": "将已存储的通货取出到背包（需先打开仓库；使用 stack 或 all 取出整组）。",
       "category": "Stash",
       "scope": "Player"
     },
     {
       "command": "/ec catalog [filter]",
-      "description": "Search all currencies supported by Expanded Currencies.",
+      "description": "搜索扩展通货支持的所有通货。",
       "category": "Info",
       "scope": "Player"
     }
