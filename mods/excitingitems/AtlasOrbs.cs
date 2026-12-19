@@ -176,7 +176,7 @@ public sealed partial class ExcitingItemsMod
     {
         if (type.Id != CompassId) return false;
         var c = _choices.CraftOrbs ?? new();
-        if (!c.Enabled) { Tell(player, "异端制图师指南针：在“令人兴奋的物品”设置中已关闭。"); return true; }
+        if (!c.Enabled) { Tell(player, "异端制图师指南针：在“惊喜装备”设置中已关闭。"); return true; }
         if (!TryApplyCompass(player, c)) return true;
         var inventory = Game.ItemsOf(player);
         if (inventory.ConsumeOne(row, used.Id) is { } taken)

@@ -791,7 +791,7 @@
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
     "Description": "使物品的异界基底词缀提高两阶，诅咒该物品，并使其中一条词缀反噬你",
-    "Directions": "右键点击此物品，再左键点击一件具有灼烙总督或吞噬天地者基底词缀的物品以使用。",
+    "Directions": "右键点击此物品，再左键点击一件具有焚界者或灭界者基底词缀的物品以使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }

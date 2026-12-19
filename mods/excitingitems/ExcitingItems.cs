@@ -187,7 +187,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
             (LimitBreakId, "极限突破宝珠", "为一件物品添加插槽，突破原本上限，最多 6 个插槽。"),
             (KrangleId, "克拉格尔宝珠", "以一组有益的灾变词缀和一组有害的灾变词缀腐化物品。"),
             (DefiledId, "亵渎瓦尔宝珠", "对物品进行双重腐化，产生两种瓦尔基底词缀结果。"),
-            (MistId, "映照之雾", "镜像一枚戒指或护身符，随机增强或降低其词缀数值。"),
+            (MistId, "倒映薄雾", "镜像一枚戒指或护身符，随机增强或降低其词缀数值。"),
             (ArmourRecombinator, "护甲重组器", "将两件同类别护甲重组为一件。"),
             (WeaponRecombinator, "武器重组器", "将两件同类别武器重组为一件。"),
             (JewelleryRecombinator, "首饰重组器", "将两件同类别首饰重组为一件。"),
@@ -382,13 +382,13 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                 var who = Program.PlayerOf(player);
                 if (args.Length > 0 && args[0].ToLowerInvariant() is "resetsettings" or "reset" or "defaults" or "defaultsettings" or "resetdefaults")
                 {
-                    if (_mod is null) { await who.Tell("令人兴奋的物品：模组上下文未就绪。"); return; }
+                    if (_mod is null) { await who.Tell("惊喜装备：模组上下文未就绪。"); return; }
                     _mod.SaveSettings(new System.Text.Json.Nodes.JsonObject());
                     _choices = _mod.Settings<Choices>();
                     _legacy?.ReloadSettings(new SubContext(_mod, "legacy"));
                     try { _log(Filters(_choices)); }
                     catch (Exception e) { _log($"loot filters not updated: {e.Message}"); }
-                    await who.Tell("令人兴奋的物品：所有设置已重置为当前默认值并立即重新加载。");
+                    await who.Tell("惊喜装备：所有设置已重置为当前默认值并立即重新加载。");
                     return;
                 }
                 if (args.Length > 0 && args[0].ToLowerInvariant() is "twisted" or "twist")
@@ -408,16 +408,16 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                         "gloves" => PlayerInventories.Gloves, "boots" => PlayerInventories.Boots, _ => null,
                     };
                     if (args.Length < 2 || !int.TryParse(args[1], out int number) || number < 1 || number > 6 || row is not { } worn)
-                    { await who.Tell("激动人心的物品：/exciting socket <1-6> [weapon|offhand|body|helmet|gloves|boots]，光标上带有宝石；/exciting unsocket <1-6> [slot] 取出一个。"); return; }
+                    { await who.Tell("惊喜装备：/exciting socket <1-6> [weapon|offhand|body|helmet|gloves|boots]，光标上带有宝石；/exciting unsocket <1-6> [slot] 取出一个。"); return; }
                     if (Game.ItemsOf(player).Items(worn).FirstOrDefault() is not { } host)
-                    { await who.Tell("令人兴奋的物品：该栏位中未穿戴任何物品。"); return; }
+                    { await who.Tell("惊喜装备：该栏位中未穿戴任何物品。"); return; }
                     if (number > host.Item.Sockets.Count)
-                    { await who.Tell($"令人兴奋的物品：该物品有{host.Item.Sockets.Count}个插槽。"); return; }
+                    { await who.Tell($"惊喜装备：该物品有{host.Item.Sockets.Count}个插槽。"); return; }
                     bool put = args[0].Equals("socket", StringComparison.OrdinalIgnoreCase);
                     bool holding = Game.ItemsOf(player).Items(PlayerInventories.Cursor).Count > 0;
-                    if (put && !holding) { await who.Tell("令人兴奋的物品：先捡起宝石，然后在光标上输入命令。"); return; }
-                    if (!put && holding) { await who.Tell("令人兴奋的物品：先放下光标上的物品。"); return; }
-                    if (!put && host.Item.Sockets[number - 1].Gem is null) { await who.Tell($"令人兴奋的物品：插槽{number}是空的。"); return; }
+                    if (put && !holding) { await who.Tell("惊喜装备：先捡起宝石，然后在光标上输入命令。"); return; }
+                    if (!put && holding) { await who.Tell("惊喜装备：先放下光标上的物品。"); return; }
+                    if (!put && host.Item.Sockets[number - 1].Gem is null) { await who.Tell($"惊喜装备：插槽{number}是空的。"); return; }
                     var request = new InstanceItems.SocketGem(PlayerInventories.InventoryId(worn), host.Id, (uint)(number - 1));
                     if (put) await Game.SocketGem(player, request); else await Game.UnsocketGem(player, request);
                     return;
@@ -430,7 +430,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     {
                         string find = string.Join(' ', words);
                         var found = _legacyUniques.Where(u => find.Length == 0 || u.Name.Contains(find, StringComparison.OrdinalIgnoreCase)).Take(12).ToList();
-                        await who.Tell(found.Count == 0 ? "精彩物品：没有该名称的旧版独特物品。" : $"令人兴奋的物品：{_legacyUniques.Count}旧版独特物品；匹配：");
+                        await who.Tell(found.Count == 0 ? "惊喜装备：没有该名称的旧版传奇物品。" : $"惊喜装备：{_legacyUniques.Count}旧版传奇物品；匹配：");
                         foreach (var u in found) await who.Tell($"更新：{u.Name}{(u.Removed ? "（已移除）" : "")}；版本：{string.Join(", ", u.Versions.Select(v => v.Name))}");
                         return;
                     }
@@ -439,9 +439,9 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     if (version is not null) words.RemoveAt(words.Count - 1);
                     string? name = words.Count > 0 ? string.Join(' ', words) : null;
                     if (RandomLegacyUnique(player, _choices.LegacyUniques ?? new(), Random.Shared, out string label, name, version) is not { } legacyItem)
-                    { await who.Tell("精彩物品：无法为此制作传承独特物品（请参阅/exciting legacyuniques <name>）。"); return; }
+                    { await who.Tell("惊喜装备：无法为此制作传承传奇物品（请参阅/exciting legacyuniques <name>）。"); return; }
                     await GiveItem(player, legacyItem, label);
-                    await who.Tell($"惊喜物品：{label}。");
+                    await who.Tell($"惊喜装备：{label}。");
                     return;
                 }
                 // Ascendant jewels: "/exciting ascendant [node or ascendancy] [1-3]" at your feet, "/exciting ascendant list [filter]".
@@ -457,13 +457,13 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     {
                         var now = UnobtainablePool(player).Select(p => p.Unique.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
                         var groups = _unobtainable.GroupBy(u => u.Group).Select(g => $"{g.Key} {g.Count(u => now.Contains(u.Name))}/{g.Count()}");
-                        await who.Tell($"令人兴奋的物品：{now.Count}无法获得的独特物品现在可以掉落了（{string.Join(", ", groups)}）。");
+                        await who.Tell($"惊喜装备：{now.Count}无法获得的传奇物品现在可以掉落了（{string.Join(", ", groups)}）。");
                         return;
                     }
                     string want = string.Join(' ', args.Skip(1));
-                    if (MakeUnobtainable(player, Random.Shared, want) is not { } made) { await who.Tell($"令人兴奋的物品：无法制作无法获得的独特{(want.Length > 0 ? $"类似“{want}”" : "")}。"); return; }
+                    if (MakeUnobtainable(player, Random.Shared, want) is not { } made) { await who.Tell($"惊喜装备：无法制作无法获得的传奇{(want.Length > 0 ? $"类似“{want}”" : "")}。"); return; }
                     await GiveItem(player, made.Item, made.Name);
-                    await who.Tell($"令人兴奋的物品：{made.Name}。");
+                    await who.Tell($"惊喜装备：{made.Name}。");
                     return;
                 }
                 // Mirage: "/exciting barya [n]", "/exciting mirageunique [name]" (Screams of the Desiccated with its two shrines).
@@ -472,19 +472,19 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     if (args[0].Equals("barya", StringComparison.OrdinalIgnoreCase))
                     {
                         int n = args.Length > 1 && int.TryParse(args[1], out int bn) ? Math.Clamp(bn, 1, 20) : 1;
-                        if (Game.ItemsFor(player).All.FirstOrDefault(t => t.Name == Barya && t.Supported) is not { } barya) { await who.Tell("令人兴奋的物品：客户端数据中没有黑巴里亚。"); return; }
+                        if (Game.ItemsFor(player).All.FirstOrDefault(t => t.Name == Barya && t.Supported) is not { } barya) { await who.Tell("惊喜装备：客户端数据中没有黑巴里亚。"); return; }
                         await GiveItem(player, ItemCatalog.Create(barya) with { StackSize = (ushort)Math.Min(n, barya.MaxStack) }, Barya);
-                        await who.Tell("令人兴奋的物品：黑巴里亚。将其放入地图装置，以面对哭泣黑袍的萨雷什。");
+                        await who.Tell("惊喜装备：黑巴里亚。将其放入地图装置，以面对哭泣黑袍的萨雷什。");
                         return;
                     }
                     string want = string.Join(' ', args.Skip(1));
                     var uniques = Game.UniquesFor(player);
                     var name = MirageUniques.FirstOrDefault(m => want.Length > 0 && m.Contains(want, StringComparison.OrdinalIgnoreCase))
                         ?? MirageUniques[Random.Shared.Next(MirageUniques.Length)];
-                    if (uniques.Find(name) is not { } definition || uniques.Create(definition, Random.Shared) is not { } mirage) { await who.Tell($"令人兴奋的物品：无法制作{name}。"); return; }
+                    if (uniques.Find(name) is not { } definition || uniques.Create(definition, Random.Shared) is not { } mirage) { await who.Tell($"惊喜装备：无法制作{name}。"); return; }
                     mirage = WithTwoShrines(player, mirage, Random.Shared) ?? mirage;
                     await GiveItem(player, mirage, name);
-                    await who.Tell($"令人兴奋的物品：{name}。");
+                    await who.Tell($"惊喜装备：{name}。");
                     return;
                 }
                 // Idols: "/exciting idol [n] [scarab]" at your feet (scarab: each with a scarab's effect).
@@ -502,7 +502,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                                 await GiveItem(player, idol, idolLabel);
                     }
                     finally { if (scarab) _choices = was; }
-                    await who.Tell("精彩物品：已给予神像。它们会进入神像物品栏：地图仪的储存格位于星图界面的侧边面板，且您的赛季中已启用神像模块。");
+                    await who.Tell("惊喜装备：已给予神像。它们会进入神像物品栏：地图仪的储存格位于星图界面的侧边面板，且您的赛季中已启用神像模块。");
                     return;
                 }
                 // The legacy part's commands (they were /legacy when it was a mod of its own).
@@ -533,14 +533,14 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                 {
                     // "/exciting pair": the next monster killed drops a Symbiotic pair.
                     _nextPair = 1;
-                    await who.Tell("惊喜物品：您击杀的下一只怪物将掉落一对共生物品。");
+                    await who.Tell("惊喜装备：您击杀的下一只怪物将掉落一对共生物品。");
                     return;
                 }
                 if (args.Length > 0 && args[0].Equals("volatile", StringComparison.OrdinalIgnoreCase))
                 {
                     // "/exciting volatile": the next rare weapon, armour piece or jewellery that drops is Volatile.
                     _nextVolatile = 1;
-                    await who.Tell("激动人心的物品：下一个掉落的稀有武器、护甲或珠宝是易变的。");
+                    await who.Tell("惊喜装备：下一个掉落的稀有武器、护甲或珠宝是易变的。");
                     return;
                 }
                 if (args.Length > 0 && args[0].Equals("vial", StringComparison.OrdinalIgnoreCase))
@@ -575,14 +575,14 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     if (kind is "test" or "limit" or "limitbreak" or "krangle" or "defiled" or "mist" or "armour" or "weapon" or "jewellery" or "jewelry" || CraftOrbByWord(kind) is not null)
                         args = [args[0], .. args.Skip(2)];
                     if (Game.ItemsFor(player).Find(wantedId) is not { Supported: true } orb)
-                    { await who.Tell("令人兴奋的物品：该宝珠尚不在游戏数据中（请应用内容包，然后重新开始）。"); return; }
+                    { await who.Tell("惊喜装备：该宝珠尚不在游戏数据中（请应用内容包，然后重新开始）。"); return; }
                     int count = args.Length > 1 && int.TryParse(args[1], out int wanted) ? Math.Clamp(wanted, 1, orb.MaxStack) : 1;
                     var (x, y) = who.Position;
                     // The ground no longer shows a new item by itself (LocalExile 0.6): it is sent as a drop is.
                     var lying = new WorldItemObject(x, y, MakeOrbItem(orb, (ushort)count));
                     uint orbId = player.Instance.Ground.Add(lying, player);
                     await Game.SendGroundItem(player, orbId, lying, $"excitingitems: 0x02bb create world item 0x{orbId:x} ({count} {orb.Name})", justDropped: true);
-                    await who.Tell($"精彩物品：{count} {orb.Name}{(count == 1 ? "" : " ×" + count)}就在您的脚下。");
+                    await who.Tell($"惊喜装备：{count} {orb.Name}{(count == 1 ? "" : " ×" + count)}就在您的脚下。");
                     return;
                 }
                 if (args.Length > 0 && args[0].Equals("gem", StringComparison.OrdinalIgnoreCase))
@@ -593,13 +593,13 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     string query = args.Length > nameStart ? string.Join(" ", args.Skip(nameStart)) : "Fireball";
                     var catalog = Game.ItemsFor(player);
                     if (catalog.FindGem(query) is not { } hit || catalog.Gem(hit.Type) is not { MaxLevel: > 0 } gemInfo)
-                    { await who.Tell($"令人兴奋的物品：没有与“{query}”匹配的宝石。"); return; }
+                    { await who.Tell($"惊喜装备：没有与“{query}”匹配的宝石。"); return; }
                     var gemItem = ItemCatalog.Create(hit.Type) with { GemVariant = hit.Variant.Index, GemExperience = -over };
                     var (x, y) = who.Position;
                     var lying = new WorldItemObject(x, y, gemItem);
                     uint dropId = player.Instance.Ground.Add(lying, player);
                     await Game.SendGroundItem(player, dropId, lying, $"excitingitems: 0x02bb create world item 0x{dropId:x} ({hit.Variant.Name} L{gemInfo.Level(gemItem.GemExperience)})", justDropped: true);
-                    await who.Tell($"精彩物品：{hit.Variant.Name}（{gemInfo.Level(gemItem.GemExperience)}级，超过上限+{over}）就在你脚下。");
+                    await who.Tell($"惊喜装备：{hit.Variant.Name}（{gemInfo.Level(gemItem.GemExperience)}级，超过上限+{over}）就在你脚下。");
                     return;
                 }
                 if (args.Length > 0 && args[0].Equals("awakened", StringComparison.OrdinalIgnoreCase))
@@ -608,8 +608,8 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     if (MakeAwakenedGem(player, _choices.AwakenedGems ?? new(), Random.Shared, want) is not { } made)
                     {
                         await who.Tell(want.Length > 0
-                            ? $"精彩物品：没有与“{want}”匹配的觉醒辅助宝石。"
-                            : "精彩物品：池中未启用任何觉醒辅助宝石。");
+                            ? $"惊喜装备：没有与“{want}”匹配的觉醒辅助宝石。"
+                            : "惊喜装备：池中未启用任何觉醒辅助宝石。");
                         return;
                     }
                     await GiveItem(player, made.Item, made.Name);
@@ -629,20 +629,20 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                         int defaultOver = Math.Clamp(_choices.Empowered.GemLevels, 1, 10);
                         int over = args.Length > 2 && int.TryParse(args[2], out int g) ? Math.Clamp(g, 1, 10) : defaultOver;
                         Volatile.Write(ref _nextGemOver, over);
-                        await who.Tell($"激动人心的物品：下一个掉落的宝石比其上限高出+{over}级。");
+                        await who.Tell($"惊喜装备：下一个掉落的宝石比其上限高出+{over}级。");
                         return;
                     }
                     if (what == "jackpot")
                     {
                         int size = args.Length > 2 && int.TryParse(args[2], out int j) ? Math.Clamp(j, 2, 4) : 4;
                         Volatile.Write(ref _nextJackpot, size);
-                        await who.Tell($"激动人心的物品：下一个魔法、稀有或独特掉落是{size}的大奖。");
+                        await who.Tell($"惊喜装备：下一个魔法、稀有或传奇掉落是{size}的大奖。");
                         return;
                     }
                     if (what == "legacy")
                     {
                         _nextLegacy = true;
-                        await who.Tell("激动人心的物品：下一个可以获得遗留词缀的魔法或稀有掉落。");
+                        await who.Tell("惊喜装备：下一个可以获得遗留词缀的魔法或稀有掉落。");
                         return;
                     }
                     int count = args.Length > 2 && int.TryParse(args[2], out int n) ? Math.Clamp(n, 1, 3) : 1;

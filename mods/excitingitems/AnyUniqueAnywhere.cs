@@ -606,11 +606,11 @@ public sealed partial class ExcitingItemsMod
             int level = Math.Clamp(Game.MapRunOf(player)?.Area.Level ?? Math.Max(68, (int)who.Level), 1, 100);
             if (RollAnyUniqueAnywhere(player, level, Random.Shared, c) is not { } made)
             {
-                await who.Tell("精彩物品：无法从“任何地方的任何独特物品”池中掷出独特物品。");
+                await who.Tell("惊喜装备：无法从“任何地方的任何传奇物品”池中掷出传奇物品。");
                 return;
             }
             await GiveItem(player, made.Item, made.Name);
-            await who.Tell($"激动人心的物品：{made.Name}（{made.Tier}级）掉落在你脚边。");
+            await who.Tell($"惊喜装备：{made.Name}（{made.Tier}级）掉落在你脚边。");
             return;
         }
 

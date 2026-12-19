@@ -30,7 +30,7 @@ public sealed partial class ExcitingItemsMod
         if (Random.Shared.NextDouble() * c.DropChance < weight * Math.Max(0, d.Quantity))
         {
             d.Stacks.Add((MistId, 1));
-            if (_choices.Announce) Tell(d.Player, "* 掉落了反射迷雾。");
+            if (_choices.Announce) Tell(d.Player, "* 掉落了倒映薄雾。");
         }
     }
 
@@ -38,7 +38,7 @@ public sealed partial class ExcitingItemsMod
     {
         var c = _choices.ReflectingMist ?? new();
         // Off: refused (content/reflectingmist.json gives it a Divine Orb's client row, and the server must not use that).
-        if (!c.Enabled) { Tell(player, "映照之雾：已在 Exciting Items 设置中关闭。"); return target; }
+        if (!c.Enabled) { Tell(player, "倒映薄雾：已在 Exciting Items 设置中关闭。"); return target; }
         if (target.Foreseeing) return target;
         var catalog = Game.ItemsFor(player);
         if (catalog.ByHash(target.TypeHash) is not { } type) return target;
@@ -57,7 +57,7 @@ public sealed partial class ExcitingItemsMod
             : !c.Veiled && target.Mods.Any(m => catalog.Mods.ByHash(m.Hash)?.Id.Contains("Veiled", StringComparison.OrdinalIgnoreCase) == true) ? "不适用于迷雾物品（设置限制）"
             : jewellery && target.Sockets.Count > 0 ? "不适用于带插槽的物品"
             : null;
-        if (why is not null) { Tell(player, $"映照之雾：{why}。"); return target; }
+        if (why is not null) { Tell(player, $"倒映薄雾：{why}。"); return target; }
 
         int lo = Math.Max(1, Math.Min(c.MinPercent, c.MaxPercent)), hi = Math.Max(c.MinPercent, c.MaxPercent), step = Math.Max(1, c.StepPercent);
         int percent = lo + random.Next((hi - lo) / step + 1) * step;
@@ -145,7 +145,7 @@ public sealed partial class ExcitingItemsMod
         // The second half has the sockets but not the gems in them (they stay on the first).
         var two = Half(false) with { Sockets = [.. target.Sockets.Select(k => k with { Gem = null })] };
         int plus = positiveOnFirst.Count(p => p), minus = positiveOnFirst.Count - plus;
-        Tell(player, $"映照之雾：词缀效果为 {percent}%；此半边为 {plus} 条正面词缀、{minus} 条反转词缀，另一半相反。");
+        Tell(player, $"倒映薄雾：词缀效果为 {percent}%；此半边为 {plus} 条正面词缀、{minus} 条反转词缀，另一半相反。");
         _ = Task.Run(async () => { await Task.Delay(250); await GiveItem(player, two, "另一件映照产物"); });
         return one;
     }

@@ -134,7 +134,7 @@ public sealed partial class ExcitingItemsMod
         if (chance <= 0 || Random.Shared.Next(chance) != 0) return;
         if (RandomLegacyUnique(d.Player, c, Random.Shared, out string label) is not { } item) return;
         d.Made.Add(item);
-        if (c.Announce) Tell(d.Player, $"* 掉落了一件旧版独特物品：{label}。");
+        if (c.Announce) Tell(d.Player, $"* 掉落了一件旧版传奇物品：{label}。");
     }
 
     Item? RandomLegacyUnique(Player player, LegacyUniqueChoices c, Random rng, out string label, string? name = null, string? version = null)

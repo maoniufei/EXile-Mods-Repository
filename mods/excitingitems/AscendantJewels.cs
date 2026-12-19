@@ -301,13 +301,13 @@ public sealed partial class ExcitingItemsMod
                 ?? _ascendantNodes.FirstOrDefault(x => x.Name.Contains(want, StringComparison.OrdinalIgnoreCase));
             if (first is null && _ascendantNodes.Where(x => x.Ascendancy.Equals(want, StringComparison.OrdinalIgnoreCase) && x.Notable).ToList() is { Count: > 0 } of)
                 first = of[Random.Shared.Next(of.Count)];
-            if (first is null) { await who.Tell($"令人兴奋的物品：没有升华节点或类似“{want}”的升华。"); return; }
+            if (first is null) { await who.Tell($"惊喜装备：没有升华节点或类似“{want}”的升华。"); return; }
         }
         var catalog = Game.ItemsFor(player);
         string[] bases = ["Cobalt Jewel", "Crimson Jewel", "Viridian Jewel"];
-        if (catalog.All.FirstOrDefault(t => t.Name == bases[Random.Shared.Next(bases.Length)] && t.Supported) is not { } type) { await who.Tell("令人兴奋的物品：客户端数据中没有宝石底座。"); return; }
+        if (catalog.All.FirstOrDefault(t => t.Name == bases[Random.Shared.Next(bases.Length)] && t.Supported) is not { } type) { await who.Tell("惊喜装备：客户端数据中没有宝石底座。"); return; }
         var jewel = ItemCatalog.Create(type);
-        if (MakeAscendant(player, jewel, Random.Shared, count, first) is not { } made) { await who.Tell("令人兴奋的物品：使用这些设置无法掷出升华节点。"); return; }
+        if (MakeAscendant(player, jewel, Random.Shared, count, first) is not { } made) { await who.Tell("惊喜装备：使用这些设置无法掷出升华节点。"); return; }
         await GiveItem(player, made.Item, type.Name);
         await who.Tell($"惊喜装备：{type.Name}分配了以下天赋：{string.Join("，", made.Nodes.Select(AscendantLabel))}。");
     }

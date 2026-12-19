@@ -314,7 +314,7 @@ public sealed partial class ExcitingItemsMod
             for (int left = each; left > 0 && stacks < 10; left -= Math.Max(1, (int)type.MaxStack), stacks++)
                 await GiveItem(player, MakeOrbItem(type, (ushort)Math.Min(left, Math.Max(1, (int)type.MaxStack))), type.Name);
         }
-        Tell(player, $"惊喜物品：{each}个{kinds}宝珠{(missing > 0 ? $"；其中 {missing} 个尚未载入游戏数据，下次启动后生效" : "")}。");
+        Tell(player, $"惊喜装备：{each}个{kinds}宝珠{(missing > 0 ? $"；其中 {missing} 个尚未载入游戏数据，下次启动后生效" : "")}。");
     }
 
     Item TranspositionUse(Player player, Item target, Random random)
@@ -488,7 +488,7 @@ public sealed partial class ExcitingItemsMod
         { Tell(player, $"{name}：该物品已经过载。"); return target; }
         var eldritch = list.Select((m, i) => (m, i, Def: mods.ByHash(m.Hash)))
             .Where(p => p.m.Section == ModSection.Implicit && p.Def is { GenerationType: ItemRolls.ExarchImplicit or ItemRolls.EaterImplicit }).ToList();
-        if (eldritch.Count == 0) { Tell(player, $"{name}：请对带有灼烙总督或吞噬天地者基底词缀的物品使用。"); return target; }
+        if (eldritch.Count == 0) { Tell(player, $"{name}：请对带有焚界者或灭界者基底词缀的物品使用。"); return target; }
         var fractured = target.FracturedIndexes();
         var explicits = list.Select((m, i) => (m, i)).Where(p => p.m.Section == ModSection.Explicit
             && !fractured.Contains(p.i)

@@ -756,7 +756,7 @@
           "default": 3000000,
           "min": 0,
           "max": 1000000000,
-          "label": "惊悸迷雾雕凿石掉落几率：每",
+          "label": "谵妄雕刻师的制图钉掉落几率：每",
           "description": "一颗稀有星团珠宝获得一个额外核心天赋和更多小型天赋。"
         },
         "sculptorPassives": {
@@ -1237,7 +1237,7 @@
           "min": 0,
           "max": 100,
           "label": "大型夺宝奇兵珍品：通货柜中稀有惊喜宝珠几率（%）",
-          "description": "大型夺宝奇兵蓝图某一翼末端的通货珍品展示柜内含稀有惊喜装备宝珠（伪造蓝图、永恒石、辉光宝珠、映照之雾、封存之石、双魂之石等）的几率。普通通货堆叠上为此几率的一半。"
+          "description": "大型夺宝奇兵蓝图某一翼末端的通货珍品展示柜内含稀有惊喜装备宝珠（伪造蓝图、永恒石、辉光宝珠、倒映薄雾、封存之石、双魂之石等）的几率。普通通货堆叠上为此几率的一半。"
         },
         "blueprintNaturalUniqueChance": {
           "type": "integer",
@@ -1525,13 +1525,13 @@
     },
     "limitBreakOrb": {
       "type": "group",
-      "label": "突破极限石",
+      "label": "极限突破宝珠",
       "description": "本模组自带的通货（content/limitbreakorb.json）：比物品原本可拥有的多一个插槽，最多不超过下述数量。游戏自身的插槽上限保持不变，因此该石是突破上限的唯一途径。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "突破极限石掉落并生效"
+          "label": "极限突破宝珠掉落并生效"
         },
         "dropChance": {
           "type": "integer",
@@ -1563,13 +1563,13 @@
     },
     "krangleOrb": {
       "type": "group",
-      "label": "克拉格尔石",
-      "description": "本模组自带的通货（content/krangleorb.json）：血色坩埚与梦之熔炉的转化。物品或地图变为腐化并获得一条异度天灾正面效果与一条负面效果，替换其原有的一对。默认关闭；若想让克拉格尔石掉落请在此开启。",
+      "label": "克拉格尔宝珠",
+      "description": "本模组自带的通货（content/krangleorb.json）：血色坩埚与梦之熔炉的转化。物品或地图变为腐化并获得一条异度天灾正面效果与一条负面效果，替换其原有的一对。默认关闭；若想让克拉格尔宝珠掉落请在此开启。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": false,
-          "label": "克拉格尔石掉落并生效"
+          "label": "克拉格尔宝珠掉落并生效"
         },
         "dropChance": {
           "type": "integer",
@@ -1834,13 +1834,13 @@
     },
     "defiledOrb": {
       "type": "group",
-      "label": "亵渎瓦尔石",
+      "label": "亵渎瓦尔宝珠",
       "description": "本模组自带的通货（content/defiledorb.json）：对已腐化的物品二次腐化。宝石可超出等级上限两级（22）或再次改变品质；装备可获得第二条腐化固定词缀或另一个瓦尔石结果；掉落时已腐化的地图、珠宝或药剂会获得一个瓦尔石结果。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "亵渎瓦尔石掉落并生效"
+          "label": "亵渎瓦尔宝珠掉落并生效"
         },
         "sideAreaMonsters": {
           "type": "integer",
@@ -1952,13 +1952,13 @@
     },
     "reflectingMist": {
       "type": "group",
-      "label": "映照之雾",
-      "description": "服务器本身没有映照之雾的用途：本模组为其赋予一个。物品变为两个镜像半体；每条词缀的数值乘以一个掷骰值，在一半为正，在另一半被映照（为负）。content/reflectingmist.json 使客户端可对任意魔法、稀有或传奇物品使用它。",
+      "label": "倒映薄雾",
+      "description": "服务器本身没有倒映薄雾的用途：本模组为其赋予一个。物品变为两个镜像半体；每条词缀的数值乘以一个掷骰值，在一半为正，在另一半被映照（为负）。content/reflectingmist.json 使客户端可对任意魔法、稀有或传奇物品使用它。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "映照之雾掉落并生效"
+          "label": "倒映薄雾掉落并生效"
         },
         "dropChance": {
           "type": "integer",

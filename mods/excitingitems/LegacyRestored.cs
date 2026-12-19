@@ -608,7 +608,7 @@ public sealed class LegacyRestoredMod : IDisposable
     {
         var who = Program.PlayerOf(player);
         var list = Imprints(player);
-        if (number < 1 || number > list.Count) { await who.Tell($"激动人心物品：无印记{number}（/激动人心印记）。"); return; }
+        if (number < 1 || number > list.Count) { await who.Tell($"惊喜装备：无印记{number}（/激动人心印记）。"); return; }
         var imprint = list[number - 1];
         void Drop() => Program.WorldOf(player).AccountData.Change(ImprintsKey, old =>
         {
@@ -617,13 +617,13 @@ public sealed class LegacyRestoredMod : IDisposable
             if (at >= 0) now.RemoveAt(at);
             return JsonSerializer.Serialize(now);
         });
-        if (forget) { Drop(); await who.Tell($"令人兴奋的物品：印记{number}（{imprint.Name}）被遗忘。"); return; }
+        if (forget) { Drop(); await who.Tell($"惊喜装备：印记{number}（{imprint.Name}）被遗忘。"); return; }
 
         var catalog = Game.ItemsFor(player);
         var items = Game.ItemsOf(player);
         const byte row = PlayerInventories.MainInventory;
         var found = items.Items(row).FirstOrDefault(i => i.Item.Charges == imprint.Marker && i.Item.Components.Contains("Mods") && !i.Item.Components.Contains("Charges"));
-        if (found is null) { await who.Tell("令人兴奋的物品：印有印记的物品不在您的背包中（请先取下或从储物格中取出）。"); return; }
+        if (found is null) { await who.Tell("惊喜装备：印有印记的物品不在您的背包中（请先取下或从储物格中取出）。"); return; }
         Item restored;
         try
         {
@@ -632,19 +632,19 @@ public sealed class LegacyRestoredMod : IDisposable
         }
         catch (Exception e) when (e is JsonException or UnknownSavedItemException)
         {
-            await who.Tell($"令人兴奋的物品：烙印{number}不再显示（{e.Message}）；/exciting forget {number}会将其移除。");
+            await who.Tell($"惊喜装备：烙印{number}不再显示（{e.Message}）；/exciting forget {number}会将其移除。");
             return;
         }
-        if (restored.TypeHash != found.Item.TypeHash) { await who.Tell("令人兴奋的物品：该印记属于另一件物品。"); return; }
+        if (restored.TypeHash != found.Item.TypeHash) { await who.Tell("惊喜装备：该印记属于另一件物品。"); return; }
         // Another imprint of the same item keeps finding it.
         bool others = list.Where((other, at) => at != number - 1).Any(other => other.Marker == imprint.Marker);
         var changed = items.Change(row, found.Id, _ => restored with { Charges = others ? imprint.Marker : 0 });
-        if (changed is null) { await who.Tell("令人兴奋的物品：该物品无法更改。"); return; }
+        if (changed is null) { await who.Tell("惊喜装备：该物品无法更改。"); return; }
         Drop();
         await who.Send(InstanceItems.InventoryChange(PlayerInventories.InventoryId(row), items.NextRevision(row), new List<uint> { found.Id }, new List<InventoryItem> { changed }),
             $"0x00bf inventory: item {found.Id} restored from an imprint");
         _log($"imprint restored: {imprint.Name}");
-        await who.Tell($"令人兴奋的物品：您的{imprint.Name}已恢复。");
+        await who.Tell($"惊喜装备：您的{imprint.Name}已恢复。");
     }
 
     // ---- /exciting legacy | gems | imprints | restore | forget | use | give ----
@@ -744,7 +744,7 @@ public sealed class LegacyRestoredMod : IDisposable
             $"永恒宝珠{(c.EternalOrbs.Enabled ? $"开启（稀有度为神圣石的 {c.EternalOrbs.Rarity:0.#} 倍）" : "关闭")}，" +
             $"附魔{(c.Enchants.Enabled ? $"开启（阶级 {c.Enchants.Tier}）" : "关闭")}，" +
             $"异质宝石{(c.AltGems.Enabled ? $"开启（{known.Gems.Count} 颗）" : "关闭")}。");
-        if (_hooks.Length > 0) await who.Tell("精彩物品：" + _hooks);
+        if (_hooks.Length > 0) await who.Tell("惊喜装备：" + _hooks);
         await who.Tell("用法：/exciting gems | imprints | restore <n> | forget <n> | use <enchant|eternal|imprint|lens|lens2>（作用于背包左上格物品）" +
             (c.TestCommands ? " | give <eternal|enchant|lens|lens2> [n] | give gem <anomalous|divergent|phantasmal> <宝石名> [等级]" : ""));
     }
