@@ -3,7 +3,7 @@
   "settings": {
     "deposit": {
       "type": "group",
-      "label": "Deposit all",
+      "label": "全部存入",
       "settings": {
         "keep": {
           "type": "list",
@@ -14,118 +14,118 @@
             "Portal Scroll",
             "Scroll of Wisdom"
           ],
-          "label": "Items that stay in the inventory",
-          "description": "By base type name."
+          "label": "保留在物品栏中的物品",
+          "description": "按基底类型名称匹配。"
         },
         "shownTabLast": {
           "type": "bool",
           "default": true,
-          "label": "The tab shown takes what no other tab does"
+          "label": "当前仓库页接收其他仓库页都不接收的物品"
         },
         "chartLocker": {
           "type": "bool",
           "default": true,
-          "label": "Charts go into the Chart Locker",
-          "description": "The Allflame league's charts go into their tab of the Chart Locker (the Sovereign's deck) before any stash tab; a full locker tab leaves them for the stash."
+          "label": "图表存入图表柜",
+          "description": "万焰联盟的图表会优先进入图表柜（君主牌组）的对应页，其次才进入普通仓库页；若图表柜对应页已满，则留在普通仓库页。"
         },
         "sulphurToLocker": {
           "type": "bool",
           "default": true,
-          "label": "Dead Man's Sulphur goes into the Chart Locker",
-          "description": "Off: Sulphur goes to the Currency tab like other currency. Voyages take Sulphur from the locker, the inventory or the stash either way."
+          "label": "亡者硫磺存入图表柜",
+          "description": "关闭：硫磺会像其他通货一样存入通货页。无论此开关如何，航行都会从图表柜、物品栏或仓库中取用硫磺。"
         }
       }
     },
     "rucksack": {
       "type": "group",
-      "label": "Rucksack (extra backpack)",
+      "label": "背包（额外物品栏）",
       "settings": {
         "identify": {
           "type": "bool",
           "default": true,
-          "label": "Identify items in Rucksack",
-          "description": "When on, the Identify button and /qol id also identify items in your Rucksack.",
+          "label": "鉴定背包中的物品",
+          "description": "开启时，“鉴定”按钮与 /qol id 也会鉴定背包中的物品。",
           "applies": "now"
         },
         "deposit": {
           "type": "bool",
           "default": true,
-          "label": "Deposit items from Rucksack",
-          "description": "When on, Deposit all and /qol deposit also deposit items from your Rucksack (keeping items listed in deposit.keep). Can also be toggled with /qol rucksack deposit [on|off].",
+          "label": "存放背包中的物品",
+          "description": "开启时，“全部存入”与 /qol deposit 也会存放背包中的物品（保留 deposit.keep 中列出的物品）。也可用 /qol rucksack deposit [on|off] 切换。",
           "applies": "now"
         },
         "sort": {
           "type": "bool",
           "default": true,
-          "label": "Sort items inside Rucksack",
-          "description": "When on, the Sort button and /qol sort also stack and sort items inside your Rucksack grid (keeping items inside the Rucksack). Can also be toggled with /qol rucksack sort [on|off].",
+          "label": "整理背包中的物品",
+          "description": "开启时，“整理”按钮与 /qol sort 也会合并并整理背包网格中的物品（物品仍留在背包内）。也可用 /qol rucksack sort [on|off] 切换。",
           "applies": "now"
         }
       }
     },
     "loot": {
       "type": "group",
-      "label": "Bring loot",
+      "label": "拾取掉落物",
       "settings": {
         "maxItems": {
           "type": "integer",
           "default": 250,
           "min": 1,
           "max": 5000,
-          "label": "Most items brought at once"
+          "label": "单次最多拾取的物品数"
         },
         "gold": {
           "type": "bool",
           "default": true,
-          "label": "Bring gold too"
+          "label": "同时拾取金币"
         },
         "mergeStacks": {
           "type": "bool",
           "default": true,
-          "label": "Merge stackable items when bringing loot",
-          "description": "When on, the Loot button combines separate stacks of the same currency, scroll, fragment, card, or gold into merged stacks at your feet.",
+          "label": "拾取时合并可堆叠物品",
+          "description": "开启时，“拾取”按钮会将脚边同种通货、卷轴、碎片、命运卡或金币的多个堆叠合并为一组。",
           "applies": "now"
         },
         "autoCollectGold": {
           "type": "bool",
           "default": false,
-          "label": "Auto-collect gold (no ground drops)",
-          "description": "When on, gold never drops on the ground; any gold spawned from kills, chests, strongboxes, or encounters is collected directly into your stash with the gold popup. Can also be toggled with /qol autogold [on|off].",
+          "label": "自动收集金币（不掉落至地面）",
+          "description": "开启时，金币不再掉在地上；击杀、宝箱、保险箱或遭遇战产生的金币会通过金币弹窗直接收入仓库。也可用 /qol autogold [on|off] 切换。",
           "applies": "now"
         },
         "autoRemoveHidden": {
           "type": "bool",
           "default": false,
-          "label": "Auto-remove ground loot hidden by filter (except gold)",
-          "description": "When on, items that drop on the ground and do not match your active loot filter are automatically removed (gold, quest items, and items you dropped yourself are never removed). Does nothing if no loot filter is active. Can also be toggled with /qol autohide [on|off].",
+          "label": "自动移除被过滤器隐藏的地面掉落物（金币除外）",
+          "description": "开启时，掉在地上且不符合你当前物品过滤器的物品会被自动移除（金币、任务物品与你丢出的物品永不自动移除）。若未启用物品过滤器则不会生效。也可用 /qol autohide [on|off] 切换。",
           "applies": "now"
         },
         "autoRemoveKeepUniques": {
           "type": "bool",
           "default": true,
-          "label": "Never auto-remove hidden Unique items",
-          "description": "When on, Unique items hidden by your loot filter are spared from auto-removal and stay on the ground.",
+          "label": "永不自动移除被隐藏的传奇物品",
+          "description": "开启时，被物品过滤器隐藏的传奇物品不会被自动移除，会留在地面上。",
           "applies": "now"
         },
         "autoRemoveKeepGems": {
           "type": "bool",
           "default": true,
-          "label": "Never auto-remove hidden Skill/Support Gems",
-          "description": "When on, Active and Support Skill Gems hidden by your loot filter are spared from auto-removal and stay on the ground.",
+          "label": "永不自动移除被隐藏的技能／辅助宝石",
+          "description": "开启时，被物品过滤器隐藏的主动技能宝石与辅助技能宝石不会被自动移除，会留在地面上。",
           "applies": "now"
         },
         "autoStashCurrency": {
           "type": "bool",
           "default": false,
-          "label": "Auto-stash dropped currency, fragments & scarabs",
-          "description": "When on, currency-style drops (orbs, scrolls, fragments, scarabs, essences, fossils, resonators, oils, catalysts, splinters, breachstones, delirium orbs, divination cards, incubators, vault keys) are automatically picked up and deposited into matching stash tabs when they drop in your area. Items you dropped yourself are left alone, and anything that does not fit stays on the ground. Can also be toggled with /qol autostash [on|off].",
+          "label": "自动存放掉落的通货、碎片与圣甲虫",
+          "description": "开启时，通货类掉落（宝珠、卷轴、碎片、圣甲虫、精华、化石、共鸣器、油、催化剂、残片、裂隙石、惊悸迷雾宝珠、命运卡、孵化器、金库钥匙）在你所在区域掉落时会被自动拾取并存入相应仓库页。你自己丢出的物品不受影响，放不下的物品留在地上。也可用 /qol autostash [on|off] 切换。",
           "applies": "now"
         },
         "autoStashFilterOnly": {
           "type": "bool",
           "default": true,
-          "label": "Auto-stash only items shown by loot filter",
-          "description": "When on (or whenever auto-remove hidden loot is on), auto-stash only picks up currency, fragments, scarabs, and divination cards shown by your active loot filter, leaving hidden items for auto-remove to cull.",
+          "label": "仅自动存放物品过滤器显示的物品",
+          "description": "开启时（或只要开启了自动移除隐藏掉落物），自动存放只拾取当前物品过滤器显示的通货、碎片、圣甲虫与命运卡，隐藏物品留给自动移除清理。",
           "applies": "now"
         },
         "autoLootIntervalSeconds": {
@@ -133,58 +133,58 @@
           "default": 1.5,
           "min": 0.5,
           "max": 10,
-          "label": "Auto-loot / culling sweep interval (seconds)",
-          "description": "How often auto-stash and auto-remove sweep newly dropped ground items in a single batched pass (default 1.5s to avoid combat stutter).",
+          "label": "自动拾取／清理扫描间隔（秒）",
+          "description": "自动存放与自动移除每隔多久批量扫描一次新掉落的地面物品（默认 1.5 秒，以避免战斗卡顿）。",
           "applies": "now"
         },
         "playerDropped": {
           "type": "bool",
           "default": false,
-          "label": "Bring items you dropped yourself"
+          "label": "拾取自己丢出的物品"
         },
         "leaveWithin": {
           "type": "integer",
           "default": 12,
           "min": 0,
           "max": 200,
-          "label": "Leave items this close alone (cells)"
+          "label": "不拾取离角色如此近的物品（格）"
         },
         "filterFolder": {
           "type": "text",
           "default": "",
-          "label": "Loot filter folder",
-          "description": "Empty: Documents\\My Games\\Path of Exile."
+          "label": "物品过滤器文件夹",
+          "description": "留空：Documents\\My Games\\Path of Exile。"
         },
         "ignoreFilter": {
           "type": "bool",
           "default": false,
-          "label": "Ignore the loot filter (bring everything)"
+          "label": "忽略物品过滤器（拾取全部）"
         }
       }
     },
     "prices": {
       "type": "group",
-      "label": "Price popups",
+      "label": "价格弹窗",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "On when you log in",
-          "description": "The LECE Prices button or /qol prices switches them; the switch stays as you set it for each character."
+          "label": "登录时默认开启",
+          "description": "LECE 的“价格弹窗”按钮或 /qol prices 可切换；开关状态按角色保留。"
         },
         "minimumChaos": {
           "type": "number",
           "default": 1,
           "min": 0,
           "max": 100000,
-          "label": "Smallest worth shown as a game popup (chaos)",
-          "description": "The game's own number popup shows whole numbers only, so 1 is the least it can show."
+          "label": "以游戏数字弹窗显示的最低价值（混沌石）",
+          "description": "游戏自带的数字弹窗只显示整数，因此 1 是它能显示的最小值。"
         },
         "popupIcon": {
           "type": "choice",
           "default": "orbs",
-          "label": "The popup's picture",
-          "description": "orbs: the game's Chaos Orb or Divine Orb picture, shrunk. gold: the gold coin the game shows when you pick up gold.",
+          "label": "弹窗图标",
+          "description": "orbs：游戏自带的混沌石或神圣石图标（缩小显示）。gold：拾取金币时游戏显示的金币图标。",
           "options": [
             "orbs",
             "gold"
@@ -193,34 +193,34 @@
         "standard": {
           "type": "bool",
           "default": false,
-          "label": "Standard's prices instead of the current league's"
+          "label": "使用标准联盟的价格，而非当前赛季的价格"
         },
         "remember": {
           "type": "bool",
           "default": true,
-          "label": "Remember the Prices switch between sessions",
-          "description": "Off: each login starts as \"On when you log in\" says (the switch still holds across areas)."
+          "label": "跨会话保留价格弹窗开关",
+          "description": "关闭：每次登录时按“登录时默认开启”的设置初始化（同一会话内切换区域仍会保留开关状态）。"
         }
       }
     },
     "maps": {
       "type": "group",
-      "label": "Upgrade maps",
+      "label": "升级地图",
       "settings": {
         "rarities": {
           "type": "choices",
           "options": [
             {
               "value": "normal",
-              "label": "Normal"
+              "label": "普通"
             },
             {
               "value": "magic",
-              "label": "Magic"
+              "label": "魔法"
             },
             {
               "value": "rare",
-              "label": "Rare"
+              "label": "稀有"
             }
           ],
           "default": [
@@ -228,19 +228,19 @@
             "magic",
             "rare"
           ],
-          "label": "Maps that count"
+          "label": "参与升级的地图类型"
         },
         "corrupted": {
           "type": "bool",
           "default": false,
-          "label": "Corrupted maps count"
+          "label": "腐化地图也参与升级"
         },
         "top": {
           "type": "integer",
           "default": 16,
           "min": 2,
           "max": 16,
-          "label": "Highest tier made"
+          "label": "可合成的最高地图阶级"
         }
       }
     },
@@ -249,39 +249,39 @@
       "default": 65000,
       "min": 1,
       "max": 65535,
-      "label": "Stack size",
-      "description": "Every stackable item except divination cards and shards; written to content/stacks.json, applied on the next start. 1: the game's own sizes."
+      "label": "堆叠数量",
+      "description": "除命运卡与碎片外所有可堆叠物品的堆叠上限；写入 content/stacks.json，下次启动时生效。设为 1 时沿用游戏原始堆叠上限。"
     },
     "uniqueCopies": {
       "type": "bool",
       "default": true,
-      "label": "The unique tab keeps copies",
-      "description": "A second copy goes to a quad tab \"Unique Copies\" and fills the unique tab's cell when you take the first out."
+      "label": "传奇仓库页保留副本",
+      "description": "第二份重复传奇会存入名为“传奇副本”的四倍仓库页；取出传奇仓库页中的原物品后，会用副本自动补齐该格。"
     },
     "vendorConfirm": {
       "type": "bool",
       "default": true,
-      "label": "Vendor tab asks for a second press"
+      "label": "出售仓库页前需再次确认"
     },
     "freePortalKey": {
       "type": "bool",
       "default": true,
-      "label": "Portal keybind requires no Portal Scroll",
-      "description": "When on, pressing PoE's own Use Portal Scroll keybind (from Options -> Input) opens a portal without needing or consuming a Portal Scroll in your inventory.",
+      "label": "传送门快捷键无需消耗传送卷轴",
+      "description": "开启时，按下游戏原生的“使用传送卷轴”快捷键（选项 → 输入）即可开启传送门，无需物品栏中有传送卷轴，也不会消耗传送卷轴。",
       "applies": "now"
     },
     "keybinds": {
       "type": "group",
-      "label": "Keybinds (LECE)",
-      "description": "Customize QoL's LECE hotkeys (synced live in-game). Leave blank to unbind.",
+      "label": "快捷键（LECE）",
+      "description": "自定义 QoL 的 LECE 快捷键（在游戏内实时同步）。留空表示取消绑定。",
       "settings": {
         "identifyGround": {
           "type": "text",
           "default": "F4",
           "minLength": 0,
           "maxLength": 40,
-          "label": "Identify ground loot",
-          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "label": "鉴定地面掉落物",
+          "description": "示例：F4、F11、Ctrl+Shift+G、Alt+E。留空表示取消绑定。",
           "applies": "now"
         },
         "loot": {
@@ -289,8 +289,8 @@
           "default": "F5",
           "minLength": 0,
           "maxLength": 40,
-          "label": "Bring loot",
-          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "label": "拾取掉落物",
+          "description": "示例：F4、F11、Ctrl+Shift+G、Alt+E。留空表示取消绑定。",
           "applies": "now"
         },
         "sort": {
@@ -298,8 +298,8 @@
           "default": "F6",
           "minLength": 0,
           "maxLength": 40,
-          "label": "Sort inventory",
-          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "label": "整理物品栏",
+          "description": "示例：F4、F11、Ctrl+Shift+G、Alt+E。留空表示取消绑定。",
           "applies": "now"
         },
         "deposit": {
@@ -307,8 +307,8 @@
           "default": "F7",
           "minLength": 0,
           "maxLength": 40,
-          "label": "Deposit all",
-          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "label": "全部存入",
+          "description": "示例：F4、F11、Ctrl+Shift+G、Alt+E。留空表示取消绑定。",
           "applies": "now"
         },
         "prices": {
@@ -316,8 +316,8 @@
           "default": "F11",
           "minLength": 0,
           "maxLength": 40,
-          "label": "Toggle price popups",
-          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "label": "开关价格弹窗",
+          "description": "示例：F4、F11、Ctrl+Shift+G、Alt+E。留空表示取消绑定。",
           "applies": "now"
         },
         "hide": {
@@ -325,8 +325,8 @@
           "default": "F9",
           "minLength": 0,
           "maxLength": 40,
-          "label": "Hide/show QoL buttons",
-          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "label": "隐藏／显示 QoL 按钮",
+          "description": "示例：F4、F11、Ctrl+Shift+G、Alt+E。留空表示取消绑定。",
           "applies": "now"
         },
         "gems": {
@@ -334,8 +334,8 @@
           "default": "F10",
           "minLength": 0,
           "maxLength": 40,
-          "label": "Alternate-quality gems panel",
-          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "label": "异质宝石面板",
+          "description": "示例：F4、F11、Ctrl+Shift+G、Alt+E。留空表示取消绑定。",
           "applies": "now"
         },
         "identify": {
@@ -343,8 +343,8 @@
           "default": "",
           "minLength": 0,
           "maxLength": 40,
-          "label": "Identify inventory",
-          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "label": "鉴定物品栏",
+          "description": "示例：F4、F11、Ctrl+Shift+G、Alt+E。留空表示取消绑定。",
           "applies": "now"
         },
         "identifyTab": {
@@ -352,8 +352,8 @@
           "default": "",
           "minLength": 0,
           "maxLength": 40,
-          "label": "Identify stash tab",
-          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "label": "鉴定仓库页",
+          "description": "示例：F4、F11、Ctrl+Shift+G、Alt+E。留空表示取消绑定。",
           "applies": "now"
         },
         "sortTab": {
@@ -361,8 +361,8 @@
           "default": "",
           "minLength": 0,
           "maxLength": 40,
-          "label": "Sort stash tab",
-          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "label": "整理仓库页",
+          "description": "示例：F4、F11、Ctrl+Shift+G、Alt+E。留空表示取消绑定。",
           "applies": "now"
         },
         "vendor": {
@@ -370,8 +370,8 @@
           "default": "",
           "minLength": 0,
           "maxLength": 40,
-          "label": "Vendor stash tab",
-          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "label": "出售仓库页物品",
+          "description": "示例：F4、F11、Ctrl+Shift+G、Alt+E。留空表示取消绑定。",
           "applies": "now"
         },
         "maps": {
@@ -379,112 +379,112 @@
           "default": "",
           "minLength": 0,
           "maxLength": 40,
-          "label": "Upgrade maps (3-to-1)",
-          "description": "Examples: F4, F11, Ctrl+Shift+G, Alt+E. Leave blank to unbind.",
+          "label": "升级地图（三换一）",
+          "description": "示例：F4、F11、Ctrl+Shift+G、Alt+E。留空表示取消绑定。",
           "applies": "now"
         }
       }
     },
     "stashOpen": {
       "type": "group",
-      "label": "Opening the stash",
-      "description": "Controls which tab opens first and whether the stash tab list drawer starts collapsed.",
+      "label": "打开仓库时",
+      "description": "控制最先打开哪个仓库页，以及仓库页列表抽屉是否初始为折叠状态。",
       "settings": {
         "defaultLeftmost": {
           "type": "bool",
           "default": true,
-          "label": "Default to leftmost tab",
-          "description": "Always open your personal stash on the leftmost visible tab (accounting for folders) instead of the last visited tab.",
+          "label": "默认打开最左侧仓库页",
+          "description": "打开个人仓库时总是定位到最左侧可见的仓库页（会考虑文件夹），而不是上次访问的仓库页。",
           "applies": "now"
         },
         "shiftOpensCurrency": {
           "type": "bool",
           "default": true,
-          "label": "Hold Shift to open Currency tab",
-          "description": "When holding Shift while clicking your stash, open directly on your Currency tab.",
+          "label": "按住 Shift 打开通货仓库页",
+          "description": "按住 Shift 点击仓库时，直接打开通货仓库页。",
           "applies": "now"
         },
         "collapseTabList": {
           "type": "bool",
           "default": true,
-          "label": "Start with tab list closed",
-          "description": "Collapse the top-right stash tab list drawer automatically when opening the stash (LECE client mod).",
+          "label": "初始折叠仓库页列表",
+          "description": "打开仓库时自动折叠右上角的仓库页列表抽屉（LECE 客户端模组）。",
           "applies": "now"
         }
       }
     },
     "requirements": {
       "type": "group",
-      "label": "Item restrictions",
-      "description": "Switches for the game's item restrictions. Items already shown keep their old level requirement until they are sent again (change area).",
+      "label": "物品需求限制",
+      "description": "游戏物品限制的开关。已显示的物品会保留旧的等级需求，直到再次发送（切换区域）后更新。",
       "settings": {
         "noLevel": {
           "type": "bool",
           "default": false,
-          "label": "No level requirements",
-          "description": "You can equip items, abyss jewels, charms and tinctures above your level, and they work (their mods, socketed jewels and gems count). Gems keep their own level requirements."
+          "label": "无等级需求",
+          "description": "可以装备高于自身等级的物品、深渊珠宝、护符与酊剂，且全部生效（其词缀、镶嵌的珠宝和宝石均计入）。宝石仍保留自身的等级需求。"
         },
         "noStrength": {
           "type": "bool",
           "default": false,
-          "label": "No strength requirements",
-          "description": "Gear, and gems with the switch below, need no strength."
+          "label": "无力量需求",
+          "description": "装备以及开启下方开关后的宝石都不需要力量。"
         },
         "noDexterity": {
           "type": "bool",
           "default": false,
-          "label": "No dexterity requirements",
-          "description": "Gear, and gems with the switch below, need no dexterity."
+          "label": "无敏捷需求",
+          "description": "装备以及开启下方开关后的宝石都不需要敏捷。"
         },
         "noIntelligence": {
           "type": "bool",
           "default": false,
-          "label": "No intelligence requirements",
-          "description": "Gear, and gems with the switch below, need no intelligence."
+          "label": "无智慧需求",
+          "description": "装备以及开启下方开关后的宝石都不需要智慧。"
         },
         "gems": {
           "type": "bool",
           "default": true,
-          "label": "Gems too",
-          "description": "The attribute switches also count for gems. Private build only: elsewhere the server still turns a gem's skill off when the attribute is short."
+          "label": "也作用于宝石",
+          "description": "属性开关同样对宝石生效。仅私人版本：其他情况下，属性不足时服务器仍会关闭宝石的技能。"
         },
         "anyHands": {
           "type": "bool",
           "default": false,
-          "label": "Any weapon pair",
-          "description": "Private build: a bow with a shield, a quiver without a bow, a two-handed weapon with something in the off hand. The client may still refuse some on its side."
+          "label": "任意武器组合",
+          "description": "私人版本：可让弓配盾、无弓时装备箭袋、双手武器配副手物品。客户端仍可能在自己一侧拒绝部分组合。"
         },
         "twoHandedOffHand": {
           "type": "bool",
           "default": false,
-          "label": "Two-handed weapons in the off hand",
-          "description": "Private build: wield two two-handed weapons (only the main hand's is drawn on the character). The client may still refuse."
+          "label": "副手装备双手武器",
+          "description": "私人版本：装备两把双手武器（角色只会绘制主手武器）。客户端仍可能拒绝。"
         }
       }
     },
     "harvestPanel": {
       "type": "bool",
       "default": true,
-      "label": "Harvest panel",
-      "description": "While the Horticrafting Station holds an item, the LECE Harvest panel shows the classic Harvest crafts (harvestcrafts mod) to pick from, with a Craft button."
+      "label": "庄园工艺面板",
+      "description": "当园艺工作台中放有物品时，LECE 庄园工艺面板会列出经典庄园工艺（harvestcrafts 模组）供你选择，并提供“制作”按钮。"
     },
     "toasts": {
       "type": "bool",
       "default": true,
-      "label": "Pop-ups from other mods",
-      "description": "Such as Cosmetic Drops showing what you unlocked."
+      "label": "其他模组的弹窗提示",
+      "description": "例如“外观掉落”模组会提示你解锁了哪些外观。"
     },
     "toastSounds": {
       "type": "bool",
       "default": true,
-      "label": "Play their sounds"
+      "label": "播放其提示音效"
     },
     "toastSeconds": {
       "type": "integer",
       "default": 7,
       "min": 1,
       "max": 60,
-      "label": "How long a pop-up shows (seconds)"
+      "label": "弹窗提示显示时长（秒）"
     }
   }
 }

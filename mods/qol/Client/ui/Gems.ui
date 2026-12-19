@@ -32,7 +32,7 @@ begin Frame
 				font = Fonts.LargeSC;
 				foreground_colour = rgb( 227, 194, 146 );
 				outline_colour = rgb( 0, 0, 0 );
-				text = "Alternate quality gems";
+				text = "异质宝石";
 			end
 
 			begin BasicButton
@@ -260,7 +260,7 @@ begin Frame
 				id = prev_button;
 				location = 0, 0;
 				size = 120, 42;
-				text = "Prev";
+				text = "上一页";
 			end
 
 			begin Label
@@ -278,7 +278,7 @@ begin Frame
 				id = next_button;
 				location = 400, 0;
 				size = 120, 42;
-				text = "Next";
+				text = "下一页";
 			end
 		end
 	end

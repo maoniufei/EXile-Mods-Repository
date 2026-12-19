@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.1.0] - 2026-12-19
+
+- Added a bundled Simplified Chinese (`zh-CN`) localization for player-visible QoL text: chat replies, status and error messages, LECE button captions and state labels, keybind names, pagination and selection hints, Harvest craft menu labels, panel captions, settings and Waypoint metadata.
+- Localized the generated unique-copies quad tab name to `传奇副本` while keeping the legacy `Unique Copies` name recognized, so existing tabs are reused instead of duplicated. Command keywords, action and protocol values, internal stash-category matching names and Harvest craft arguments are unchanged.
+
 ## [2.0.5] - 2026-12-16
 
 - Added stack merging to the Loot vacuum button (`BringLoot`, configurable via `loot.mergeStacks`, on by default): separate stacks of compatible currencies, scrolls, fragments, cards, shards, and gold merge into combined stacks at your feet.

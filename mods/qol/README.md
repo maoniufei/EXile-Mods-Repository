@@ -5,7 +5,7 @@ An all-in-one Quality of Life suite built to smooth out mapping, looting, stash 
 ## Key Features
 
 - **Smart Deposit All & Rucksack Support:** One-click stashing routes loot in priority order: **Special Tabs** (Currency, Expanded Currencies, Fragments, Essences, Maps, Uniques, Chart Locker, and more) → **Stash Affinity Tabs** → **Category-Named Tabs** (`Boots`, `Gloves`, `Weapons`, `Armour`, `Jewellery`, `Jewels`, `Flasks`, `Gems`, `Allflame`, or combined names like `Boots / Gloves`) → **Current Open Tab**. Portal and Wisdom Scrolls stay in your inventory (`deposit.keep`), and your **Rucksack** is supported for identify, deposit, and sort.
-- **Unique Copies Auto-Refill:** Duplicate uniques automatically overflow into a `Unique Copies` quad tab; pulling the displayed copy out of your Unique Tab moves the next copy right in.
+- **Unique Copies Auto-Refill:** Duplicate uniques automatically overflow into a `传奇副本` (`Unique Copies`) quad tab; pulling the displayed copy out of your Unique Tab moves the next copy right in. A legacy tab still named `Unique Copies` is also recognized.
 - **One-Click Mass Identify:** Identify every unidentified item in your inventory (and Rucksack), in the open stash tab, or on the ground across the current area (filter-shown items only).
 - **Filter-Aware Loot Vacuum & Optional Hands-Free Looting:** Pull filter-shown ground loot and gold straight to your feet using your active PoE loot filter from `Documents\My Games\Path of Exile`. Optional toggles (off by default) let you auto-collect gold directly to stash, auto-remove filter-hidden ground clutter (sparing gold, uniques, and gems), and auto-stash dropped currency, fragments, scarabs, and other stackables.
 - **Currency Price Popups:** Displays native Chaos or Divine floating popups when picking up valuable currency using LE.trade Bridge / Faustus exchange rates, with customizable orb or gold icons.
@@ -27,6 +27,17 @@ An all-in-one Quality of Life suite built to smooth out mapping, looting, stash 
 | PoE Portal Key | Open a town portal without needing a Portal Scroll |
 
 All QoL keybinds are customizable in Waypoint's mod **Settings** (or in-game via LECE **Options → Input**).
+
+## Simplified Chinese Localization
+
+This release bundles a Simplified Chinese (`zh-CN`) localization for the player-visible QoL text:
+
+- Server chat replies, command help, toggle/status lines and error notices are written as complete Chinese sentences rather than concatenated English fragments.
+- LECE button captions and dynamic labels (price state, sell confirmation and inventory/stash buttons), keybind names, pagination and Harvest selection hints, and both native panel layouts are localized.
+- Waypoint's mod name, description, command/recommendation metadata, settings labels and setting descriptions are localized. Existing setting keys and functional values are unchanged.
+- The Harvest panel maps the `harvestcrafts` menu's display label to Chinese while passing the original craft arguments back untouched. Alternate-quality gem entries continue to come from the localized `excitingitems` data.
+- Newly created unique-copy tabs are named `传奇副本`. `QolTweaks.cs` also recognizes the old `Unique Copies` default name, so existing saved tabs are reused. Players who prefer the original English tab name can keep an existing tab under that name.
+- `/qol`, `/open` and `/openmap` command keywords and options, action IDs, LECE message types, setting keys, item names used by matching rules, and stash category names used for routing keep their original English values.
 
 ## Good to Know
 

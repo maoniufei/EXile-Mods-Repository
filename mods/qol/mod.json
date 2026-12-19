@@ -1,9 +1,9 @@
 {
   "id": "qol",
-  "name": "Quality of Life",
-  "description": "All-in-one Quality of Life suite for mapping, looting, stash organisation, mass identifying, currency price popups, and 65,000 stack sizes, with optional native LECE in-game panels.",
+  "name": "生活质量",
+  "description": "一站式生活质量套件：集刷图、拾取、仓库整理、批量鉴定、通货价格弹窗与 65,000 堆叠上限于一身，并提供可选的 LECE 原生游戏内面板。",
   "author": "marshmellion",
-  "version": "2.0.5",
+  "version": "2.1.0",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],
@@ -39,171 +39,171 @@
   "recommended": [
     {
       "id": "statecontrol",
-      "reason": "Run /scon organise_stash confirm to build 9 pre-organised stash folders and affinities tailored for QoL's Deposit All."
+      "reason": "运行 /scon organise_stash confirm 可创建 9 个预先整理好的仓库页文件夹及亲和设置，方便使用 QoL 的“全部存入”。"
     },
     {
       "id": "expandedcurrencies",
-      "reason": "Routes Mod Orbs, Ducats, Runes, Omens, and Tattoos straight into Expanded Currencies during Deposit All and Auto-Stash."
+      "reason": "在执行“全部存入”或自动存放时，将模组宝珠、纪念币、符文、预兆和文身直接送入扩展通货仓库页。"
     },
     {
       "id": "le-trade-bridge",
-      "reason": "Connects LE.trade market and Faustus Currency Exchange rates for QoL's currency pickup price popups (F11)."
+      "reason": "将 LE.trade 市场与浮士德的通货兑换汇率接入 QoL 的通货拾取价格弹窗（F11）。"
     },
     {
       "id": "excitingitems",
-      "reason": "Unlocks QoL's LECE Alternate-Quality Gems panel and custom Exciting orb price popups."
+      "reason": "解锁 QoL 的 LECE 异质宝石面板，以及惊喜装备的自定义宝珠价格弹窗。"
     },
     {
       "id": "harvestcrafts",
-      "reason": "Unlocks QoL's LECE Harvest crafting panel for one-click classic Harvest crafts."
+      "reason": "解锁 QoL 的 LECE 庄园工艺面板，可一键执行经典庄园工艺。"
     }
   ],
   "overlapsWith": [
     {
       "id": "stashqol",
-      "reason": "Both add Deposit All, Vendor Tab, Inventory Sort, and 3-to-1 Map Upgrade actions; running both gives duplicate buttons."
+      "reason": "两者都会添加“全部存入”“出售仓库页”“整理物品栏”和“三换一地图升级”操作；同时启用会出现重复按钮。"
     },
     {
       "id": "deposit",
-      "reason": "Quality of Life already includes Smart Deposit All (F7) with special tabs, affinities, and category routing."
+      "reason": "QoL 已包含智能“全部存入”（F7），支持特殊仓库页、仓库页亲和及按类别分流。"
     },
     {
       "id": "loottools",
-      "reason": "Both provide filter-aware loot vacuum/magnet pickup and ground-loot utilities."
+      "reason": "两者都提供支持物品过滤器的掉落物吸取／磁力拾取及地面掉落物辅助功能。"
     },
     {
       "id": "currencyaura",
-      "reason": "QoL's optional Auto-Stash Currency and Auto-Collect Gold overlap with Currency Aura's automatic currency pickup."
+      "reason": "QoL 可选的“自动存放通货”和“自动拾取金币”与 Currency Aura 的自动拾取功能存在重叠。"
     },
     {
       "id": "petloot",
-      "reason": "QoL's optional Auto-Stash Currency overlaps with Pet Loot's automatic currency collection."
+      "reason": "QoL 可选的“自动存放通货”与 Pet Loot 的自动收集通货功能存在重叠。"
     }
   ],
   "commands": [
     {
       "command": "/qol status",
-      "description": "Show active QoL toggles, current loot filter, stash state, and LECE connection status.",
+      "description": "显示当前启用的 QoL 开关、物品过滤器、仓库状态及 LECE 连接状态。",
       "category": "General",
       "scope": "Player"
     },
     {
       "command": "/qol deposit",
-      "description": "Smart-deposit inventory items (and Rucksack items when enabled) into Special Tabs, affinity tabs, category tabs, or the open tab (Default hotkey: F7).",
+      "description": "将物品栏中的物品（启用时还包括背包）智能存入特殊仓库页、亲和仓库页、按物品类别命名的仓库页或当前仓库页（默认快捷键：F7）。",
       "category": "Stash",
       "scope": "Player"
     },
     {
       "command": "/qol vendor",
-      "description": "Vendor every item in the currently open stash tab (press twice to confirm when vendorConfirm is enabled).",
+      "description": "出售当前打开的仓库页中的全部物品（启用 vendorConfirm 时需再次按快捷键确认）。",
       "category": "Stash",
       "scope": "Player"
     },
     {
       "command": "/qol sort",
-      "description": "Stack and sort items in your inventory (and Rucksack grid when enabled) (Default hotkey: F6).",
+      "description": "整理并合并物品栏中的堆叠（启用时也整理背包格子）（默认快捷键：F6）。",
       "category": "Inventory",
       "scope": "Player"
     },
     {
       "command": "/qol sorttab",
-      "description": "Sort and compact items inside the currently open stash tab.",
+      "description": "整理并紧凑排列当前打开的仓库页中的物品。",
       "category": "Stash",
       "scope": "Player"
     },
     {
       "command": "/qol id",
-      "description": "Identify all unidentified items in your inventory and Rucksack (aliases: /qol identify, /qol idinv).",
+      "description": "鉴定物品栏与背包中所有未鉴定的物品（别名：/qol identify、/qol idinv）。",
       "category": "Identify",
       "scope": "Player"
     },
     {
       "command": "/qol idtab",
-      "description": "Identify all unidentified items in the currently open stash tab (alias: /qol identifytab).",
+      "description": "鉴定当前打开的仓库页中所有未鉴定的物品（别名：/qol identifytab）。",
       "category": "Identify",
       "scope": "Player"
     },
     {
       "command": "/qol idground",
-      "description": "Identify all filter-shown unidentified items on the ground in your current area (aliases: /qol idloot, /qol identifyground; Default hotkey: F4).",
+      "description": "鉴定当前区域地面上所有过滤器显示且尚未鉴定的物品（别名：/qol idloot、/qol identifyground；默认快捷键：F4）。",
       "category": "Identify",
       "scope": "Player"
     },
     {
       "command": "/qol maps",
-      "description": "Perform 3-to-1 map upgrades inside the open Map Tab.",
+      "description": "在已打开的地图仓库页中执行三换一地图升级。",
       "category": "Stash",
       "scope": "Player"
     },
     {
       "command": "/qol loot",
-      "description": "Vacuum filter-shown ground loot and gold to your feet (Default hotkey: F5).",
+      "description": "将过滤器显示的地面掉落物和金币吸到脚下（默认快捷键：F5）。",
       "category": "Loot",
       "scope": "Player"
     },
     {
       "command": "/qol filter",
-      "description": "Show the active PoE loot filter and re-sweep ground items immediately.",
+      "description": "显示当前启用的 PoE 物品过滤器，并立即重新扫描地面物品。",
       "category": "Loot",
       "scope": "Player"
     },
     {
       "command": "/qol portal",
-      "description": "Open a town portal without needing or consuming a Portal Scroll (also works via PoE's Use Portal Scroll keybind).",
+      "description": "无需传送卷轴即可开启城镇传送门（也可使用 PoE 的“使用传送卷轴”快捷键）。",
       "category": "Utilities",
       "scope": "Player"
     },
     {
       "command": "/qol open",
-      "description": "Activate an openable non-Atlas Map Device item such as an invitation, Black Barya, or Reliquary Key (alias: /qol openmap).",
+      "description": "激活可开启的非异界地图装置物品，例如邀请函、黑巴里亚或圣物箱钥匙（别名：/qol openmap）。",
       "category": "Utilities",
       "scope": "Player"
     },
     {
       "command": "/open [map|<exact item name>]",
-      "description": "Activate a non-Atlas Map Device item, optionally matching an exact item name.",
+      "description": "激活非异界地图装置物品，可指定要匹配的确切物品名称。",
       "category": "Utilities",
       "scope": "Player"
     },
     {
       "command": "/openmap [<exact item name>]",
-      "description": "Shortcut alias for /open to activate non-Atlas Map Device items.",
+      "description": "用于激活非异界地图装置物品的 /open 快捷别名。",
       "category": "Utilities",
       "scope": "Player"
     },
     {
       "command": "/qol recipes",
-      "description": "Unlock all Crafting Bench recipes for the current league and sync live (aliases: /qol crafts, /qol unlockrecipes, /qol unlock).",
+      "description": "解锁当前赛季的所有工艺台配方并实时同步（别名：/qol crafts、/qol unlockrecipes、/qol unlock）。",
       "category": "Utilities",
       "scope": "Player"
     },
     {
       "command": "/qol prices [on|off]",
-      "description": "Toggle Chaos/Divine currency pickup price popups for this character (Default hotkey: F11).",
+      "description": "切换此角色拾取通货时的混沌石／神圣石价格弹窗（默认快捷键：F11）。",
       "category": "Toggles",
       "scope": "Player"
     },
     {
       "command": "/qol autogold [on|off]",
-      "description": "Toggle automatic direct-to-stash gold collection when gold drops.",
+      "description": "切换是否在金币掉落时自动直接收入仓库。",
       "category": "Toggles",
       "scope": "Player"
     },
     {
       "command": "/qol autohide [on|off]",
-      "description": "Toggle automatic removal of ground items hidden by your loot filter (excluding gold, quest items, and items you dropped).",
+      "description": "切换是否自动移除被物品过滤器隐藏的地面物品（金币、任务物品及你自己丢出的物品除外）。",
       "category": "Toggles",
       "scope": "Player"
     },
     {
       "command": "/qol autostash [on|off]",
-      "description": "Toggle automatic pickup and stashing of dropped currency, fragments, scarabs, and other stackables.",
+      "description": "切换是否自动拾取并存放掉落的通货、碎片、圣甲虫和其他可堆叠物品。",
       "category": "Toggles",
       "scope": "Player"
     },
     {
       "command": "/qol rucksack [deposit|sort|id] [on|off]",
-      "description": "Toggle Rucksack support for deposit, sort, or identify individually (or deposit + sort together when sub-option is omitted).",
+      "description": "分别切换背包是否支持存放、整理或鉴定（省略子选项时，同时切换存放与整理）。",
       "category": "Toggles",
       "scope": "Player"
     }

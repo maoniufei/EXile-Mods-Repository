@@ -84,18 +84,18 @@ public sealed class QolClientMod : IClientMod
 
     static readonly (string Action, string Label, string DefaultKey)[] KeybindDefs =
     [
-        ("identifyground", "QoL: identify filter-shown ground loot", "F4"),
-        ("loot", "QoL: bring loot", "F5"),
-        ("sort", "QoL: sort inventory", "F6"),
-        ("deposit", "QoL: deposit all", "F7"),
-        ("prices", "QoL: price popups on/off", "F11"),
-        ("hide", "QoL: hide/show the QoL buttons", "F9"),
-        ("gems", "QoL: alternate quality gems", "F10"),
-        ("identify", "QoL: identify inventory", ""),
-        ("identifytab", "QoL: identify stash tab", ""),
-        ("sorttab", "QoL: sort tab", ""),
-        ("vendor", "QoL: vendor tab", ""),
-        ("maps", "QoL: upgrade maps", ""),
+        ("identifyground", "QoL：鉴定过滤器显示的掉落物", "F4"),
+        ("loot", "QoL：拾取掉落物", "F5"),
+        ("sort", "QoL：整理物品栏", "F6"),
+        ("deposit", "QoL：全部存入", "F7"),
+        ("prices", "QoL：开关价格弹窗", "F11"),
+        ("hide", "QoL：隐藏/显示 QoL 按钮", "F9"),
+        ("gems", "QoL：异质宝石", "F10"),
+        ("identify", "QoL：鉴定物品栏", ""),
+        ("identifytab", "QoL：鉴定仓库页", ""),
+        ("sorttab", "QoL：整理仓库页", ""),
+        ("vendor", "QoL：出售仓库页物品", ""),
+        ("maps", "QoL：升级地图", ""),
     ];
 
     IDisposable? _portalKeyHandle;
@@ -129,18 +129,18 @@ public sealed class QolClientMod : IClientMod
             context.TrackDisposable(game.Files.RegisterVirtualTextFile("Metadata/UI/Mods/Qol/" + name, Resource(name), priority: 50));
 
         Buttons bs = _s.Buttons;
-        _loot = Button("loot", "Loot", "loot", bs.Loot, "Bring the loot your filter shows to your feet", GamePanel.Hud);
-        _idGround = Button("idground", "ID loot", "identifyground", bs.IdentifyGround, "Identify all filter-shown unidentified items on the ground in this area", GamePanel.Hud);
-        _invSort = Button("invsort", "Sort", "sort", bs.InventorySort, "Sort the inventory", GamePanel.Inventory);
-        _invIdentify = Button("invid", "Identify", "identify", bs.InventoryIdentify, "Identify all unidentified items in your inventory", GamePanel.Inventory);
-        _prices = Button("prices", "Prices: on", "prices", bs.Prices, "Price popups on picking up currency: on or off", GamePanel.Hud);
-        _deposit = Button("deposit", "Deposit all", "deposit", bs.Deposit,
-            "Put the inventory into the stash: special tabs, affinity tabs, tabs named after the item's kind, then this tab", GamePanel.Stash);
-        _sortTab = Button("sorttab", "Sort tab", "sorttab", bs.SortTab, "Sort the normal, premium or quad tab shown", GamePanel.Stash);
-        _idTab = Button("idtab", "ID stash", "identifytab", bs.IdentifyTab, "Identify all unidentified items in the tab shown", GamePanel.Stash);
-        _vendor = Button("vendor", "Vendor tab", "vendor", bs.Vendor, "Sell everything in the tab shown (press twice)", GamePanel.Stash);
-        _maps = Button("maps", "Upgrade maps", "maps", bs.Maps, "Three maps of a tier make one of the next tier", GamePanel.Stash);
-        _openMap = Button("openmap", "Open Map (/open)", "openmap", bs.OpenMap, "Activate the non-Atlas invitation, boss key, or fragment set in the Map Device (/open)", GamePanel.Hud);
+        _loot = Button("loot", "拾取", "loot", bs.Loot, "将过滤器显示的掉落物吸引到脚下", GamePanel.Hud);
+        _idGround = Button("idground", "鉴定掉落", "identifyground", bs.IdentifyGround, "鉴定本区域地面上所有过滤器显示且未鉴定的物品", GamePanel.Hud);
+        _invSort = Button("invsort", "整理", "sort", bs.InventorySort, "整理物品栏", GamePanel.Inventory);
+        _invIdentify = Button("invid", "鉴定", "identify", bs.InventoryIdentify, "鉴定物品栏中所有未鉴定的物品", GamePanel.Inventory);
+        _prices = Button("prices", "价格弹窗：开启", "prices", bs.Prices, "拾取通货时显示价格弹窗：开启或关闭", GamePanel.Hud);
+        _deposit = Button("deposit", "全部存入", "deposit", bs.Deposit,
+            "将物品栏中的物品存入仓库：优先特殊仓库页、亲和仓库页、按物品类别命名的仓库页，最后存入当前仓库页", GamePanel.Stash);
+        _sortTab = Button("sorttab", "整理仓库页", "sorttab", bs.SortTab, "整理当前显示的普通、高级或四倍仓库页", GamePanel.Stash);
+        _idTab = Button("idtab", "鉴定仓库页", "identifytab", bs.IdentifyTab, "鉴定当前仓库页中所有未鉴定的物品", GamePanel.Stash);
+        _vendor = Button("vendor", "出售仓库页", "vendor", bs.Vendor, "出售当前仓库页中的全部物品（需再次确认）", GamePanel.Stash);
+        _maps = Button("maps", "升级地图", "maps", bs.Maps, "三张同阶级的地图可合成一张高一阶级的地图", GamePanel.Stash);
+        _openMap = Button("openmap", "开启地图（/open）", "openmap", bs.OpenMap, "开启地图装置中的非异界地图类邀请、首领钥匙或碎片组合（/open）", GamePanel.Hud);
 
         foreach (var (action, label, _) in KeybindDefs)
         {
@@ -248,6 +248,9 @@ public sealed class QolClientMod : IClientMod
     /// <summary>Shows or hides a button; its window is made the first time it shows. Every button attaches directly
     /// inside a live game panel (Hud, Stash, or Inventory) via CreateWindowInto so we never call Ui.Load on a freed
     /// loading-screen root.</summary>
+    static string OpenMapText(string label) =>
+        label.StartsWith("Open: ", StringComparison.Ordinal) ? "开启：" + label["Open: ".Length..] : label;
+
     void Show(Btn? b, bool visible, float screenWidth, IUiControl hud, IUiControl? stashPanel, UiRect stashRect,
         IUiControl? invPanel, UiRect invRect, float dx = 0, string? text = null)
     {
@@ -453,7 +456,7 @@ public sealed class QolClientMod : IClientMod
             const string bindId = "qol.poe_portal";
             _portalKeyHandle = ctx.Game.Input.Keybinds.Register(
                 bindId,
-                "QoL: PoE portal keybind (no scroll)",
+                "QoL：PoE 原生传送门快捷键（无需卷轴）",
                 desired,
                 () => { if (_ctx is { Game.Screens.IsInGame: true } && !_unloading) Do("portal"); },
                 allowWhenTextInputFocused: false,
@@ -764,12 +767,12 @@ public sealed class QolClientMod : IClientMod
 
         Show(_loot, show, sw, hud, stashPanel, stashRect, invPanel, invRect);
         Show(_idGround, show, sw, hud, stashPanel, stashRect, invPanel, invRect);
-        Show(_prices, show, sw, hud, stashPanel, stashRect, invPanel, invRect, 0, st.Prices ? "Prices: on" : "Prices: off");
+        Show(_prices, show, sw, hud, stashPanel, stashRect, invPanel, invRect, 0, st.Prices ? "价格弹窗：开启" : "价格弹窗：关闭");
         Show(_invSort, inventory, sw, hud, stashPanel, stashRect, invPanel, invRect);
         Show(_invIdentify, inventory, sw, hud, stashPanel, stashRect, invPanel, invRect);
         bool canOpenMap = show && st.OpenMap.Length > 0;
         float openMapDx = _openMap is not null && Math.Abs(_openMap.Place.X) < 0.5f ? (sw - _openMap.Place.Width) / 2f : 0f;
-        Show(_openMap, canOpenMap, sw, hud, stashPanel, stashRect, invPanel, invRect, openMapDx, st.OpenMap);
+        Show(_openMap, canOpenMap, sw, hud, stashPanel, stashRect, invPanel, invRect, openMapDx, OpenMapText(st.OpenMap));
         // The stash row: the buttons that fit the tab shown, spaced cleanly and centered across the stash panel.
         float gap = _s.Buttons.StashGap;
         var stashRow = new (Btn? Button, bool On, string? Text)[]
@@ -777,7 +780,7 @@ public sealed class QolClientMod : IClientMod
             (_deposit, stash, null),
             (_sortTab, stash && gridTab, null),
             (_idTab, stash && idTabEligible, null),
-            (_vendor, stash && gridTab, st.VendorArmed ? "Sell all?" : "Vendor tab"),
+            (_vendor, stash && gridTab, st.VendorArmed ? "确认出售？" : "出售仓库页"),
             (_maps, stash && mapTab, null),
         };
         float panelW = stashRect.Width > 100f ? stashRect.Width : 986f;
@@ -1000,7 +1003,56 @@ public sealed class QolClientMod : IClientMod
                 if (l.Text != t) l.Text = t;
                 if (l.Visible != has) l.Visible = has;
             }
-        if (_gemWindow.Find<ILabel>("page_label") is { } pl) pl.Text = $"Page {_gemPage + 1} of {pages}";
+        if (_gemWindow.Find<ILabel>("page_label") is { } pl) pl.Text = $"第 {_gemPage + 1} / {pages} 页";
+    }
+
+    // The harvestcrafts mod sends each menu entry as "arguments|label". Only the
+    // displayed label is translated here; the arguments sent back stay unchanged.
+    static string HarvestCraftLabelZh(string label)
+    {
+        string Kind(string name) => name switch
+        {
+            "Fire" => "火焰", "Cold" => "冰霜", "Lightning" => "闪电", "Physical" => "物理", "Chaos" => "混沌",
+            "Life" => "生命", "Defences" => "防御", "Attack" => "攻击", "Caster" => "施法", "Speed" => "速度",
+            "Critical" => "暴击", "Influence" => "势力", "Minion" => "召唤生物", "Mana" => "魔力",
+            "Attribute" => "属性", "Elemental" => "元素", _ => name,
+        };
+        string? after(string prefix) => label.StartsWith(prefix, StringComparison.Ordinal) ? label[prefix.Length..] : null;
+        if (label == "Augment: a lucky random modifier") return "幸运增幅：随机词缀";
+        if (after("Augment (lucky): ") is { } luckyAugment) return "幸运增幅：" + Kind(luckyAugment);
+        if (after("Augment: ") is { } augment) return "增幅：" + Kind(augment);
+        if (after("Remove: ") is { } remove) return "移除：" + Kind(remove);
+        if (after("Randomise the values: ") is { } randomise) return "重掷数值：" + Kind(randomise);
+        if (after("Reforge with more ") is { } more) return "重铸：更多" + Kind(more);
+        if (after("Reforge with ") is { } reforge) return "重铸：" + Kind(reforge);
+        if (after("Remove a non-") is { } non)
+        {
+            int split = non.IndexOf(", add ");
+            if (split > 0) return "移除非" + Kind(non[..split]) + "，添加" + Kind(non[(split + ", add ".Length)..]);
+        }
+        if (after("Remove ") is { } removeAdd)
+        {
+            int split = removeAdd.IndexOf(", add a modifier");
+            if (split > 0) return "移除" + Kind(removeAdd[..split]) + "，添加一条词缀";
+        }
+        if (after("Magic to rare, ") is { } magic)
+            return "魔法升稀有：" + magic.Replace("high-tier modifiers", "条高阶词缀").Replace(" modifiers", " 条词缀");
+        if (after("Normal to magic, ") is { } normal)
+            return "普通升魔法：" + normal.Replace(" modifiers", " 条词缀").Replace(" modifier", " 条词缀");
+        return label switch
+        {
+            "Lucky values: prefixes" => "幸运数值：前缀",
+            "Lucky values: suffixes" => "幸运数值：后缀",
+            "Lucky values: all" => "幸运数值：全部",
+            "Reforge, keep prefixes" => "重铸：保留前缀",
+            "Reforge, keep suffixes" => "重铸：保留后缀",
+            "Reforge: best of two" => "重铸：取两次较优结果",
+            "Upgrade: best" => "升级：取最优结果",
+            "Fracture a random modifier" => "分裂：随机词缀",
+            "Fracture a prefix" => "分裂：前缀",
+            "Fracture a suffix" => "分裂：后缀",
+            _ => label,
+        };
     }
 
     void Harvest(bool show, State st)
@@ -1021,7 +1073,7 @@ public sealed class QolClientMod : IClientMod
             foreach (string line in st.Crafts.Split('\n'))
             {
                 int bar = line.IndexOf('|');
-                if (bar > 0) _crafts.Add((line[..bar], line[(bar + 1)..]));
+                if (bar > 0) _crafts.Add((line[..bar], HarvestCraftLabelZh(line[(bar + 1)..])));
             }
             if (_crafts.Count == 0) return;
             _wantCrafts = false;
@@ -1060,10 +1112,10 @@ public sealed class QolClientMod : IClientMod
                 if (b.Text != t) b.Text = t;
             }
         }
-        if (_harvestWindow.Find<ILabel>("page_label") is { } pl) pl.Text = $"Page {_harvestPage + 1} of {pages}";
+        if (_harvestWindow.Find<ILabel>("page_label") is { } pl) pl.Text = $"第 {_harvestPage + 1} / {pages} 页";
         if (_harvestWindow.Find<ILabel>("selected_label") is { } sl)
         {
-            string t = _harvestPick >= 0 && _harvestPick < _crafts.Count ? "Picked: " + _crafts[_harvestPick].Label + " (press Craft)" : "Pick a craft, then press Craft.";
+            string t = _harvestPick >= 0 && _harvestPick < _crafts.Count ? "已选择：" + _crafts[_harvestPick].Label + "（点击“制作”）" : "请先选择一项工艺，再点击“制作”。";
             if (sl.Text != t) sl.Text = t;
         }
     }
