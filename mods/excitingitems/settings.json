@@ -1418,7 +1418,7 @@
             "腰带",
             "头盔",
             "手套",
-            "靴子",
+            "鞋子",
             "Body Armour"
           ],
           "label": "配对所由构成的物品类别",
@@ -2166,7 +2166,7 @@
             },
             {
               "value": "boots",
-              "label": "靴子"
+              "label": "鞋子"
             },
             {
               "value": "helmet",
@@ -2572,7 +2572,7 @@
             },
             {
               "value": "boots",
-              "label": "靴子"
+              "label": "鞋子"
             },
             {
               "value": "bow",
@@ -2624,7 +2624,7 @@
             },
             {
               "value": "staff",
-              "label": "法杖"
+              "label": "长杖"
             },
             {
               "value": "sword",
@@ -2632,7 +2632,7 @@
             },
             {
               "value": "wand",
-              "label": "权杖"
+              "label": "法杖"
             }
           ],
           "default": [
