@@ -82,7 +82,7 @@ sealed class LegacyCurrencies(Func<LegacyCurrencyChoices> choices, Action<Player
         { tell(player, $"{currency.Name}：请对一张非传奇地图使用。"); return target; }
         bool up = currency.Id == HarbingersOrb;
         int tier = up ? area.Tier + 1 : area.Tier;
-        if (up && tier > Math.Clamp(c.HarbingerMaxTier, 1, 17)) { tell(player, "先驱者宝珠：这张地图已是允许的最高阶级。"); return target; }
+        if (up && tier > Math.Clamp(c.HarbingerMaxTier, 1, 17)) { tell(player, "先驱石：这张地图已是允许的最高阶级。"); return target; }
         var options = Game.ItemsFor(player).All.Where(t => t.Class == "Map" && t.Supported && t.Hash != type.Hash
             && devices.AreaOf(t.Hash) is { } a && a.Tier == tier).ToList();
         if (options.Count == 0) { tell(player, $"{currency.Name}：没有可变为该阶级 {tier} 的地图。"); return target; }
@@ -95,7 +95,7 @@ sealed class LegacyCurrencies(Func<LegacyCurrencyChoices> choices, Action<Player
 
     Item Mythic(Player player, Item target, ItemCatalog.BaseType type, Random random, LegacyCurrencyChoices c)
     {
-        if (!target.Corrupted || target.Rarity != ItemRarity.Rare) { tell(player, "腐化神话宝珠：请对一件已腐化的稀有物品使用。"); return target; }
+        if (!target.Corrupted || target.Rarity != ItemRarity.Rare) { tell(player, "污秽神话石：请对一件已腐化的稀有物品使用。"); return target; }
         var catalog = Game.ItemsFor(player);
         var uniques = Game.UniquesFor(player);
         var pool = uniques.All.Where(u => catalog.Find(u.BaseTypeId) is { Supported: true } b
@@ -105,28 +105,28 @@ sealed class LegacyCurrencies(Func<LegacyCurrencyChoices> choices, Action<Player
             var u = pool[random.Next(pool.Count)];
             if (uniques.Create(u, random) is { } made)
             {
-                tell(player, $"腐化神话宝珠：变为{u.Name}。");
+                tell(player, $"污秽神话石：变为{u.Name}。");
                 return made with { Corrupted = true, ItemLevel = target.ItemLevel };
             }
             pool.Remove(u);
         }
-        tell(player, "腐化神话宝珠：该类别没有可变成的传奇物品。");
+        tell(player, "污秽神话石：该类别没有可变成的传奇物品。");
         return target;
     }
 
     Item Teardrop(Player player, Item target, Random random, LegacyCurrencyChoices c)
     {
-        if (!target.Corrupted || target.Rarity is not (ItemRarity.Magic or ItemRarity.Rare)) { tell(player, "腐化神圣泪滴：请对一件已腐化的魔法或稀有物品使用。"); return target; }
+        if (!target.Corrupted || target.Rarity is not (ItemRarity.Magic or ItemRarity.Rare)) { tell(player, "污秽神圣泪滴：请对一件已腐化的魔法或稀有物品使用。"); return target; }
         var mods = Game.ItemsFor(player).Mods;
         var list = target.Mods.ToList();
         var explicits = list.Select((m, i) => (m, i)).Where(p => p.m.Section == ModSection.Explicit && mods.ByHash(p.m.Hash) is { Stats.Count: > 0 }).ToList();
-        if (explicits.Count == 0) { tell(player, "腐化神圣泪滴：该物品没有可改变的词缀。"); return target; }
+        if (explicits.Count == 0) { tell(player, "污秽神圣泪滴：该物品没有可改变的词缀。"); return target; }
         var (mod, at) = explicits[random.Next(explicits.Count)];
         var def = mods.ByHash(mod.Hash)!;
         int dir = random.Next(100) < Math.Clamp(c.TeardropDowngrade, 0, 100) ? -1 : 1;
-        if (ExcitingItemsMod.TierNeighbour(mods, def, dir) is not { } shifted) { tell(player, "腐化神圣泪滴：该词缀没有其他阶级，未发生变化。"); return target with { Quality = target.Quality }; }
+        if (ExcitingItemsMod.TierNeighbour(mods, def, dir) is not { } shifted) { tell(player, "污秽神圣泪滴：该词缀没有其他阶级，未发生变化。"); return target with { Quality = target.Quality }; }
         list[at] = shifted.Roll(ModSection.Explicit, random);
-        tell(player, $"腐化神圣泪滴：一条词缀的阶级{(dir > 0 ? "提高" : "降低")}了。");
+        tell(player, $"污秽神圣泪滴：一条词缀的阶级{(dir > 0 ? "提高" : "降低")}了。");
         return target with { Mods = list, RequiredLevel = null };
     }
 
@@ -140,7 +140,7 @@ sealed class LegacyCurrencies(Func<LegacyCurrencyChoices> choices, Action<Player
             && p.def.Id.Contains("Uber", StringComparison.Ordinal) && !p.def.Id.Contains("Maven", StringComparison.Ordinal)).ToList();
         var can = influenced.Where(p => Elevated(p.def!) is not null).ToList();
         if (target.Influences == ItemInfluence.None || can.Count == 0 || (c.DominanceRemoves && influenced.Count < 2))
-        { tell(player, "统御宝珠：请对一件至少带有两条势力词缀、且其中一条可以升阶的物品使用。"); return target; }
+        { tell(player, "统治之石：请对一件至少带有两条势力词缀、且其中一条可以升阶的物品使用。"); return target; }
         var pick = can[random.Next(can.Count)];
         list[pick.i] = Elevated(pick.def!)!.Roll(ModSection.Explicit, random);
         if (c.DominanceRemoves)
@@ -148,7 +148,7 @@ sealed class LegacyCurrencies(Func<LegacyCurrencyChoices> choices, Action<Player
             var others = influenced.Where(p => p.i != pick.i).ToList();
             list.RemoveAt(others[random.Next(others.Count)].i);
         }
-        tell(player, "统御宝珠：一条势力词缀已升阶" + (c.DominanceRemoves ? "，另一条已被移除。" : "。"));
+        tell(player, "统治之石：一条势力词缀已升阶" + (c.DominanceRemoves ? "，另一条已被移除。" : "。"));
         return target with { Mods = list, RequiredLevel = null };
     }
 }

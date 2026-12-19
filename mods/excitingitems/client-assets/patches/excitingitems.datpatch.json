@@ -1204,7 +1204,7 @@
             "Action": "reroll_mod_values",
             "__col14": 100,
             "__col22": true,
-            "Directions": "Right click this item then left click one of two Armours of the same item class, then right click it again and left click the other to combine them."
+            "Directions": "右键点击此物品，再左键点击两件同类别护甲中的一件；然后再次右键点击，并左键点击另一件以合并。"
           }
         },
         {
@@ -1214,7 +1214,7 @@
             "Action": "reroll_mod_values",
             "__col14": 100,
             "__col22": true,
-            "Directions": "Right click this item then left click one of two Weapons or Quivers of the same item class, then right click it again and left click the other to combine them."
+            "Directions": "右键点击此物品，再左键点击两件同类别武器或箭袋中的一件；然后再次右键点击，并左键点击另一件以合并。"
           }
         },
         {
@@ -1224,7 +1224,7 @@
             "Action": "reroll_mod_values",
             "__col14": 100,
             "__col22": true,
-            "Directions": "Right click this item then left click one of two Jewellery items of the same item class, then right click it again and left click the other to combine them."
+            "Directions": "右键点击此物品，再左键点击两件同类别饰品中的一件；然后再次右键点击，并左键点击另一件以合并。"
           }
         },
         {
@@ -1234,7 +1234,7 @@
             "Action": "reroll_mod_values",
             "__col14": 100,
             "__col22": true,
-            "Directions": "Right click this item then left click an item to reflect it. Which items it reflects is in Exciting Items' settings."
+            "Directions": "右键点击此物品，再左键点击一件物品以映照。可映照的物品类型可在惊喜装备设置中选择。"
           }
         },
         {
@@ -1242,8 +1242,8 @@
           "fields": {
             "CurrencyUseType": 2,
             "Action": "corrupt_item",
-            "Description": "Reforges a map item as another of the same tier",
-            "Directions": "Right click this item then left click a map to apply it."
+            "Description": "重铸一张地图，使其变为一张同阶的其他地图",
+            "Directions": "右键点击此物品，再左键点击一张地图以使用。"
           }
         },
         {
@@ -1251,8 +1251,8 @@
           "fields": {
             "CurrencyUseType": 2,
             "Action": "corrupt_item",
-            "Description": "Reforges a map item as another of a higher tier",
-            "Directions": "Right click this item then left click a map to apply it."
+            "Description": "重铸一张地图，使其变为一张更高阶的其他地图",
+            "Directions": "右键点击此物品，再左键点击一张地图以使用。"
           }
         }
       ]

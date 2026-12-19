@@ -3,6 +3,7 @@
 ## [2.2.0] - 2026-12-19
 
 - Added complete Simplified Chinese localization for excitingitems player-visible text: all 3,898 Twisted labels, 5,156 Twisted outcomes, and 954 alternate-quality templates now have detailed Chinese wording with no generic fallback. Terminology follows the CN Path of Exile client and community references (LE.trade, poedb, and the LocalExile Waypoint localization PRs), with semantic placeholder substitution and Chinese item-note state kept compatible with existing items.
+- Localized the client tooltip overrides for restored legacy currencies (Orb of Horizons, Harbinger's Orb, the three Sentinel Recombinators, and Reflecting Mist) and aligned their runtime chat names with the canonical Simplified Chinese currency names.
 
 ## [2.1.4] - 2026-12-17
 
