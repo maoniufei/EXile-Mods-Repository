@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.0.6] - 2026-12-19
+
+- Fixed the stack-size pack touching currencies added by other mods. It now raises only stock currency types from `item_types`; mod-added currencies keep their owner's stack limits. This prevents Forbidden Crafting's loaded-row check from rejecting the catalog as a conflicting currency when QoL is reloaded after raising its `MaxStack` from 20 to 65,000.
+
 ## [2.0.5] - 2026-12-16
 
 - Added stack merging to the Loot vacuum button (`BringLoot`, configurable via `loot.mergeStacks`, on by default): separate stacks of compatible currencies, scrolls, fragments, cards, shards, and gold merge into combined stacks at your feet.

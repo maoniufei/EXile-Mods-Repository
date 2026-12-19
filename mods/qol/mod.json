@@ -3,7 +3,7 @@
   "name": "Quality of Life",
   "description": "All-in-one Quality of Life suite for mapping, looting, stash organisation, mass identifying, currency price popups, and 65,000 stack sizes, with optional native LECE in-game panels.",
   "author": "marshmellion",
-  "version": "2.0.5",
+  "version": "2.0.6",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],

@@ -250,7 +250,7 @@
       "min": 1,
       "max": 65535,
       "label": "Stack size",
-      "description": "Every stackable item except divination cards and shards; written to content/stacks.json, applied on the next start. 1: the game's own sizes."
+      "description": "Every stock stackable item except divination cards and shards (mod-added currencies keep their own limits); written to content/stacks.json, applied on the next start. 1: the game's own sizes."
     },
     "uniqueCopies": {
       "type": "bool",
