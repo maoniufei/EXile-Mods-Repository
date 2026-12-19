@@ -80,7 +80,7 @@ public sealed partial class ExcitingItemsMod
             if (chance > 0 && Random.Shared.NextDouble() * chance < weight * Math.Max(0, d.Quantity))
             {
                 d.Stacks.Add((id, 1));
-                if (_choices.Announce) Tell(d.Player, "* A Recombinator dropped.");
+                if (_choices.Announce) Tell(d.Player, "* 掉落了重组器。");
             }
     }
 
@@ -90,13 +90,13 @@ public sealed partial class ExcitingItemsMod
     {
         var c = _choices.Recombinators ?? new();
         if (target.Foreseeing) return target;
-        if (!c.Enabled) { Tell(player, "Recombinator: turned off in Exciting Items' settings."); return target; }
+        if (!c.Enabled) { Tell(player, "重组器：已在 Exciting Items 设置中关闭。"); return target; }
         var catalog = Game.ItemsFor(player);
         if (catalog.ByHash(target.TypeHash) is not { } type || RecombinatorClasses(kind) is not { } classes || !classes.Contains(type.Class))
-        { Tell(player, "Recombinator: that is not an item this recombinator combines."); return target; }
+        { Tell(player, "重组器：该物品不符合此重组器的合成条件。"); return target; }
         var rarities = (c.Rarities ?? ["normal", "magic", "rare"]).Select(r => Enum.TryParse<ItemRarity>(r, true, out var v) ? v : (ItemRarity?)null).OfType<ItemRarity>().ToHashSet();
-        if (!rarities.Contains(target.Rarity)) { Tell(player, $"Recombinator: it does not combine {target.Rarity.ToString().ToLowerInvariant()} items."); return target; }
-        if (target.Corrupted && !c.Corrupted || target.Mirrored && !c.Mirrored) { Tell(player, "Recombinator: it does not combine corrupted or mirrored items (settings)."); return target; }
+        if (!rarities.Contains(target.Rarity)) { Tell(player, $"重组器：不能合成 {target.Rarity.ToString().ToLowerInvariant()} 物品。"); return target; }
+        if (target.Corrupted && !c.Corrupted || target.Mirrored && !c.Mirrored) { Tell(player, "重组器：不能合成已腐化或镜像的物品（详见设置）。"); return target; }
         var inventory = Game.ItemsOf(player);
         (byte Row, uint Id)? Where(Item item)
         {
@@ -107,15 +107,15 @@ public sealed partial class ExcitingItemsMod
         if (_chosen.TryGetValue(player, out var first) && first.Kind == kind
             && inventory.Items(first.Row).FirstOrDefault(i => i.Id == first.Id && ReferenceEquals(i.Item, first.Item)) is not null)
         {
-            if (ReferenceEquals(first.Item, target)) { _chosen.Remove(player); Tell(player, "Recombinator: choice cleared."); return target; }
+            if (ReferenceEquals(first.Item, target)) { _chosen.Remove(player); Tell(player, "重组器：已清除选择。"); return target; }
             if (catalog.ByHash(first.Item.TypeHash)?.Class != type.Class)
-            { Tell(player, $"Recombinator: the second item must be a {catalog.ByHash(first.Item.TypeHash)?.Class} too."); return target; }
+            { Tell(player, $"重组器：第二件物品也必须是 {catalog.ByHash(first.Item.TypeHash)?.Class}。"); return target; }
             var log = new List<string>();
             var made = Recombine(player, first.Item, target, c, random, log);
-            if (made is null) { Tell(player, "Recombinator: those two cannot be combined."); return target; }
+            if (made is null) { Tell(player, "重组器：这两件物品无法合成。"); return target; }
             _chosen.Remove(player);
             // The first item goes now; the client hears it once the server has answered the orb's use.
-            if (inventory.Remove(first.Row, first.Id) is null) { Tell(player, "Recombinator: the first item moved; choose again."); return target; }
+            if (inventory.Remove(first.Row, first.Id) is null) { Tell(player, "重组器：第一个物品已移动，请重新选择。"); return target; }
             byte row = first.Row; uint gone = first.Id;
             _ = Task.Run(async () =>
             {
@@ -127,12 +127,12 @@ public sealed partial class ExcitingItemsMod
                 }
                 catch (Exception e) { _log($"recombinator: the removal was not sent: {e.Message}"); }
             });
-            Tell(player, "Recombinator: " + string.Join("; ", log));
+            Tell(player, "重组器：" + string.Join("; ", log));
             return made;
         }
-        if (Where(target) is not { } at) { Tell(player, "Recombinator: put the item in your inventory first."); return target; }
+        if (Where(target) is not { } at) { Tell(player, "重组器：请先将物品放入物品栏。"); return target; }
         _chosen.AddOrUpdate(player, new Chosen { Id = at.Id, Row = at.Row, Item = target, Kind = kind });
-        Tell(player, $"Recombinator: chosen. Now use it on a second {type.Class} (or on this one again to clear the choice).");
+        Tell(player, $"重组器：已选定。现在对另一个 {type.Class} 使用（或再次对当前物品使用以清除选择）。");
         return target;
     }
 

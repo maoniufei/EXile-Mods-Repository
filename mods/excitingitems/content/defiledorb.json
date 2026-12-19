@@ -18,7 +18,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileDefiledVaalOrb",
-    "Name": "Defiled Vaal Orb",
+    "Name": "亵渎瓦尔宝珠",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -50,8 +50,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Corrupts a corrupted item a second time, with unpredictable results",
-    "Directions": "Right click this item then left click a corrupted item to apply it.",
+    "Description": "再次腐化已腐化的物品，结果不可预测",
+    "Directions": "右键点击此物品，再左键点击一件已腐化的物品以使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }

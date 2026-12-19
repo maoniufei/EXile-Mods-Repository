@@ -183,49 +183,49 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
     {
         (string Id, string Name, string Desc)[] orbs =
         [
-            (OrbId, "Radiant Orb", "Adds an Exciting trait (unique implicit, empowered mod, extra fractured mod, or custom implicit) to an item."),
-            (LimitBreakId, "Limit Break Orb", "Adds sockets to an item beyond its normal size limit, up to 6 sockets."),
-            (KrangleId, "Krangle Orb", "Scourges an item with a beneficial and detrimental Krangle modifier pair."),
-            (DefiledId, "Defiled Vaal Orb", "Double-corrupts an item with two Vaal implicit outcomes."),
-            (MistId, "Reflecting Mist", "Mirrors a ring or amulet, scaling modifiers randomly up and down."),
-            (ArmourRecombinator, "Armour Recombinator", "Recombines two armour pieces of the same class into one."),
-            (WeaponRecombinator, "Weapon Recombinator", "Recombines two weapons of the same class into one."),
-            (JewelleryRecombinator, "Jewellery Recombinator", "Recombines two jewellery pieces of the same class into one."),
-            (PrismId, "Flawless Prism", "Sets an item's or gem's quality to 20%-40%."),
-            (PrefixTuningId, "Prefix Tuning Orb", "Rerolls the tier of one random tiered prefix."),
-            (SuffixTuningId, "Suffix Tuning Orb", "Rerolls the tier of one random tiered suffix."),
-            (EntropyId, "Shard of Entropy", "Randomizes the tier of every tiered modifier, then corrupts the item."),
-            (CullingId, "Orb of Culling", "Removes the lowest-tier modifier on an item."),
-            (EnshrinementId, "Orb of Enshrinement", "Moves a random prefix or suffix into an implicit slot."),
-            (TranspositionId, "Orb of Transposition", "Swaps a prefix and suffix into opposite affix types of matching families."),
-            (CrystallizationId, "Orb of Crystallization", "Extracts a random modifier from a rare into a corrupted jewel."),
-            (SculptorId, "Sculptor's Chisel of Delirium", "Adds a notable and small passives to a rare Cluster Jewel."),
-            (AshId, "Crucible's Ash", "Upgrades an item's base type to the next tier in its class."),
-            (OverclockId, "Eldritch Overclock", "Elevates Eldritch implicits at the cost of a curse implicit and downside."),
-            (UsurpationId, "Orb of Usurpation", "Transfers an influence and its modifiers to a blank base."),
-            (MoteId, "Mote of Convergence", "Copies a modifier onto another compatible item."),
-            (TinctureId, "Tincture of Severance", "Splits or isolates targeted modifiers."),
-            (TwinSoulId, "Orb of the Twin-Soul", "Duplicates or links dual-soul crafting outcomes."),
-            (VialId, "Vial of Symbiosis", "Seals a socket and empowers Symbiotic crafting."),
-            (VaalResonatorId, "Vaal Resonator", "Reforges an item with Fossil-style weights and corruption."),
-            (ParableId, "Gemcutter's Parable", "Enhances a skill gem with extra utility tags."),
-            (ChiselId, "Scribe's Chisel", "Stabilizes or inscribes Volatile / crafted items."),
-            (CompassId, "Cartographer's Compass of Heresy", "Applies Heresy modifiers to Atlas maps."),
-            (PendulumId, "Cartographer's Pendulum", "Shifts map tier and modifiers on Atlas maps."),
-            (BlueprintId, "Blueprint of the Forged", "Forges a Twisted Replica unique item."),
-            (InkId, "Ink of the Ancestors", "Tattoos an Atlas/Passive node with an ancestral bonus."),
-            (BaryaId, "The Black Barya", "Opens Saresh, of the Weeping Black's arena in the Map Device (use /open if placed in a fragment/scarab slot)."),
-            (UnwrittenId, "Orb of the Unwritten", "Merges two Rare items into an 8-mod item (4 prefixes, 4 suffixes) with both implicit sets."),
-            (KalandraTearsId, "Tears of Kalandra", "Transforms a Corrupted or Mirrored Unique into a modifiable Rare keeping one signature modifier as an implicit."),
-            (ApocryphaScarabId, "Horned Scarab of the Apocrypha", "Replaces the map challenge with an infused Uber Pinnacle Boss dropping a Foil T0 Unique or Awakened Exceptional Gem."),
-            (KaleidoscopeScarabId, "Horned Scarab of the Kaleidoscope", "Stops other Scarabs from being consumed and multiplies their effects by empty slots or distinct Scarabs."),
+            (OrbId, "辉光宝珠", "为一件物品添加惊喜特性：传奇基底词缀、强化词缀、额外破裂词缀或自定义基底词缀。"),
+            (LimitBreakId, "极限突破宝珠", "为一件物品添加插槽，突破原本上限，最多 6 个插槽。"),
+            (KrangleId, "克拉格尔宝珠", "以一组有益的灾变词缀和一组有害的灾变词缀腐化物品。"),
+            (DefiledId, "亵渎瓦尔宝珠", "对物品进行双重腐化，产生两种瓦尔基底词缀结果。"),
+            (MistId, "映照之雾", "镜像一枚戒指或护身符，随机增强或降低其词缀数值。"),
+            (ArmourRecombinator, "护甲重组器", "将两件同类别护甲重组为一件。"),
+            (WeaponRecombinator, "武器重组器", "将两件同类别武器重组为一件。"),
+            (JewelleryRecombinator, "首饰重组器", "将两件同类别首饰重组为一件。"),
+            (PrismId, "完美棱镜", "将一件物品或技能石的品质设为 20% 至 40%。"),
+            (PrefixTuningId, "前缀调阶石", "重掷一条随机带阶级前缀的阶级。"),
+            (SuffixTuningId, "后缀调阶石", "重掷一条随机带阶级后缀的阶级。"),
+            (EntropyId, "熵之碎片", "随机改变所有带阶级词缀的阶级，然后腐化物品。"),
+            (CullingId, "削除石", "移除物品上阶级最低的一条词缀。"),
+            (EnshrinementId, "封祀石", "将一条随机前缀或后缀移入基底词缀位置。"),
+            (TranspositionId, "转置石", "在对应词缀家族中交换一条前缀和一条后缀的类型。"),
+            (CrystallizationId, "结晶石", "从稀有物品中抽取一条随机词缀，制成一颗腐化珠宝。"),
+            (SculptorId, "谵妄雕刻师的制图钉", "为一颗稀有星团珠宝添加一个显著天赋和若干小型天赋。"),
+            (AshId, "熔炉之灰", "将物品的基底类型升级为同类别中的下一阶。"),
+            (OverclockId, "异界超频石", "提升异界基底词缀，代价是获得一条诅咒基底词缀和一个负面效果。"),
+            (UsurpationId, "篡夺石", "将一种势力影响及其词缀转移至一件普通基底物品。"),
+            (MoteId, "汇聚微尘", "将一条词缀复制到另一件兼容的物品上。"),
+            (TinctureId, "断绝酊剂", "拆分或隔离指定词缀。"),
+            (TwinSoulId, "双魂宝珠", "复制或连结双魂制作结果。"),
+            (VialId, "共生之瓶", "封印一个插槽并强化共生制作。"),
+            (VaalResonatorId, "瓦尔共振器", "以化石式权重和腐化重铸一件物品。"),
+            (ParableId, "宝石匠的寓言", "为技能石附加额外实用标签。"),
+            (ChiselId, "抄写员的制图钉", "稳定或铭刻易逝与制作物品。"),
+            (CompassId, "制图师的异端罗盘", "将异端词缀应用于异界地图。"),
+            (PendulumId, "制图师的钟摆", "改变异界地图的阶级与词缀。"),
+            (BlueprintId, "锻造蓝图", "将传奇物品锻造成扭曲复制品。"),
+            (InkId, "先祖之墨", "用先祖加成纹身一个异界或天赋节点。"),
+            (BaryaId, "黑巴里亚", "在地图装置中开启哭泣黑渊的萨雷什竞技场（若放在碎片或圣甲虫槽位，使用 /open）。"),
+            (UnwrittenId, "未书写宝珠", "将两件稀有物品合并为一件 8 词缀物品（4 前缀、4 后缀），并保留两套基底词缀。"),
+            (KalandraTearsId, "卡兰德拉之泪", "将已腐化或镜像的传奇物品转化为可修改的稀有物品，并保留一条标志性词缀作为基底词缀。"),
+            (ApocryphaScarabId, "启示录之角圣甲虫", "将地图挑战替换为灌注超级巅峰首领，掉落闪卡 T0 传奇或觉醒卓越宝石。"),
+            (KaleidoscopeScarabId, "万花筒之角圣甲虫", "阻止其他圣甲虫被消耗，并根据空槽数量或不同圣甲虫种类倍增其效果。"),
         ];
 
         var register = AppDomain.CurrentDomain.GetData(ExpandedRegisterKey) as Action<string, string, string?, string?, string?, int>;
         if (register is not null)
         {
             for (int i = 0; i < orbs.Length; i++)
-                register("excitingitems", orbs[i].Id, orbs[i].Name, "Exciting Items", orbs[i].Desc, 100 + i);
+                register("excitingitems", orbs[i].Id, orbs[i].Name, "惊喜装备", orbs[i].Desc, 100 + i);
             return;
         }
 
@@ -242,7 +242,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
         {
             list.Clear();
             for (int i = 0; i < orbs.Length; i++)
-                list.Add((orbs[i].Id, orbs[i].Name, "Exciting Items", orbs[i].Desc, 100 + i));
+                list.Add((orbs[i].Id, orbs[i].Name, "惊喜装备", orbs[i].Desc, 100 + i));
         }
     }
 
@@ -367,7 +367,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                 if (ctx.Preview) return Task.CompletedTask;
                 if (Game.ItemsFor(ctx.Player).ByHash(ctx.Currency.TypeHash) is not { } type) return Task.CompletedTask;
                 if (CurrencyOnItem(ctx.Player, ctx.Target, ctx.Currency, type, ctx.Random) is not { } res) return Task.CompletedTask;
-                if (ReferenceEquals(res, ctx.Target)) ctx.Refusal = "Exciting Items refused currency use";
+                if (ReferenceEquals(res, ctx.Target)) ctx.Refusal = "惊喜装备：无法对该物品使用这种通货";
                 else ctx.Result = res;
                 return Task.CompletedTask;
             };
@@ -376,19 +376,19 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                 mirroredUse.Add(id, currencyHandler);
         }
         GameEvents.Command(id, "exciting",
-            "/exciting (Exciting Items: the chances) | /exciting resetsettings (reset all Exciting Items settings to the current defaults) | /exciting twisted [unique] [rare1|rare2] (forge a Twisted Replica at your feet) | /exciting socket <1-6> [slot] | unsocket <1-6> [slot] (a gem to or from a socket the game cannot click) | /exciting next implicit [1-3] | empowered | extra | custom | all | legacy | gem [1-10] | jackpot [2-4] (the next drop gets it) | /exciting gem [1-10] [name] (drop an over-cap gem at your feet) | /exciting awakened [name] (drop an Awakened Support Gem at your feet) | /exciting anyunique [status|roll] | /exciting orb [limit|krangle|defiled|mist|armour|weapon|jewellery] [n] (this mod's currencies at your feet) | /exciting idol [n] [scarab] | /exciting barya [n] | /exciting mirageunique [name] | /exciting unobtainable [name|list] | /exciting ascendant [node|ascendancy|list [filter]] [1-3] | /exciting legacyunique [name] [version] | legacyuniques <name> | /exciting legacy | gems | imprints | restore <n> | forget <n> | use <currency> | give ... (the legacy part)",
+            "/exciting：显示惊喜装备的生效概率与摘要 | /exciting resetsettings：恢复默认设置并重新加载 | /exciting twisted [传奇名] [rare1|rare2]：在脚下锻造扭曲复制品 | /exciting socket <1-6> [slot] | unsocket <1-6> [slot]：处理客户端无法点击的插槽宝石 | /exciting next implicit [1-3] | empowered | extra | custom | all | legacy | gem [1-10] | jackpot [2-4]：让下一次掉落获得对应效果 | /exciting gem [1-10] [名称]：在脚下掉落超限技能石 | /exciting awakened [名称]：掉落觉醒辅助宝石 | /exciting anyunique [status|roll] | /exciting orb [limit|krangle|defiled|mist|armour|weapon|jewellery] [数量] | idol [数量] [scarab] | barya [数量] | mirageunique [名称] | unobtainable [名称|list] | ascendant [node|ascendancy|list [筛选]] [1-3] | legacyunique [名称] [版本] | legacy | gems | imprints | restore <n> | forget <n> | use <通货> | give ...",
             async (player, args) =>
             {
                 var who = Program.PlayerOf(player);
                 if (args.Length > 0 && args[0].ToLowerInvariant() is "resetsettings" or "reset" or "defaults" or "defaultsettings" or "resetdefaults")
                 {
-                    if (_mod is null) { await who.Tell("Exciting Items: mod context is not ready."); return; }
+                    if (_mod is null) { await who.Tell("令人兴奋的物品：模组上下文未就绪。"); return; }
                     _mod.SaveSettings(new System.Text.Json.Nodes.JsonObject());
                     _choices = _mod.Settings<Choices>();
                     _legacy?.ReloadSettings(new SubContext(_mod, "legacy"));
                     try { _log(Filters(_choices)); }
                     catch (Exception e) { _log($"loot filters not updated: {e.Message}"); }
-                    await who.Tell("Exciting Items: all settings have been reset to the current defaults and reloaded immediately.");
+                    await who.Tell("令人兴奋的物品：所有设置已重置为当前默认值并立即重新加载。");
                     return;
                 }
                 if (args.Length > 0 && args[0].ToLowerInvariant() is "twisted" or "twist")
@@ -408,16 +408,16 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                         "gloves" => PlayerInventories.Gloves, "boots" => PlayerInventories.Boots, _ => null,
                     };
                     if (args.Length < 2 || !int.TryParse(args[1], out int number) || number < 1 || number > 6 || row is not { } worn)
-                    { await who.Tell("Exciting Items: /exciting socket <1-6> [weapon|offhand|body|helmet|gloves|boots] with a gem on the cursor; /exciting unsocket <1-6> [slot] takes one out."); return; }
+                    { await who.Tell("激动人心的物品：/exciting socket <1-6> [weapon|offhand|body|helmet|gloves|boots]，光标上带有宝石；/exciting unsocket <1-6> [slot] 取出一个。"); return; }
                     if (Game.ItemsOf(player).Items(worn).FirstOrDefault() is not { } host)
-                    { await who.Tell("Exciting Items: nothing is worn in that slot."); return; }
+                    { await who.Tell("令人兴奋的物品：该栏位中未穿戴任何物品。"); return; }
                     if (number > host.Item.Sockets.Count)
-                    { await who.Tell($"Exciting Items: that item has {host.Item.Sockets.Count} socket(s)."); return; }
+                    { await who.Tell($"令人兴奋的物品：该物品有{host.Item.Sockets.Count}个插槽。"); return; }
                     bool put = args[0].Equals("socket", StringComparison.OrdinalIgnoreCase);
                     bool holding = Game.ItemsOf(player).Items(PlayerInventories.Cursor).Count > 0;
-                    if (put && !holding) { await who.Tell("Exciting Items: pick up the gem first, then type the command with it on the cursor."); return; }
-                    if (!put && holding) { await who.Tell("Exciting Items: put down what is on the cursor first."); return; }
-                    if (!put && host.Item.Sockets[number - 1].Gem is null) { await who.Tell($"Exciting Items: socket {number} is empty."); return; }
+                    if (put && !holding) { await who.Tell("令人兴奋的物品：先捡起宝石，然后在光标上输入命令。"); return; }
+                    if (!put && holding) { await who.Tell("令人兴奋的物品：先放下光标上的物品。"); return; }
+                    if (!put && host.Item.Sockets[number - 1].Gem is null) { await who.Tell($"令人兴奋的物品：插槽{number}是空的。"); return; }
                     var request = new InstanceItems.SocketGem(PlayerInventories.InventoryId(worn), host.Id, (uint)(number - 1));
                     if (put) await Game.SocketGem(player, request); else await Game.UnsocketGem(player, request);
                     return;
@@ -430,8 +430,8 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     {
                         string find = string.Join(' ', words);
                         var found = _legacyUniques.Where(u => find.Length == 0 || u.Name.Contains(find, StringComparison.OrdinalIgnoreCase)).Take(12).ToList();
-                        await who.Tell(found.Count == 0 ? "Exciting Items: no legacy unique by that name." : $"Exciting Items: {_legacyUniques.Count} legacy uniques; matching:");
-                        foreach (var u in found) await who.Tell($"  {u.Name}{(u.Removed ? " (removed)" : "")}: {string.Join(", ", u.Versions.Select(v => v.Name))}");
+                        await who.Tell(found.Count == 0 ? "精彩物品：没有该名称的旧版独特物品。" : $"令人兴奋的物品：{_legacyUniques.Count}旧版独特物品；匹配：");
+                        foreach (var u in found) await who.Tell($"更新：{u.Name}{(u.Removed ? "（已移除）" : "")}；版本：{string.Join(", ", u.Versions.Select(v => v.Name))}");
                         return;
                     }
                     // A last word with a digit (1.0.0), or Current / Legacy, names the version.
@@ -439,9 +439,9 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     if (version is not null) words.RemoveAt(words.Count - 1);
                     string? name = words.Count > 0 ? string.Join(' ', words) : null;
                     if (RandomLegacyUnique(player, _choices.LegacyUniques ?? new(), Random.Shared, out string label, name, version) is not { } legacyItem)
-                    { await who.Tell("Exciting Items: no legacy unique could be made for that (see /exciting legacyuniques <name>)."); return; }
+                    { await who.Tell("精彩物品：无法为此制作传承独特物品（请参阅/exciting legacyuniques <name>）。"); return; }
                     await GiveItem(player, legacyItem, label);
-                    await who.Tell($"Exciting Items: {label}.");
+                    await who.Tell($"惊喜物品：{label}。");
                     return;
                 }
                 // Ascendant jewels: "/exciting ascendant [node or ascendancy] [1-3]" at your feet, "/exciting ascendant list [filter]".
@@ -457,13 +457,13 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     {
                         var now = UnobtainablePool(player).Select(p => p.Unique.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
                         var groups = _unobtainable.GroupBy(u => u.Group).Select(g => $"{g.Key} {g.Count(u => now.Contains(u.Name))}/{g.Count()}");
-                        await who.Tell($"Exciting Items: {now.Count} unobtainable uniques can drop now ({string.Join(", ", groups)}).");
+                        await who.Tell($"令人兴奋的物品：{now.Count}无法获得的独特物品现在可以掉落了（{string.Join(", ", groups)}）。");
                         return;
                     }
                     string want = string.Join(' ', args.Skip(1));
-                    if (MakeUnobtainable(player, Random.Shared, want) is not { } made) { await who.Tell($"Exciting Items: no unobtainable unique{(want.Length > 0 ? $" like \"{want}\"" : "")} can be made."); return; }
+                    if (MakeUnobtainable(player, Random.Shared, want) is not { } made) { await who.Tell($"令人兴奋的物品：无法制作无法获得的独特{(want.Length > 0 ? $"类似“{want}”" : "")}。"); return; }
                     await GiveItem(player, made.Item, made.Name);
-                    await who.Tell($"Exciting Items: {made.Name}.");
+                    await who.Tell($"令人兴奋的物品：{made.Name}。");
                     return;
                 }
                 // Mirage: "/exciting barya [n]", "/exciting mirageunique [name]" (Screams of the Desiccated with its two shrines).
@@ -472,19 +472,19 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     if (args[0].Equals("barya", StringComparison.OrdinalIgnoreCase))
                     {
                         int n = args.Length > 1 && int.TryParse(args[1], out int bn) ? Math.Clamp(bn, 1, 20) : 1;
-                        if (Game.ItemsFor(player).All.FirstOrDefault(t => t.Name == Barya && t.Supported) is not { } barya) { await who.Tell("Exciting Items: the client data has no Black Barya."); return; }
+                        if (Game.ItemsFor(player).All.FirstOrDefault(t => t.Name == Barya && t.Supported) is not { } barya) { await who.Tell("令人兴奋的物品：客户端数据中没有黑巴里亚。"); return; }
                         await GiveItem(player, ItemCatalog.Create(barya) with { StackSize = (ushort)Math.Min(n, barya.MaxStack) }, Barya);
-                        await who.Tell("Exciting Items: The Black Barya. Put it in the map device to face Saresh, of the Weeping Black.");
+                        await who.Tell("令人兴奋的物品：黑巴里亚。将其放入地图装置，以面对哭泣黑袍的萨雷什。");
                         return;
                     }
                     string want = string.Join(' ', args.Skip(1));
                     var uniques = Game.UniquesFor(player);
                     var name = MirageUniques.FirstOrDefault(m => want.Length > 0 && m.Contains(want, StringComparison.OrdinalIgnoreCase))
                         ?? MirageUniques[Random.Shared.Next(MirageUniques.Length)];
-                    if (uniques.Find(name) is not { } definition || uniques.Create(definition, Random.Shared) is not { } mirage) { await who.Tell($"Exciting Items: {name} could not be made."); return; }
+                    if (uniques.Find(name) is not { } definition || uniques.Create(definition, Random.Shared) is not { } mirage) { await who.Tell($"令人兴奋的物品：无法制作{name}。"); return; }
                     mirage = WithTwoShrines(player, mirage, Random.Shared) ?? mirage;
                     await GiveItem(player, mirage, name);
-                    await who.Tell($"Exciting Items: {name}.");
+                    await who.Tell($"令人兴奋的物品：{name}。");
                     return;
                 }
                 // Idols: "/exciting idol [n] [scarab]" at your feet (scarab: each with a scarab's effect).
@@ -502,7 +502,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                                 await GiveItem(player, idol, idolLabel);
                     }
                     finally { if (scarab) _choices = was; }
-                    await who.Tell("Exciting Items: Idols given. They go in the Idol inventory: the map device's storage grid in the Atlas screen's side panel, with the Idols module on in your league.");
+                    await who.Tell("精彩物品：已给予神像。它们会进入神像物品栏：地图仪的储存格位于星图界面的侧边面板，且您的赛季中已启用神像模块。");
                     return;
                 }
                 // The legacy part's commands (they were /legacy when it was a mod of its own).
@@ -533,14 +533,14 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                 {
                     // "/exciting pair": the next monster killed drops a Symbiotic pair.
                     _nextPair = 1;
-                    await who.Tell("Exciting Items: the next monster you kill drops a Symbiotic pair.");
+                    await who.Tell("惊喜物品：您击杀的下一只怪物将掉落一对共生物品。");
                     return;
                 }
                 if (args.Length > 0 && args[0].Equals("volatile", StringComparison.OrdinalIgnoreCase))
                 {
                     // "/exciting volatile": the next rare weapon, armour piece or jewellery that drops is Volatile.
                     _nextVolatile = 1;
-                    await who.Tell("Exciting Items: the next rare weapon, armour piece or jewellery that drops is Volatile.");
+                    await who.Tell("激动人心的物品：下一个掉落的稀有武器、护甲或珠宝是易变的。");
                     return;
                 }
                 if (args.Length > 0 && args[0].Equals("vial", StringComparison.OrdinalIgnoreCase))
@@ -575,14 +575,14 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     if (kind is "test" or "limit" or "limitbreak" or "krangle" or "defiled" or "mist" or "armour" or "weapon" or "jewellery" or "jewelry" || CraftOrbByWord(kind) is not null)
                         args = [args[0], .. args.Skip(2)];
                     if (Game.ItemsFor(player).Find(wantedId) is not { Supported: true } orb)
-                    { await who.Tell("Exciting Items: that orb is not in the game data yet (apply the content packs, then start again)."); return; }
+                    { await who.Tell("令人兴奋的物品：该宝珠尚不在游戏数据中（请应用内容包，然后重新开始）。"); return; }
                     int count = args.Length > 1 && int.TryParse(args[1], out int wanted) ? Math.Clamp(wanted, 1, orb.MaxStack) : 1;
                     var (x, y) = who.Position;
                     // The ground no longer shows a new item by itself (LocalExile 0.6): it is sent as a drop is.
                     var lying = new WorldItemObject(x, y, MakeOrbItem(orb, (ushort)count));
                     uint orbId = player.Instance.Ground.Add(lying, player);
                     await Game.SendGroundItem(player, orbId, lying, $"excitingitems: 0x02bb create world item 0x{orbId:x} ({count} {orb.Name})", justDropped: true);
-                    await who.Tell($"Exciting Items: {count} {orb.Name}{(count == 1 ? "" : " ×" + count)} at your feet.");
+                    await who.Tell($"精彩物品：{count} {orb.Name}{(count == 1 ? "" : " ×" + count)}就在您的脚下。");
                     return;
                 }
                 if (args.Length > 0 && args[0].Equals("gem", StringComparison.OrdinalIgnoreCase))
@@ -593,13 +593,13 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     string query = args.Length > nameStart ? string.Join(" ", args.Skip(nameStart)) : "Fireball";
                     var catalog = Game.ItemsFor(player);
                     if (catalog.FindGem(query) is not { } hit || catalog.Gem(hit.Type) is not { MaxLevel: > 0 } gemInfo)
-                    { await who.Tell($"Exciting Items: no gem matching \"{query}\"."); return; }
+                    { await who.Tell($"令人兴奋的物品：没有与“{query}”匹配的宝石。"); return; }
                     var gemItem = ItemCatalog.Create(hit.Type) with { GemVariant = hit.Variant.Index, GemExperience = -over };
                     var (x, y) = who.Position;
                     var lying = new WorldItemObject(x, y, gemItem);
                     uint dropId = player.Instance.Ground.Add(lying, player);
                     await Game.SendGroundItem(player, dropId, lying, $"excitingitems: 0x02bb create world item 0x{dropId:x} ({hit.Variant.Name} L{gemInfo.Level(gemItem.GemExperience)})", justDropped: true);
-                    await who.Tell($"Exciting Items: {hit.Variant.Name} (level {gemInfo.Level(gemItem.GemExperience)}, +{over} over cap) at your feet.");
+                    await who.Tell($"精彩物品：{hit.Variant.Name}（{gemInfo.Level(gemItem.GemExperience)}级，超过上限+{over}）就在你脚下。");
                     return;
                 }
                 if (args.Length > 0 && args[0].Equals("awakened", StringComparison.OrdinalIgnoreCase))
@@ -608,12 +608,12 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                     if (MakeAwakenedGem(player, _choices.AwakenedGems ?? new(), Random.Shared, want) is not { } made)
                     {
                         await who.Tell(want.Length > 0
-                            ? $"Exciting Items: no Awakened Support Gem matching \"{want}\"."
-                            : "Exciting Items: no Awakened Support Gems are enabled in the pool.");
+                            ? $"精彩物品：没有与“{want}”匹配的觉醒辅助宝石。"
+                            : "精彩物品：池中未启用任何觉醒辅助宝石。");
                         return;
                     }
                     await GiveItem(player, made.Item, made.Name);
-                    await who.Tell($"Exciting Items: {made.Name} at your feet.");
+                    await who.Tell($"令人兴奋的单品：{made.Name}就在您的脚下。");
                     return;
                 }
                 if (args.Length > 0 && args[0].Equals("anyunique", StringComparison.OrdinalIgnoreCase))
@@ -629,20 +629,20 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                         int defaultOver = Math.Clamp(_choices.Empowered.GemLevels, 1, 10);
                         int over = args.Length > 2 && int.TryParse(args[2], out int g) ? Math.Clamp(g, 1, 10) : defaultOver;
                         Volatile.Write(ref _nextGemOver, over);
-                        await who.Tell($"Exciting Items: the next dropped gem is +{over} level(s) over its cap.");
+                        await who.Tell($"激动人心的物品：下一个掉落的宝石比其上限高出+{over}级。");
                         return;
                     }
                     if (what == "jackpot")
                     {
                         int size = args.Length > 2 && int.TryParse(args[2], out int j) ? Math.Clamp(j, 2, 4) : 4;
                         Volatile.Write(ref _nextJackpot, size);
-                        await who.Tell($"Exciting Items: the next magic, rare or unique drop is a jackpot of {size}.");
+                        await who.Tell($"激动人心的物品：下一个魔法、稀有或独特掉落是{size}的大奖。");
                         return;
                     }
                     if (what == "legacy")
                     {
                         _nextLegacy = true;
-                        await who.Tell("Exciting Items: the next magic or rare drop that can take one gets a legacy affix.");
+                        await who.Tell("激动人心的物品：下一个可以获得遗留词缀的魔法或稀有掉落。");
                         return;
                     }
                     int count = args.Length > 2 && int.TryParse(args[2], out int n) ? Math.Clamp(n, 1, 3) : 1;
@@ -655,25 +655,25 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                         _ => new Forced(count, true, true, true),
                     };
                     Volatile.Write(ref _forced, forced);
-                    await who.Tell($"Exciting Items: the next magic, rare or unique drop gets {Effects(forced.Implicits, forced.Empowered, forced.Extra)}{(forced.Custom ? (forced.Implicits > 0 || forced.Empowered || forced.Extra ? ", " : "") + "a custom implicit" : "")}.");
+                    await who.Tell($"惊喜装备：下一个魔法、稀有或传奇掉落将获得：{Effects(forced.Implicits, forced.Empowered, forced.Extra)}{(forced.Custom ? (forced.Implicits > 0 || forced.Empowered || forced.Extra ? "、" : "") + "一条自定义基底词缀" : "")}。");
                     return;
                 }
                 var c = _choices;
                 int known = Pool(Game.ItemsFor(player), Game.UniquesFor(player), Game.DropsFor(player)).Count;
-                await who.Tell($"Exciting Items: unique implicits 1 in {c.Implicits.Chance} / {c.Implicits.ChanceTwo} / {c.Implicits.ChanceThree} " +
-                    $"({c.Implicits.Mode}, {known} modifiers known); empowered 1 in {c.Empowered.Chance} (+{Low(c)}-{High(c)}%); " +
-                    $"extra fractured modifier 1 in {c.ExtraModifier.Chance}. /exciting next implicit|empowered|extra|all forces one; /exciting resetsettings resets settings to defaults.");
+                await who.Tell($"惊喜装备：传奇基底词缀概率为 1/{c.Implicits.Chance}（双条 1/{c.Implicits.ChanceTwo}，三条 1/{c.Implicits.ChanceThree}），模式 {c.Implicits.Mode}，候选池 {known} 条；" +
+                    $"强化词缀概率为 1/{c.Empowered.Chance}（数值提高 {Low(c)}%–{High(c)}%）；" +
+                    $"额外破裂词缀概率为 1/{c.ExtraModifier.Chance}。使用 /exciting next implicit|empowered|extra|all 可强制下一件获得对应效果；使用 /exciting resetsettings 可恢复默认设置。");
             });
     }
 
     static int Low(Choices c) => Math.Max(1, c.Empowered.Percent.ElementAtOrDefault(0));
     static int High(Choices c) => Math.Max(Low(c), c.Empowered.Percent.ElementAtOrDefault(1));
 
-    static string Effects(int implicits, bool empowered, bool extra) => string.Join(", ", new[]
+    static string Effects(int implicits, bool empowered, bool extra) => string.Join("、", new[]
     {
-        implicits > 0 ? (implicits == 1 ? "a unique implicit" : $"{implicits} unique implicits") : null,
-        empowered ? "an empowered modifier" : null,
-        extra ? "an extra fractured modifier" : null,
+        implicits > 0 ? $"{implicits} 条传奇基底词缀" : null,
+        empowered ? "一条强化词缀" : null,
+        extra ? "一条额外破裂词缀" : null,
     }.Where(s => s is not null));
 
     static bool Takes(string[] rarities, ItemRarity rarity) => rarities.Contains(rarity.ToString(), StringComparer.OrdinalIgnoreCase);
@@ -703,7 +703,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
         if (empowered && WithEmpowered(player, now, rng, log) is { } withEmpowered) { now = withEmpowered; gotEmpowered = true; }
         if (ReferenceEquals(now, item)) return null;
         now = SanitizeItemBounds(Game.ItemsFor(player), type, now, out _);
-        effects = string.Join(", ", new[] { gotCustom ? "a custom implicit" : "", gotEmpowered ? "an empowered modifier" : "" }.Where(e => e.Length > 0));
+        effects = string.Join("、", new[] { gotCustom ? "一条自定义基底词缀" : "", gotEmpowered ? "一条强化词缀" : "" }.Where(e => e.Length > 0));
         return c.Mark ? Marked(Game.ItemsFor(player), now) : now;
     }
 
@@ -724,7 +724,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
             int quality = rng.Next(21, Math.Max(21, e.GemQualityMax) + 1);
             changed = item with { Quality = (byte)Math.Max((int)item.Quality, quality) };
         }
-        if (_choices.Announce) Tell(player, $"* An empowered gem dropped: {Game.ItemsFor(player).GemName(changed)} (level {gem.Level(changed.GemExperience)}, {changed.Quality}% quality).");
+        if (_choices.Announce) Tell(player, $"* 掉落了一颗强化宝石：{Game.ItemsFor(player).GemName(changed)}（{gem.Level(changed.GemExperience)}级，{changed.Quality}%品质）。");
         return changed;
     }
 
@@ -1214,7 +1214,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
         now = SanitizeItemBounds(Game.ItemsFor(player), type, now, out _);
         effectCount = (gotImplicits > 0 ? 1 : 0) + (gotEmpowered ? 1 : 0) + (gotExtra ? 1 : 0) + (gotCustom ? 1 : 0) + (gotLegacy ? 1 : 0);
         isJackpot = jackpot > 0 || (fromDrop && effectCount >= 2);
-        effects = string.Join(", ", new[] { Effects(gotImplicits, gotEmpowered, gotExtra), gotCustom ? "a custom implicit" : "", gotLegacy ? "a legacy affix" : "" }.Where(e => e.Length > 0));
+        effects = string.Join("、", new[] { Effects(gotImplicits, gotEmpowered, gotExtra), gotCustom ? "一条自定义基底词缀" : "", gotLegacy ? "一条旧版词缀" : "" }.Where(e => e.Length > 0));
         return c.Mark ? Marked(Game.ItemsFor(player), now) : now;
     }
 
@@ -1254,8 +1254,9 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
                 watch.Ours.Add(newId);
                 last = Math.Max(last, newId);
                 if (forced is not null) Interlocked.CompareExchange(ref _forced, null, forced);
-                string name = Game.ItemsFor(player).ByHash(changed.TypeHash)?.Name ?? "item";
-                replaced.Add((id, newId, replacement, $"{changed.Rarity} {name} with {effects}", isJackpot, effectCount));
+                string name = Game.ItemsFor(player).ByHash(changed.TypeHash)?.Name ?? "物品";
+                string rarityZh = changed.Rarity switch { ItemRarity.Normal => "普通", ItemRarity.Magic => "魔法", ItemRarity.Rare => "稀有", ItemRarity.Unique => "传奇", _ => "" };
+                replaced.Add((id, newId, replacement, $"{rarityZh} {name}，效果：{effects}", isJackpot, effectCount));
                 _log($"{changed.Rarity} {name} at ({lying.GridX}, {lying.GridY}), world item 0x{id:x} -> 0x{newId:x}: {string.Join("; ", log)}");
             }
             watch.Next = last + 1;
@@ -1267,8 +1268,8 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
             // The changed item first, so nothing the removal of the old object waits for can keep it back.
             await Game.SendGroundItem(player, newId, replacement, $"excitingitems: 0x02bb create world item 0x{newId:x} ({label})", justDropped: true);
             _log($"world item 0x{newId:x} sent ({label})");
-            if (isJackpot) await Program.PlayerOf(player).Tell($"* JACKPOT ({effectCount} effects)! {label}");
-            else if (_choices.Announce) await Program.PlayerOf(player).Tell("* Exciting item dropped: " + label);
+            if (isJackpot) await Program.PlayerOf(player).Tell($"* 大奖（{effectCount} 项效果）！{label}");
+            else if (_choices.Announce) await Program.PlayerOf(player).Tell("* 掉落了惊喜装备：" + label);
             await Game.SendWorldRemoval(player, oldId, $"excitingitems: replace world item 0x{oldId:x}");
         }
     }
@@ -1358,7 +1359,7 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
         if (Random.Shared.NextDouble() * c.DropChance < weight * Math.Max(0, d.Quantity))
         {
             d.Stacks.Add((OrbId, 1));
-            if (_choices.Announce) Tell(d.Player, "* A Radiant Orb dropped.");
+            if (_choices.Announce) Tell(d.Player, "* 掉落了一个耀光宝珠。");
         }
     }
 
@@ -1374,9 +1375,9 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
         var o = _choices.RadiantOrb ?? new();
         // A Hinekora preview asks for the result without spending the orb: not previewed.
         if (target.Foreseeing) return target;
-        if (!o.Enabled) { Tell(player, "Radiant Orb: turned off in Exciting Items' settings."); return target; }
+        if (!o.Enabled) { Tell(player, "辉耀宝珠：已在 Exciting Items 设置中关闭。"); return target; }
         if (Marker(items) is { } marker && target.Mods.Any(m => m.Hash == marker.Hash))
-        { Tell(player, "Radiant Orb: that item is already radiant."); return target; }
+        { Tell(player, "辉耀宝珠：该物品已经辉耀。"); return target; }
         var choices = new List<(Forced Forced, int Weight)>
         {
             (new(1, false, false), o.OneImplicit), (new(2, false, false), o.TwoImplicits), (new(3, false, false), o.ThreeImplicits),
@@ -1394,12 +1395,12 @@ public sealed partial class ExcitingItemsMod : IMod, IDisposable
             if (Excite(player, target, random, forced, out string effects, log, out _, out _, o.AnyItem, fromDrop: false) is { } result)
             {
                 foreach (string line in log) _log("Radiant Orb: " + line);
-                Tell(player, $"Radiant Orb: the item gains {effects}.");
+                Tell(player, $"辉耀宝珠：物品获得 {effects}。");
                 return result;
             }
         }
-        Tell(player, o.AnyItem ? "Radiant Orb: use it on a magic, rare or unique piece of gear or jewel."
-            : "Radiant Orb: use it on a magic, rare or unique piece of gear or jewel that is not corrupted or mirrored.");
+        Tell(player, o.AnyItem ? "辉耀宝珠：请对魔法、稀有或传奇装备或珠宝使用。"
+            : "辉耀宝珠：请对未腐化且非镜像的魔法、稀有或传奇装备或珠宝使用。");
         return target;
     }
 

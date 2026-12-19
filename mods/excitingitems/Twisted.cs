@@ -236,8 +236,8 @@ public sealed partial class ExcitingItemsMod
         string lastMod = def.Mods.Length > 1 ? def.Mods[^1] : firstMod;
         return
         [
-            new($"Ascended {def.Name}", "Primary Modifier replaced with 12-22% Chance to Deal Double Damage", firstMod, null, "overclock_double_damage", null, null, null, null),
-            new($"Perfected {def.Name}", "Secondary Modifier replaced with +2-4% to all Maximum Elemental Resistances", lastMod, null, "overclock_all_max_res", null, null, null, null),
+            new("稀有异变", "主词缀改为：12%–22% 几率造成双倍伤害", firstMod, null, "overclock_double_damage", null, null, null, null),
+            new("稀有异变", "次词缀改为：所有最大元素抗性 +2%–4%", lastMod, null, "overclock_all_max_res", null, null, null, null),
         ];
     }
 
@@ -514,14 +514,18 @@ public sealed partial class ExcitingItemsMod
         if (made is null) return null;
 
         string displayName = DisplayUniqueName(made, definition);
-        string outcomeText = string.Join("; ", outcomeLines.Distinct(StringComparer.OrdinalIgnoreCase));
+        string outcomeText = string.Join("；", outcomeLines.Distinct(StringComparer.OrdinalIgnoreCase));
         summary = rareTitle is not null
-            ? $"[Rare Twist: {rareTitle}] {outcomeText}"
+            ? $"[稀有扭曲：{rareTitle}] {outcomeText}"
             : outcomeText;
         string widerTag = c.BlueprintWiderPercent > 0 ? $" (twisted ranges +{c.BlueprintWiderPercent}% wider)" : "";
+        string widerTagZh = c.BlueprintWiderPercent > 0 ? $"（扭曲后的数值范围扩大 {c.BlueprintWiderPercent}%）" : "";
         string noteLine = rareTitle is not null
             ? $"{TwistedNote} of {displayName} [Rare: {rareTitle}]: {outcomeText}{widerTag}"
             : $"{TwistedNote} of {displayName}: {outcomeText}{widerTag}";
+        string displayNote = rareTitle is not null
+            ? $"扭曲复制品：{displayName}［稀有：{rareTitle}］——{outcomeText}{widerTagZh}"
+            : $"扭曲复制品：{displayName}——{outcomeText}{widerTagZh}";
 
         // Splice twisted explicits onto target so ALL existing Exciting / crafting traits stay intact:
         // - Borrowed unique implicits, custom implicits, Vaal/Defiled/Enshrinement implicits (target's ModSection.Implicit)
@@ -573,25 +577,25 @@ public sealed partial class ExcitingItemsMod
             Identified = true,
             FracturedCount = (byte)targetFractured.Count,
             Mods = finalMods,
-            Note = WithLine(target.Note, noteLine),
         };
+        result = ItemNotes.With(result, ItemNotes.WithLine(ItemNotes.State(target), noteLine), ItemNotes.WithLine(target.Note, displayNote));
         return SanitizeItemBounds(catalog, catalog.ByHash(result.TypeHash), result, out _);
     }
 
     Item BlueprintUse(Player player, Item target, Random random, CraftOrbChoices c)
     {
-        const string name = "Blueprint of the Forged";
+        const string name = "锻造蓝图";
         if (target.Rarity != ItemRarity.Unique || (!c.AnyItem && (target.Corrupted || target.Mirrored)))
-        { Tell(player, $"{name}: use it on a unique{(c.AnyItem ? "" : " that is not corrupted or mirrored")}."); return target; }
-        if (target.Note?.Contains(TwistedNote, StringComparison.Ordinal) == true) { Tell(player, $"{name}: that is a Twisted Replica already."); return target; }
+        { Tell(player, $"{name}：请对传奇物品使用{(c.AnyItem ? "" : "，且未腐化或复制")}。"); return target; }
+        if (ItemNotes.Has(target, TwistedNote)) { Tell(player, $"{name}：该物品已经是扭曲复制品。"); return target; }
 
         var made = TryForgeTwistedReplica(player, target, random, c, out string summary, out _);
         if (made is null)
         {
-            Tell(player, $"{name}: the forge could not twist that unique; nothing was spent.");
+            Tell(player, $"{name}：无法扭曲该传奇物品；没有消耗物品。");
             return target;
         }
-        Tell(player, $"{name}: forged into a Twisted Replica — {summary}; twisted ranges +{c.BlueprintWiderPercent}% wider.");
+        Tell(player, $"{name}：已锻造成扭曲复制品——{summary}；扭曲后的数值范围扩大 {c.BlueprintWiderPercent}%。");
         return made;
     }
 
@@ -632,7 +636,7 @@ public sealed partial class ExcitingItemsMod
             var held = (rows ?? [PlayerInventories.MainInventory]).SelectMany(r => inventory.Items(r).Select(i => (Row: r, Item: i)))
                 .Concat(rows is null ? inventory.EquipmentSnapshot().Select(e => (e.Row, e.Item)) : []).ToList();
             foreach (var (row, item) in held)
-                if (item.Item.Note?.Contains(TwistedNote, StringComparison.Ordinal) == true && item.Item.RelicStyle is byte style && style != look)
+                if (ItemNotes.Has(item.Item, TwistedNote) && item.Item.RelicStyle is byte style && style != look)
                     Swap(player, row, item, item.Item with { RelicStyle = look }, "a Twisted Replica's foil");
         }
         catch (Exception e) { _log($"foils not checked: {e.Message}"); }
@@ -648,7 +652,7 @@ public sealed partial class ExcitingItemsMod
         var c = _choices.CraftOrbs ?? new();
         if (!c.Enabled || c.BlueprintNaturalUniqueChance <= 0) return null;
         if (item.Rarity != ItemRarity.Unique) return null;
-        if (item.Note?.Contains(TwistedNote, StringComparison.Ordinal) == true) return null;
+        if (ItemNotes.Has(item, TwistedNote)) return null;
         if (_naturalTwistChecked.TryGetValue(item, out _)) return null;
         _naturalTwistChecked.AddOrUpdate(item, new object());
         if (random.Next(c.BlueprintNaturalUniqueChance) != 0) return null;
@@ -658,7 +662,7 @@ public sealed partial class ExcitingItemsMod
         if (announce && _choices.Announce)
         {
             string name = Game.ItemsFor(player).ByHash(forged.TypeHash)?.Name ?? "Unique";
-            Tell(player, $"* A Twisted Replica formed ({name}): {sum}");
+            Tell(player, $"* 形成了一个扭曲的复制体（{name}）：{sum}");
         }
         return forged;
     }
@@ -728,7 +732,7 @@ public sealed partial class ExcitingItemsMod
         if (!inHeist) return;
         if (Game.ItemsFor(d.Player).Find(BlueprintId) is not { Supported: true }) return;
         d.Stacks.Add((BlueprintId, 1));
-        if (_choices.Announce) Tell(d.Player, "* A Blueprint of the Forged dropped.");
+        if (_choices.Announce) Tell(d.Player, "* 掉落了锻造图纸。");
     }
 
     /// <summary><c>/exciting twisted [unique name] [rare1|rare2]</c>: drops a Twisted Replica at your feet (optionally
@@ -759,14 +763,14 @@ public sealed partial class ExcitingItemsMod
         }
         if (def is null || uniques.Create(def, Random.Shared) is not { } baseItem)
         {
-            await who.Tell($"Exciting Items: no unique matching \"{want}\" found.");
+            await who.Tell("惊喜装备：未找到匹配的传奇物品。");
             return;
         }
         baseItem = baseItem with { ItemLevel = (byte)Math.Clamp((int)who.Level, 68, 84), Identified = true };
         var forged = TryForgeTwistedReplica(player, baseItem, Random.Shared, c, out string summary, out _, forceRareIndex: forceRare);
         if (forged is null)
         {
-            await who.Tell($"Exciting Items: could not twist {def.Name}.");
+            await who.Tell("惊喜装备：无法扭转该传奇物品。");
             return;
         }
         var forced = Volatile.Read(ref _forced);
@@ -775,10 +779,10 @@ public sealed partial class ExcitingItemsMod
         {
             forged = excited;
             if (forced is not null) Interlocked.CompareExchange(ref _forced, null, forced);
-            summary = $"{summary} + Exciting ({exciteEffects})";
+            summary = $"{summary}；惊喜效果：{exciteEffects}";
         }
-        await GiveItem(player, forged, $"Twisted Replica of {def.Name}");
-        await who.Tell($"Exciting Items: Twisted Replica of {def.Name} — {summary}");
+        await GiveItem(player, forged, "扭曲复制品");
+        await who.Tell($"惊喜装备：已锻造一件扭曲复制品——{summary}");
     }
 
     static uint StableHash(string text)
@@ -826,15 +830,15 @@ public sealed partial class ExcitingItemsMod
         var open = Inkable(player);
         lock (_inkLock)
             if (InkedNodes().GetValueOrDefault(Program.CharacterName(player)) is { Count: > 0 } done)
-                Tell(player, "Inked passives: " + string.Join("; ", done.Select(i => $"{Game.PassivesFor(player).Find(i.Node)?.Name ?? i.Node.ToString()} (+{i.Value} {i.Bonus})")));
-        if (open.Count == 0) { Tell(player, "Ink of the Ancestors: you have no tattooed passive it could take."); return; }
+                Tell(player, "已纹身天赋：" + string.Join("; ", done.Select(i => $"天赋：{Game.PassivesFor(player).Find(i.Node)?.Name ?? i.Node.ToString()}（+{i.Value} {i.Bonus}）")));
+        if (open.Count == 0) { Tell(player, "先祖之墨：没有可供墨水占用纹身的天赋。"); return; }
         if (int.TryParse(choice, out int n) && n >= 1 && n <= open.Count)
         {
             _inkChoice.AddOrUpdate(player, new(open[n - 1].GraphId));
-            Tell(player, $"Ink of the Ancestors: the next Ink takes {open[n - 1].Name} ({player.Character.Tattoos[open[n - 1].GraphId]}). Right-click an Ink to use it.");
+            Tell(player, $"先祖之墨：下一个墨水会占用 {open[n - 1].Name}（{player.Character.Tattoos[open[n - 1].GraphId]}）。右键点击墨水使用。");
             return;
         }
-        Tell(player, "Tattooed passives an Ink can take: " + string.Join("; ", open.Select((node, i) => $"{i + 1}: {node.Name}")) + ". /exciting ink <number> chooses one.");
+        Tell(player, "可由先祖之墨占用的纹身天赋：" + string.Join("; ", open.Select((node, i) => $"第 {i + 1} 项：{node.Name}")) + ". /exciting ink<number>选择一个。");
     }
 
     /// <summary>GameEvents.ItemUse: an Ink of the Ancestors right-clicked.</summary>
@@ -843,10 +847,10 @@ public sealed partial class ExcitingItemsMod
         if (type.Id != InkId) return false;
         var c = _choices.CraftOrbs ?? new();
         var open = Inkable(player);
-        if (!c.Enabled || open.Count == 0) { Tell(player, "Ink of the Ancestors: you have no tattooed passive it could take."); return true; }
+        if (!c.Enabled || open.Count == 0) { Tell(player, "先祖之墨：没有可供墨水占用纹身的天赋。"); return true; }
         var node = _inkChoice.TryGetValue(player, out var chosen) ? open.FirstOrDefault(n => n.GraphId == chosen.Value) : null;
         if (node is null && open.Count == 1) node = open[0];
-        if (node is null) { Tell(player, $"Ink of the Ancestors: choose the passive first with /exciting ink ({open.Count} to choose from)."); return true; }
+        if (node is null) { Tell(player, $"祖先之墨：先使用/exciting ink选择被动效果（{open.Count}可选）。"); return true; }
         if (_statIds is null) HeresyRules();
         var bonuses = (c.InkBonuses is { Length: > 0 } own ? own : DefaultInkBonuses).Select(b => b.Split(' ', StringSplitOptions.RemoveEmptyEntries))
             .Where(b => b.Length == 2 && int.TryParse(b[1], out _) && _statIds!.ContainsKey(b[0])).ToList();
@@ -864,7 +868,7 @@ public sealed partial class ExcitingItemsMod
         _inkChoice.Remove(player);
         if (used.Item.StackSize > 1) Swap(player, row, used, used.Item with { StackSize = (ushort)(used.Item.StackSize - 1) }, "an Ink of the Ancestors spent");
         else Destroy(player, row, used.Id, "ink");
-        Tell(player, $"Ink of the Ancestors: {node.Name} keeps its tattoo and has its own bonus back, with {bonus[1]} {bonus[0]} besides.");
+        Tell(player, $"先祖之墨：{node.Name}保留了纹身，并恢复自身加成；此外还有 {bonus[1]} {bonus[0]}。");
         await Task.Delay(300);
         try { await Game.SendCharacterStats(player, PlayerStatChange.Build); } catch (Exception e) { _log($"ink: stats not refreshed: {e.Message}"); }
         return true;

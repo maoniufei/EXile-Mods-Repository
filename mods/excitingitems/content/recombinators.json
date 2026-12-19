@@ -17,7 +17,7 @@
     "Action": "reroll_mod_values",
     "__col14": 100,
     "__col22": 1,
-    "Directions": "Right click this item then left click one of two Armours of the same item class, then right click it again and left click the other to combine them."
+    "Directions": "右键点击此物品，再左键点击两件同类别护甲中的一件；然后再次右键点击，并左键点击另一件以合并。"
    }
   },
   {
@@ -35,7 +35,7 @@
     "Action": "reroll_mod_values",
     "__col14": 100,
     "__col22": 1,
-    "Directions": "Right click this item then left click one of two Weapons or Quivers of the same item class, then right click it again and left click the other to combine them."
+    "Directions": "右键点击此物品，再左键点击两件同类别武器或箭袋中的一件；然后再次右键点击，并左键点击另一件以合并。"
    }
   },
   {
@@ -53,7 +53,7 @@
     "Action": "reroll_mod_values",
     "__col14": 100,
     "__col22": 1,
-    "Directions": "Right click this item then left click one of two Jewellery items of the same item class, then right click it again and left click the other to combine them."
+    "Directions": "右键点击此物品，再左键点击两件同类别饰品中的一件；然后再次右键点击，并左键点击另一件以合并。"
    }
   }
  ],

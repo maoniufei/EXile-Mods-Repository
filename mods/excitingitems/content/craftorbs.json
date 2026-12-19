@@ -18,7 +18,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileFlawlessPrism",
-    "Name": "Flawless Prism",
+    "Name": "完美棱镜",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -50,8 +50,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Sets the quality of an item or a gem to a value from 20% to 40%",
-    "Directions": "Right click this item then left click an item or a gem with quality to apply it.",
+    "Description": "将物品或宝石的品质设为 20% 至 40%",
+    "Directions": "右键点击此物品，再左键点击一件有品质的物品或宝石以使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -92,7 +92,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExilePrefixTuningOrb",
-    "Name": "Prefix Tuning Orb",
+    "Name": "前缀调阶石",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -124,8 +124,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Rerolls the tier of one random prefix modifier on an item",
-    "Directions": "Right click this item then left click a magic or rare item to apply it. Only modifiers that come in tiers are chosen.",
+    "Description": "重掷物品上一条随机前缀词缀的阶级",
+    "Directions": "右键点击此物品，再左键点击一件魔法或稀有物品以使用。只会选择具有阶级的词缀。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -166,7 +166,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileSuffixTuningOrb",
-    "Name": "Suffix Tuning Orb",
+    "Name": "后缀调阶石",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -198,8 +198,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Rerolls the tier of one random suffix modifier on an item",
-    "Directions": "Right click this item then left click a magic or rare item to apply it. Only modifiers that come in tiers are chosen.",
+    "Description": "重掷物品上一条随机后缀词缀的阶级",
+    "Directions": "右键点击此物品，再左键点击一件魔法或稀有物品以使用。只会选择具有阶级的词缀。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -240,7 +240,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileEntropyShard",
-    "Name": "Shard of Entropy",
+    "Name": "熵之碎片",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -272,8 +272,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Rerolls the tier of every modifier on an item, then corrupts it",
-    "Directions": "Right click this item then left click a magic or rare item to apply it. Corrupted items cannot be modified again.",
+    "Description": "重掷物品上所有词缀的阶级，然后腐化该物品",
+    "Directions": "右键点击此物品，再左键点击一件魔法或稀有物品以使用。已腐化的物品无法再次修改。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -314,7 +314,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileCullingOrb",
-    "Name": "Orb of Culling",
+    "Name": "削除石",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -346,8 +346,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Removes the lowest tier modifier from an item",
-    "Directions": "Right click this item then left click a magic or rare item to apply it.",
+    "Description": "移除物品上阶级最低的词缀",
+    "Directions": "右键点击此物品，再左键点击一件魔法或稀有物品以使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -388,7 +388,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileEnshrinementOrb",
-    "Name": "Orb of Enshrinement",
+    "Name": "封祀石",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -420,8 +420,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Turns one random prefix or suffix modifier of a rare item into an implicit modifier",
-    "Directions": "Right click this item then left click a rare item to apply it.",
+    "Description": "将一件稀有物品上的一条随机前缀或后缀词缀转变为基底词缀",
+    "Directions": "右键点击此物品，再左键点击一件稀有物品以使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -462,7 +462,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileTranspositionOrb",
-    "Name": "Orb of Transposition",
+    "Name": "转置石",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -494,8 +494,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Turns one random prefix of a rare item into a suffix of its kind, and one random suffix into a prefix of its kind",
-    "Directions": "Right click this item then left click a rare item to apply it.",
+    "Description": "将一件稀有物品上的一条随机前缀转换为同类别后缀，并将一条随机后缀转换为同类别前缀",
+    "Directions": "右键点击此物品，再左键点击一件稀有物品以使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -536,7 +536,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileCrystallizationOrb",
-    "Name": "Orb of Crystallization",
+    "Name": "结晶石",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -568,8 +568,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Removes a random modifier from a rare item and creates a corrupted Jewel with only that modifier. The item is destroyed if fewer than four modifiers remain",
-    "Directions": "Right click this item then left click a rare item with at least four modifiers to apply it.",
+    "Description": "移除一件稀有物品上的随机词缀，并生成一颗只带有该词缀的腐化珠宝。若物品剩余词缀少于四条，则物品会被摧毁",
+    "Directions": "右键点击此物品，再左键点击一件至少有四条词缀的稀有物品以使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -610,7 +610,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileSculptorsChisel",
-    "Name": "Sculptor's Chisel of Delirium",
+    "Name": "谵妄雕刻师的制图钉",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -642,8 +642,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Adds a Notable and three Small Passives to a rare Cluster Jewel",
-    "Directions": "Right click this item then left click a rare Cluster Jewel to apply it.",
+    "Description": "为一颗稀有星团珠宝添加一个核心天赋和三个小型天赋",
+    "Directions": "右键点击此物品，再左键点击一颗稀有星团珠宝以使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -684,7 +684,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileCruciblesAsh",
-    "Name": "Crucible's Ash",
+    "Name": "熔炉之灰",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -716,8 +716,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Upgrades the base type of a weapon or a piece of armour to the next one of its kind, keeping its modifiers, sockets and links",
-    "Directions": "Right click this item then left click a normal, magic or rare item to apply it. Cannot be used on influenced, synthesised or fractured items.",
+    "Description": "将武器或护甲的基底类型升级为同类别的下一种基底，同时保留其词缀、插槽和连接",
+    "Directions": "右键点击此物品，再左键点击一件普通、魔法或稀有物品以使用。无法用于势力、忆境或破裂物品。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -758,7 +758,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileEldritchOverclock",
-    "Name": "Eldritch Overclock",
+    "Name": "异界超频石",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -790,8 +790,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Raises the Eldritch implicit modifiers of an item by two tiers, curses the item and turns one of its modifiers against you",
-    "Directions": "Right click this item then left click an item with a Searing Exarch or Eater of Worlds implicit modifier to apply it.",
+    "Description": "使物品的异界基底词缀提高两阶，诅咒该物品，并使其中一条词缀反噬你",
+    "Directions": "右键点击此物品，再左键点击一件具有灼烙总督或吞噬天地者基底词缀的物品以使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -832,7 +832,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileUsurpationOrb",
-    "Name": "Orb of Usurpation",
+    "Name": "篡夺石",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -864,8 +864,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Destroys a rare item to steal one of its modifiers for another rare item of the same class. On an item with no room it replaces a modifier and the stolen one rises a tier",
-    "Directions": "Right click this item then left click the rare item to destroy, then use another on the rare item that receives the modifier.",
+    "Description": "摧毁一件稀有物品，窃取其一条词缀并转移给另一件同类别稀有物品。若目标物品没有空位，则替换一条词缀，且被窃取的词缀提高一阶",
+    "Directions": "右键点击此物品，再左键点击要摧毁的稀有物品；然后使用另一件此物品，并左键点击接收词缀的稀有物品。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -906,7 +906,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileConvergenceMote",
-    "Name": "Mote of Convergence",
+    "Name": "汇聚微尘",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -938,8 +938,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Destroys a unique item to absorb one of its lesser modifiers, then applies it as a Fractured modifier to a rare item of the same class with an open modifier",
-    "Directions": "Right click this item then left click the unique item to destroy, then use another on the rare item.",
+    "Description": "摧毁一件传奇物品，吸收其一条次要词缀，再将其作为破裂词缀附加到一件有空余词缀位置的同类别稀有物品上",
+    "Directions": "右键点击此物品，再左键点击要摧毁的传奇物品；然后使用另一件此物品，并左键点击稀有物品。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -980,7 +980,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileSeveranceTincture",
-    "Name": "Tincture of Severance",
+    "Name": "断绝酊剂",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -1012,8 +1012,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Splits a rare item with two influences: one influence and its modifiers move to a normal item of the same class in your inventory",
-    "Directions": "Right click this item then left click a rare item with two influences to apply it.",
+    "Description": "分裂一件具有两种势力影响的稀有物品：其中一种势力及其词缀会转移到你物品栏中一件同类别普通物品上",
+    "Directions": "右键点击此物品，再左键点击一件具有两种势力影响的稀有物品以使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -1054,7 +1054,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileTwinSoulOrb",
-    "Name": "Orb of the Twin-Soul",
+    "Name": "双魂宝珠",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -1086,8 +1086,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Creates a mirrored copy of a rare item. Its modifiers are split between the two items and their values are doubled. Both items are corrupted",
-    "Directions": "Right click this item then left click a rare item that is not corrupted to apply it.",
+    "Description": "复制一件稀有物品并使其成为镜像。两件物品平分原物品的词缀，词缀数值翻倍，且两件物品都会被腐化",
+    "Directions": "右键点击此物品，再左键点击一件未腐化的稀有物品以使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -1128,7 +1128,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileSymbiosisVial",
-    "Name": "Vial of Symbiosis",
+    "Name": "共生之瓶",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -1160,8 +1160,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Seals an empty socket of an item for good and grants an implicit modifier by the socket's colour",
-    "Directions": "Right click this item then left click an item with an empty socket to apply it. Type /exciting vial 3 first to choose the third socket.",
+    "Description": "永久封印物品上的一个空插槽，并根据插槽颜色赋予一条基底词缀",
+    "Directions": "右键点击此物品，再左键点击一件有空插槽的物品以使用。输入 /exciting vial 3 可先选择第三个插槽。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -1202,7 +1202,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileVaalResonator",
-    "Name": "Vaal Resonator",
+    "Name": "瓦尔共振器",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -1234,8 +1234,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Takes two different Fossils from your inventory and reforges a corrupted rare item by their rules with a new Vaal implicit modifier, or destroys it",
-    "Directions": "Right click this item then left click a corrupted rare item to apply it.",
+    "Description": "从你的物品栏中取出两种不同的化石，按其规则重铸一件已腐化的稀有物品，并赋予新的瓦尔基底词缀；也可能摧毁该物品",
+    "Directions": "右键点击此物品，再左键点击一件已腐化的稀有物品以使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -1276,7 +1276,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileGemcuttersParable",
-    "Name": "Gemcutter's Parable",
+    "Name": "宝石匠的寓言",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -1308,8 +1308,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Corrupts a level 20 active skill gem and gives it one more gem tag, so that Support Gems for that tag apply to it. Its quality becomes 0% and its cost is 130% higher",
-    "Directions": "Right click this item then left click a level 20 active skill gem to apply it. Corrupted items cannot be modified again.",
+    "Description": "腐化一颗 20 级主动技能宝石，并为其增加一个宝石标签，使该标签的辅助宝石也能生效。其品质变为 0%，魔力消耗提高 130%",
+    "Directions": "右键点击此物品，再左键点击一颗 20 级主动技能宝石以使用。已腐化的物品无法再次修改。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -1350,7 +1350,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileScribesChisel",
-    "Name": "Scribe's Chisel",
+    "Name": "抄写员的制图钉",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -1382,8 +1382,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Locks an item to one modifier tag. The next currency used on the item is guaranteed to add, remove or reroll a modifier with that tag",
-    "Directions": "Type /exciting chisel <tag> (e.g. fire, life, attack, caster, speed) to choose a tag, then right click this item and left click a normal, magic or rare item to lock it.",
+    "Description": "将物品锁定到一个词缀标签。下一个用于该物品的通货必定会添加、移除或重置带有该标签的词缀",
+    "Directions": "输入 /exciting chisel <标签>（例如 fire、life、attack、caster、speed）选择标签，然后右键点击此物品，再左键点击一件普通、魔法或稀有物品以锁定该标签。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -1424,7 +1424,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileHeresyCompass",
-    "Name": "Cartographer's Compass of Heresy",
+    "Name": "制图师的异端罗盘",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -1456,8 +1456,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Inverts the downside of one of your allocated Atlas Keystones for your next 10 maps. Rare monsters in those maps are more often Possessed",
-    "Directions": "Right click this item to invert one of your allocated Atlas Keystones for your next 10 maps. Type /exciting heresy <keystone> first if you have more than one.",
+    "Description": "使你已配置的一个异界天赋树核心天赋的负面效果反转，持续 10 张地图。这些地图中的稀有怪物更容易被附身",
+    "Directions": "右键点击此物品，使你已配置的一个异界天赋树核心天赋反转，持续 10 张地图。如果有多个可选天赋，请先输入 /exciting heresy <核心天赋>。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -1498,7 +1498,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileCartographersPendulum",
-    "Name": "Cartographer's Pendulum",
+    "Name": "制图师的钟摆",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -1530,8 +1530,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Doubles the modifiers of a rare map. Atlas Notable Passives have 75% to 150% more effect in that map",
-    "Directions": "Right click this item then left click a rare map to apply it.",
+    "Description": "使一张稀有地图上的词缀翻倍。该地图中的异界天赋树核心天赋效果提高 75% 至 150%",
+    "Directions": "右键点击此物品，再左键点击一张稀有地图以使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -1572,7 +1572,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileForgedBlueprint",
-    "Name": "Blueprint of the Forged",
+    "Name": "锻造蓝图",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -1604,8 +1604,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Forges a unique item into a Twisted Replica: its modifiers are turned into their counterparts, it borrows a modifier from another unique of its kind, and every range is 25% wider",
-    "Directions": "Right click this item then left click a unique item to apply it. It only works inside a Heist.",
+    "Description": "将一件传奇物品锻造成扭曲复制品：其词缀会转换为对应词缀，从另一件同类传奇物品借来一条词缀，所有数值范围扩大 25%",
+    "Directions": "右键点击此物品，再左键点击一件传奇物品以使用。仅可在夺宝奇兵中使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }
@@ -1646,7 +1646,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileAncestorInk",
-    "Name": "Ink of the Ancestors",
+    "Name": "先祖之墨",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -1678,8 +1678,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Merges a Tattoo with the passive it covers: the passive's own bonus returns beside the Tattoo's, with a small bonus of its own",
-    "Directions": "Type /exciting ink to choose the tattooed passive, then right click this item to use it.",
+    "Description": "将纹身与其覆盖的天赋合并：该天赋自身的加成会与纹身效果一同恢复，并额外获得少量加成",
+    "Directions": "输入 /exciting ink 选择带有纹身的天赋，然后右键点击此物品以使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }

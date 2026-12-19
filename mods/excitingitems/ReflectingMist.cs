@@ -30,7 +30,7 @@ public sealed partial class ExcitingItemsMod
         if (Random.Shared.NextDouble() * c.DropChance < weight * Math.Max(0, d.Quantity))
         {
             d.Stacks.Add((MistId, 1));
-            if (_choices.Announce) Tell(d.Player, "* A Reflecting Mist dropped.");
+            if (_choices.Announce) Tell(d.Player, "* 掉落了反射迷雾。");
         }
     }
 
@@ -38,7 +38,7 @@ public sealed partial class ExcitingItemsMod
     {
         var c = _choices.ReflectingMist ?? new();
         // Off: refused (content/reflectingmist.json gives it a Divine Orb's client row, and the server must not use that).
-        if (!c.Enabled) { Tell(player, "Reflecting Mist: turned off in Exciting Items' settings."); return target; }
+        if (!c.Enabled) { Tell(player, "映照之雾：已在 Exciting Items 设置中关闭。"); return target; }
         if (target.Foreseeing) return target;
         var catalog = Game.ItemsFor(player);
         if (catalog.ByHash(target.TypeHash) is not { } type) return target;
@@ -46,18 +46,18 @@ public sealed partial class ExcitingItemsMod
         // Items: "jewellery" (the game's: rare rings and amulets), "nonunique" (any magic or rare item with modifiers) or
         // "any" (uniques too).
         bool jewellery = c.Items is not ("nonunique" or "any");
-        string? why = !type.Components.Contains("Mods") || !target.Mods.Any(m => m.Section == ModSection.Explicit) ? "only items with explicit modifiers"
-            : jewellery && !classes.Contains(type.Class) ? $"only {string.Join(" or ", classes).ToLowerInvariant()}s (settings)"
-            : jewellery && target.Rarity != ItemRarity.Rare ? "only rare items (settings)"
-            : c.Items == "nonunique" && target.Rarity == ItemRarity.Unique ? "not unique items (settings)"
-            : target.Corrupted && !c.Corrupted ? "not corrupted items (settings)"
-            : target.Mirrored && !c.Mirrored ? "not mirrored items (settings)"
-            : target.Influences != ItemInfluence.None && !c.Influenced ? "not influenced items (settings)"
-            : target.Synthesised && !c.Synthesised ? "not synthesised items (settings)"
-            : !c.Veiled && target.Mods.Any(m => catalog.Mods.ByHash(m.Hash)?.Id.Contains("Veiled", StringComparison.OrdinalIgnoreCase) == true) ? "not veiled items (settings)"
-            : jewellery && target.Sockets.Count > 0 ? "not items with sockets"
+        string? why = !type.Components.Contains("Mods") || !target.Mods.Any(m => m.Section == ModSection.Explicit) ? "仅适用于带有普通词缀的物品"
+            : jewellery && !classes.Contains(type.Class) ? "该物品类别不在设置允许的范围内"
+            : jewellery && target.Rarity != ItemRarity.Rare ? "仅适用于稀有物品（设置限制）"
+            : c.Items == "nonunique" && target.Rarity == ItemRarity.Unique ? "不适用于传奇物品（设置限制）"
+            : target.Corrupted && !c.Corrupted ? "不适用于已腐化物品（设置限制）"
+            : target.Mirrored && !c.Mirrored ? "不适用于已镜像物品（设置限制）"
+            : target.Influences != ItemInfluence.None && !c.Influenced ? "不适用于势力物品（设置限制）"
+            : target.Synthesised && !c.Synthesised ? "不适用于忆境物品（设置限制）"
+            : !c.Veiled && target.Mods.Any(m => catalog.Mods.ByHash(m.Hash)?.Id.Contains("Veiled", StringComparison.OrdinalIgnoreCase) == true) ? "不适用于迷雾物品（设置限制）"
+            : jewellery && target.Sockets.Count > 0 ? "不适用于带插槽的物品"
             : null;
-        if (why is not null) { Tell(player, $"Reflecting Mist: {why}."); return target; }
+        if (why is not null) { Tell(player, $"映照之雾：{why}。"); return target; }
 
         int lo = Math.Max(1, Math.Min(c.MinPercent, c.MaxPercent)), hi = Math.Max(c.MinPercent, c.MaxPercent), step = Math.Max(1, c.StepPercent);
         int percent = lo + random.Next((hi - lo) / step + 1) * step;
@@ -145,8 +145,8 @@ public sealed partial class ExcitingItemsMod
         // The second half has the sockets but not the gems in them (they stay on the first).
         var two = Half(false) with { Sockets = [.. target.Sockets.Select(k => k with { Gem = null })] };
         int plus = positiveOnFirst.Count(p => p), minus = positiveOnFirst.Count - plus;
-        Tell(player, $"Reflecting Mist: {percent}% modifier effect; this half {plus} positive / {minus} reflected, the other half the opposite.");
-        _ = Task.Run(async () => { await Task.Delay(250); await GiveItem(player, two, "the other reflected half"); });
+        Tell(player, $"映照之雾：词缀效果为 {percent}%；此半边为 {plus} 条正面词缀、{minus} 条反转词缀，另一半相反。");
+        _ = Task.Run(async () => { await Task.Delay(250); await GiveItem(player, two, "另一件映照产物"); });
         return one;
     }
 
@@ -191,7 +191,7 @@ public sealed partial class ExcitingItemsMod
             var lying = new WorldItemObject(x, y, item);
             uint id = player.Instance.Ground.Add(lying, player);
             await Game.SendGroundItem(player, id, lying, $"excitingitems: 0x02bb create world item 0x{id:x} ({what})", justDropped: true);
-            Tell(player, $"Your inventory is full: {what} is at your feet.");
+            Tell(player, $"物品栏已满：{what} 位于你的脚下。");
         }
         catch (Exception e) { _log($"{what} not given: {e.Message}"); }
     }

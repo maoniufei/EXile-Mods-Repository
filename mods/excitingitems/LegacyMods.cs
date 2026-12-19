@@ -51,7 +51,7 @@ public sealed partial class ExcitingItemsMod
             if (!forced && rng.Next(Math.Max(1, c.Chance)) != 0) return [drop];
             if (WithLegacyAffix(player, drop.Item, drop.Type, rng, c) is not { } changed) return [drop];
             if (forced) _nextLegacy = false;
-            if (_choices.Announce) Tell(player, "* A legacy affix dropped.");
+            if (_choices.Announce) Tell(player, "* 掉落了一个旧版词缀。");
             return [drop with { Item = changed }];
         });
     }

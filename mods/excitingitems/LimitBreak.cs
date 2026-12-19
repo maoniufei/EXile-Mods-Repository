@@ -32,21 +32,21 @@ public sealed partial class ExcitingItemsMod
         || currency.Id is ArmourRecombinator or WeaponRecombinator or JewelleryRecombinator or MistId
         || LegacyCurrencies.DefaultMonsters.ContainsKey(currency.Name);
 
-    Item StabilisedRefusal(Player player, Item target) { Tell(player, "That item is stabilised: nothing can modify it."); return target; }
+    Item StabilisedRefusal(Player player, Item target) { Tell(player, "该物品已稳定：无法再修改。"); return target; }
 
     Item? LimitBreakUse(Player player, Item target, Random random)
     {
         var c = _choices.LimitBreakOrb ?? new();
-        if (!c.Enabled) { Tell(player, "Limit Break Orb: turned off in Exciting Items' settings."); return target; }
+        if (!c.Enabled) { Tell(player, "极限突破宝珠：已在 Exciting Items 设置中关闭。"); return target; }
         if (target.Foreseeing) return target;
-        if (!c.AnyItem && (target.Corrupted || target.Mirrored)) { Tell(player, "Limit Break Orb: not on a corrupted or mirrored item."); return target; }
+        if (!c.AnyItem && (target.Corrupted || target.Mirrored)) { Tell(player, "极限突破宝珠：不能对已腐化或镜像的物品使用。"); return target; }
         var type = Game.ItemsFor(player).ByHash(target.TypeHash);
         if (type is null || !type.Components.Contains("Sockets") || !target.Components.Contains("Sockets") || type.HasOneSocket
             || type.Class is "Belt" or "Amulet" or "Ring" or "Quiver" || type.Class.Contains("Flask") || type.Class.Contains("Jewel"))
-        { Tell(player, "Limit Break Orb: use it on a weapon or a piece of armour."); return target; }
-        if (SealedOf(target) is not null) { Tell(player, "Limit Break Orb: that item has a sealed socket; its socket count cannot change."); return target; }
+        { Tell(player, "极限突破宝珠：请对武器或护甲使用。"); return target; }
+        if (SealedOf(target) is not null) { Tell(player, "极限突破宝珠：该物品有已封印的插槽，不能更改插槽数量。"); return target; }
         int max = Math.Clamp(c.Max, 1, 6);
-        if (target.Sockets.Count >= max) { Tell(player, $"Limit Break Orb: that item already has {target.Sockets.Count} sockets."); return target; }
+        if (target.Sockets.Count >= max) { Tell(player, $"极限突破宝珠：该物品已有 {target.Sockets.Count} 个插槽。"); return target; }
         // The colour of a random socket already there, or any of the three when it has none.
         var colour = target.Sockets.Count > 0 && random.Next(2) == 0 ? target.Sockets[random.Next(target.Sockets.Count)].Colour
             : (SocketColour)(1 + random.Next(3));
@@ -54,7 +54,7 @@ public sealed partial class ExcitingItemsMod
         var links = (target.Links ?? Enumerable.Repeat((byte)1, target.Sockets.Count).ToList()).ToList();
         if (c.LinkNew && links.Count > 0) links[^1]++;
         else links.Add(1);
-        Tell(player, $"Limit Break Orb: the item now has {sockets.Count} sockets.");
+        Tell(player, $"极限突破宝珠：该物品现在有 {sockets.Count} 个插槽。");
         return target with { Sockets = sockets, Links = links };
     }
 
@@ -68,7 +68,7 @@ public sealed partial class ExcitingItemsMod
             if (!enabled || chance <= 0 || Game.ItemsFor(d.Player).Find(id) is not { Supported: true }) return;
             if (Random.Shared.NextDouble() * chance >= weight) return;
             d.Stacks.Add((id, 1));
-            if (_choices.Announce) Tell(d.Player, $"* A {name} dropped.");
+            if (_choices.Announce) Tell(d.Player, $"* 一个{name}掉落。");
         }
         var limit = _choices.LimitBreakOrb ?? new();
         Roll(LimitBreakId, limit.Enabled, limit.DropChance, "Limit Break Orb");

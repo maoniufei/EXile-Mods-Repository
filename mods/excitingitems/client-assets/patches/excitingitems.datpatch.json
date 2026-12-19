@@ -416,7 +416,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyCorrupt",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileFlawlessPrism",
-            "Name": "Flawless Prism",
+            "Name": "完美棱镜",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexileflawlessprism",
             "VendorRecipe_AchievementItems": [],
@@ -429,7 +429,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyModValues",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExilePrefixTuningOrb",
-            "Name": "Prefix Tuning Orb",
+            "Name": "前缀调阶石",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexileprefixtuningorb",
             "VendorRecipe_AchievementItems": [],
@@ -442,7 +442,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyModValues",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileSuffixTuningOrb",
-            "Name": "Suffix Tuning Orb",
+            "Name": "后缀调阶石",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexilesuffixtuningorb",
             "VendorRecipe_AchievementItems": [],
@@ -455,7 +455,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyModValues",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileEntropyShard",
-            "Name": "Shard of Entropy",
+            "Name": "熵之碎片",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexileentropyshard",
             "VendorRecipe_AchievementItems": [],
@@ -468,7 +468,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyRemoveMod",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileCullingOrb",
-            "Name": "Orb of Culling",
+            "Name": "削除石",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexilecullingorb",
             "VendorRecipe_AchievementItems": [],
@@ -481,7 +481,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyModValues",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileEnshrinementOrb",
-            "Name": "Orb of Enshrinement",
+            "Name": "封祀石",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexileenshrinementorb",
             "VendorRecipe_AchievementItems": [],
@@ -494,7 +494,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyModValues",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileTranspositionOrb",
-            "Name": "Orb of Transposition",
+            "Name": "转置石",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexiletranspositionorb",
             "VendorRecipe_AchievementItems": [],
@@ -507,7 +507,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyRemoveMod",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileCrystallizationOrb",
-            "Name": "Orb of Crystallization",
+            "Name": "结晶石",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexilecrystallizationorb",
             "VendorRecipe_AchievementItems": [],
@@ -520,7 +520,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyModValues",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileSculptorsChisel",
-            "Name": "Sculptor's Chisel of Delirium",
+            "Name": "谵妄雕刻师的制图钉",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexilesculptorschisel",
             "VendorRecipe_AchievementItems": [],
@@ -533,7 +533,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyCorrupt",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileCruciblesAsh",
-            "Name": "Crucible's Ash",
+            "Name": "熔炉之灰",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexilecruciblesash",
             "VendorRecipe_AchievementItems": [],
@@ -546,7 +546,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyModValues",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileEldritchOverclock",
-            "Name": "Eldritch Overclock",
+            "Name": "异界超频石",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexileeldritchoverclock",
             "VendorRecipe_AchievementItems": [],
@@ -559,7 +559,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyModValues",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileUsurpationOrb",
-            "Name": "Orb of Usurpation",
+            "Name": "篡夺石",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexileusurpationorb",
             "VendorRecipe_AchievementItems": [],
@@ -572,7 +572,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyModValues",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileConvergenceMote",
-            "Name": "Mote of Convergence",
+            "Name": "汇聚微尘",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexileconvergencemote",
             "VendorRecipe_AchievementItems": [],
@@ -585,7 +585,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyModValues",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileSeveranceTincture",
-            "Name": "Tincture of Severance",
+            "Name": "断绝酊剂",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexileseverancetincture",
             "VendorRecipe_AchievementItems": [],
@@ -598,7 +598,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyModValues",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileTwinSoulOrb",
-            "Name": "Orb of the Twin-Soul",
+            "Name": "双魂宝珠",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexiletwinsoulorb",
             "VendorRecipe_AchievementItems": [],
@@ -611,7 +611,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyRerollSocketNumbers",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileSymbiosisVial",
-            "Name": "Vial of Symbiosis",
+            "Name": "共生之瓶",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexilesymbiosisvial",
             "VendorRecipe_AchievementItems": [],
@@ -624,7 +624,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyHellscapeRerollRare",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileVaalResonator",
-            "Name": "Vaal Resonator",
+            "Name": "瓦尔共振器",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexilevaalresonator",
             "VendorRecipe_AchievementItems": [],
@@ -637,7 +637,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyCorrupt",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileGemcuttersParable",
-            "Name": "Gemcutter's Parable",
+            "Name": "宝石匠的寓言",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexilegemcuttersparable",
             "VendorRecipe_AchievementItems": [],
@@ -650,7 +650,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyModValues",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileScribesChisel",
-            "Name": "Scribe's Chisel",
+            "Name": "抄写员的制图钉",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexilescribeschisel",
             "VendorRecipe_AchievementItems": [],
@@ -663,7 +663,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyRerollMapType",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileHeresyCompass",
-            "Name": "Cartographer's Compass of Heresy",
+            "Name": "制图师的异端罗盘",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexileheresycompass",
             "VendorRecipe_AchievementItems": [],
@@ -676,7 +676,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyRerollMapType",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileCartographersPendulum",
-            "Name": "Cartographer's Pendulum",
+            "Name": "制图师的钟摆",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexilecartographerspendulum",
             "VendorRecipe_AchievementItems": [],
@@ -689,7 +689,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyModValues",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileForgedBlueprint",
-            "Name": "Blueprint of the Forged",
+            "Name": "锻造蓝图",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexileforgedblueprint",
             "VendorRecipe_AchievementItems": [],
@@ -702,7 +702,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyPortal",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileAncestorInk",
-            "Name": "Ink of the Ancestors",
+            "Name": "先祖之墨",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexileancestorink",
             "VendorRecipe_AchievementItems": [],
@@ -715,7 +715,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyCorrupt",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileDefiledVaalOrb",
-            "Name": "Defiled Vaal Orb",
+            "Name": "亵渎瓦尔宝珠",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexiledefiledvaalorb",
             "VendorRecipe_AchievementItems": [],
@@ -728,7 +728,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyCorrupt",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileKrangleOrb",
-            "Name": "Krangle Orb",
+            "Name": "克拉格尔宝珠",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexilekrangleorb",
             "VendorRecipe_AchievementItems": [],
@@ -741,7 +741,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyRerollSocketNumbers",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileLimitBreakOrb",
-            "Name": "Limit Break Orb",
+            "Name": "极限突破宝珠",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexilelimitbreakorb",
             "VendorRecipe_AchievementItems": [],
@@ -754,7 +754,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyModValues",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileRadiantOrb",
-            "Name": "Radiant Orb",
+            "Name": "辉光宝珠",
             "DropLevel": 1,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexileradiantorb",
             "VendorRecipe_AchievementItems": [],
@@ -767,7 +767,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyCorrupt",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileUnwrittenOrb",
-            "Name": "Orb of the Unwritten",
+            "Name": "未书写宝珠",
             "DropLevel": 68,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexileunwrittenorb",
             "VendorRecipe_AchievementItems": [],
@@ -780,7 +780,7 @@
           "cloneFromId": "Metadata/Items/Currency/CurrencyCorrupt",
           "fields": {
             "Id": "Metadata/Items/Currency/LocalExileKalandraTears",
-            "Name": "Tears of Kalandra",
+            "Name": "卡兰德拉之泪",
             "DropLevel": 68,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexilekalandratears",
             "VendorRecipe_AchievementItems": [],
@@ -793,7 +793,7 @@
           "cloneFromId": "Metadata/Items/Scarabs/ScarabUber1",
           "fields": {
             "Id": "Metadata/Items/Scarabs/LocalExileScarabApocrypha",
-            "Name": "Horned Scarab of the Apocrypha",
+            "Name": "启示录之角圣甲虫",
             "DropLevel": 81,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexilescarabapocrypha",
             "VendorRecipe_AchievementItems": [],
@@ -806,7 +806,7 @@
           "cloneFromId": "Metadata/Items/Scarabs/ScarabUber2",
           "fields": {
             "Id": "Metadata/Items/Scarabs/LocalExileScarabKaleidoscope",
-            "Name": "Horned Scarab of the Kaleidoscope",
+            "Name": "万花筒之角圣甲虫",
             "DropLevel": 81,
             "ItemVisualIdentity": "$ref:ItemVisualIdentity:vis_localexilescarabkaleidoscope",
             "VendorRecipe_AchievementItems": [],
@@ -825,8 +825,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexileflawlessprism",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Sets the quality of an item or a gem to a value from 20% to 40%",
-            "Directions": "Right click this item then left click an item or a gem with quality to apply it.",
+            "Description": "将物品或宝石的品质设为 20% 至 40%",
+            "Directions": "右键点击此物品，再左键点击一件有品质的物品或宝石以使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -838,8 +838,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexileprefixtuningorb",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Rerolls the tier of one random prefix modifier on an item",
-            "Directions": "Right click this item then left click a magic or rare item to apply it. Only modifiers that come in tiers are chosen.",
+            "Description": "重掷物品上一条随机前缀词缀的阶级",
+            "Directions": "右键点击此物品，再左键点击一件魔法或稀有物品以使用。只会选择具有阶级的词缀。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -851,8 +851,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexilesuffixtuningorb",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Rerolls the tier of one random suffix modifier on an item",
-            "Directions": "Right click this item then left click a magic or rare item to apply it. Only modifiers that come in tiers are chosen.",
+            "Description": "重掷物品上一条随机后缀词缀的阶级",
+            "Directions": "右键点击此物品，再左键点击一件魔法或稀有物品以使用。只会选择具有阶级的词缀。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -864,8 +864,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexileentropyshard",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Rerolls the tier of every modifier on an item, then corrupts it",
-            "Directions": "Right click this item then left click a magic or rare item to apply it. Corrupted items cannot be modified again.",
+            "Description": "重掷物品上所有词缀的阶级，然后腐化该物品",
+            "Directions": "右键点击此物品，再左键点击一件魔法或稀有物品以使用。已腐化的物品无法再次修改。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -877,8 +877,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexilecullingorb",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Removes the lowest tier modifier from an item",
-            "Directions": "Right click this item then left click a magic or rare item to apply it.",
+            "Description": "移除物品上阶级最低的词缀",
+            "Directions": "右键点击此物品，再左键点击一件魔法或稀有物品以使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -890,8 +890,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexileenshrinementorb",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Turns one random prefix or suffix modifier of a rare item into an implicit modifier",
-            "Directions": "Right click this item then left click a rare item to apply it.",
+            "Description": "将一件稀有物品上的一条随机前缀或后缀词缀转变为基底词缀",
+            "Directions": "右键点击此物品，再左键点击一件稀有物品以使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -903,8 +903,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexiletranspositionorb",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Turns one random prefix of a rare item into a suffix of its kind, and one random suffix into a prefix of its kind",
-            "Directions": "Right click this item then left click a rare item to apply it.",
+            "Description": "将一件稀有物品上的一条随机前缀转换为同类别后缀，并将一条随机后缀转换为同类别前缀",
+            "Directions": "右键点击此物品，再左键点击一件稀有物品以使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -916,8 +916,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexilecrystallizationorb",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Removes a random modifier from a rare item and creates a corrupted Jewel with only that modifier. The item is destroyed if fewer than four modifiers remain",
-            "Directions": "Right click this item then left click a rare item with at least four modifiers to apply it.",
+            "Description": "移除一件稀有物品上的随机词缀，并生成一颗只带有该词缀的腐化珠宝。若物品剩余词缀少于四条，则物品会被摧毁",
+            "Directions": "右键点击此物品，再左键点击一件至少有四条词缀的稀有物品以使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -929,8 +929,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexilesculptorschisel",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Adds a Notable and three Small Passives to a rare Cluster Jewel",
-            "Directions": "Right click this item then left click a rare Cluster Jewel to apply it.",
+            "Description": "为一颗稀有星团珠宝添加一个核心天赋和三个小型天赋",
+            "Directions": "右键点击此物品，再左键点击一颗稀有星团珠宝以使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -942,8 +942,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexilecruciblesash",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Upgrades the base type of a weapon or a piece of armour to the next one of its kind, keeping its modifiers, sockets and links",
-            "Directions": "Right click this item then left click a normal, magic or rare item to apply it. Cannot be used on influenced, synthesised or fractured items.",
+            "Description": "将武器或护甲的基底类型升级为同类别的下一种基底，同时保留其词缀、插槽和连接",
+            "Directions": "右键点击此物品，再左键点击一件普通、魔法或稀有物品以使用。无法用于势力、忆境或破裂物品。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -955,8 +955,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexileeldritchoverclock",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Raises the Eldritch implicit modifiers of an item by two tiers, curses the item and turns one of its modifiers against you",
-            "Directions": "Right click this item then left click an item with a Searing Exarch or Eater of Worlds implicit modifier to apply it.",
+            "Description": "使物品的异界基底词缀提高两阶，诅咒该物品，并使其中一条词缀反噬你",
+            "Directions": "右键点击此物品，再左键点击一件具有灼烙总督或吞噬天地者基底词缀的物品以使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -968,8 +968,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexileusurpationorb",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Destroys a rare item to steal one of its modifiers for another rare item of the same class. On an item with no room it replaces a modifier and the stolen one rises a tier",
-            "Directions": "Right click this item then left click the rare item to destroy, then use another on the rare item that receives the modifier.",
+            "Description": "摧毁一件稀有物品，窃取其一条词缀并转移给另一件同类别稀有物品。若目标物品没有空位，则替换一条词缀，且被窃取的词缀提高一阶",
+            "Directions": "右键点击此物品，再左键点击要摧毁的稀有物品；然后使用另一件此物品，并左键点击接收词缀的稀有物品。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -981,8 +981,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexileconvergencemote",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Destroys a unique item to absorb one of its lesser modifiers, then applies it as a Fractured modifier to a rare item of the same class with an open modifier",
-            "Directions": "Right click this item then left click the unique item to destroy, then use another on the rare item.",
+            "Description": "摧毁一件传奇物品，吸收其一条次要词缀，再将其作为破裂词缀附加到一件有空余词缀位置的同类别稀有物品上",
+            "Directions": "右键点击此物品，再左键点击要摧毁的传奇物品；然后使用另一件此物品，并左键点击稀有物品。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -994,8 +994,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexileseverancetincture",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Splits a rare item with two influences: one influence and its modifiers move to a normal item of the same class in your inventory",
-            "Directions": "Right click this item then left click a rare item with two influences to apply it.",
+            "Description": "分裂一件具有两种势力影响的稀有物品：其中一种势力及其词缀会转移到你物品栏中一件同类别普通物品上",
+            "Directions": "右键点击此物品，再左键点击一件具有两种势力影响的稀有物品以使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -1007,8 +1007,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexiletwinsoulorb",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Creates a mirrored copy of a rare item. Its modifiers are split between the two items and their values are doubled. Both items are corrupted",
-            "Directions": "Right click this item then left click a rare item that is not corrupted to apply it.",
+            "Description": "复制一件稀有物品并使其成为镜像。两件物品平分原物品的词缀，词缀数值翻倍，且两件物品都会被腐化",
+            "Directions": "右键点击此物品，再左键点击一件未腐化的稀有物品以使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -1020,8 +1020,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexilesymbiosisvial",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Seals an empty socket of an item for good and grants an implicit modifier by the socket's colour",
-            "Directions": "Right click this item then left click an item with an empty socket to apply it. Type /exciting vial 3 first to choose the third socket.",
+            "Description": "永久封印物品上的一个空插槽，并根据插槽颜色赋予一条基底词缀",
+            "Directions": "右键点击此物品，再左键点击一件有空插槽的物品以使用。输入 /exciting vial 3 可先选择第三个插槽。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -1033,8 +1033,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexilevaalresonator",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Takes two different Fossils from your inventory and reforges a corrupted rare item by their rules with a new Vaal implicit modifier, or destroys it",
-            "Directions": "Right click this item then left click a corrupted rare item to apply it.",
+            "Description": "从你的物品栏中取出两种不同的化石，按其规则重铸一件已腐化的稀有物品，并赋予新的瓦尔基底词缀；也可能摧毁该物品",
+            "Directions": "右键点击此物品，再左键点击一件已腐化的稀有物品以使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -1046,8 +1046,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexilegemcuttersparable",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Corrupts a level 20 active skill gem and gives it one more gem tag, so that Support Gems for that tag apply to it. Its quality becomes 0% and its cost is 130% higher",
-            "Directions": "Right click this item then left click a level 20 active skill gem to apply it. Corrupted items cannot be modified again.",
+            "Description": "腐化一颗 20 级主动技能宝石，并为其增加一个宝石标签，使该标签的辅助宝石也能生效。其品质变为 0%，魔力消耗提高 130%",
+            "Directions": "右键点击此物品，再左键点击一颗 20 级主动技能宝石以使用。已腐化的物品无法再次修改。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -1059,8 +1059,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexilescribeschisel",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Locks an item to one modifier tag. The next currency used on the item is guaranteed to add, remove or reroll a modifier with that tag",
-            "Directions": "Type /exciting chisel <tag> (e.g. fire, life, attack, caster, speed) to choose a tag, then right click this item and left click a normal, magic or rare item to lock it.",
+            "Description": "将物品锁定到一个词缀标签。下一个用于该物品的通货必定会添加、移除或重置带有该标签的词缀",
+            "Directions": "输入 /exciting chisel <标签>（例如 fire、life、attack、caster、speed）选择标签，然后右键点击此物品，再左键点击一件普通、魔法或稀有物品以锁定该标签。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -1072,8 +1072,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexileheresycompass",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Inverts the downside of one of your allocated Atlas Keystones for your next 10 maps. Rare monsters in those maps are more often Possessed",
-            "Directions": "Right click this item to invert one of your allocated Atlas Keystones for your next 10 maps. Type /exciting heresy <keystone> first if you have more than one.",
+            "Description": "使你已配置的一个异界天赋树核心天赋的负面效果反转，持续 10 张地图。这些地图中的稀有怪物更容易被附身",
+            "Directions": "右键点击此物品，使你已配置的一个异界天赋树核心天赋反转，持续 10 张地图。如果有多个可选天赋，请先输入 /exciting heresy <核心天赋>。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -1085,8 +1085,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexilecartographerspendulum",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Doubles the modifiers of a rare map. Atlas Notable Passives have 75% to 150% more effect in that map",
-            "Directions": "Right click this item then left click a rare map to apply it.",
+            "Description": "使一张稀有地图上的词缀翻倍。该地图中的异界天赋树核心天赋效果提高 75% 至 150%",
+            "Directions": "右键点击此物品，再左键点击一张稀有地图以使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -1098,8 +1098,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexileforgedblueprint",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Forges a unique item into a Twisted Replica: its modifiers are turned into their counterparts, it borrows a modifier from another unique of its kind, and every range is 25% wider",
-            "Directions": "Right click this item then left click a unique item to apply it. It only works inside a Heist.",
+            "Description": "将一件传奇物品锻造成扭曲复制品：其词缀会转换为对应词缀，从另一件同类传奇物品借来一条词缀，所有数值范围扩大 25%",
+            "Directions": "右键点击此物品，再左键点击一件传奇物品以使用。仅可在夺宝奇兵中使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -1111,8 +1111,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexileancestorink",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Merges a Tattoo with the passive it covers: the passive's own bonus returns beside the Tattoo's, with a small bonus of its own",
-            "Directions": "Type /exciting ink to choose the tattooed passive, then right click this item to use it.",
+            "Description": "将纹身与其覆盖的天赋合并：该天赋自身的加成会与纹身效果一同恢复，并额外获得少量加成",
+            "Directions": "输入 /exciting ink 选择带有纹身的天赋，然后右键点击此物品以使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -1124,8 +1124,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexiledefiledvaalorb",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Corrupts a corrupted item a second time, with unpredictable results",
-            "Directions": "Right click this item then left click a corrupted item to apply it.",
+            "Description": "再次腐化已腐化的物品，结果不可预测",
+            "Directions": "右键点击此物品，再左键点击一件已腐化的物品以使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -1137,8 +1137,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexilekrangleorb",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Scourges an item or a map, as the Blood Crucible and the Dream Furnace did",
-            "Directions": "Right click this item then left click an item or a map to apply it.",
+            "Description": "像血肉熔炉与梦境熔炉一样侵蚀一件物品或一张地图",
+            "Directions": "右键点击此物品，再左键点击一件物品或一张地图以使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -1150,8 +1150,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexilelimitbreakorb",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Adds a socket to an item, even beyond the most it could have, up to six",
-            "Directions": "Right click this item then left click a socketable item to apply it.",
+            "Description": "为物品添加一个插槽，即使超过其原本上限，最多可达六个",
+            "Directions": "右键点击此物品，再左键点击一件可镶嵌的物品以使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -1163,8 +1163,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexileradiantorb",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Fills an item with the sun's radiance, giving it an Exciting effect",
-            "Directions": "Right click this item then left click a magic, rare or unique item to apply it.",
+            "Description": "让阳光充盈物品，使其获得惊喜效果",
+            "Directions": "右键点击此物品，再左键点击一件魔法、稀有或传奇物品以使用。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -1176,8 +1176,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexileunwrittenorb",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Merges two Rare items of the same class, keeping up to 8 Explicit Modifiers (4 Prefixes, 4 Suffixes) and both Implicit sets without bricking",
-            "Directions": "Right click this item then left click one Rare item, then right click again and left click another Rare item of the same class.",
+            "Description": "合并两件同类别稀有物品，保留最多 8 条固定词缀（4 条前缀、4 条后缀）及双方的基底词缀，不会损坏物品",
+            "Directions": "右键点击此物品，再左键点击一件稀有物品；然后再次右键点击，并左键点击另一件同类别稀有物品。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -1189,8 +1189,8 @@
             "BaseItemTypesKey": "$ref:BaseItemTypes:base_localexilekalandratears",
             "StackSize": 65000,
             "CurrencyTab_StackSize": 65000,
-            "Description": "Transforms a Corrupted or Mirrored Unique Item into an Uncorrupted, Modifiable Rare Item, preserving one signature Unique Modifier as a permanent Fractured Implicit",
-            "Directions": "Right click this item then left click a Corrupted or Mirrored Unique item.",
+            "Description": "将一件已腐化或镜像的传奇物品转变为未腐化且可修改的稀有物品，并将其一条标志性传奇词缀保留为永久破裂基底词缀",
+            "Directions": "右键点击此物品，再左键点击一件已腐化或镜像的传奇物品。",
             "Usage_AchievementItemsKeys": [],
             "Possession_AchievementItemsKey": null
           }
@@ -1313,7 +1313,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_movement_speed",
-            "Name": "Increased Movement Speed",
+            "Name": "移动速度提高",
             "Description": "",
             "StatsKeys": [
               244
@@ -1328,7 +1328,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_attack_speed",
-            "Name": "Increased Attack Speed",
+            "Name": "攻击速度提高",
             "Description": "",
             "StatsKeys": [
               70
@@ -1343,7 +1343,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_cast_speed",
-            "Name": "Increased Cast Speed",
+            "Name": "施法速度提高",
             "Description": "",
             "StatsKeys": [
               218
@@ -1358,7 +1358,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_damage",
-            "Name": "Increased Damage",
+            "Name": "伤害提高",
             "Description": "",
             "StatsKeys": [
               24
@@ -1373,7 +1373,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_spell_damage",
-            "Name": "Increased Spell Damage",
+            "Name": "法术伤害提高",
             "Description": "",
             "StatsKeys": [
               25
@@ -1388,7 +1388,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_attack_damage",
-            "Name": "Increased Attack Damage",
+            "Name": "攻击伤害提高",
             "Description": "",
             "StatsKeys": [
               2654
@@ -1403,7 +1403,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_physical_damage",
-            "Name": "Increased Physical Damage",
+            "Name": "物理伤害提高",
             "Description": "",
             "StatsKeys": [
               26
@@ -1418,7 +1418,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_fire_damage",
-            "Name": "Increased Fire Damage",
+            "Name": "火焰伤害提高",
             "Description": "",
             "StatsKeys": [
               42
@@ -1433,7 +1433,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_cold_damage",
-            "Name": "Increased Cold Damage",
+            "Name": "冰霜伤害提高",
             "Description": "",
             "StatsKeys": [
               49
@@ -1448,7 +1448,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_lightning_damage",
-            "Name": "Increased Lightning Damage",
+            "Name": "闪电伤害提高",
             "Description": "",
             "StatsKeys": [
               56
@@ -1463,7 +1463,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_chaos_damage",
-            "Name": "Increased Chaos Damage",
+            "Name": "混沌伤害提高",
             "Description": "",
             "StatsKeys": [
               63
@@ -1478,7 +1478,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_elemental_damage",
-            "Name": "Increased Elemental Damage",
+            "Name": "元素伤害提高",
             "Description": "",
             "StatsKeys": [
               488
@@ -1493,7 +1493,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_crit_chance",
-            "Name": "Increased Critical Strike Chance",
+            "Name": "暴击率提高",
             "Description": "",
             "StatsKeys": [
               556
@@ -1508,7 +1508,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_crit_multi",
-            "Name": "To Critical Strike Multiplier",
+            "Name": "暴击伤害加成",
             "Description": "",
             "StatsKeys": [
               95
@@ -1523,7 +1523,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_accuracy",
-            "Name": "Increased Accuracy Rating",
+            "Name": "命中值提高",
             "Description": "",
             "StatsKeys": [
               84
@@ -1538,7 +1538,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_projectile_speed",
-            "Name": "Increased Projectile Speed",
+            "Name": "投射物速度提高",
             "Description": "",
             "StatsKeys": [
               177
@@ -1553,7 +1553,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_area",
-            "Name": "Increased Area of Effect",
+            "Name": "效果范围扩大",
             "Description": "",
             "StatsKeys": [
               436
@@ -1568,7 +1568,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_minion_damage",
-            "Name": "Minions deal  increased Damage",
+            "Name": "召唤生物伤害提高",
             "Description": "",
             "StatsKeys": [
               490
@@ -1583,7 +1583,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_cooldown",
-            "Name": "Increased Cooldown Recovery Rate",
+            "Name": "冷却回复速度提高",
             "Description": "",
             "StatsKeys": [
               3396
@@ -1598,7 +1598,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_skill_duration",
-            "Name": "Increased Skill Effect Duration",
+            "Name": "技能效果持续时间延长",
             "Description": "",
             "StatsKeys": [
               217
@@ -1613,7 +1613,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_mana_regen",
-            "Name": "Increased Mana Regeneration Rate",
+            "Name": "魔力回复速度提高",
             "Description": "",
             "StatsKeys": [
               131
@@ -1628,7 +1628,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_flask_charges",
-            "Name": "Increased Flask Charges gained",
+            "Name": "获得的药剂充能提高",
             "Description": "",
             "StatsKeys": [
               3919
@@ -1643,7 +1643,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_armour",
-            "Name": "Increased Armour",
+            "Name": "护甲提高",
             "Description": "",
             "StatsKeys": [
               117
@@ -1658,7 +1658,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_evasion",
-            "Name": "Increased Evasion Rating",
+            "Name": "闪避值提高",
             "Description": "",
             "StatsKeys": [
               120
@@ -1673,7 +1673,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_es_recharge",
-            "Name": "Increased Energy Shield Recharge Rate",
+            "Name": "能量护盾充能速度提高",
             "Description": "",
             "StatsKeys": [
               139
@@ -1688,7 +1688,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_resists",
-            "Name": "To all Elemental Resistances",
+            "Name": "所有元素抗性",
             "Description": "",
             "StatsKeys": [
               311
@@ -1703,7 +1703,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_chaos_res",
-            "Name": "To Chaos Resistance",
+            "Name": "混沌抗性",
             "Description": "",
             "StatsKeys": [
               152
@@ -1718,7 +1718,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_block",
-            "Name": "Chance to Block Attack Damage",
+            "Name": "攻击伤害格挡几率",
             "Description": "",
             "StatsKeys": [
               1085
@@ -1733,7 +1733,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_suppression",
-            "Name": "Chance to Suppress Spell Damage",
+            "Name": "法术伤害压制几率",
             "Description": "",
             "StatsKeys": [
               14961
@@ -1748,7 +1748,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_less_damage_taken",
-            "Name": "Reduced Damage taken",
+            "Name": "承受伤害降低",
             "Description": "",
             "StatsKeys": [
               2336
@@ -1763,7 +1763,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_avoid_stun",
-            "Name": "Chance to Avoid being Stunned",
+            "Name": "避免晕眩几率",
             "Description": "",
             "StatsKeys": [
               6199
@@ -1778,7 +1778,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_avoid_status",
-            "Name": "Chance to Avoid Elemental Ailments",
+            "Name": "避免元素异常状态几率",
             "Description": "",
             "StatsKeys": [
               622
@@ -1793,7 +1793,7 @@
           "cloneFromId": "old_unholy_might",
           "fields": {
             "Id": "localexile_custom_boost_mana_before_life",
-            "Name": "Of Damage is taken from Mana before Life",
+            "Name": "承受伤害优先扣除魔力",
             "Description": "",
             "StatsKeys": [
               1970

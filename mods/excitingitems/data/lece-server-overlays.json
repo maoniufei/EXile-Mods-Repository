@@ -3,7 +3,7 @@
   "orbs": [
     {
       "id": "Metadata/Items/Currency/LocalExileFlawlessPrism",
-      "name": "Flawless Prism",
+      "name": "完美棱镜",
       "baseKey": "base_localexileflawlessprism",
       "visualId": "LocalExileFlawlessPrism",
       "visualKey": "vis_localexileflawlessprism",
@@ -14,7 +14,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExilePrefixTuningOrb",
-      "name": "Prefix Tuning Orb",
+      "name": "前缀调阶石",
       "baseKey": "base_localexileprefixtuningorb",
       "visualId": "LocalExilePrefixTuningOrb",
       "visualKey": "vis_localexileprefixtuningorb",
@@ -25,7 +25,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileSuffixTuningOrb",
-      "name": "Suffix Tuning Orb",
+      "name": "后缀调阶石",
       "baseKey": "base_localexilesuffixtuningorb",
       "visualId": "LocalExileSuffixTuningOrb",
       "visualKey": "vis_localexilesuffixtuningorb",
@@ -36,7 +36,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileEntropyShard",
-      "name": "Shard of Entropy",
+      "name": "熵之碎片",
       "baseKey": "base_localexileentropyshard",
       "visualId": "LocalExileEntropyShard",
       "visualKey": "vis_localexileentropyshard",
@@ -47,7 +47,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileCullingOrb",
-      "name": "Orb of Culling",
+      "name": "削除石",
       "baseKey": "base_localexilecullingorb",
       "visualId": "LocalExileCullingOrb",
       "visualKey": "vis_localexilecullingorb",
@@ -58,7 +58,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileEnshrinementOrb",
-      "name": "Orb of Enshrinement",
+      "name": "封祀石",
       "baseKey": "base_localexileenshrinementorb",
       "visualId": "LocalExileEnshrinementOrb",
       "visualKey": "vis_localexileenshrinementorb",
@@ -69,7 +69,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileTranspositionOrb",
-      "name": "Orb of Transposition",
+      "name": "转置石",
       "baseKey": "base_localexiletranspositionorb",
       "visualId": "LocalExileTranspositionOrb",
       "visualKey": "vis_localexiletranspositionorb",
@@ -80,7 +80,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileCrystallizationOrb",
-      "name": "Orb of Crystallization",
+      "name": "结晶石",
       "baseKey": "base_localexilecrystallizationorb",
       "visualId": "LocalExileCrystallizationOrb",
       "visualKey": "vis_localexilecrystallizationorb",
@@ -91,7 +91,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileSculptorsChisel",
-      "name": "Sculptor's Chisel of Delirium",
+      "name": "谵妄雕刻师的制图钉",
       "baseKey": "base_localexilesculptorschisel",
       "visualId": "LocalExileSculptorsChisel",
       "visualKey": "vis_localexilesculptorschisel",
@@ -102,7 +102,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileCruciblesAsh",
-      "name": "Crucible's Ash",
+      "name": "熔炉之灰",
       "baseKey": "base_localexilecruciblesash",
       "visualId": "LocalExileCruciblesAsh",
       "visualKey": "vis_localexilecruciblesash",
@@ -113,7 +113,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileEldritchOverclock",
-      "name": "Eldritch Overclock",
+      "name": "异界超频石",
       "baseKey": "base_localexileeldritchoverclock",
       "visualId": "LocalExileEldritchOverclock",
       "visualKey": "vis_localexileeldritchoverclock",
@@ -124,7 +124,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileUsurpationOrb",
-      "name": "Orb of Usurpation",
+      "name": "篡夺石",
       "baseKey": "base_localexileusurpationorb",
       "visualId": "LocalExileUsurpationOrb",
       "visualKey": "vis_localexileusurpationorb",
@@ -135,7 +135,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileConvergenceMote",
-      "name": "Mote of Convergence",
+      "name": "汇聚微尘",
       "baseKey": "base_localexileconvergencemote",
       "visualId": "LocalExileConvergenceMote",
       "visualKey": "vis_localexileconvergencemote",
@@ -146,7 +146,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileSeveranceTincture",
-      "name": "Tincture of Severance",
+      "name": "断绝酊剂",
       "baseKey": "base_localexileseverancetincture",
       "visualId": "LocalExileSeveranceTincture",
       "visualKey": "vis_localexileseverancetincture",
@@ -157,7 +157,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileTwinSoulOrb",
-      "name": "Orb of the Twin-Soul",
+      "name": "双魂宝珠",
       "baseKey": "base_localexiletwinsoulorb",
       "visualId": "LocalExileTwinSoulOrb",
       "visualKey": "vis_localexiletwinsoulorb",
@@ -168,7 +168,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileSymbiosisVial",
-      "name": "Vial of Symbiosis",
+      "name": "共生之瓶",
       "baseKey": "base_localexilesymbiosisvial",
       "visualId": "LocalExileSymbiosisVial",
       "visualKey": "vis_localexilesymbiosisvial",
@@ -179,7 +179,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileVaalResonator",
-      "name": "Vaal Resonator",
+      "name": "瓦尔共振器",
       "baseKey": "base_localexilevaalresonator",
       "visualId": "LocalExileVaalResonator",
       "visualKey": "vis_localexilevaalresonator",
@@ -190,7 +190,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileGemcuttersParable",
-      "name": "Gemcutter's Parable",
+      "name": "宝石匠的寓言",
       "baseKey": "base_localexilegemcuttersparable",
       "visualId": "LocalExileGemcuttersParable",
       "visualKey": "vis_localexilegemcuttersparable",
@@ -201,7 +201,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileScribesChisel",
-      "name": "Scribe's Chisel",
+      "name": "抄写员的制图钉",
       "baseKey": "base_localexilescribeschisel",
       "visualId": "LocalExileScribesChisel",
       "visualKey": "vis_localexilescribeschisel",
@@ -212,7 +212,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileHeresyCompass",
-      "name": "Cartographer's Compass of Heresy",
+      "name": "制图师的异端罗盘",
       "baseKey": "base_localexileheresycompass",
       "visualId": "LocalExileHeresyCompass",
       "visualKey": "vis_localexileheresycompass",
@@ -223,7 +223,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileCartographersPendulum",
-      "name": "Cartographer's Pendulum",
+      "name": "制图师的钟摆",
       "baseKey": "base_localexilecartographerspendulum",
       "visualId": "LocalExileCartographersPendulum",
       "visualKey": "vis_localexilecartographerspendulum",
@@ -234,7 +234,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileForgedBlueprint",
-      "name": "Blueprint of the Forged",
+      "name": "锻造蓝图",
       "baseKey": "base_localexileforgedblueprint",
       "visualId": "LocalExileForgedBlueprint",
       "visualKey": "vis_localexileforgedblueprint",
@@ -245,7 +245,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileAncestorInk",
-      "name": "Ink of the Ancestors",
+      "name": "先祖之墨",
       "baseKey": "base_localexileancestorink",
       "visualId": "LocalExileAncestorInk",
       "visualKey": "vis_localexileancestorink",
@@ -256,7 +256,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileDefiledVaalOrb",
-      "name": "Defiled Vaal Orb",
+      "name": "亵渎瓦尔宝珠",
       "baseKey": "base_localexiledefiledvaalorb",
       "visualId": "LocalExileDefiledVaalOrb",
       "visualKey": "vis_localexiledefiledvaalorb",
@@ -267,7 +267,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileKrangleOrb",
-      "name": "Krangle Orb",
+      "name": "克拉格尔宝珠",
       "baseKey": "base_localexilekrangleorb",
       "visualId": "LocalExileKrangleOrb",
       "visualKey": "vis_localexilekrangleorb",
@@ -278,7 +278,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileLimitBreakOrb",
-      "name": "Limit Break Orb",
+      "name": "极限突破宝珠",
       "baseKey": "base_localexilelimitbreakorb",
       "visualId": "LocalExileLimitBreakOrb",
       "visualKey": "vis_localexilelimitbreakorb",
@@ -289,7 +289,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileRadiantOrb",
-      "name": "Radiant Orb",
+      "name": "辉光宝珠",
       "baseKey": "base_localexileradiantorb",
       "visualId": "LocalExileRadiantOrb",
       "visualKey": "vis_localexileradiantorb",
@@ -300,7 +300,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileUnwrittenOrb",
-      "name": "Orb of the Unwritten",
+      "name": "未书写宝珠",
       "baseKey": "base_localexileunwrittenorb",
       "visualId": "LocalExileUnwrittenOrb",
       "visualKey": "vis_localexileunwrittenorb",
@@ -311,7 +311,7 @@
     },
     {
       "id": "Metadata/Items/Currency/LocalExileKalandraTears",
-      "name": "Tears of Kalandra",
+      "name": "卡兰德拉之泪",
       "baseKey": "base_localexilekalandratears",
       "visualId": "LocalExileKalandraTears",
       "visualKey": "vis_localexilekalandratears",
@@ -322,7 +322,7 @@
     },
     {
       "id": "Metadata/Items/Scarabs/LocalExileScarabApocrypha",
-      "name": "Horned Scarab of the Apocrypha",
+      "name": "启示录之角圣甲虫",
       "baseKey": "base_localexilescarabapocrypha",
       "visualId": "LocalExileScarabApocrypha",
       "visualKey": "vis_localexilescarabapocrypha",
@@ -333,7 +333,7 @@
     },
     {
       "id": "Metadata/Items/Scarabs/LocalExileScarabKaleidoscope",
-      "name": "Horned Scarab of the Kaleidoscope",
+      "name": "万花筒之角圣甲虫",
       "baseKey": "base_localexilescarabkaleidoscope",
       "visualId": "LocalExileScarabKaleidoscope",
       "visualKey": "vis_localexilescarabkaleidoscope",

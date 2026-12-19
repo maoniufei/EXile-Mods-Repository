@@ -26,12 +26,12 @@ public sealed partial class ExcitingItemsMod
         {
             if (!ReferenceEquals(first.Item, target)) return first;
             _chosen.Remove(player);
-            Tell(player, $"{name}: choice cleared.");
+            Tell(player, $"{name}：已清除选择。");
             return null;
         }
-        if (InMain(player, target) is not { } at) { Tell(player, $"{name}: put the item in your inventory first."); return null; }
+        if (InMain(player, target) is not { } at) { Tell(player, $"{name}：请先将物品放入物品栏。"); return null; }
         _chosen.AddOrUpdate(player, new Chosen { Id = at.Id, Row = at.Row, Item = target, Kind = kind });
-        Tell(player, $"{name}: {firstWhat} chosen; it will be destroyed. Now use the orb on {thenWhat} (or on this one again to clear the choice).");
+        Tell(player, $"{name}：已选择{firstWhat}；它将被摧毁。现在对{thenWhat}使用宝珠（或再次对当前物品使用以清除选择）。");
         return null;
     }
 
@@ -78,17 +78,17 @@ public sealed partial class ExcitingItemsMod
 
     Item UsurpationUse(Player player, Item target, Random random, CraftOrbChoices c)
     {
-        const string name = "Orb of Usurpation";
-        if (target.Rarity != ItemRarity.Rare) { Tell(player, $"{name}: use it on a rare item."); return target; }
-        if (GivenUp(player, target, UsurpationId, name, "the rare to steal from", "the rare that receives its modifier") is not { } donor) return target;
+        const string name = "篡夺石";
+        if (target.Rarity != ItemRarity.Rare) { Tell(player, $"{name}：请对稀有物品使用。"); return target; }
+        if (GivenUp(player, target, UsurpationId, name, "要窃取词缀的稀有物品", "要获得其词缀的稀有物品") is not { } donor) return target;
         var catalog = Game.ItemsFor(player);
         var mods = catalog.Mods;
         if (catalog.ByHash(target.TypeHash)?.Class is not { } cls || catalog.ByHash(donor.Item.TypeHash)?.Class != cls)
-        { Tell(player, $"{name}: both items must be of the same class."); return target; }
+        { Tell(player, $"{name}：两件物品必须属于同一类别。"); return target; }
         var givenFractured = donor.Item.FracturedIndexes();
         var stealable = donor.Item.Mods.Select((m, i) => (m, i)).Where(p => p.m.Section == ModSection.Explicit && !givenFractured.Contains(p.i))
             .Select(p => (p.m, Def: mods.ByHash(p.m.Hash))).Where(p => p.Def is { GenerationType: ItemRolls.Prefix or ItemRolls.Suffix }).ToList();
-        if (stealable.Count == 0) { Tell(player, $"{name}: the first item has no modifier to steal."); return target; }
+        if (stealable.Count == 0) { Tell(player, $"{name}：第一件物品没有可窃取的词缀。"); return target; }
         var (stolen, def) = stealable[random.Next(stealable.Count)];
         var fractured = target.FracturedIndexes();
         var own = target.Mods.Select((m, i) => (m, i)).Where(p => p.m.Section == ModSection.Explicit)
@@ -99,17 +99,17 @@ public sealed partial class ExcitingItemsMod
         // A modifier of the same family gives way first; else a free place; else a random one of that side is replaced.
         var clash = own.Where(p => p.Def.Families.Any(def.Families.Contains) && !fractured.Contains(p.At)).ToList();
         if (own.Any(p => p.Def.Families.Any(def.Families.Contains) && fractured.Contains(p.At)))
-        { Tell(player, $"{name}: the stolen modifier ({def.Name}) clashes with a fractured one; nothing happened."); return target; }
+        { Tell(player, $"{name}：被窃取的词缀（{def.Name}）与破裂词缀冲突；没有发生任何变化。"); return target; }
         var list = target.Mods.ToList();
         int? replaced = clash.Count > 0 ? clash[0].At : sameSide.Count < most ? null
             : sameSide.Where(p => !fractured.Contains(p.At)).Select(p => (int?)p.At).OrderBy(_ => random.Next()).FirstOrDefault();
-        if (replaced is null && sameSide.Count >= most) { Tell(player, $"{name}: no place for {def.Name} on that item."); return target; }
-        if (!Destroy(player, donor.Row, donor.Id, "usurpation")) { Tell(player, $"{name}: the first item moved; choose again."); _chosen.Remove(player); return target; }
+        if (replaced is null && sameSide.Count >= most) { Tell(player, $"{name}：该物品没有可供 {def.Name} 占用的位置。"); return target; }
+        if (!Destroy(player, donor.Row, donor.Id, "usurpation")) { Tell(player, $"{name}：第一件物品已移动，请重新选择。"); _chosen.Remove(player); return target; }
         _chosen.Remove(player);
         if (replaced is null)
         {
             list.Add(stolen);
-            Tell(player, $"{name}: {def.Name} was stolen.");
+            Tell(player, $"{name}：窃取了 {def.Name}。");
             return target with { Mods = list, RequiredLevel = null };
         }
         // Replacing: the stolen modifier arrives a tier higher; one at its best tier arrives Elevated instead.
@@ -117,12 +117,12 @@ public sealed partial class ExcitingItemsMod
         if (TierNeighbour(mods, def, 1) is { } higher)
         {
             list[replaced.Value] = higher.Roll(ModSection.Explicit, random);
-            Tell(player, $"{name}: {def.Name} was stolen, replaced {was} and rose to {higher.Name}.");
+            Tell(player, $"{name}：窃取了 {def.Name}，替换了 {was}，并提升至 {higher.Name}。");
         }
         else
         {
             list[replaced.Value] = Stronger(mods, new ItemMod(ModSection.Explicit, def.Hash, [.. def.MaxValues()]), 1 + Math.Max(0, c.UsurpationElevatedPercent) / 100.0);
-            Tell(player, $"{name}: {def.Name} was stolen, replaced {was} and became Elevated ({c.UsurpationElevatedPercent}% past its best).");
+            Tell(player, $"{name}：窃取了 {def.Name}，替换了 {was}，并使其升华（比最高阶再提高 {c.UsurpationElevatedPercent}）。");
         }
         return SanitizeItemBounds(catalog, catalog.ByHash(target.TypeHash), target with { Mods = list, RequiredLevel = null }, out _);
     }
@@ -131,18 +131,18 @@ public sealed partial class ExcitingItemsMod
 
     Item MoteUse(Player player, Item target, Random random, CraftOrbChoices c)
     {
-        const string name = "Mote of Convergence";
+        const string name = "汇聚微尘";
         var catalog = Game.ItemsFor(player);
         var mods = catalog.Mods;
         bool chosen = _chosen.TryGetValue(player, out var had) && had.Kind == MoteId;
-        if (!chosen && target.Rarity != ItemRarity.Unique) { Tell(player, $"{name}: use it on a unique first (it is destroyed), then on a rare of the same class."); return target; }
-        if (chosen && target.Rarity != ItemRarity.Rare && !ReferenceEquals(had!.Item, target)) { Tell(player, $"{name}: the second item must be a rare."); return target; }
-        if (GivenUp(player, target, MoteId, name, "the unique to absorb", "a rare of the same class") is not { } donor) return target;
+        if (!chosen && target.Rarity != ItemRarity.Unique) { Tell(player, $"{name}：先对一件传奇物品使用（该物品会被摧毁），然后对同类别的稀有物品使用。"); return target; }
+        if (chosen && target.Rarity != ItemRarity.Rare && !ReferenceEquals(had!.Item, target)) { Tell(player, $"{name}：第二件物品必须是稀有物品。"); return target; }
+        if (GivenUp(player, target, MoteId, name, "要吸收的传奇物品", "一件同类别的稀有物品") is not { } donor) return target;
         if (catalog.ByHash(target.TypeHash)?.Class is not { } cls || catalog.ByHash(donor.Item.TypeHash)?.Class != cls)
-        { Tell(player, $"{name}: both items must be of the same class."); return target; }
+        { Tell(player, $"{name}：两件物品必须属于同一类别。"); return target; }
         var (mostPrefixes, mostSuffixes) = Game.RollsFor(player).RareMaxAffixes(target);
         int explicits = target.Mods.Count(m => m.Section == ModSection.Explicit);
-        if (explicits >= mostPrefixes + mostSuffixes) { Tell(player, $"{name}: the rare needs an open prefix or suffix."); return target; }
+        if (explicits >= mostPrefixes + mostSuffixes) { Tell(player, $"{name}：该稀有物品需要一个空前缀或后缀位置。"); return target; }
         // "Not build-defining": a modifier whose first stat ordinary prefixes and suffixes roll too (life, resistances,
         // damage, speed and the like); unique-only stats stay with the unique. Settings can open it to every modifier.
         _ordinaryStats ??= [.. mods.All.Where(m => m.GenerationType is ItemRolls.Prefix or ItemRolls.Suffix && m.Domain == 1 && m.Stats.Count > 0 && MostWeight(m) > 0)
@@ -152,33 +152,33 @@ public sealed partial class ExcitingItemsMod
         var open = donor.Item.Mods.Where(m => m.Section == ModSection.Explicit).Select(m => (m, Def: mods.ByHash(m.Hash)))
             .Where(p => p.Def is { Stats.Count: > 0 } d && !block.Contains(d.Id) && !d.Families.Any(families.Contains)
                 && (c.MoteAnyModifier || d.Stats.All(s => _ordinaryStats.Contains(s.Id)))).ToList();
-        if (open.Count == 0) { Tell(player, $"{name}: that unique has no modifier the Mote can carry over; nothing was destroyed."); _chosen.Remove(player); return target; }
-        if (!Destroy(player, donor.Row, donor.Id, "convergence")) { Tell(player, $"{name}: the unique moved; choose again."); _chosen.Remove(player); return target; }
+        if (open.Count == 0) { Tell(player, $"{name}：该传奇物品没有可供微粒继承的词缀；物品未被摧毁。"); _chosen.Remove(player); return target; }
+        if (!Destroy(player, donor.Row, donor.Id, "convergence")) { Tell(player, $"{name}：传奇物品已移动，请重新选择。"); _chosen.Remove(player); return target; }
         _chosen.Remove(player);
         var (mod, def) = open[random.Next(open.Count)];
         var list = target.Mods.ToList();
         // Fractured modifiers are the first of the explicit ones.
         int firstExplicit = list.FindIndex(m => m.Section == ModSection.Explicit);
         list.Insert(firstExplicit < 0 ? list.Count : firstExplicit + target.FracturedCount, mod with { Section = ModSection.Explicit });
-        Tell(player, $"{name}: the unique's modifier ({def!.Id}) is now fractured onto the rare.");
+        Tell(player, $"{name}：传奇物品的词缀（{def!.Id}）已破裂并转移到稀有物品上。");
         return target with { Mods = list, FracturedCount = (byte)(target.FracturedCount + 1), RequiredLevel = null };
     }
 
     Item TinctureUse(Player player, Item target, Random random)
     {
-        const string name = "Tincture of Severance";
+        const string name = "断绝酊剂";
         var catalog = Game.ItemsFor(player);
         var rolls = Game.RollsFor(player);
         var mods = catalog.Mods;
         var influences = Enum.GetValues<ItemInfluence>().Where(i => i != ItemInfluence.None && target.Influences.HasFlag(i)).ToList();
         if (target.Rarity != ItemRarity.Rare || influences.Count < 2 || catalog.ByHash(target.TypeHash) is not { } type)
-        { Tell(player, $"{name}: use it on a rare item with two influences."); return target; }
+        { Tell(player, $"{name}：请对具有两种势力影响的稀有物品使用。"); return target; }
         var inventory = Game.ItemsOf(player);
         byte row = PlayerInventories.MainInventory;
         var blank = inventory.Items(row).FirstOrDefault(i => !ReferenceEquals(i.Item, target) && i.Item.Rarity == ItemRarity.Normal
             && i.Item.Influences == ItemInfluence.None && !i.Item.Corrupted && !i.Item.Mirrored && i.Item.FracturedCount == 0 && !i.Item.Synthesised
             && catalog.ByHash(i.Item.TypeHash) is { } t && t.Class == type.Class && t.Supported);
-        if (blank is null) { Tell(player, $"{name}: have a normal, uninfluenced {type.Class} in your inventory to receive one influence."); return target; }
+        if (blank is null) { Tell(player, $"{name}：请在物品栏中放入一件普通、无势力影响的 {type.Class}，以获得一种势力影响。"); return target; }
         var fractured = target.FracturedIndexes();
         // An influence's modifiers: those the base cannot roll by itself but can with that influence.
         List<int> Of(ItemInfluence influence)
@@ -195,18 +195,18 @@ public sealed partial class ExcitingItemsMod
         var made = rolls.Roll(blank.Item, ItemRarity.Rare, random);
         made = made with { Influences = leaving, Identified = true, RequiredLevel = null, Mods = [.. made.Mods.Where(m => m.Section != ModSection.Explicit), .. moved] };
         Swap(player, row, blank, made, $"severance: {leaving} to item {blank.Id}");
-        Tell(player, $"{name}: the {leaving} influence and {moved.Count} modifier(s) moved to the blank {catalog.ByHash(blank.Item.TypeHash)?.Name}.");
+        Tell(player, $"{name}：{leaving} 势力影响和 {moved.Count} 条词缀已转移到空白的 {catalog.ByHash(blank.Item.TypeHash)?.Name} 上。");
         return target with { Influences = target.Influences & ~leaving, Mods = [.. target.Mods.Where((_, i) => !moving.Contains(i))], RequiredLevel = null };
     }
 
     Item TwinSoulUse(Player player, Item target, Random random, CraftOrbChoices c)
     {
-        const string name = "Orb of the Twin-Soul";
-        if (target.Rarity != ItemRarity.Rare || target.Corrupted || target.Mirrored) { Tell(player, $"{name}: use it on a rare item that is not corrupted or mirrored."); return target; }
+        const string name = "双魂宝珠";
+        if (target.Rarity != ItemRarity.Rare || target.Corrupted || target.Mirrored) { Tell(player, $"{name}：请对未腐化且非镜像的稀有物品使用。"); return target; }
         var fractured = target.FracturedIndexes();
         var split = target.Mods.Select((m, i) => (m, i)).Where(p => p.m.Section == ModSection.Explicit && !fractured.Contains(p.i)).Select(p => p.i)
             .OrderBy(_ => random.Next()).ToList();
-        if (split.Count < 2) { Tell(player, $"{name}: the item needs at least two modifiers to split."); return target; }
+        if (split.Count < 2) { Tell(player, $"{name}：该物品至少需要两条词缀才能分裂。"); return target; }
         var mine = split.Take((split.Count + 1) / 2).ToHashSet();
         var theirs = split.Skip((split.Count + 1) / 2).ToHashSet();
         var catalog = Game.ItemsFor(player);
@@ -216,7 +216,7 @@ public sealed partial class ExcitingItemsMod
             [.. target.Mods.Select((m, i) => (m, i)).Where(p => !drop.Contains(p.i)).Select(p => keep.Contains(p.i) ? Stronger(catalog.Mods, p.m, factor) : p.m)];
         var twin = SanitizeItemBounds(catalog, type, target with { Mods = Half(theirs, mine), Corrupted = true, Mirrored = true, RequiredLevel = null }, out _);
         _ = Task.Run(async () => { await Task.Delay(300); await GiveItem(player, twin, "the twin"); });
-        Tell(player, $"{name}: the item split in two; each half holds {mine.Count} and {theirs.Count} modifiers at {c.TwinSoulPercent}%, and both are corrupted.");
+        Tell(player, $"{name}：物品已分裂为两件；两件分别保留 {mine.Count} 条和 {theirs.Count} 条词缀，各有 {c.TwinSoulPercent}% 的概率，两件均已腐化。");
         return SanitizeItemBounds(catalog, type, target with { Mods = Half(mine, theirs), Corrupted = true, RequiredLevel = null }, out _);
     }
 
@@ -226,33 +226,33 @@ public sealed partial class ExcitingItemsMod
     void VialSocket(Player player, int socket)
     {
         _vialSocket.AddOrUpdate(player, new StrongBox<int>(socket));
-        Tell(player, socket > 0 ? $"Vial of Symbiosis: the next one seals socket {socket}." : "Vial of Symbiosis: the next one seals the last empty socket.");
+        Tell(player, socket > 0 ? $"共生圣水：下一瓶会封印插槽 {socket}。" : "共生圣水：下一瓶会封印最后一个空插槽。");
     }
 
     Item VialUse(Player player, Item target, Random random, CraftOrbChoices c)
     {
-        const string name = "Vial of Symbiosis";
+        const string name = "共生之瓶";
         var catalog = Game.ItemsFor(player);
         var mods = catalog.Mods;
-        if (target.Sockets.Count == 0) { Tell(player, $"{name}: use it on an item with sockets."); return target; }
+        if (target.Sockets.Count == 0) { Tell(player, $"{name}：请对带插槽的物品使用。"); return target; }
         int wanted = _vialSocket.TryGetValue(player, out var box) ? box.Value : 0;
         int at = wanted > 0 ? wanted - 1 : Enumerable.Range(0, target.Sockets.Count).LastOrDefault(i => target.Sockets[i].Gem is null && target.Sockets[i].Colour <= SocketColour.White, -1);
-        if (at < 0 || at >= target.Sockets.Count) { Tell(player, $"{name}: no such socket, or no empty one."); return target; }
+        if (at < 0 || at >= target.Sockets.Count) { Tell(player, $"{name}：插槽不存在，或该插槽并非空插槽。"); return target; }
         var socket = target.Sockets[at];
-        if (socket.Gem is not null) { Tell(player, $"{name}: take the gem out of socket {at + 1} first."); return target; }
+        if (socket.Gem is not null) { Tell(player, $"{name}：请先取出插槽 {at + 1} 中的技能石。"); return target; }
         (uint Stat, int Value, string Text)[] choices = socket.Colour switch
         {
-            SocketColour.Red => [(Stat.MaximumLifePlusPct, 4, "4% increased maximum Life"), (Stat.PhysicalDamageReductionRatingPlusPct, 15, "15% increased Armour")],
-            SocketColour.Green => [(Stat.BaseSpellSuppressionChancePct, 4, "+4% chance to Suppress Spell Damage"), (Stat.BaseMovementVelocityPlusPct, 3, "3% increased Movement Speed")],
-            SocketColour.Blue => [(Stat.MaximumEnergyShieldPlusPct, 4, "4% increased maximum Energy Shield"), (Stat.ManaRegenerationRatePlusPct, 10, "10% increased Mana Regeneration Rate")],
-            SocketColour.White => [(Stat.BaseResistAllElementsPct, 5, "+5% to all Elemental Resistances")],
+            SocketColour.Red => [(Stat.MaximumLifePlusPct, 4, "最大生命提高 4%"), (Stat.PhysicalDamageReductionRatingPlusPct, 15, "护甲提高 15%")],
+            SocketColour.Green => [(Stat.BaseSpellSuppressionChancePct, 4, "+4% 法术伤害压制几率"), (Stat.BaseMovementVelocityPlusPct, 3, "移动速度提高 3%")],
+            SocketColour.Blue => [(Stat.MaximumEnergyShieldPlusPct, 4, "最大能量护盾提高 4%"), (Stat.ManaRegenerationRatePlusPct, 10, "魔力回复速度提高 10%")],
+            SocketColour.White => [(Stat.BaseResistAllElementsPct, 5, "+5% 所有元素抗性")],
             _ => [],
         };
-        if (choices.Length == 0) { Tell(player, $"{name}: that kind of socket cannot be sealed."); return target; }
+        if (choices.Length == 0) { Tell(player, $"{name}：不能封印这种类型的插槽。"); return target; }
         var (stat, value, text) = choices[random.Next(choices.Length)];
         value = SafeScale(value, Math.Max(0, c.VialPercent) / 100.0);
         var def = mods.All.Where(m => m.Stats.Count == 1 && m.Stats[0].Id == stat).OrderBy(m => m.Domain == 1 ? 0 : 1).ThenBy(m => m.Row).FirstOrDefault();
-        if (def is null) { Tell(player, $"{name}: the game data has no modifier for that bonus."); return target; }
+        if (def is null) { Tell(player, $"{name}：游戏数据中没有对应此加成的词缀。"); return target; }
         var list = target.Mods.ToList();
         int had = list.FindIndex(m => m.Section == ModSection.Implicit && m.Hash == def.Hash);
         if (had >= 0) list[had] = list[had] with { Values = [(int)Math.Clamp((long)list[had].Values[0] + value, -MaxStatMagnitude, MaxStatMagnitude)] };
@@ -267,24 +267,29 @@ public sealed partial class ExcitingItemsMod
         // The seal is kept on the item (its note): no more sockets than it has now, whatever is used on it later.
         int sealedBefore = SealedOf(target)?.Sealed ?? 0;
         string seal = $"Sealed sockets: {sealedBefore + 1} (at most {sockets.Count} sockets)";
-        string note = SealNote.IsMatch(target.Note ?? "") ? SealNote.Replace(target.Note!, seal) : string.IsNullOrEmpty(target.Note) ? seal : target.Note + "\n" + seal;
-        target = target with { Note = note };
-        Tell(player, $"{name}: sealed the {socket.Colour.ToString().ToLowerInvariant()} socket {at + 1}; the item gained {(c.VialPercent == 100 ? text : $"{value} of: {text}")}.");
+        string sealZh = $"已封印 {sealedBefore + 1} 个插槽（最多保留 {sockets.Count} 个插槽）";
+        string? state = ItemNotes.State(target);
+        string? canonical = SealNote.IsMatch(state ?? "") ? SealNote.Replace(state!, seal) : UsingLine(state, seal);
+        string? display = SealNoteZh.IsMatch(target.Note ?? "") ? SealNoteZh.Replace(target.Note!, sealZh) : ItemNotes.WithLine(target.Note, sealZh);
+        target = ItemNotes.With(target, canonical, display);
+        Tell(player, $"{name}：已封印{socket.Colour.ToString().ToLowerInvariant()}色插槽 {at + 1}；物品获得 {(c.VialPercent == 100 ? text : $"强度为 {value} 的效果：{text}")}。");
         return SanitizeItemBounds(catalog, catalog.ByHash(target.TypeHash), target with { Mods = list, Sockets = sockets, Links = links }, out _);
     }
 
     static readonly System.Text.RegularExpressions.Regex SealNote = new(@"Sealed sockets: (\d+) \(at most (\d+) sockets\)");
+    static readonly System.Text.RegularExpressions.Regex SealNoteZh = new(@"^已封印 (\d+) 个插槽（最多保留 (\d+) 个插槽）$", System.Text.RegularExpressions.RegexOptions.Multiline);
+    static string? UsingLine(string? note, string line) => string.IsNullOrEmpty(note) ? line : note + "\n" + line;
 
     /// <summary>A Vial of Symbiosis's seal on an item: how many sockets it closed and the most the item may have.</summary>
     static (int Sealed, int Most)? SealedOf(Item item) =>
-        item.Note is { Length: > 0 } note && SealNote.Match(note) is { Success: true } m ? (int.Parse(m.Groups[1].Value), int.Parse(m.Groups[2].Value)) : null;
+        ItemNotes.State(item) is { Length: > 0 } note && SealNote.Match(note) is { Success: true } m ? (int.Parse(m.Groups[1].Value), int.Parse(m.Groups[2].Value)) : null;
 
     /// <summary>Socket currencies are refused on a sealed item (GameEvents.CurrencyRefusal).</summary>
     string? SealRefusal(Player player, Item target, uint currency)
     {
         if (SealedOf(target) is null || Game.ItemsFor(player).ByHash(currency) is not { } type) return null;
         if (type.Id != "Metadata/Items/Currency/CurrencyRerollSocketNumbers" && !type.Name.Contains("Jeweller", StringComparison.Ordinal)) return null;
-        Tell(player, $"{type.Name}: that item has a sealed socket; its socket count cannot change.");
+        Tell(player, $"{type.Name}：该物品有已封印的插槽，不能更改插槽数量。");
         return "a Vial of Symbiosis sealed a socket";
     }
 
@@ -310,7 +315,7 @@ public sealed partial class ExcitingItemsMod
                 }
                 if (sockets.Count == held.Item.Sockets.Count) continue;
                 Swap(player, row, held, held.Item with { Sockets = sockets, Links = links }, "sealed sockets closed again");
-                Tell(player, "Vial of Symbiosis: the sealed socket closed again.");
+                Tell(player, "已封印的插槽重新打开。");
             }
         }
         catch (Exception e) { _log($"sealed sockets not checked: {e.Message}"); }
@@ -339,12 +344,12 @@ public sealed partial class ExcitingItemsMod
 
     Item VaalResonatorUse(Player player, Item target, Random random, CraftOrbChoices c)
     {
-        const string name = "Vaal Resonator";
+        const string name = "瓦尔共振器";
         var catalog = Game.ItemsFor(player);
         var rolls = Game.RollsFor(player);
         if (target.Rarity != ItemRarity.Rare || !target.Corrupted || target.Mirrored || catalog.ByHash(target.TypeHash) is not { } type)
-        { Tell(player, $"{name}: use it on a corrupted rare item."); return target; }
-        if (InMain(player, target) is not { } where) { Tell(player, $"{name}: the item may be destroyed; put it in your inventory first."); return target; }
+        { Tell(player, $"{name}：请对已腐化的稀有物品使用。"); return target; }
+        if (InMain(player, target) is not { } where) { Tell(player, $"{name}：该物品可能会被摧毁；请先将其放入物品栏。"); return target; }
         var inventory = Game.ItemsOf(player);
         byte row = PlayerInventories.MainInventory;
         // Its two fossils: one each of the first two kinds of Fossil in the inventory.
@@ -352,7 +357,7 @@ public sealed partial class ExcitingItemsMod
             .Where(p => p.Type is { } t && t.Id.StartsWith("Metadata/Items/Currency/CurrencyDelveCrafting", StringComparison.Ordinal) && t.Name.EndsWith("Fossil", StringComparison.Ordinal))
             .DistinctBy(p => p.Type!.Hash).Take(2).ToList();
         if (fossils.Count < Math.Clamp(c.VaalResonatorFossils, 0, 2))
-        { Tell(player, $"{name}: it takes {c.VaalResonatorFossils} different Fossil(s) from your inventory; you have {fossils.Count}."); return target; }
+        { Tell(player, $"{name}：需要从物品栏中消耗 {c.VaalResonatorFossils} 种不同的化石；你当前有 {fossils.Count} 种。"); return target; }
         fossils = [.. fossils.Take(Math.Clamp(c.VaalResonatorFossils, 0, 2))];
         var weights = new Dictionary<string, int>();
         foreach (var (item, fossilType) in fossils)
@@ -366,7 +371,7 @@ public sealed partial class ExcitingItemsMod
         if (random.Next(100) < Math.Clamp(c.VaalResonatorDestroy, 0, 100))
         {
             Destroy(player, where.Row, where.Id, "vaal resonator");
-            Tell(player, $"{name} ({used}): the item was destroyed.");
+            Tell(player, $"{name}（{used}）：物品已被摧毁。");
             return target with { Quality = target.Quality };
         }
         // The fossils' reroll: 4 to 6 new modifiers, the pool's weights changed by the fossils' tags; fractured ones stay.
@@ -413,7 +418,7 @@ public sealed partial class ExcitingItemsMod
             gained = "a new Vaal implicit";
         }
         list.AddRange(fresh);
-        Tell(player, $"{name} ({used}): {added} new modifiers and {gained}.");
+        Tell(player, $"{name}（{used}）：新增 {added} 条词缀，获得 {gained}。");
         return target with { Mods = list, RequiredLevel = null };
     }
 
@@ -426,7 +431,7 @@ public sealed partial class ExcitingItemsMod
         {
             if (chance <= 0 || Random.Shared.Next(chance) != 0 || Game.ItemsFor(d.Player).Find(id) is not { Supported: true }) return;
             d.Stacks.Add((id, 1));
-            if (_choices.Announce) Tell(d.Player, $"* {d.Monster.Name} dropped a {name}.");
+            if (_choices.Announce) Tell(d.Player, $"* {d.Monster.Name}掉落了一个{name}。");
         }
         if (Named(c.EndgameBosses, DefaultEndgameBosses))
         {

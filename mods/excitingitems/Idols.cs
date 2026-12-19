@@ -131,7 +131,7 @@ public sealed partial class ExcitingItemsMod
         if (chance <= 0 || Random.Shared.NextDouble() * chance >= Math.Max(0, d.Quantity)) return;
         if (MakeIdol(d.Player, d.Monster.Level, Random.Shared, out string label) is not { } idol) return;
         d.Made.Add(idol);
-        if (c.Announce) Tell(d.Player, $"* An {label} dropped.");
+        if (c.Announce) Tell(d.Player, $"* 掉落了一件{label}。");
     }
 
     void IdolChests(Player player, string kind, string id, List<ItemDrops.Drop> drops)
@@ -142,6 +142,6 @@ public sealed partial class ExcitingItemsMod
         int level = Game.MapRunOf(player)?.Area.Level ?? 68;
         if (MakeIdol(player, level, Random.Shared, out string label) is not { } idol || Game.ItemsFor(player).ByHash(idol.TypeHash) is not { } type) return;
         drops.Add(new ItemDrops.Drop(idol, type));
-        if (c.Announce) Tell(player, $"* An {label} came from the strongbox.");
+        if (c.Announce) Tell(player, $"* 一个{label}从保险箱里出来了。");
     }
 }

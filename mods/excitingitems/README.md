@@ -37,3 +37,7 @@ If you prefer orbs styled as tinted, glowing recolours of Path of Exile's own cu
 
 1. Install Python 3 and Pillow (`py -m pip install pillow`).
 2. Run `py make_orb_art.py --client "<path-to-your-LocalExile-folder>"` (or place `make_orb_art.py` at `Mods\Binaries\excitingitems\tools\make_orb_art.py`). It writes tinted PNGs into `Mods/Binaries/excitingitems/content/*.json` for your next launch.
+
+## Simplified Chinese Localization
+
+This release ships complete Simplified Chinese in-game text for Exciting Items: Twisted labels and outcomes, alternate-quality gem descriptions, generated item notes, item names, descriptions, and related runtime messages. Terminology was reviewed against the Chinese Path of Exile client and community references. Existing English item progression and saved note state remain compatible.

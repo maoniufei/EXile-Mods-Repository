@@ -102,7 +102,7 @@ public sealed partial class ExcitingItemsMod
             if (Game.ItemsFor(d.Player).Find(id) is not { Supported: true } type) return;
             if (id == ChiselId) d.Made.Add(MakeOrbItem(type, 1));
             else d.Stacks.Add((id, 1));
-            if (_choices.Announce) Tell(d.Player, $"* A {name} dropped.");
+            if (_choices.Announce) Tell(d.Player, $"* 一个{name}掉落。");
         }
         Roll(PrismId, c.PrismDrop, "Flawless Prism");
         Roll(PrefixTuningId, c.PrefixTuningDrop, "Prefix Tuning Orb");
@@ -138,7 +138,7 @@ public sealed partial class ExcitingItemsMod
     {
         var c = _choices.CraftOrbs ?? new();
         string name = CraftOrbNames.First(o => o.Id == id).Name;
-        if (!c.Enabled) { Tell(player, $"{name}: turned off in Exciting Items' settings."); return target; }
+        if (!c.Enabled) { Tell(player, $"{name}：已在 Exciting Items 设置中关闭。"); return target; }
         if (target.Foreseeing) return target;
         if (id == VaalResonatorId) return VaalResonatorUse(player, target, random, c);
         if (id == ParableId) return ParableUse(player, target, random, c);
@@ -147,7 +147,7 @@ public sealed partial class ExcitingItemsMod
         if (id == PendulumId) return PendulumUse(player, target, random, c);
         if (id == UnwrittenId) return UnwrittenUse(player, target, random);
         if (id == KalandraTearsId) return KalandraTearsUse(player, target, random);
-        if (!c.AnyItem && (target.Corrupted || target.Mirrored)) { Tell(player, $"{name}: not on a corrupted or mirrored item."); return target; }
+        if (!c.AnyItem && (target.Corrupted || target.Mirrored)) { Tell(player, $"{name}：不能对已腐化或镜像的物品使用。"); return target; }
         return id switch
         {
             PrismId => PrismUse(player, target, random, c),
@@ -173,12 +173,12 @@ public sealed partial class ExcitingItemsMod
     Item PrismUse(Player player, Item target, Random random, CraftOrbChoices c)
     {
         if (!target.Components.Contains("Quality") || target.AlternateQualityType is not null)
-        { Tell(player, "Flawless Prism: use it on an item or a gem that has ordinary quality."); return target; }
+        { Tell(player, "完美棱镜：将其用于具有普通品质的物品或宝石。"); return target; }
         int low = Math.Clamp(Math.Min(c.PrismMin, c.PrismMax), 0, 255), high = Math.Clamp(Math.Max(c.PrismMin, c.PrismMax), 0, 255);
         int rolled = random.Next(low, high + 1);
-        if (c.PrismNeverLowers && target.Quality >= high) { Tell(player, $"Flawless Prism: that already has {target.Quality}% quality."); return target; }
+        if (c.PrismNeverLowers && target.Quality >= high) { Tell(player, $"完美棱镜：已经具有{target.Quality}%的品质。"); return target; }
         if (c.PrismNeverLowers && rolled <= target.Quality) rolled = random.Next(target.Quality + 1, high + 1);
-        Tell(player, $"Flawless Prism: quality is now {rolled}%.");
+        Tell(player, $"完美棱镜：质量现为{rolled}%。");
         var changed = target with { Quality = (byte)rolled };
         return _legacy is not null ? _legacy.RefreshAltGemNote(Game.ItemsFor(player), changed) : changed;
     }
@@ -219,26 +219,26 @@ public sealed partial class ExcitingItemsMod
     Item TuningUse(Player player, Item target, Random random, CraftOrbChoices c, int side, string name)
     {
         string what = side == ItemRolls.Prefix ? "prefix" : "suffix";
-        if (target.Rarity is not (ItemRarity.Magic or ItemRarity.Rare)) { Tell(player, $"{name}: use it on a magic or rare item."); return target; }
+        if (target.Rarity is not (ItemRarity.Magic or ItemRarity.Rare)) { Tell(player, $"{name}：请对魔法或稀有物品使用。"); return target; }
         var mods = Game.ItemsFor(player).Mods;
         var open = Tiered(mods, target).Where(t => t.Def.GenerationType == side)
             .Select(t => (t.At, t.Def, Others: t.Tiers.Where(m => m.Hash != t.Def.Hash && (!c.TuningItemLevel || m.Level <= target.ItemLevel)).ToList()))
             .Where(t => t.Others.Count > 0).ToList();
-        if (open.Count == 0) { Tell(player, $"{name}: the item has no {what} with another tier it could have."); return target; }
+        if (open.Count == 0) { Tell(player, $"{name}：该物品没有可提升或降低阶级的 {what} 词缀。"); return target; }
         var (at, def, others) = open[random.Next(open.Count)];
         var picked = PickTier(others, random, c.TuningByWeight);
         var list = target.Mods.ToList();
         list[at] = picked.Roll(ModSection.Explicit, random);
-        Tell(player, $"{name}: {def.Name} went {(picked.Level > def.Level ? "up" : "down")} to {picked.Name}.");
+        Tell(player, $"{name}：{def.Name}已{(picked.Level > def.Level ? "升" : "降")}阶至 {picked.Name}。");
         return target with { Mods = list, RequiredLevel = null };
     }
 
     Item EntropyUse(Player player, Item target, Random random, CraftOrbChoices c)
     {
-        if (target.Rarity is not (ItemRarity.Magic or ItemRarity.Rare)) { Tell(player, "Shard of Entropy: use it on a magic or rare item."); return target; }
+        if (target.Rarity is not (ItemRarity.Magic or ItemRarity.Rare)) { Tell(player, "熵之碎片：请对魔法或稀有物品使用。"); return target; }
         var mods = Game.ItemsFor(player).Mods;
         var tiered = Tiered(mods, target);
-        if (tiered.Count == 0) { Tell(player, "Shard of Entropy: the item has no modifier that comes in tiers."); return target; }
+        if (tiered.Count == 0) { Tell(player, "熵之碎片：该物品没有可分级的词缀。"); return target; }
         var list = target.Mods.ToList();
         int up = 0, down = 0;
         foreach (var (at, def, tiers) in tiered)
@@ -248,13 +248,13 @@ public sealed partial class ExcitingItemsMod
             if (picked.Level > def.Level) up++; else if (picked.Level < def.Level) down++;
             list[at] = picked.Roll(ModSection.Explicit, random);
         }
-        Tell(player, $"Shard of Entropy: {up} modifier(s) went up, {down} went down{(c.EntropyCorrupts ? "; the item is corrupted" : "")}.");
+        Tell(player, $"熵之碎片：{up} 条词缀升阶，{down} 条降阶{(c.EntropyCorrupts ? "；物品已腐化" : "")}。");
         return target with { Mods = list, RequiredLevel = null, Corrupted = target.Corrupted || c.EntropyCorrupts };
     }
 
     Item CullingUse(Player player, Item target, Random random)
     {
-        if (target.Rarity is not (ItemRarity.Magic or ItemRarity.Rare)) { Tell(player, "Orb of Culling: use it on a magic or rare item."); return target; }
+        if (target.Rarity is not (ItemRarity.Magic or ItemRarity.Rare)) { Tell(player, "剥夺宝珠：请对魔法或稀有物品使用。"); return target; }
         var mods = Game.ItemsFor(player).Mods;
         var fractured = target.FracturedIndexes();
         // How far below its best tier each modifier is; one without tiers counts as its best.
@@ -262,34 +262,34 @@ public sealed partial class ExcitingItemsMod
             .Select(p => (p.i, Def: mods.ByHash(p.m.Hash)))
             .Where(p => p.Def is { GenerationType: ItemRolls.Prefix or ItemRolls.Suffix })
             .Select(p => (p.i, Def: p.Def!, Below: TiersOf(mods, p.Def!).Count(t => t.Level > p.Def!.Level))).ToList();
-        if (ranked.Count == 0) { Tell(player, "Orb of Culling: the item has no modifier to remove."); return target; }
+        if (ranked.Count == 0) { Tell(player, "剥夺宝珠：该物品没有可移除的词缀。"); return target; }
         int worst = ranked.Max(r => r.Below);
         var lowest = ranked.Where(r => r.Below == worst).ToList();
         var (at, def, _) = lowest[random.Next(lowest.Count)];
         var list = target.Mods.ToList();
         list.RemoveAt(at);
-        Tell(player, $"Orb of Culling: removed {def.Name} ({(worst == 0 ? "every modifier was at its best tier" : $"{worst} tier(s) below its best")}).");
+        Tell(player, $"剥夺宝珠：移除了 {def.Name}（{(worst == 0 ? "每条词缀均为最高阶" : $"比最高阶低 {worst} 阶")}）。");
         return target with { Mods = list, RequiredLevel = null };
     }
 
     Item EnshrinementUse(Player player, Item target, Random random, CraftOrbChoices c)
     {
-        if (target.Rarity != ItemRarity.Rare) { Tell(player, "Orb of Enshrinement: use it on a rare item."); return target; }
+        if (target.Rarity != ItemRarity.Rare) { Tell(player, "封圣宝珠：请对稀有物品使用。"); return target; }
         var mods = Game.ItemsFor(player).Mods;
         int implicits = target.Mods.Count(m => m.Section == ModSection.Implicit);
         if (implicits >= Math.Max(1, c.EnshrinementMostImplicits))
-        { Tell(player, $"Orb of Enshrinement: the item already has {implicits} implicit modifiers."); return target; }
+        { Tell(player, $"封圣宝珠：该物品已经有 {implicits} 条基底词缀。"); return target; }
         var fractured = target.FracturedIndexes();
         var open = target.Mods.Select((m, i) => (m, i)).Where(p => p.m.Section == ModSection.Explicit && !fractured.Contains(p.i)
             && mods.ByHash(p.m.Hash) is { GenerationType: ItemRolls.Prefix or ItemRolls.Suffix }).ToList();
-        if (open.Count == 0) { Tell(player, "Orb of Enshrinement: the item has no prefix or suffix to enshrine."); return target; }
+        if (open.Count == 0) { Tell(player, "封圣宝珠：该物品没有可封圣的前缀或后缀。"); return target; }
         var (mod, at) = open[random.Next(open.Count)];
         var list = target.Mods.ToList();
         list.RemoveAt(at);
         // After the implicits the item has, before everything else.
         int place = list.FindLastIndex(m => m.Section == ModSection.Implicit) + 1;
         list.Insert(place, mod with { Section = ModSection.Implicit });
-        Tell(player, $"Orb of Enshrinement: {mods.ByHash(mod.Hash)!.Name} is now an implicit; its prefix or suffix place is free.");
+        Tell(player, $"封圣宝珠：{mods.ByHash(mod.Hash)!.Name}现已成为基底词缀，腾出了前缀或后缀位置。");
         return target with { Mods = list };
     }
 
@@ -314,13 +314,13 @@ public sealed partial class ExcitingItemsMod
             for (int left = each; left > 0 && stacks < 10; left -= Math.Max(1, (int)type.MaxStack), stacks++)
                 await GiveItem(player, MakeOrbItem(type, (ushort)Math.Min(left, Math.Max(1, (int)type.MaxStack))), type.Name);
         }
-        Tell(player, $"Exciting Items: {each} each of {kinds} orbs{(missing > 0 ? $"; {missing} are not in the game data yet (they come with the next start)" : "")}.");
+        Tell(player, $"惊喜物品：{each}个{kinds}宝珠{(missing > 0 ? $"；其中 {missing} 个尚未载入游戏数据，下次启动后生效" : "")}。");
     }
 
     Item TranspositionUse(Player player, Item target, Random random)
     {
-        const string name = "Orb of Transposition";
-        if (target.Rarity != ItemRarity.Rare) { Tell(player, $"{name}: use it on a rare item."); return target; }
+        const string name = "转置石";
+        if (target.Rarity != ItemRarity.Rare) { Tell(player, $"{name}：请对稀有物品使用。"); return target; }
         var catalog = Game.ItemsFor(player);
         if (catalog.ByHash(target.TypeHash) is not { } type) return target;
         var mods = catalog.Mods;
@@ -329,7 +329,7 @@ public sealed partial class ExcitingItemsMod
             .Select(p => (p.i, Def: mods.ByHash(p.m.Hash))).Where(p => p.Def is not null).Select(p => (At: p.i, Def: p.Def!)).ToList();
         var prefixes = own.Where(p => p.Def.GenerationType == ItemRolls.Prefix && !fractured.Contains(p.At)).ToList();
         var suffixes = own.Where(p => p.Def.GenerationType == ItemRolls.Suffix && !fractured.Contains(p.At)).ToList();
-        if (prefixes.Count == 0 || suffixes.Count == 0) { Tell(player, $"{name}: the item needs a prefix and a suffix that are not fractured."); return target; }
+        if (prefixes.Count == 0 || suffixes.Count == 0) { Tell(player, $"{name}：该物品需要一条未破裂的前缀和一条未破裂的后缀。"); return target; }
         var prefix = prefixes[random.Next(prefixes.Count)];
         var suffix = suffixes[random.Next(suffixes.Count)];
         var pool = Game.RollsFor(player).Pool(type, target).Where(p => p.Weight > 0).Select(p => p.Mod).ToList();
@@ -346,13 +346,13 @@ public sealed partial class ExcitingItemsMod
             var group = (alike.Count > 0 ? alike : groups)[random.Next((alike.Count > 0 ? alike : groups).Count)];
             return group[Math.Min(below, group.Count - 1)];
         }
-        if (Across(prefix.Def, ItemRolls.Suffix, kept) is not { } newSuffix) { Tell(player, $"{name}: no suffix this item could take in the prefix's place."); return target; }
+        if (Across(prefix.Def, ItemRolls.Suffix, kept) is not { } newSuffix) { Tell(player, $"{name}：该物品没有可放入此前缀位置的后缀。"); return target; }
         var taken = kept.Concat(newSuffix.Families).ToHashSet();
-        if (Across(suffix.Def, ItemRolls.Prefix, taken) is not { } newPrefix) { Tell(player, $"{name}: no prefix this item could take in the suffix's place."); return target; }
+        if (Across(suffix.Def, ItemRolls.Prefix, taken) is not { } newPrefix) { Tell(player, $"{name}：该物品没有可放入此后缀位置的前缀。"); return target; }
         var list = target.Mods.ToList();
         list[prefix.At] = newPrefix.Roll(ModSection.Explicit, random);
         list[suffix.At] = newSuffix.Roll(ModSection.Explicit, random);
-        Tell(player, $"{name}: {prefix.Def.Name} crossed over to {newSuffix.Name}, and {suffix.Def.Name} to {newPrefix.Name}.");
+        Tell(player, $"{name}：{prefix.Def.Name}与{newSuffix.Name}互换，{suffix.Def.Name}与{newPrefix.Name}互换。");
         return target with { Mods = list, RequiredLevel = null };
     }
 
@@ -360,23 +360,23 @@ public sealed partial class ExcitingItemsMod
 
     Item CrystallizationUse(Player player, Item target, Random random, CraftOrbChoices c)
     {
-        const string name = "Orb of Crystallization";
-        if (target.Rarity != ItemRarity.Rare) { Tell(player, $"{name}: use it on a rare item."); return target; }
+        const string name = "结晶石";
+        if (target.Rarity != ItemRarity.Rare) { Tell(player, $"{name}：请对稀有物品使用。"); return target; }
         var catalog = Game.ItemsFor(player);
         var mods = catalog.Mods;
         int least = Math.Max(1, c.CrystallizationMinMods);
         var explicits = target.Mods.Select((m, i) => (m, i)).Where(p => p.m.Section == ModSection.Explicit).ToList();
-        if (explicits.Count < least) { Tell(player, $"{name}: the item needs at least {least} modifiers."); return target; }
+        if (explicits.Count < least) { Tell(player, $"{name}：该物品至少需要 {least} 条词缀。"); return target; }
         var fractured = target.FracturedIndexes();
         var open = explicits.Where(p => !fractured.Contains(p.i) && mods.ByHash(p.m.Hash) is { GenerationType: ItemRolls.Prefix or ItemRolls.Suffix }).ToList();
-        if (open.Count == 0) { Tell(player, $"{name}: the item has no modifier it could take."); return target; }
+        if (open.Count == 0) { Tell(player, $"{name}：该物品没有可供其继承的词缀。"); return target; }
         var jewels = CrystalJewels.Select(id => catalog.Find(id)).Where(t => t is { Supported: true }).ToList();
-        if (jewels.Count == 0) { Tell(player, $"{name}: no jewel to make."); return target; }
+        if (jewels.Count == 0) { Tell(player, $"{name}：没有可制作的珠宝。"); return target; }
         bool destroyed = c.CrystallizationDestroys && explicits.Count - 1 < least;
         var inventory = Game.ItemsOf(player);
         byte row = PlayerInventories.MainInventory;
         uint? id = inventory.Items(row).FirstOrDefault(i => ReferenceEquals(i.Item, target))?.Id;
-        if (destroyed && id is null) { Tell(player, $"{name}: the item would be destroyed; put it in your inventory first."); return target; }
+        if (destroyed && id is null) { Tell(player, $"{name}：该物品会被摧毁；请先将其放入物品栏。"); return target; }
         var (mod, at) = open[random.Next(open.Count)];
         var jewel = ItemCatalog.Create(jewels[random.Next(jewels.Count)]!) with
         {
@@ -398,16 +398,16 @@ public sealed partial class ExcitingItemsMod
             catch (Exception e) { _log($"crystallization: the item was not removed: {e.Message}"); }
             await GiveItem(player, jewel, "the crystallized jewel");
         });
-        Tell(player, $"{name}: {taken} crystallized into a jewel{(destroyed ? $"; fewer than {least} modifiers remained and the item shattered" : "")}.");
+        Tell(player, $"{name}：{taken}已结晶为珠宝{(destroyed ? $"；剩余词缀少于 {least} 条，物品因此破碎" : "")}。");
         return target with { Mods = list, RequiredLevel = null };
     }
 
     Item SculptorUse(Player player, Item target, Random random, CraftOrbChoices c)
     {
-        const string name = "Sculptor's Chisel of Delirium";
+        const string name = "谵妄雕刻师的制图钉";
         var catalog = Game.ItemsFor(player);
         if (catalog.ByHash(target.TypeHash) is not { Cluster: { } cluster } type || target.Rarity != ItemRarity.Rare)
-        { Tell(player, $"{name}: use it on a rare Cluster Jewel."); return target; }
+        { Tell(player, $"{name}：请对稀有星团珠宝使用。"); return target; }
         var mods = catalog.Mods;
         var list = target.Mods.ToList();
         // The small passives: the count in the jewel's enchantment, up to the base's most plus what this orb adds.
@@ -443,8 +443,8 @@ public sealed partial class ExcitingItemsMod
                 gained = picked.Name;
             }
         }
-        if (gained is null && added == 0) { Tell(player, $"{name}: that jewel has all the notables and passives this orb gives."); return target; }
-        Tell(player, $"{name}: {(gained is null ? "no notable added" : $"added the notable of {gained}")}{(added > 0 ? $", {added} more small passives" : "")}.");
+        if (gained is null && added == 0) { Tell(player, $"{name}：该珠宝已拥有此宝珠可赋予的所有显著天赋和小天赋。"); return target; }
+        Tell(player, $"{name}：制作结果：{(gained is null ? "未新增核心天赋" : $"新增核心天赋：{gained}")}{(added > 0 ? $"，另外 {added} 个小型天赋" : "")}。");
         return target with { Mods = list, RequiredLevel = null };
     }
 
@@ -452,49 +452,49 @@ public sealed partial class ExcitingItemsMod
 
     Item AshUse(Player player, Item target, Random random, CraftOrbChoices c)
     {
-        const string name = "Crucible's Ash";
-        if (target.Rarity is not (ItemRarity.Normal or ItemRarity.Magic or ItemRarity.Rare)) { Tell(player, $"{name}: use it on a normal, magic or rare item."); return target; }
+        const string name = "熔炉之灰";
+        if (target.Rarity is not (ItemRarity.Normal or ItemRarity.Magic or ItemRarity.Rare)) { Tell(player, $"{name}：请对普通、魔法或稀有物品使用。"); return target; }
         if (!c.AshSpecialItems && (target.Influences != ItemInfluence.None || target.Synthesised || target.FracturedCount > 0))
-        { Tell(player, $"{name}: not on an influenced, synthesised or fractured item."); return target; }
+        { Tell(player, $"{name}：不能对受势力影响、忆境或破裂的物品使用。"); return target; }
         var catalog = Game.ItemsFor(player);
         if (catalog.ByHash(target.TypeHash) is not { } type) return target;
         string? kind = ArmourKinds.FirstOrDefault(type.Tags.Contains);
         bool weapon = type.Components.Contains("Weapon");
-        if (kind is null && !weapon) { Tell(player, $"{name}: use it on a weapon or a piece of armour."); return target; }
+        if (kind is null && !weapon) { Tell(player, $"{name}：请对武器或护甲使用。"); return target; }
         bool Ordinary(ItemCatalog.BaseType t) => t.Supported && t.DropLevel > 0 && !t.Id.Contains("Royale") && !t.Name.Contains("Playtest")
             && !System.Text.RegularExpressions.Regex.IsMatch(t.Id, @"E\d+$") && !t.Tags.Contains("atlas_base_type") && !t.Tags.Contains("experimental_base")
             && !t.Tags.Contains("not_for_sale");
         var next = catalog.All.Where(t => t.Class == type.Class && t.Hash != type.Hash && t.Width == type.Width && t.Height == type.Height
                 && t.DropLevel > type.DropLevel && Ordinary(t) && (kind is null || t.Tags.Contains(kind)) && t.Components.SequenceEqual(type.Components))
             .OrderBy(t => t.DropLevel).ThenBy(t => t.Name).FirstOrDefault();
-        if (next is null) { Tell(player, $"{name}: {type.Name} is already the best base of its kind."); return target; }
+        if (next is null) { Tell(player, $"{name}：{type.Name}已经是该类型的最佳基底。"); return target; }
         // The old base's implicits go, the new base's come; anything else among the implicits (corruptions and the like) stays.
         var old = (type.Implicits ?? []).Select(m => m.Hash).ToHashSet();
         var list = target.Mods.Where(m => !(m.Section == ModSection.Implicit && old.Contains(m.Hash))).ToList();
         list.InsertRange(0, (next.Implicits ?? []).Select(m => m.Roll(ModSection.Implicit, random)));
-        Tell(player, $"{name}: {type.Name} became {next.Name}.");
+        Tell(player, $"{name}：{type.Name}变为 {next.Name}。");
         return target with { TypeHash = next.Hash, VisualIdentity = next.VisualIdentity, Components = next.Components, Mods = list, RequiredLevel = null };
     }
 
     Item OverclockUse(Player player, Item target, Random random, CraftOrbChoices c)
     {
-        const string name = "Eldritch Overclock";
+        const string name = "异界超频石";
         const string Curse = "HellscapeDownsideCursedWith";
         var catalog = Game.ItemsFor(player);
         var type = catalog.ByHash(target.TypeHash);
         var mods = catalog.Mods;
         var list = target.Mods.ToList();
         if (list.Any(m => m.Section == ModSection.Implicit && mods.ByHash(m.Hash) is { } d && d.Id.StartsWith(Curse, StringComparison.Ordinal)))
-        { Tell(player, $"{name}: that item is overclocked already."); return target; }
+        { Tell(player, $"{name}：该物品已经过载。"); return target; }
         var eldritch = list.Select((m, i) => (m, i, Def: mods.ByHash(m.Hash)))
             .Where(p => p.m.Section == ModSection.Implicit && p.Def is { GenerationType: ItemRolls.ExarchImplicit or ItemRolls.EaterImplicit }).ToList();
-        if (eldritch.Count == 0) { Tell(player, $"{name}: use it on an item with a Searing Exarch or Eater of Worlds implicit."); return target; }
+        if (eldritch.Count == 0) { Tell(player, $"{name}：请对带有灼烙总督或吞噬天地者基底词缀的物品使用。"); return target; }
         var fractured = target.FracturedIndexes();
         var explicits = list.Select((m, i) => (m, i)).Where(p => p.m.Section == ModSection.Explicit
             && !fractured.Contains(p.i)
             && p.m.Values.Any(v => v != 0)
             && (mods.ByHash(p.m.Hash) is not { } d || (!IsIndexedMod(d) && d.Stats.Any(s => StatName(s.Id) is not { } sn || !PicksSomething(sn))))).ToList();
-        if (c.OverclockFlipPercent > 0 && explicits.Count == 0) { Tell(player, $"{name}: the item needs a modifier to pay with."); return target; }
+        if (c.OverclockFlipPercent > 0 && explicits.Count == 0) { Tell(player, $"{name}：该物品需要一条词缀作为代价。"); return target; }
         var notes = new List<string>();
         foreach (var (mod, at, def) in eldritch)
         {
@@ -552,7 +552,7 @@ public sealed partial class ExcitingItemsMod
                 notes.Add("the item is cursed");
             }
         }
-        Tell(player, $"{name}: {string.Join("; ", notes)}.");
+        Tell(player, $"{name}：备注：{string.Join("; ", notes)}。");
         return SanitizeItemBounds(catalog, type, target with { Mods = list, RequiredLevel = null }, out _);
     }
 

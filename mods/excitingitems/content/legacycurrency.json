@@ -10,8 +10,8 @@
       "set": {
         "CurrencyUseType": 2,
         "Action": "corrupt_item",
-        "Description": "Reforges a map item as another of the same tier",
-        "Directions": "Right click this item then left click a map to apply it."
+        "Description": "重铸一张地图，使其变为一张同阶的其他地图",
+        "Directions": "右键点击此物品，再左键点击一张地图以使用。"
       }
     },
     {
@@ -20,8 +20,8 @@
       "set": {
         "CurrencyUseType": 2,
         "Action": "corrupt_item",
-        "Description": "Reforges a map item as another of a higher tier",
-        "Directions": "Right click this item then left click a map to apply it."
+        "Description": "重铸一张地图，使其变为一张更高阶的其他地图",
+        "Directions": "右键点击此物品，再左键点击一张地图以使用。"
       }
     }
   ],

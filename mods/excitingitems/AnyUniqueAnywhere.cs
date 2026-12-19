@@ -606,11 +606,11 @@ public sealed partial class ExcitingItemsMod
             int level = Math.Clamp(Game.MapRunOf(player)?.Area.Level ?? Math.Max(68, (int)who.Level), 1, 100);
             if (RollAnyUniqueAnywhere(player, level, Random.Shared, c) is not { } made)
             {
-                await who.Tell("Exciting Items: could not roll a unique from the Any Unique Anywhere pool.");
+                await who.Tell("精彩物品：无法从“任何地方的任何独特物品”池中掷出独特物品。");
                 return;
             }
             await GiveItem(player, made.Item, made.Name);
-            await who.Tell($"Exciting Items: rolled {made.Name} (Tier {made.Tier}) at your feet.");
+            await who.Tell($"激动人心的物品：{made.Name}（{made.Tier}级）掉落在你脚边。");
             return;
         }
 
@@ -622,9 +622,9 @@ public sealed partial class ExcitingItemsMod
             if (IsEligibleAnyUnique(e, pool, levelNow, inMap, c))
                 counts[e.Tier]++;
 
-        string mode = vfActive && vfShares is not null ? "Vaalforged Drop weights" : "Vanilla weights";
-        await who.Tell($"Exciting Items — Any Unique Anywhere: {(c.Enabled ? "ON" : "OFF")} ({mode}); " +
-            $"T0={counts[0]}, T1={counts[1]}, T2={counts[2]}, T3={counts[3]}, T4={counts[4]}, T5={counts[5]} " +
-            $"(replicas={(c.IncludeReplicas ? "yes" : "no")}, corrupted={(c.IncludeCorrupted ? "yes" : "no")}, levelFloor={(c.RespectDropLevel ? "yes" : "no")}). Use /exciting anyunique roll to test-drop one.");
+        string mode = vfActive && vfShares is not null ? "瓦尔铸造掉落权重" : "标准掉落权重";
+        await who.Tell($"惊喜装备 · 任意传奇物品任意掉落：{(c.Enabled ? "开启" : "关闭")}（{mode}）；" +
+            $"词缀数量：T0={counts[0]}，T1={counts[1]}，T2={counts[2]}，T3={counts[3]}，T4={counts[4]}，T5={counts[5]}。" +
+            $"（复制品={(c.IncludeReplicas ? "是" : "否")}，已腐化={(c.IncludeCorrupted ? "是" : "否")}，遵守最低掉落等级={(c.RespectDropLevel ? "是" : "否")}）。使用 /exciting anyunique roll 测试掉落一件。");
     }
 }

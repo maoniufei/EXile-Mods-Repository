@@ -1,9 +1,9 @@
 {
   "id": "excitingitems",
-  "name": "Exciting Items",
-  "description": "Makes drops and endgame crafting exciting again with unique-style implicits, Empowered affixes, 850+ Custom Implicits, 27+ crafting orbs, Twisted Replicas, Symbiotic pairs, Volatile rares, Legacy items, Ascendant jewels, Idols, and Mirage boss drops.",
+  "name": "惊喜装备",
+  "description": "让掉落与终局制作重新充满惊喜：传奇风格的固定词缀、强化词缀、850 多种自定义固定词缀、27 种以上制作宝珠、扭曲复制品、共生配对、易逝稀有物品、遗产物品、升华珠宝、神像，以及幻象首领掉落。",
   "author": "marshmellion",
-  "version": "2.1.4",
+  "version": "2.2.0",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],
@@ -792,243 +792,243 @@
   "recommended": [
     {
       "id": "expandedcurrencies",
-      "reason": "Gives all 27+ Exciting Items crafting orbs a searchable virtual stash tab with quick-deposit."
+      "reason": "为所有27+惊喜装备制作宝珠提供一个可搜索的虚拟储物箱标签页，并支持快速存入。"
     },
     {
       "id": "qol",
-      "reason": "Adds the LECE Alternate-Quality Gems panel, live price popups for custom orbs, and filter-aware loot vacuum/stashing."
+      "reason": "添加LECE异质宝石面板、自定义宝珠的实时价格弹出窗口，以及支持过滤器的战利品吸取/储存。"
     },
     {
       "id": "uniqueemporium",
-      "reason": "Adds 33 endgame T1/T0 chase uniques built to work with Exciting implicits, Empowered affixes, Radiant Orbs, and Twisted Replicas."
+      "reason": "新增33件终局T1/T0追逐唯一物品，专为配合兴奋基底词缀、强化前缀、辉光宝珠和扭曲复制品而设计。"
     },
     {
       "id": "atlasexpansion",
-      "reason": "Unlocks the 10-point Exciting Crucible Keystone inside the radial Atlas Tree Expansion."
+      "reason": "在异界天赋树扩展环形区域中解锁 10 点天赋的 Exciting 熔炉基石。"
     }
   ],
   "overlapsWith": [
     {
       "id": "idols",
-      "reason": "Both add Legacy of Phrecia Idols. Disable Exciting Items' Idol drops in settings if you prefer using the standalone Idols mod."
+      "reason": "两者均添加了“弗雷西亚的遗赠”神像。如果您更喜欢使用独立的偶像模组，请在设置中禁用“惊喜装备”的偶像掉落。"
     },
     {
       "id": "itemquantity",
-      "reason": "Exciting Items already enriches ground drops; stacking 10x Item Quantity can overwhelm ground loot."
+      "reason": "“惊喜装备”已经丰富了地面掉落；叠加10倍物品数量可以让地面掉落应接不暇。"
     },
     {
       "id": "itemrarity",
-      "reason": "Exciting Items already boosts special rare and unique rolls; stacking 10x Item Rarity can heavily skew unique drop balance."
+      "reason": "“惊喜装备”已经提升了特殊稀有和传奇掉落的几率；叠加10倍物品稀有度会严重影响传奇掉落的平衡。"
     }
   ],
   "commands": [
     {
       "command": "/exciting",
-      "description": "Show active Exciting Items drop chances and configuration summary.",
+      "description": "显示当前生效的惊喜装备掉落几率与配置摘要。",
       "category": "Info",
       "scope": "Player"
     },
     {
       "command": "/exciting resetsettings",
-      "description": "Reset all Exciting Items settings to the current defaults and reload immediately (aliases: reset, defaults, defaultsettings, resetdefaults).",
+      "description": "将所有惊喜装备设置重置为当前默认值并立即重新加载（别名：reset、defaults、defaultsettings、resetdefaults）。",
       "category": "Settings",
       "scope": "Player"
     },
     {
       "command": "/exciting chisel [tag]",
-      "description": "Set the modifier tag locked by your next Scribe's Chisel (omit tag to reset to random).",
+      "description": "设置下一次抄写员凿子锁定的词缀标签（省略标签则重置为随机）。",
       "category": "Crafting",
       "scope": "Player"
     },
     {
       "command": "/exciting heresy [keystone]",
-      "description": "Show your active inverted Atlas Keystone or choose which allocated keystone the next Cartographer's Compass of Heresy inverts.",
+      "description": "显示你当前生效的被反转的图鉴基石天赋，或选择下一次制图师异端罗盘要反转哪个已分配的基石天赋。",
       "category": "Crafting",
       "scope": "Player"
     },
     {
       "command": "/exciting ink [n]",
-      "description": "List eligible tattooed passives or select which passive (#n) the next Ink of the Ancestors restores.",
+      "description": "列出可选的已刺青天赋，或选择下一次先祖之墨要恢复哪个天赋（#n）。",
       "category": "Crafting",
       "scope": "Player"
     },
     {
       "command": "/exciting vial [1-6]",
-      "description": "Choose which empty socket (1-6, or 0 for last empty) your next Vial of Symbiosis seals for an implicit.",
+      "description": "选择下一次共生之瓶要封印哪个空插槽以获得固定词缀（1-6，或 0 表示最后一个空插槽）。",
       "category": "Crafting",
       "scope": "Player"
     },
     {
       "command": "/exciting socket <1-6> [slot]",
-      "description": "Socket the gem on your cursor into socket 1-6 of a worn item (weapon, offhand, body, helmet, gloves, boots).",
+      "description": "将光标上的宝石镶嵌到已穿戴物品的 1-6 号插槽（武器、副手、胸甲、头盔、手套、靴子）。",
       "category": "Gear",
       "scope": "Player"
     },
     {
       "command": "/exciting unsocket <1-6> [slot]",
-      "description": "Unsocket the gem from socket 1-6 of a worn item onto your cursor.",
+      "description": "将已穿戴物品 1-6 号插槽中的宝石取出到光标上。",
       "category": "Gear",
       "scope": "Player"
     },
     {
       "command": "/exciting legacy",
-      "description": "Show Legacy Restored status and available legacy subcommands.",
+      "description": "显示遗产恢复状态及可用的遗产子命令。",
       "category": "Legacy",
       "scope": "Player"
     },
     {
       "command": "/exciting gems",
-      "description": "List alternate-quality gems (Anomalous, Divergent, Phantasmal) in your backpack and sockets and refresh their notes.",
+      "description": "列出背包与插槽中的异质宝石（异常、分歧、幻化）并刷新其物品说明。",
       "category": "Legacy",
       "scope": "Player"
     },
     {
       "command": "/exciting imprints",
-      "description": "List your saved Eternal Orb imprints.",
+      "description": "列出你保存的永恒石印记。",
       "category": "Legacy",
       "scope": "Player"
     },
     {
       "command": "/exciting restore <n>",
-      "description": "Restore saved Eternal Orb imprint #n onto the matching item in your backpack.",
+      "description": "将保存的第 #n 个永恒石印记恢复到背包中对应的物品上。",
       "category": "Legacy",
       "scope": "Player"
     },
     {
       "command": "/exciting forget <n>",
-      "description": "Delete saved Eternal Orb imprint #n.",
+      "description": "删除保存的第 #n 个永恒石印记。",
       "category": "Legacy",
       "scope": "Player"
     },
     {
       "command": "/exciting use <enchant|eternal|imprint|lens|lens2>",
-      "description": "Apply a legacy currency from your backpack to the item in your top-left backpack cell.",
+      "description": "将背包中的遗产通货用于背包左上角格子中的物品。",
       "category": "Legacy",
       "scope": "Player"
     },
     {
       "command": "/exciting legacyuniques [name]",
-      "description": "Search legacy and removed unique item versions by name.",
+      "description": "按名称搜索遗产版与已移除的传奇物品版本。",
       "category": "Lookup",
       "scope": "Player"
     },
     {
       "command": "/exciting unobtainable list",
-      "description": "Show counts of currently active unobtainable unique pools by category.",
+      "description": "按类别显示当前生效的不可获得传奇物品池数量。",
       "category": "Lookup",
       "scope": "Player"
     },
     {
       "command": "/exciting ascendant list [filter]",
-      "description": "List Ascendancy notables that can roll on Ascendant Jewels, optionally filtered by node or Ascendancy.",
+      "description": "列出可出现在升华珠宝上的升华核心天赋，可按节点或升华职业筛选。",
       "category": "Lookup",
       "scope": "Player"
     },
     {
       "command": "/exciting anyunique [status|roll]",
-      "description": "Show Any Unique Anywhere pool tier counts and settings, or roll a test unique at your feet.",
+      "description": "显示任意传奇随处掉落池的阶位数量与设置，或在脚下掷出一件测试传奇物品。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting orb [kind] [n]",
-      "description": "Drop n copies of a specific Exciting Items orb or scarab at your feet (defaults to Radiant Orb).",
+      "description": "在脚下掉落 n 个指定的惊喜装备宝珠或圣甲虫（默认为辉光宝珠）。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting orbs [n] [legacy]",
-      "description": "Grant n (default 100) of every Exciting Items orb (add legacy to include legacy currencies).",
+      "description": "授予 n 个（默认 100）每种惊喜装备宝珠（加上 legacy 以包含遗产通货）。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting t0",
-      "description": "Drop 5 each of the T0 orbs and scarabs (Orb of the Unwritten, Tears of Kalandra, Apocrypha, Kaleidoscope).",
+      "description": "各掉落 5 个 T0 宝珠与圣甲虫（无名之石、卡兰德拉之泪、伪经、万花筒）。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting twisted [unique] [rare1|rare2]",
-      "description": "Forge a Twisted Replica at your feet (optionally forcing a rare twist outcome; alias: twist).",
+      "description": "在脚下锻造一件扭曲复制品（可强制结果为稀有扭曲；别名：twist）。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting next <implicit [1-3]|empowered|extra|custom|legacy|gem [1-10]|jackpot [2-4]|all>",
-      "description": "Force the next eligible drop to roll a specific Exciting effect, empowered gem, or jackpot.",
+      "description": "强制下一次符合条件的掉落掷出指定的惊喜效果、强化宝石或头奖。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting gem [1-10] [name]",
-      "description": "Drop an empowered gem (+1 to +10 levels over cap) at your feet.",
+      "description": "在脚下掉落一颗强化宝石（等级上限 +1 至 +10）。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting awakened [name]",
-      "description": "Drop an Awakened Support Gem at your feet.",
+      "description": "在脚下掉落一颗觉醒辅助宝石。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting volatile",
-      "description": "Force the next eligible rare weapon, armour, or jewellery drop to be Volatile.",
+      "description": "强制下一次符合条件的稀有武器、护甲或饰品掉落为易逝物品。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting pair",
-      "description": "Force the next monster kill to drop a linked Symbiotic pair.",
+      "description": "强制下一次击杀怪物掉落一组相连的共生配对。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting legacyunique [name] [version]",
-      "description": "Drop a legacy or removed unique item at your feet.",
+      "description": "在脚下掉落一件遗产或已移除的传奇物品。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting unobtainable [name]",
-      "description": "Drop an unobtainable unique item at your feet.",
+      "description": "在脚下掉落一件不可获得的传奇物品。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting ascendant [node|ascendancy] [1-3]",
-      "description": "Drop an Ascendant Jewel with 1-3 allocated Ascendancy notables.",
+      "description": "掉落一颗带有 1-3 个已分配升华核心天赋的升华珠宝。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting idol [n] [scarab]",
-      "description": "Drop n Phrecia Idols at your feet (add scarab to force a scarab-effect implicit).",
+      "description": "在脚下掉落 n 个弗雷西亚神像（加上 scarab 以强制获得圣甲虫效果的固定词缀）。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting barya [n]",
-      "description": "Drop n Black Barya boss invitations for Saresh, of the Weeping Black.",
+      "description": "掉落 n 个「泣黑者」萨雷什的首领邀请——黑巴尔雅。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting mirageunique [name]",
-      "description": "Drop a Mirage league unique at your feet.",
+      "description": "在脚下掉落一件幻象联盟传奇物品。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting give <eternal|enchant|lens|lens2> [n]",
-      "description": "Drop n legacy Eternal Orbs, Enchanting Fossils, or Regrading Lenses at your feet.",
+      "description": "在脚下掉落 n 个遗产永恒石、附魔化石或品质重铸透镜。",
       "category": "Testing",
       "scope": "GM"
     },
     {
       "command": "/exciting give gem <anomalous|divergent|phantasmal> <name> [level]",
-      "description": "Drop an alternate-quality skill or support gem at your feet.",
+      "description": "在脚下掉落一颗异质技能宝石或辅助宝石。",
       "category": "Testing",
       "scope": "GM"
     }

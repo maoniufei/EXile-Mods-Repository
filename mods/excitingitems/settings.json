@@ -3,30 +3,30 @@
   "settings": {
     "implicits": {
       "type": "group",
-      "label": "Unique implicits",
-      "description": "A dropped item gets a unique item's modifier as an extra implicit.",
+      "label": "传奇固定词缀",
+      "description": "掉落物品获得一条源自传奇物品词缀的额外固定词缀。",
       "settings": {
         "chance": {
           "type": "integer",
           "default": 4000,
           "min": 1,
           "max": 100000000,
-          "label": "One implicit: 1 in",
-          "description": "The chance of one unique implicit, as 1 in this many drops."
+          "label": "一条固定词缀的概率（1/N）",
+          "description": "每 N 次掉落平均出现一次一条传奇固定词缀。"
         },
         "chanceTwo": {
           "type": "integer",
           "default": 25000,
           "min": 1,
           "max": 100000000,
-          "label": "Two implicits: 1 in"
+          "label": "两条固定词缀的概率（1/N）"
         },
         "chanceThree": {
           "type": "integer",
           "default": 75000,
           "min": 1,
           "max": 100000000,
-          "label": "Three implicits: 1 in"
+          "label": "三条固定词缀的概率（1/N）"
         },
         "mode": {
           "type": "choice",
@@ -34,25 +34,25 @@
           "options": [
             {
               "value": "wild",
-              "label": "Wild: any modifier on any gear"
+              "label": "不限制装备类别"
             },
             {
               "value": "sanity",
-              "label": "Sanity: only modifiers of uniques of the same kind of item"
+              "label": "限同类传奇装备的词缀"
             },
             {
               "value": "thematic",
-              "label": "Thematic: modifiers that suit the slot"
+              "label": "限符合装备部位的词缀"
             }
           ],
-          "label": "Which modifiers can come",
-          "description": "Thematic: offence on weapons, quivers and gloves; defence on body armours and shields; speed and ailments on boots; defence and scaling (per charge, per stat, auras) on helmets; utility and odd unique effects on rings, amulets and belts. Jewels get unique jewels' modifiers in every mode, and gear never gets those."
+          "label": "可出现的词缀",
+          "description": "部位模式下，武器、箭袋和手套偏向进攻，胸甲和盾牌偏向防御，鞋子偏向速度和异常状态，头盔偏向防御及按球数、属性等计算的加成和光环，首饰偏向实用和特殊传奇效果。任何模式下，传奇珠宝词缀专供珠宝。"
         },
         "rarityWeights": {
           "type": "bool",
           "default": true,
-          "label": "Rarer uniques, rarer modifiers",
-          "description": "A modifier of a rare unique (a Mageblood) comes up as seldom as that unique drops. Off: every modifier alike."
+          "label": "稀有传奇的词缀更罕见",
+          "description": "像魔血这样的稀有传奇，其词缀也更难出现。关闭后所有词缀权重相同。"
         },
         "rarities": {
           "type": "choices",
@@ -64,32 +64,32 @@
           "options": [
             {
               "value": "magic",
-              "label": "Magic"
+              "label": "魔法"
             },
             {
               "value": "rare",
-              "label": "Rare"
+              "label": "稀有"
             },
             {
               "value": "unique",
-              "label": "Unique"
+              "label": "传奇"
             }
           ],
-          "label": "Drops that can get them"
+          "label": "可获得这些词缀的物品"
         }
       }
     },
     "empowered": {
       "type": "group",
-      "label": "Empowered modifier",
-      "description": "One of the drop's modifiers, implicit or explicit (a unique implicit included), rolls higher than it can: its value times 1.2 to 2.",
+      "label": "强化词缀",
+      "description": "掉落物的一条词缀（固定或词缀，包含传奇固定词缀）掷出超出上限的数值：其数值乘以 1.2 至 2。",
       "settings": {
         "chance": {
           "type": "integer",
           "default": 2500,
           "min": 1,
           "max": 100000000,
-          "label": "Chance: 1 in"
+          "label": "触发概率（1/N）"
         },
         "percent": {
           "type": "range",
@@ -101,8 +101,8 @@
           "min": 1,
           "max": 1000,
           "unit": "%",
-          "label": "How much stronger",
-          "description": "Picked at random in this range for each empowered modifier."
+          "label": "强化幅度",
+          "description": "每条强化词缀在此范围内随机取值。"
         },
         "rarities": {
           "type": "choices",
@@ -114,67 +114,67 @@
           "options": [
             {
               "value": "magic",
-              "label": "Magic"
+              "label": "魔法"
             },
             {
               "value": "rare",
-              "label": "Rare"
+              "label": "稀有"
             },
             {
               "value": "unique",
-              "label": "Unique"
+              "label": "传奇"
             }
           ],
-          "label": "Drops that can get it"
+          "label": "可获得此效果的物品"
         },
         "otherItems": {
           "type": "bool",
           "default": true,
-          "label": "Also flasks, Heist trinkets and Idols"
+          "label": "也包含药剂、夺宝奇兵饰品与神像"
         },
         "otherChance": {
           "type": "integer",
           "default": 500,
           "min": 0,
           "max": 1000000000,
-          "label": "Flasks, trinkets and Idols: 1 in"
+          "label": "药剂、饰品与神像：每"
         },
         "gemChance": {
           "type": "integer",
           "default": 1000,
           "min": 0,
           "max": 1000000000,
-          "label": "Gems: empowered, 1 in",
-          "description": "Of the gems that drop: a level over its cap, or 21% quality or more. 0: never."
+          "label": "宝石：强化，每",
+          "description": "在掉落的宝石中：等级超出上限，或品质达到 21% 及以上。0：从不。"
         },
         "gemLevels": {
           "type": "integer",
           "default": 3,
           "min": 0,
           "max": 10,
-          "label": "Gems: levels over the cap",
-          "description": "Maximum levels over the cap (rolls +1 to this value). 1: level 21. 3: rolls level 21 to 23 (needs EX-citing Build)."
+          "label": "宝石：超出上限的等级",
+          "description": "超出上限的最大等级数（掷出 +1 至此值）。1：21 级。3：掷出 21 至 23 级（需要 EX-citing Build）。"
         },
         "gemQualityMax": {
           "type": "integer",
           "default": 40,
           "min": 21,
           "max": 100,
-          "label": "Gems: highest quality (%)"
+          "label": "宝石：最高品质（%）"
         }
       }
     },
     "extraModifier": {
       "type": "group",
-      "label": "Extra fractured modifier",
-      "description": "The drop gets one modifier more than it could have: a rare 7 (a rare jewel 5), a magic item 3, a unique one rare-style prefix or suffix. Its side (prefixes or suffixes) is fractured.",
+      "label": "额外破裂词缀",
+      "description": "掉落物品可额外获得一条词缀。稀有装备最多 7 条，稀有珠宝 5 条，魔法装备 3 条，传奇装备可获一条稀有装备的前缀或后缀。该词缀所属的前缀或后缀组会全部破裂。",
       "settings": {
         "chance": {
           "type": "integer",
           "default": 4500,
           "min": 1,
           "max": 100000000,
-          "label": "Chance: 1 in"
+          "label": "触发概率（1/N）"
         },
         "rarities": {
           "type": "choices",
@@ -186,24 +186,24 @@
           "options": [
             {
               "value": "magic",
-              "label": "Magic"
+              "label": "魔法"
             },
             {
               "value": "rare",
-              "label": "Rare"
+              "label": "稀有"
             },
             {
               "value": "unique",
-              "label": "Unique"
+              "label": "传奇"
             }
           ],
-          "label": "Drops that can get it"
+          "label": "可获得此效果的物品"
         },
         "influencedMods": {
           "type": "bool",
           "default": true,
-          "label": "Influenced modifiers too",
-          "description": "The extra modifier (and the ones that fill the item first) can also be one that only an influenced item rolls: one influence the item does not have is picked, and its modifiers for this base and item level join the pool. The item does not become influenced."
+          "label": "允许势力词缀",
+          "description": "从物品当前没有的势力中随机选一个。按此底材和物品等级可出现的势力词缀会加入词缀池，供补满词缀和生成额外词缀使用。物品本身不会获得该势力。"
         }
       }
     },
@@ -238,20 +238,20 @@
         "class:Relic",
         "class:SanctumRelic"
       ],
-      "label": "Modifiers never used as implicits",
-      "description": "A Mods id or the start of one (LevelRequirementOverride), stat: and a piece of a stat id (stat:in_radius), or class: and a kind of item whose uniques' modifiers stay with it (class:UtilityFlask). The defaults are modifiers tied to their own item: radius jewels and tree effects, granted supports by index, effects only that unique has, and flasks', tinctures', maps' and idols' modifiers. Every other unique modifier can come on some kind of item in every mode."
+      "label": "禁止作为固定词缀的词缀",
+      "description": "可填写 Mods ID 或其开头，如 LevelRequirementOverride；用 stat: 匹配属性 ID 片段，如 stat:in_radius；用 class: 指定词缀仅适用于原类别的装备，如 class:UtilityFlask。默认排除与原物品绑定的效果，包括范围珠宝、天赋树、按索引授予的辅助技能、特定传奇效果，以及药剂、魔法符、地图和遗物的专属词缀。"
     },
     "mark": {
       "type": "bool",
       "default": true,
-      "label": "Mark exciting items",
-      "description": "An item with any of these effects gets the Exciting marker (an enchantment with no text that loot filters see, from content/marker.json once the content packs are applied), or drops synthesised without it."
+      "label": "标记惊喜装备",
+      "description": "带有上述任一效果的物品会获得惊喜标记（一种物品过滤器可识别的无文字附魔，来自应用内容包后的 content/marker.json），否则以合成状态掉落且不带该标记。"
     },
     "showInFilters": {
       "type": "bool",
       "default": true,
-      "label": "Loot filter beam",
-      "description": "Puts a rule at the top of every loot filter in the filter folder that always shows marked items, with a beam and a sound.",
+      "label": "物品过滤器光柱",
+      "description": "在过滤器文件夹中每个物品过滤器的顶部添加一条规则，始终显示被标记的物品，并附带光柱与音效。",
       "when": {
         "mark": true
       }
@@ -259,130 +259,130 @@
     "dropSounds": {
       "type": "choice",
       "default": "alertsOnly",
-      "label": "Drop sounds",
-      "description": "The game plays a drop sound for currency, cards, maps, gems and uniques even when your loot filter hides them. Only the filter's alert sounds: only the sounds your filter sets play. No drop sound for hidden items: shown items keep the game's drop sound. As the game: no change. Applies to the filters in the filter folder and to the (Exciting) copies of online filters (pick the copy in Options).",
+      "label": "掉落音效",
+      "description": "即使物品过滤器隐藏了通货、卡片、地图、宝石与传奇物品，游戏仍会为它们播放掉落音效。「仅过滤器的提示音」：只播放你的过滤器所设置的音效。「隐藏物品不播放掉落音效」：显示的物品保留游戏原有的掉落音效。「与游戏一致」：不更改。适用于过滤器文件夹中的过滤器，以及在线过滤器的（惊喜）副本（在选项中选用副本）。",
       "options": [
         {
           "value": "alertsOnly",
-          "label": "Only the filter's alert sounds"
+          "label": "仅过滤器的提示音"
         },
         {
           "value": "shownOnly",
-          "label": "No drop sound for hidden items"
+          "label": "隐藏物品不播放掉落音效"
         },
         {
           "value": "game",
-          "label": "As the game (every drop sound)"
+          "label": "与游戏一致（所有掉落音效）"
         }
       ]
     },
     "announce": {
       "type": "bool",
       "default": true,
-      "label": "Tell me in chat",
-      "description": "A chat line when an exciting item drops, naming which effects it got (not what they are)."
+      "label": "在聊天中通知",
+      "description": "掉落惊喜装备时在聊天中列出触发的效果类别。"
     },
     "filterFolder": {
       "type": "text",
       "default": "",
-      "label": "Loot filter folder",
-      "description": "Empty: Documents\\My Games\\Path of Exile, where the game lists loot filters.",
+      "label": "物品过滤器目录",
+      "description": "留空：Documents\\My Games\\Path of Exile，即游戏列出物品过滤器的位置。",
       "advanced": true
     },
     "radiantOrb": {
       "type": "group",
-      "label": "Radiant Orb",
-      "description": "A currency of this mod's own (content/radiantorb.json): right-click it, then a magic, rare or unique item, and the item gains one Exciting effect. /exciting orb [n] puts some at your feet.",
+      "label": "辉光宝珠",
+      "description": "本模组自带的通货（content/radiantorb.json）：右键点击它，再点击一件魔法、稀有或传奇物品，该物品便获得一种惊喜效果。/exciting orb [n] 会在你脚下放置一些。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Radiant Orbs drop and work"
+          "label": "辉光宝珠掉落并生效"
         },
         "dropChance": {
           "type": "integer",
           "default": 9500,
           "min": 1,
           "max": 100000000,
-          "label": "Drop chance: 1 in",
-          "description": "Per normal monster killed; magic monsters 3 times as likely, rare 6, unique 10."
+          "label": "掉落几率：每",
+          "description": "按击杀的普通怪物计算；魔法怪物的几率是 3 倍，稀有 6 倍，传奇 10 倍。"
         },
         "anyItem": {
           "type": "bool",
           "default": true,
-          "label": "Works on any item",
-          "description": "Also on corrupted, mirrored, fractured, synthesised and influenced items. An item that is already radiant is always refused."
+          "label": "可用于任意物品",
+          "description": "也可用于腐化、镜像、破裂、合成与带势力的物品。已经辉光的物品总是被拒绝。"
         },
         "oneImplicit": {
           "type": "integer",
           "default": 300,
           "min": 0,
           "max": 1000000,
-          "label": "Weight: one unique implicit",
-          "description": "How often the orb gives this, against the other results (0: never)."
+          "label": "权重：一条传奇固定词缀",
+          "description": "相对于其他结果，该宝珠给出此结果的频率（0：从不）。"
         },
         "twoImplicits": {
           "type": "integer",
           "default": 30,
           "min": 0,
           "max": 1000000,
-          "label": "Weight: two unique implicits",
-          "description": "How often the orb gives this, against the other results (0: never)."
+          "label": "权重：两条传奇固定词缀",
+          "description": "相对于其他结果，该宝珠给出此结果的频率（0：从不）。"
         },
         "threeImplicits": {
           "type": "integer",
           "default": 1,
           "min": 0,
           "max": 1000000,
-          "label": "Weight: three unique implicits",
-          "description": "How often the orb gives this, against the other results (0: never)."
+          "label": "权重：三条传奇固定词缀",
+          "description": "相对于其他结果，该宝珠给出此结果的频率（0：从不）。"
         },
         "empowered": {
           "type": "integer",
           "default": 300,
           "min": 0,
           "max": 1000000,
-          "label": "Weight: an empowered modifier",
-          "description": "How often the orb gives this, against the other results (0: never)."
+          "label": "权重：一条强化词缀",
+          "description": "相对于其他结果，该宝珠给出此结果的频率（0：从不）。"
         },
         "extra": {
           "type": "integer",
           "default": 300,
           "min": 0,
           "max": 1000000,
-          "label": "Weight: an extra fractured modifier",
-          "description": "How often the orb gives this, against the other results (0: never)."
+          "label": "权重：一条额外破裂词缀",
+          "description": "相对于其他结果，该宝珠给出此结果的频率（0：从不）。"
         },
         "custom": {
           "type": "integer",
           "default": 200,
           "min": 0,
           "max": 100000,
-          "label": "Radiant Orb: a custom implicit (weight)"
+          "label": "辉光宝珠：自定义固定词缀（权重）"
         }
       }
     },
     "legacy": {
       "type": "group",
-      "label": "Legacy",
-      "description": "What the game removed, back (formerly the Legacy Restored mod): Eternal Orbs and Imprints, Labyrinth enchants, alternate quality gems and Regrading Lenses, unnerfs. /legacy for the commands.",
+      "label": "遗产",
+      "description": "把游戏移除的内容带回来（原「遗产恢复」模组）：永恒石与印记、迷宫附魔、异质宝石与品质重铸透镜，以及技能回调。命令见 /legacy。",
       "settings": {
         "unnerfs": {
           "type": "group",
-          "label": "Unnerfs",
-          "description": "Skills put back to how they were before a nerf. Turn the whole section off, or one skill.",
+          "label": "技能回调",
+          "description": "将技能恢复为削弱前的样子。可关闭整个分组，或仅关闭单个技能。",
           "settings": {
             "enabled": {
               "type": "bool",
               "default": true,
-              "label": "Unnerfs on",
-              "description": "Off: every skill below plays as the current game has it."
+              "label": "启用技能回调",
+              "description": "关闭：以下每个技能均按当前游戏的方式运作。"
             },
             "cyclone": {
               "type": "bool",
               "default": true,
-              "label": "Cyclone (Legion, 3.7)",
-              "description": "Cyclone's radius grows with its stages again: up to 3 at gem level 1 and 6 at gem level 20, each one a step wider.",
+              "label": "旋风斩（军团，3.7）",
+              "description": "旋风斩的半径再次随阶段增长：1 级宝石最多 3 阶，20 级最多 6 阶，每阶更宽一档。",
               "when": {
                 "enabled": true
               }
@@ -392,8 +392,8 @@
               "default": 6,
               "min": 1,
               "max": 12,
-              "label": "Cyclone: most stages",
-              "description": "The stages a level 20 Cyclone reaches (3.7 had 6). A level 1 gem reaches half of them.",
+              "label": "旋风斩：最多阶段数",
+              "description": "20 级旋风斩达到的阶段数（3.7 为 6）。1 级宝石达到其一半。",
               "when": {
                 "enabled": true,
                 "cyclone": true
@@ -405,9 +405,9 @@
               "default": 1,
               "min": 1,
               "max": 5,
-              "unit": "cells",
-              "label": "Cyclone: radius per stage",
-              "description": "How much wider each stage makes Cyclone (3.7: 1; the skill's own radius is 16).",
+              "unit": "格",
+              "label": "旋风斩：每阶半径",
+              "description": "每一阶让旋风斩的范围扩大多少（3.7：1；技能自身半径为 16）。",
               "when": {
                 "enabled": true,
                 "cyclone": true
@@ -418,13 +418,13 @@
         },
         "eternalOrbs": {
           "type": "group",
-          "label": "Eternal Orbs",
+          "label": "永恒石",
           "settings": {
             "enabled": {
               "type": "bool",
               "default": true,
-              "label": "Eternal Orbs drop",
-              "description": "Monsters of level 40 and up can drop Eternal Orbs. Use one on an item to keep an imprint of it; /legacy imprints lists them and /legacy restore puts one back."
+              "label": "永恒石掉落",
+              "description": "40 级及以上的怪物可掉落永恒石。对物品使用可保存其印记；/legacy imprints 列出印记，/legacy restore 可将其中一个恢复。"
             },
             "rarity": {
               "type": "number",
@@ -433,8 +433,8 @@
               "max": 1000,
               "step": 0.1,
               "format": "multiplier",
-              "label": "Rarer than a Divine Orb",
-              "description": "How many times rarer than a Divine Orb an Eternal Orb is.",
+              "label": "比神圣石更稀有",
+              "description": "永恒石比神圣石稀有多少倍。",
               "when": {
                 "enabled": true
               }
@@ -443,13 +443,13 @@
         },
         "enchants": {
           "type": "group",
-          "label": "Labyrinth enchantments",
+          "label": "迷宫附魔",
           "settings": {
             "enabled": {
               "type": "bool",
               "default": true,
-              "label": "Enchant currency drops",
-              "description": "Monsters can drop the Enchant currency. Use it on a helmet, gloves, boots or a belt for a random Labyrinth enchantment, which replaces the one it has."
+              "label": "附魔通货掉落",
+              "description": "怪物可掉落附魔通货。对头盔、手套、靴子或腰带使用可获得一条随机迷宫附魔，并替换其原有附魔。"
             },
             "weight": {
               "type": "number",
@@ -457,8 +457,8 @@
               "min": 0,
               "max": 1000,
               "step": 0.5,
-              "label": "Drop weight",
-              "description": "How often it drops beside the other currency: a Divine Orb is 1, an Exalted Orb 2, a Regal Orb 20, a Chaos Orb 40.",
+              "label": "掉落权重",
+              "description": "相对其他通货掉落多频繁：神圣石为 1，崇高石 2，华丽石 20，混沌石 40。",
               "when": {
                 "enabled": true
               }
@@ -469,23 +469,23 @@
               "options": [
                 {
                   "value": "normal",
-                  "label": "Normal Labyrinth"
+                  "label": "普通迷宫"
                 },
                 {
                   "value": "cruel",
-                  "label": "Cruel Labyrinth"
+                  "label": "残酷迷宫"
                 },
                 {
                   "value": "merciless",
-                  "label": "Merciless Labyrinth"
+                  "label": "无情迷宫"
                 },
                 {
                   "value": "eternal",
-                  "label": "Eternal Labyrinth"
+                  "label": "永恒迷宫"
                 }
               ],
-              "label": "Enchantment tier",
-              "description": "Which Labyrinth's enchantments the currency gives. Helmets have only Merciless and Eternal ones.",
+              "label": "附魔阶位",
+              "description": "该通货给出哪个迷宫的附魔。头盔只有无情与永恒迷宫的附魔。",
               "when": {
                 "enabled": true
               }
@@ -493,8 +493,8 @@
             "skillEffects": {
               "type": "bool",
               "default": true,
-              "label": "Helmet enchantments change skills",
-              "description": "An enchantment that names a skill (40% increased Fireball Damage) is applied to that skill through the game's own table of skill-specific stats. Off: such enchantments are shown but do nothing.",
+              "label": "头盔附魔改变技能",
+              "description": "点名某个技能的附魔（如「火球伤害提高 40%」）会通过游戏自带的技能专属属性表作用于该技能。关闭：此类附魔仅显示但不生效。",
               "when": {
                 "enabled": true
               }
@@ -502,35 +502,35 @@
             "labyrinthOnly": {
               "type": "bool",
               "default": true,
-              "label": "Only in the Labyrinth",
-              "description": "Enchants drop only in the Labyrinth: from its monsters, and from its chests (below)."
+              "label": "仅限迷宫内",
+              "description": "附魔通货只在迷宫内掉落：来自其怪物与宝箱（见下）。"
             },
             "labyrinthChest": {
               "type": "integer",
               "default": 4,
               "min": 1,
               "max": 1000000,
-              "label": "Labyrinth chests: 1 in",
-              "description": "How many of the Labyrinth's chests hold one Enchant, as 1 in this many."
+              "label": "迷宫宝箱：每",
+              "description": "迷宫宝箱中有多少个含有一条附魔通货，表示为每 N 个中有 1 个。"
             }
           },
-          "description": "Labyrinth Enchantment Orbs (drop only after Act 6 / Cruel Labyrinth and above) that add helmet, glove, boot, or belt enchantments."
+          "description": "迷宫附魔宝珠（仅在第 6 幕／残酷迷宫及以上掉落），可添加头盔、手套、靴子或腰带的附魔。"
         },
         "altGems": {
           "type": "group",
-          "label": "Alternate quality gems",
+          "label": "异质宝石",
           "settings": {
             "enabled": {
               "type": "bool",
               "default": true,
-              "label": "Alternate quality gems",
-              "description": "Anomalous, Divergent and Phantasmal gems as they were in 3.22. The gem's tooltip cannot show the alternate quality line: chat tells you when one drops and /legacy gems lists the ones you have."
+              "label": "异质宝石",
+              "description": "异常、分歧与幻化宝石，保持 3.22 版本的样子。宝石提示框无法显示异质宝石行：掉落时聊天会提示，/legacy gems 可列出你已有的。"
             },
             "anywhere": {
               "type": "bool",
               "default": true,
-              "label": "Drop from any monster",
-              "description": "Off: only unique monsters drop them.",
+              "label": "从任意怪物掉落",
+              "description": "关闭：仅传奇怪物掉落。",
               "when": {
                 "enabled": true
               }
@@ -542,8 +542,8 @@
               "max": 1,
               "step": 0.01,
               "format": "percent",
-              "label": "Share of gem drops",
-              "description": "For every gem a monster would drop, the chance of an alternate quality gem as well.",
+              "label": "宝石掉落占比",
+              "description": "怪物每掉落一颗宝石时，同时掉落异质宝石的几率。",
               "when": {
                 "enabled": true,
                 "anywhere": true
@@ -556,8 +556,8 @@
               "max": 1,
               "step": 0.01,
               "format": "percent",
-              "label": "Unique monsters: extra chance",
-              "description": "The chance a unique monster drops one, on top of the share above.",
+              "label": "传奇怪物：额外几率",
+              "description": "传奇怪物掉落异质宝石的几率，叠加在上述占比之上。",
               "when": {
                 "enabled": true
               }
@@ -572,7 +572,7 @@
               "min": 1,
               "max": 20,
               "unit": "%",
-              "label": "Quality of a dropped gem",
+              "label": "掉落宝石的品质",
               "when": {
                 "enabled": true
               }
@@ -583,8 +583,8 @@
               "min": 0,
               "max": 1000,
               "step": 0.5,
-              "label": "Regrading Lens drop weight",
-              "description": "Prime (skill gems) and Secondary (support gems) Regrading Lenses change a gem's quality type to another one. Each drops with this weight: a Divine Orb is 1. 0: they do not drop.",
+              "label": "品质重铸透镜掉落权重",
+              "description": "主要（技能宝石）与次要（辅助宝石）品质重铸透镜可将宝石的品质类型改为另一种。各自的掉落权重如下：神圣石为 1。0：不掉落。",
               "when": {
                 "enabled": true
               }
@@ -592,258 +592,258 @@
             "influenceLook": {
               "type": "bool",
               "default": true,
-              "label": "Show the quality type as an influence",
-              "description": "The gem's tooltip cannot show its alternate quality, so the gem carries an influence to tell it apart: Anomalous is Shaper, Divergent is Elder, Phantasmal is Crusader. Type /legacy gems to update gems you already have in your backpack.",
+              "label": "以势力外观显示品质类型",
+              "description": "宝石提示框无法显示其异质宝石，因此宝石带有一种势力以示区别：异常为塑界者，分歧为裂界者，幻化为十字军。输入 /legacy gems 可更新背包中已有的宝石。",
               "when": {
                 "enabled": true
               }
             }
           },
-          "description": "Anomalous, Divergent, and Phantasmal alternate-quality gems (3.22 pools) and Regrading Lenses. Each gem shows its quality type and effect directly in its item note (and in /exciting gems)."
+          "description": "异常、分歧与幻化异质宝石（3.22 词缀池）以及品质重铸透镜。每颗宝石直接在物品说明（及 /exciting gems）中显示其品质类型与效果。"
         },
         "announce": {
           "type": "bool",
           "default": true,
-          "label": "Tell me in chat",
-          "description": "A chat line when one of this mod's items drops or is used."
+          "label": "在聊天中通知",
+          "description": "当本模组的物品掉落或被使用时在聊天中显示一行提示。"
         },
         "testCommands": {
           "type": "bool",
           "default": true,
-          "label": "Test commands",
-          "description": "/legacy give ... puts this mod's items on the ground for testing.",
+          "label": "测试命令",
+          "description": "/legacy give ... 将本模组的物品放到地面上以供测试。",
           "advanced": true
         }
       }
     },
     "craftOrbs": {
       "type": "group",
-      "label": "Crafting orbs",
-      "description": "Twenty-three currencies of this mod's own (content/craftorbs.json). Each drop chance is 1 in that many normal monsters; magic monsters are 3 times as likely, rare 6, unique 10; 0: never. For scale, a Divine Orb is about 1 in 148,000 with Loot Rework's defaults.",
+      "label": "制作宝珠",
+      "description": "本模组自带的二十三种通货（content/craftorbs.json）。每种掉落几率为每 N 个普通怪物中 1 个；魔法怪物为 3 倍，稀有 6 倍，传奇 10 倍；0：从不。作为参考，在 Loot Rework 默认设置下神圣石约为 1/148000。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Crafting orbs drop and work"
+          "label": "制作宝珠掉落并生效"
         },
         "anyItem": {
           "type": "bool",
           "default": false,
-          "label": "Also corrupted and mirrored items"
+          "label": "也包含腐化与镜像物品"
         },
         "prismDrop": {
           "type": "integer",
           "default": 50000,
           "min": 0,
           "max": 1000000000,
-          "label": "Flawless Prism drop chance: 1 in",
-          "description": "Sets the quality of an item or a gem to a value between the two below."
+          "label": "无瑕棱镜掉落几率：每",
+          "description": "将物品或宝石的品质设为以下两个值之间的数值。"
         },
         "prismMin": {
           "type": "integer",
           "default": 20,
           "min": 0,
           "max": 255,
-          "label": "Flawless Prism: lowest quality"
+          "label": "无瑕棱镜：最低品质"
         },
         "prismMax": {
           "type": "integer",
           "default": 60,
           "min": 0,
           "max": 255,
-          "label": "Flawless Prism: highest quality"
+          "label": "无瑕棱镜：最高品质"
         },
         "prismNeverLowers": {
           "type": "bool",
           "default": true,
-          "label": "Flawless Prism never lowers quality",
-          "description": "On: the roll is always above the quality the item has. Off: a plain roll between the two values."
+          "label": "无瑕棱镜永不降低品质",
+          "description": "开启：掷出的值始终高于物品当前品质。关闭：在两个值之间普通掷骰。"
         },
         "prefixTuningDrop": {
           "type": "integer",
           "default": 600000,
           "min": 0,
           "max": 1000000000,
-          "label": "Prefix Tuning Orb drop chance: 1 in",
-          "description": "One random prefix that comes in tiers gets another tier, higher or lower. Essence, crafted and fractured modifiers are never chosen."
+          "label": "前缀调谐石掉落几率：每",
+          "description": "一条随机的分阶前缀会获得另一阶（更高或更低）。精华、工艺与破裂词缀永不被选中。"
         },
         "suffixTuningDrop": {
           "type": "integer",
           "default": 600000,
           "min": 0,
           "max": 1000000000,
-          "label": "Suffix Tuning Orb drop chance: 1 in"
+          "label": "后缀调谐石掉落几率：每"
         },
         "tuningItemLevel": {
           "type": "bool",
           "default": true,
-          "label": "Tuning Orbs keep to the item's level",
-          "description": "On: only tiers the item's level allows. Off: any tier."
+          "label": "调谐石遵循物品等级",
+          "description": "开启：只取物品等级允许的阶位。关闭：任意阶位。"
         },
         "tuningByWeight": {
           "type": "bool",
           "default": false,
-          "label": "Tuning Orbs pick tiers by their rarity",
-          "description": "Off: every other tier is as likely as the next. On: common (low) tiers are more likely, as when the game rolls a modifier."
+          "label": "调谐石按稀有度选取阶位",
+          "description": "关闭：每一阶与下一阶等概率。开启：常见（低）阶更可能出现，如同游戏掷词缀时一样。"
         },
         "entropyDrop": {
           "type": "integer",
           "default": 1500000,
           "min": 0,
           "max": 1000000000,
-          "label": "Shard of Entropy drop chance: 1 in",
-          "description": "Every modifier that comes in tiers gets a random tier the item's level allows, the best as likely as the worst."
+          "label": "熵之碎片掉落几率：每",
+          "description": "每条分阶词缀都获得一个物品等级允许的随机阶位，最高阶与最低阶等概率。"
         },
         "entropyCorrupts": {
           "type": "bool",
           "default": true,
-          "label": "Shard of Entropy corrupts the item"
+          "label": "熵之碎片会腐化物品"
         },
         "cullingDrop": {
           "type": "integer",
           "default": 4500000,
           "min": 0,
           "max": 1000000000,
-          "label": "Orb of Culling drop chance: 1 in",
-          "description": "Removes the modifier furthest below its best tier (a random one of them on a tie)."
+          "label": "剔除之石掉落几率：每",
+          "description": "移除距离其最高阶最远的那条词缀（并列时随机选一条）。"
         },
         "enshrinementDrop": {
           "type": "integer",
           "default": 15000000,
           "min": 0,
           "max": 1000000000,
-          "label": "Orb of Enshrinement drop chance: 1 in",
-          "description": "One random prefix or suffix of a rare item becomes an implicit, which frees its place for another modifier."
+          "label": "封存之石掉落几率：每",
+          "description": "稀有物品的一条随机前缀或后缀变为固定词缀，从而空出位置容纳另一条词缀。"
         },
         "enshrinementMostImplicits": {
           "type": "integer",
           "default": 3,
           "min": 1,
           "max": 12,
-          "label": "Orb of Enshrinement: most implicits an item may end with"
+          "label": "封存之石：物品最终可拥有的最多固定词缀数"
         },
         "transpositionDrop": {
           "type": "integer",
           "default": 250000,
           "min": 0,
           "max": 1000000000,
-          "label": "Orb of Transposition drop chance: 1 in",
-          "description": "One random prefix of a rare becomes a suffix of its kind (sharing a tag where one exists, as far below its best tier as the old one was), and one random suffix becomes a prefix the same way."
+          "label": "置换之石掉落几率：每",
+          "description": "稀有物品的一条随机前缀变为同类的后缀（存在标签时共享标签，其低于最高阶的程度与原词缀相同），一条随机后缀也以同样方式变为前缀。"
         },
         "crystallizationDrop": {
           "type": "integer",
           "default": 550000,
           "min": 0,
           "max": 1000000000,
-          "label": "Orb of Crystallization drop chance: 1 in",
-          "description": "A random modifier leaves a rare item and comes back as a corrupted Crimson, Viridian or Cobalt Jewel holding only that modifier."
+          "label": "结晶之石掉落几率：每",
+          "description": "一条随机词缀离开稀有物品，变为一颗仅含该词缀的腐化深红、翠绿或钴蓝珠宝。"
         },
         "crystallizationMinMods": {
           "type": "integer",
           "default": 4,
           "min": 1,
           "max": 12,
-          "label": "Orb of Crystallization: modifiers the item needs"
+          "label": "结晶之石：物品所需的词缀数"
         },
         "crystallizationDestroys": {
           "type": "bool",
           "default": true,
-          "label": "Orb of Crystallization destroys an item left with fewer",
-          "description": "On: an item left with fewer modifiers than the number above shatters. Off: it stays."
+          "label": "结晶之石会摧毁词缀不足的物品",
+          "description": "开启：剩余词缀少于上述数值的物品会碎裂。关闭：物品保留。"
         },
         "sculptorDrop": {
           "type": "integer",
           "default": 3000000,
           "min": 0,
           "max": 1000000000,
-          "label": "Sculptor's Chisel of Delirium drop chance: 1 in",
-          "description": "A rare Cluster Jewel gets one more notable and more small passives."
+          "label": "惊悸迷雾雕凿石掉落几率：每",
+          "description": "一颗稀有星团珠宝获得一个额外核心天赋和更多小型天赋。"
         },
         "sculptorPassives": {
           "type": "integer",
           "default": 3,
           "min": 0,
           "max": 12,
-          "label": "Sculptor's Chisel: small passives added",
-          "description": "Also how far past the base's own most the jewel may go."
+          "label": "雕凿石：增加的小型天赋数",
+          "description": "也决定珠宝可超出其基底自身上限多少。"
         },
         "sculptorNotablesLarge": {
           "type": "integer",
           "default": 4,
           "min": 0,
           "max": 8,
-          "label": "Sculptor's Chisel: most notables on a Large Cluster Jewel"
+          "label": "雕凿石：大型星团珠宝的核心天赋上限"
         },
         "sculptorNotablesMedium": {
           "type": "integer",
           "default": 3,
           "min": 0,
           "max": 8,
-          "label": "Sculptor's Chisel: most notables on a Medium Cluster Jewel"
+          "label": "雕凿石：中型星团珠宝的核心天赋上限"
         },
         "sculptorNotablesSmall": {
           "type": "integer",
           "default": 2,
           "min": 0,
           "max": 8,
-          "label": "Sculptor's Chisel: most notables on a Small Cluster Jewel"
+          "label": "雕凿石：小型星团珠宝的核心天赋上限"
         },
         "ashDrop": {
           "type": "integer",
           "default": 7500000,
           "min": 0,
           "max": 1000000000,
-          "label": "Crucible's Ash drop chance: 1 in",
-          "description": "A weapon's or armour piece's base becomes the next one up of its kind (same class, same attribute kind, same size), keeping modifiers, sockets and links."
+          "label": "熔炉之灰掉落几率：每",
+          "description": "武器或护甲的基底变为同类中更高一级（同类别、同属性种类、同尺寸），并保留词缀、插槽与连接。"
         },
         "ashSpecialItems": {
           "type": "bool",
           "default": false,
-          "label": "Crucible's Ash also on influenced, synthesised and fractured items"
+          "label": "熔炉之灰也可用于带势力、合成与破裂的物品"
         },
         "overclockDrop": {
           "type": "integer",
           "default": 600000,
           "min": 0,
           "max": 1000000000,
-          "label": "Eldritch Overclock drop chance: 1 in",
-          "description": "Searing Exarch and Eater of Worlds implicits go up tiers; the item gets a curse implicit and one of its modifiers turns negative. Once per item."
+          "label": "邪魔超频石掉落几率：每",
+          "description": "焚界者与灭界者的固定词缀提升阶位；物品获得一条诅咒固定词缀，且其中一条词缀变为负值。每件物品仅限一次。"
         },
         "overclockTiers": {
           "type": "integer",
           "default": 2,
           "min": 0,
           "max": 6,
-          "label": "Eldritch Overclock: tiers gained"
+          "label": "邪魔超频石：提升的阶位数"
         },
         "overclockBeyondPercent": {
           "type": "integer",
           "default": 25,
           "min": 0,
           "max": 500,
-          "label": "Eldritch Overclock: stronger per tier past the game's highest (%)",
-          "description": "The game has six tiers. Each tier the orb would go past the sixth makes the implicit this much stronger instead."
+          "label": "邪魔超频石：超出游戏最高阶后每阶增强（%）",
+          "description": "游戏共有六阶。宝珠每超出第六阶一阶，固定词缀就增强相应幅度。"
         },
         "overclockFlipPercent": {
           "type": "integer",
           "default": 200,
           "min": 0,
           "max": 1000,
-          "label": "Eldritch Overclock: the flipped modifier's size (%)",
-          "description": "One random modifier becomes this much of itself, negative. 0: none."
+          "label": "邪魔超频石：被翻转词缀的幅度（%）",
+          "description": "一条随机词缀变为自身数值的该倍数，取负值。0：无。"
         },
         "overclockCurse": {
           "type": "bool",
           "default": true,
-          "label": "Eldritch Overclock adds a curse implicit"
+          "label": "邪魔超频石添加诅咒固定词缀"
         },
         "overclockBoss": {
           "type": "integer",
           "default": 300,
           "min": 0,
           "max": 1000000000,
-          "label": "Eldritch Overclock: 1 in this many Eldritch bosses",
-          "description": "Dropped outright by the bosses named below; 0: never."
+          "label": "邪魔超频石：每 N 个邪魔首领中 1 个",
+          "description": "由下列首领直接掉落；0：从不。"
         },
         "eldritchBosses": {
           "type": "list",
@@ -857,8 +857,8 @@
             "The Black Star",
             "The Infinite Hunger"
           ],
-          "label": "Eldritch bosses",
-          "description": "Unique monsters whose name contains one of these."
+          "label": "邪魔首领",
+          "description": "名称包含这些字样之一的传奇怪物。"
         },
         "endgameBosses": {
           "type": "list",
@@ -879,45 +879,45 @@
             "Venarius",
             "Catarina"
           ],
-          "label": "Endgame bosses",
-          "description": "Unique monsters whose name contains one of these: they can drop the Orb of Usurpation and the Orb of the Twin-Soul."
+          "label": "终局首领",
+          "description": "名称包含这些字样之一的传奇怪物：它们可掉落篡位之石与双魂之石。"
         },
         "usurpationDrop": {
           "type": "integer",
           "default": 1800000,
           "min": 0,
           "max": 1000000000,
-          "label": "Orb of Usurpation drop chance: 1 in",
-          "description": "Two uses: first on the rare to destroy, then on the rare of the same class that gets one of its modifiers."
+          "label": "篡位之石掉落几率：每",
+          "description": "两次使用：先用于要销毁的稀有物品，再用于同类、将获得其一条词缀的稀有物品。"
         },
         "usurpationBoss": {
           "type": "integer",
           "default": 100,
           "min": 0,
           "max": 1000000000,
-          "label": "Orb of Usurpation: 1 in this many endgame bosses"
+          "label": "篡位之石：每 N 个终局首领中 1 个"
         },
         "usurpationElevatedPercent": {
           "type": "integer",
           "default": 20,
           "min": 0,
           "max": 500,
-          "label": "Orb of Usurpation: Elevated strength (%)",
-          "description": "A stolen modifier that replaces another rises a tier; one already at its best tier becomes this much stronger than its best roll instead."
+          "label": "篡位之石：提升强度（%）",
+          "description": "一条窃取词缀若替换了另一条，则提升一阶；若已处于最高阶，则比其最高掷值增强相应幅度。"
         },
         "moteDrop": {
           "type": "integer",
           "default": 700000,
           "min": 0,
           "max": 1000000000,
-          "label": "Mote of Convergence drop chance: 1 in",
-          "description": "Two uses: first on the unique to destroy, then on a rare of the same class with an open prefix or suffix, which gets one of the unique's modifiers as a fractured one."
+          "label": "汇聚微粒掉落几率：每",
+          "description": "两次使用：先用于要销毁的传奇物品，再用于同类且有空余前缀或后缀的稀有物品，使其获得该传奇的一条词缀作为破裂词缀。"
         },
         "moteAnyModifier": {
           "type": "bool",
           "default": false,
-          "label": "Mote of Convergence takes any modifier",
-          "description": "Off: only modifiers made of stats ordinary prefixes and suffixes roll too (life, resistances, damage and the like), so no build-defining ones. On: every modifier of the unique."
+          "label": "汇聚微粒可取任意词缀",
+          "description": "关闭：只取普通前缀与后缀也会掷出的属性（生命、抗性、伤害之类），因此不会取决定流派的词缀。开启：传奇物品的任意词缀。"
         },
         "moteBlocked": {
           "type": "list",
@@ -926,114 +926,114 @@
             "minLength": 1
           },
           "default": [],
-          "label": "Mote of Convergence: modifiers it never takes",
-          "description": "Mods.dat Ids."
+          "label": "汇聚微粒：永不获取的词缀",
+          "description": "Mods.dat 中的 ID。"
         },
         "tinctureDrop": {
           "type": "integer",
           "default": 2250000,
           "min": 0,
           "max": 1000000000,
-          "label": "Tincture of Severance drop chance: 1 in",
-          "description": "A rare with two influences loses one of them, with its modifiers, to a normal item of the same class in the inventory."
+          "label": "断绝酊剂掉落几率：每",
+          "description": "一件带两种势力的稀有物品会将其中一种势力及其词缀转移给背包中同类别的普通物品。"
         },
         "twinSoulDrop": {
           "type": "integer",
           "default": 5000000,
           "min": 0,
           "max": 1000000000,
-          "label": "Orb of the Twin-Soul drop chance: 1 in",
-          "description": "A mirrored copy of a rare; the modifiers are split between the two and both are corrupted."
+          "label": "双魂之石掉落几率：每",
+          "description": "生成稀有物品的镜像副本；词缀在两者之间分配，且两者均被腐化。"
         },
         "twinSoulBoss": {
           "type": "integer",
           "default": 800,
           "min": 0,
           "max": 1000000000,
-          "label": "Orb of the Twin-Soul: 1 in this many endgame bosses"
+          "label": "双魂之石：每 N 个终局首领中 1 个"
         },
         "twinSoulPercent": {
           "type": "integer",
           "default": 200,
           "min": 0,
           "max": 1000,
-          "label": "Orb of the Twin-Soul: values of the split modifiers (%)"
+          "label": "双魂之石：分配后词缀的数值（%）"
         },
         "vialDrop": {
           "type": "integer",
           "default": 1500000,
           "min": 0,
           "max": 1000000000,
-          "label": "Vial of Symbiosis drop chance: 1 in",
-          "description": "Seals an empty socket (it is removed) for an implicit by its colour. /exciting vial 3 chooses the third socket for the next one; otherwise the last empty socket."
+          "label": "共生之瓶掉落几率：每",
+          "description": "按其颜色封印一个空插槽（该插槽被移除）以获得固定词缀。/exciting vial 3 为下一次选择第 3 个插槽；否则选择最后一个空插槽。"
         },
         "vialPercent": {
           "type": "integer",
           "default": 100,
           "min": 0,
           "max": 1000,
-          "label": "Vial of Symbiosis: size of its bonuses (%)"
+          "label": "共生之瓶：其加成幅度（%）"
         },
         "vaalResonatorDrop": {
           "type": "integer",
           "default": 2250000,
           "min": 0,
           "max": 1000000000,
-          "label": "Vaal Resonator drop chance: 1 in",
-          "description": "On a corrupted rare: takes Fossils from the inventory, rerolls the item by their rules and gives it a new Vaal implicit, or destroys it."
+          "label": "瓦尔共鸣器掉落几率：每",
+          "description": "对腐化稀有物品使用：从背包取用化石，按其规则重铸物品并赋予新的瓦尔固定词缀，或将其摧毁。"
         },
         "vaalResonatorFossils": {
           "type": "integer",
           "default": 2,
           "min": 0,
           "max": 2,
-          "label": "Vaal Resonator: different Fossils it needs"
+          "label": "瓦尔共鸣器：所需的化石种类数"
         },
         "vaalResonatorDestroy": {
           "type": "integer",
           "default": 50,
           "min": 0,
           "max": 100,
-          "label": "Vaal Resonator: chance to destroy the item (%)"
+          "label": "瓦尔共鸣器：摧毁物品的几率（%）"
         },
         "chiselDrop": {
           "type": "integer",
           "default": 400000,
           "min": 0,
           "max": 1000000000,
-          "label": "Scribe's Chisel drop chance: 1 in",
-          "description": "Locks an item to a modifier tag: the next currency used on it must add, remove or reroll a modifier with that tag. /exciting chisel fire chooses the tag for the next one; otherwise a random tag of the item's modifiers."
+          "label": "抄写员凿子掉落几率：每",
+          "description": "将物品锁定到某个词缀标签：下一次对其使用的通货必须添加、移除或重铸带该标签的词缀。/exciting chisel fire 为下一次选择标签；否则随机选取物品词缀的一个标签。"
         },
         "compassDrop": {
           "type": "integer",
           "default": 55000,
           "min": 0,
           "max": 1000000000,
-          "label": "Compass of Heresy drop chance: 1 in",
-          "description": "Inverts the downside of one allocated Atlas keystone for the next maps. /exciting heresy <keystone> chooses it. Needs the local server build's Atlas hook."
+          "label": "异端罗盘掉落几率：每",
+          "description": "在接下来的地图中反转一个已分配的图鉴基石天赋的负面效果。/exciting heresy <keystone> 可进行选择。需要本地服务器版本的图鉴钩子。"
         },
         "heresyMaps": {
           "type": "integer",
           "default": 10,
           "min": 0,
           "max": 1000,
-          "label": "Compass of Heresy: maps a Compass lasts",
-          "description": "Compasses on the same keystone add up; one on another keystone replaces what was left."
+          "label": "异端罗盘：单个罗盘持续的地图数",
+          "description": "同一基石天赋上的罗盘会叠加；用在另一基石天赋上的会替换其剩余效果。"
         },
         "heresyPossessedMore": {
           "type": "integer",
           "default": 85,
           "min": 0,
           "max": 1000,
-          "label": "Compass of Heresy: rare monsters more likely Possessed (%)",
-          "description": "Applied to the map's own chance."
+          "label": "异端罗盘：稀有怪物更易被附身（%）",
+          "description": "叠加到地图自身的几率上。"
         },
         "heresyPossessedBase": {
           "type": "integer",
           "default": 85,
           "min": 0,
           "max": 100,
-          "label": "Compass of Heresy: Possessed chance in a map that has none (%)"
+          "label": "异端罗盘：本无附身几率的地图中的附身几率（%）"
         },
         "heresies": {
           "type": "list",
@@ -1060,38 +1060,38 @@
             "Unfettered Concentration: map_extra_content_has_no_base_chance_to_spawn=0, map_extra_content_maximum_is_one=0",
             "Fear of the Light: map_necropolis_allflame_embers_cannot_drop=0, map_necropolis_no_lantern=0"
           ],
-          "label": "Compass of Heresy: the inversions",
-          "description": "One keystone per line: its name, a colon, then the stats of its node while inverted (stat=value, 0 takes the stat away). A keystone not listed cannot be inverted."
+          "label": "异端罗盘：反转内容",
+          "description": "每行一个基石天赋：其名称、一个冒号，然后是反转后该节点的属性（属性=数值，0 表示移除该属性）。未列出的基石天赋无法反转。"
         },
         "pendulumDrop": {
           "type": "integer",
           "default": 10000,
           "min": 0,
           "max": 1000000000,
-          "label": "Cartographer's Pendulum drop chance: 1 in",
-          "description": "Only from monsters of the level below or higher. On a rare map: its modifiers grow and Atlas Notables have more effect in it."
+          "label": "制图师钟摆掉落几率：每",
+          "description": "仅从等级不低于此值的怪物掉落。对稀有地图：其词缀成长，异界天赋树核心天赋在其中效果更强。"
         },
         "pendulumLevel": {
           "type": "integer",
           "default": 83,
           "min": 0,
           "max": 100,
-          "label": "Cartographer's Pendulum: monster level it drops from",
-          "description": "83 is a tier 16 map."
+          "label": "制图师钟摆：掉落所需怪物等级",
+          "description": "83 为 16 阶地图。"
         },
         "pendulumBoss": {
           "type": "integer",
           "default": 60,
           "min": 0,
           "max": 1000000000,
-          "label": "Cartographer's Pendulum: 1 in this many unique monsters of that level"
+          "label": "制图师钟摆：该等级下每 N 个传奇怪物中 1 个"
         },
         "pendulumSpecialBoss": {
           "type": "integer",
           "default": 25,
           "min": 0,
           "max": 1000000000,
-          "label": "Cartographer's Pendulum: 1 in this many unique monsters of the areas below"
+          "label": "制图师钟摆：下列区域中每 N 个传奇怪物中 1 个"
         },
         "pendulumAreas": {
           "type": "list",
@@ -1103,16 +1103,16 @@
             "PromenadeUnique",
             "Tier4_6Unique"
           ],
-          "label": "Cartographer's Pendulum: areas where it drops far more often",
-          "description": "Parts of WorldAreas ids: the Hall of Grandmasters to start."
+          "label": "制图师钟摆：掉落率高得多的区域",
+          "description": "WorldAreas ID 的片段：从宗师大厅开始。"
         },
         "pendulumNightmareBoss": {
           "type": "integer",
           "default": 2,
           "min": 0,
           "max": 1000000000,
-          "label": "Cartographer's Pendulum: 1 in this many unique monsters of a tier 17 map",
-          "description": "1: always."
+          "label": "制图师钟摆：17 阶地图中每 N 个传奇怪物中 1 个",
+          "description": "1：始终掉落。"
         },
         "pendulumNightmareAreas": {
           "type": "list",
@@ -1127,37 +1127,37 @@
             "MapWorldsSanctuary",
             "MapWorldsZiggurat"
           ],
-          "label": "Cartographer's Pendulum: the tier 17 maps",
-          "description": "WorldAreas ids."
+          "label": "制图师钟摆：17 阶地图",
+          "description": "WorldAreas 的 ID。"
         },
         "pendulumMin": {
           "type": "integer",
           "default": 75,
           "min": 0,
           "max": 10000,
-          "label": "Cartographer's Pendulum: least more effect of Atlas Notables (%)"
+          "label": "制图师钟摆：异界天赋树核心天赋最少增强（%）"
         },
         "pendulumMax": {
           "type": "integer",
           "default": 150,
           "min": 0,
           "max": 10000,
-          "label": "Cartographer's Pendulum: most more effect of Atlas Notables (%)"
+          "label": "制图师钟摆：异界天赋树核心天赋最多增强（%）"
         },
         "pendulumModPercent": {
           "type": "integer",
           "default": 200,
           "min": 0,
           "max": 1000,
-          "label": "Cartographer's Pendulum: the map's modifiers become this much (%)"
+          "label": "制图师钟摆：地图词缀变为原来的（%）"
         },
         "blueprintDrop": {
           "type": "integer",
           "default": 1925000,
           "min": 0,
           "max": 1000000000,
-          "label": "Blueprint of the Forged drop chance: 1 in",
-          "description": "It drops only from monsters inside a Heist, and works anywhere. A unique becomes a Twisted Replica: the same unique with some of its lines twisted (another element with its ailment, aura and herald; another defence, charge, weapon, support gem, keystone, granted skill ... about 3,500 twists of 1,500 modifiers, twistedmods.json), sometimes a build-defining modifier borrowed from another unique of its class, and wider roll ranges."
+          "label": "伪造蓝图掉落几率：每",
+          "description": "它只从夺宝奇兵内的怪物掉落，且可在任意地点使用。一件传奇变为扭曲复制品：同一传奇的部分词条被扭曲（换成另一种元素及其异常、光环与先驱；换另一种防御、充能球、武器、辅助宝石、基石天赋、授予技能……1500 条词缀约 3500 种扭曲，见 twistedmods.json），有时会借用同类另一传奇的决定流派词缀，且掷骰范围更宽。"
         },
         "blueprintLook": {
           "type": "choice",
@@ -1176,84 +1176,84 @@
             "none"
           ],
           "default": "twisted",
-          "label": "Blueprint of the Forged: a Twisted Replica's look",
-          "description": "A foil effect, the shimmer the game gives relic uniques. twisted: this mod's own foil, sickly green into purple (content/twistedfoil.json); the Amethyst foil where the game data lacks it. A foil's name gives that foil. A foil's name gives that foil. elder or shaper gives that influence's item background instead, and the item then counts as having that influence. none: no mark."
+          "label": "伪造蓝图：扭曲复制品的外观",
+          "description": "箔光效果，即游戏赋予遗物传奇物品的光泽。twisted：本模组自带的箔光，病态绿过渡到紫（content/twistedfoil.json）；游戏数据缺失时使用紫水晶箔光。写出箔光名称即采用该箔光。写出箔光名称即采用该箔光。elder 或 shaper 则改为该势力的物品背景，且物品视为具有该势力。none：无标记。"
         },
         "blueprintChances": {
           "type": "text",
           "default": "100,30,10,1",
-          "label": "Blueprint of the Forged: chance of each twist (%)",
-          "description": "The first twist rolls at the first percent, the second at the next only if the first came, and so on; the last percent repeats. 100,30,10,1: always one, 30% a second, 10% a third, 1% a fourth, 1% each after that."
+          "label": "伪造蓝图：每种扭曲的几率（%）",
+          "description": "第一次扭曲按第一个百分比掷骰，第二次仅在第一次成功时按下一个百分比掷骰，依此类推；最后一个百分比重复。100,30,10,1：始终一条，30% 两条，10% 三条，1% 四条，其后每条 1%。"
         },
         "blueprintWiderPercent": {
           "type": "integer",
           "default": 25,
           "min": 0,
           "max": 200,
-          "label": "Blueprint of the Forged: replaced modifier ranges wider by (%)",
-          "description": "Each replaced/twisted modifier's low end goes that much lower and its high end that much higher. Untouched original lines keep their normal ranges."
+          "label": "伪造蓝图：被替换词缀的范围加宽（%）",
+          "description": "每条被替换／扭曲词缀的下限降低相应幅度，上限提高相应幅度。未改动的原始词条保留正常范围。"
         },
         "blueprintBorrowChance": {
           "type": "integer",
           "default": 2,
           "min": 0,
           "max": 100,
-          "label": "Blueprint of the Forged: random uncurated borrow chance (%)",
-          "description": "Default 0 (off): borrowed unique modifiers are curated per unique as their rarest weighted chase outcome in uniquetwists.json. Set above 0 only if you also want extra random same-class borrows during normal twists."
+          "label": "伪造蓝图：随机未筛选借用的几率（%）",
+          "description": "默认 0（关闭）：借用的传奇词缀在 uniquetwists.json 中按每件传奇物品精选为其最稀有的加权追求结果。仅当你还想在正常扭曲时额外随机借用同类词缀时，才设为大于 0。"
         },
         "blueprintUntested": {
           "type": "bool",
           "default": true,
-          "label": "Blueprint of the Forged: twists the server's code does not name",
-          "description": "Off: only twists whose stats the server's code or data names (about 1,700 of 3,500), so each line surely does something. On: every twist whose line the game can show; some may only show."
+          "label": "伪造蓝图：服务器代码未命名的扭曲",
+          "description": "关闭：仅服务器代码或数据命名了属性的扭曲（约 3500 中的 1700），因此每条词条必定生效。开启：游戏能显示的每条扭曲；有些可能仅供显示。"
         },
         "blueprintBorrowPool": {
           "type": "integer",
           "default": 8,
           "min": 1,
           "max": 200,
-          "label": "Blueprint of the Forged: how many best-fitting modifiers it borrows from",
-          "description": "Small: always close to the unique's theme. Large: wilder."
+          "label": "伪造蓝图：从多少条最贴合的词缀中借用",
+          "description": "小：始终贴近该传奇物品的主题。大：更为狂野。"
         },
         "blueprintRareTwistChance": {
           "type": "integer",
           "default": 20,
           "min": 0,
           "max": 100,
-          "label": "Twisted Replica: special unique-specific rare outcome chance (%)",
-          "description": "Every unique has 2 special thematic rare twisted outcomes (including signature mods such as Original Sin's nearby zero resistance or elemental-to-chaos conversion). 0: disabled."
+          "label": "扭曲复制品：传奇专属特殊稀有结果几率（%）",
+          "description": "每件传奇都有 2 个特殊的主题稀有扭曲结果（含标志性词缀，如原罪的附近敌人抗性归零或元素转混沌）。0：禁用。"
         },
         "blueprintCurioTwistedChance": {
           "type": "integer",
           "default": 25,
           "min": 0,
           "max": 100,
-          "label": "Grand Heist Curios: Twisted Replica chance in unique cases (%)",
-          "description": "Chance for Replica Unique or Heist Unique curio display cases at the end of a Grand Heist Blueprint wing to become a Twisted Replica. Never replaces trinkets, experimented bases, enchanted gear or currency."
+          "label": "大型夺宝奇兵珍品：传奇柜中扭曲复制品几率（%）",
+          "description": "大型夺宝奇兵蓝图某一翼末端，复制品传奇或夺宝奇兵传奇珍品展示柜变为扭曲复制品的几率。从不替换饰品、试验基底、附魔装备或通货。"
         },
         "blueprintCurioRareOrbChance": {
           "type": "integer",
           "default": 2,
           "min": 0,
           "max": 100,
-          "label": "Grand Heist Curios: rare Exciting Items orb chance in currency cases (%)",
-          "description": "Chance for currency curio display cases at the end of a Grand Heist Blueprint wing to contain rare Exciting Items orbs (Blueprint of the Forged, Eternal Orb, Radiant Orb, Reflecting Mist, Enshrinement Orb, Twin-Soul Orb, etc.). Half this chance on common currency stacks."
+          "label": "大型夺宝奇兵珍品：通货柜中稀有惊喜宝珠几率（%）",
+          "description": "大型夺宝奇兵蓝图某一翼末端的通货珍品展示柜内含稀有惊喜装备宝珠（伪造蓝图、永恒石、辉光宝珠、映照之雾、封存之石、双魂之石等）的几率。普通通货堆叠上为此几率的一半。"
         },
         "blueprintNaturalUniqueChance": {
           "type": "integer",
           "default": 200,
           "min": 0,
           "max": 1000000,
-          "label": "Twisted Replica: natural unique chance from any source (1 in X)",
-          "description": "Chance (1 in X) for any unique item from any source (monster drops, bosses, chests, strongboxes, reliquary vaults, league encounters, gambling, divination cards, Orb of Chance, Ancient Orb, Tainted Mythic Orb) to become a Twisted Replica automatically. 0: disabled. Default: 200 (1 in 200)."
+          "label": "扭曲复制品：任意来源的天然传奇几率（1/X）",
+          "description": "任意来源（怪物掉落、首领、宝箱、宝箱柜、圣物库、联盟遭遇、赌博、命运卡、机遇石、远古石、污秽神话石）的传奇物品自动变为扭曲复制品的几率（1/X）。0：禁用。默认：200（1/200）。"
         },
         "inkDrop": {
           "type": "integer",
           "default": 500000,
           "min": 0,
           "max": 1000000000,
-          "label": "Ink of the Ancestors drop chance: 1 in",
-          "description": "Right-click. A tattooed passive gets its own bonus back beside the tattoo's, and one small bonus from the list below. /exciting ink chooses the passive."
+          "label": "先祖之墨掉落几率：每",
+          "description": "右键使用。一个已刺青天赋会在刺青加成之外恢复其自身加成，并获得下方列表中的一项小加成。/exciting ink 可选择天赋。"
         },
         "inkBonuses": {
           "type": "list",
@@ -1273,36 +1273,36 @@
             "base_spell_suppression_chance_% 2",
             "life_regeneration_rate_per_minute_% 12"
           ],
-          "label": "Ink of the Ancestors: its small bonuses",
-          "description": "One per line: a stat (Stats.dat Id) and its value. An inked passive gets one at random."
+          "label": "先祖之墨：其小加成",
+          "description": "每行一项：一个属性（Stats.dat 的 ID）及其数值。被上墨的天赋随机获得一项。"
         },
         "parableDrop": {
           "type": "integer",
           "default": 3750000,
           "min": 0,
           "max": 1000000000,
-          "label": "Gemcutter's Parable drop chance: 1 in",
-          "description": "Corrupts an active skill gem and gives it one more tag, so that tag's supports apply to it. Needs the local server build's gem-tag hook."
+          "label": "切石匠寓言掉落几率：每",
+          "description": "腐化一颗主动技能宝石并为其增加一个标签，使该标签的辅助宝石可作用于它。需要本地服务器版本的宝石标签钩子。"
         },
         "parableLevel": {
           "type": "integer",
           "default": 20,
           "min": 1,
           "max": 40,
-          "label": "Gemcutter's Parable: gem level needed"
+          "label": "切石匠寓言：所需宝石等级"
         },
         "parableCostPercent": {
           "type": "integer",
           "default": 130,
           "min": 0,
           "max": 1000,
-          "label": "Gemcutter's Parable: higher cost (%)"
+          "label": "切石匠寓言：更高消耗（%）"
         },
         "parableKeepsQuality": {
           "type": "bool",
           "default": false,
-          "label": "Gemcutter's Parable keeps the gem's quality",
-          "description": "Off: quality becomes 0%."
+          "label": "切石匠寓言保留宝石品质",
+          "description": "关闭：品质变为 0%。"
         },
         "parableTags": {
           "type": "list",
@@ -1329,82 +1329,82 @@
             "Lightning: Lightning",
             "Chaos: Chaos"
           ],
-          "label": "Gemcutter's Parable: tags it can give",
-          "description": "One per line: the tag's name, a colon, then the skill types (ActiveSkillType Ids) that open that tag's supports."
+          "label": "切石匠寓言：可赋予的标签",
+          "description": "每行一项：标签名称、一个冒号，然后是开启该标签辅助宝石的技能类型（ActiveSkillType 的 ID）。"
         },
         "unwrittenDrop": {
           "type": "integer",
           "default": 18000000,
           "min": 0,
           "max": 1000000000,
-          "label": "Orb of the Unwritten drop chance: 1 in",
-          "description": "Merges two Rare items into an 8-mod item (4 prefixes, 4 suffixes) with both implicit sets and zero brick risk."
+          "label": "无名之石掉落几率：每",
+          "description": "将两件稀有物品合并为一件 8 词缀物品（4 前缀、4 后缀），保留两组的固定词缀且无报废风险。"
         },
         "kalandraTearsDrop": {
           "type": "integer",
           "default": 12000000,
           "min": 0,
           "max": 1000000000,
-          "label": "Tears of Kalandra drop chance: 1 in",
-          "description": "Turns a Corrupted or Mirrored Unique into a modifiable Rare keeping one signature modifier as a permanent implicit."
+          "label": "卡兰德拉之泪掉落几率：每",
+          "description": "将腐化或镜像的传奇物品变为可修改的稀有物品，并保留一条标志性词缀作为永久固定词缀。"
         },
         "apocryphaScarabDrop": {
           "type": "integer",
           "default": 2500000,
           "min": 0,
           "max": 1000000000,
-          "label": "Horned Scarab of the Apocrypha drop chance: 1 in",
-          "description": "Spawns an infused Uber Pinnacle Boss in your map dropping a Foil T0 Unique or Awakened Exceptional Gem."
+          "label": "伪经角圣甲虫掉落几率：每",
+          "description": "在你的地图中生成一只被灌注的终极巅峰首领，掉落箔光 T0 传奇物品或觉醒特殊宝石。"
         },
         "kaleidoscopeScarabDrop": {
           "type": "integer",
           "default": 3000000,
           "min": 0,
           "max": 1000000000,
-          "label": "Horned Scarab of the Kaleidoscope drop chance: 1 in",
-          "description": "Stops other Scarabs in the Map Device from being consumed and multiplies their effects by empty slots or distinct Scarabs."
+          "label": "万花筒角圣甲虫掉落几率：每",
+          "description": "阻止地图装置中的其他圣甲虫被消耗，并按空槽数或不同圣甲虫数倍增其效果。"
         }
       }
     },
     "symbiotic": {
       "type": "group",
-      "label": "Symbiotic pairs",
-      "description": "A unique monster or a strongbox sometimes drops two linked rares of different kinds. Some of each one's modifiers are fractured, and each one's note names its pair and its Resonance: a set effect that is only there while both are worn. /exciting pair makes the next monster killed drop one.",
+      "label": "共生配对",
+      "description": "传奇怪物或宝箱有时会掉落两件相连的不同种类稀有物品。每件物品的部分词缀为破裂词缀，且各自的说明会注明其配对与共鸣：一种仅在两件同时装备时才存在的套装效果。/exciting pair 使下一次击杀的怪物掉落一对。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Symbiotic pairs drop"
+          "label": "共生配对掉落"
         },
         "bossChance": {
           "type": "integer",
           "default": 150,
           "min": 0,
           "max": 100000000,
-          "label": "1 in this many unique monsters",
-          "description": "0: never."
+          "label": "每 N 个传奇怪物中 1 个",
+          "description": "0：从不。"
         },
         "strongboxChance": {
           "type": "integer",
           "default": 150,
           "min": 0,
           "max": 100000000,
-          "label": "1 in this many strongboxes",
-          "description": "0: never."
+          "label": "每 N 个宝箱中 1 个",
+          "description": "0：从不。"
         },
         "modifiers": {
           "type": "integer",
           "default": 6,
           "min": 1,
           "max": 6,
-          "label": "Modifiers on each item"
+          "label": "每件物品上的词缀数"
         },
         "fractured": {
           "type": "integer",
           "default": 3,
           "min": 0,
           "max": 6,
-          "label": "Of them fractured"
+          "label": "其中为破裂词缀的数量"
         },
         "classes": {
           "type": "list",
@@ -1413,16 +1413,16 @@
             "minLength": 1
           },
           "default": [
-            "Ring",
-            "Amulet",
-            "Belt",
-            "Helmet",
-            "Gloves",
-            "Boots",
+            "戒指",
+            "项链",
+            "腰带",
+            "头盔",
+            "手套",
+            "靴子",
             "Body Armour"
           ],
-          "label": "Item classes a pair is made of",
-          "description": "Two different ones each time, so both can be worn."
+          "label": "配对所由构成的物品类别",
+          "description": "每次为两种不同的类别，以便两件都能装备。"
         },
         "resonances": {
           "type": "list",
@@ -1445,166 +1445,166 @@
             "Ruin: damage_+% 60",
             "Stonehide: base_additional_physical_damage_reduction_% 12"
           ],
-          "label": "Resonances",
-          "description": "One per line: a name, a colon, then stats (Stats.dat Ids) with their values, separated by commas. A pair gets one at random; changing a line changes the pairs that already carry that name."
+          "label": "共鸣",
+          "description": "每行一项：一个名称、一个冒号，然后是带数值的属性（Stats.dat 的 ID），以逗号分隔。配对随机获得一项；修改某行会改变已带该名称的配对。"
         },
         "announce": {
           "type": "bool",
           "default": true,
-          "label": "Say so in chat when a pair drops"
+          "label": "配对掉落时在聊天中提示"
         }
       }
     },
     "volatileItems": {
       "type": "group",
-      "label": "Volatile items",
-      "description": "In corrupted maps a rare weapon, armour piece or piece of jewellery sometimes drops Volatile: identified, with 7 or 8 modifiers, and a time written on it. Use a Divine Orb on it before the time runs out and it stays for good, but nothing can modify it again; otherwise it vanishes, wherever it is. /exciting volatile makes the next such drop Volatile.",
+      "label": "易逝物品",
+      "description": "在腐化地图中，稀有武器、护甲或饰品有时会以易逝状态掉落：已鉴定，带 7 或 8 条词缀，且写有倒计时。在时间耗尽前对其使用神圣石可使其永久保留，但此后任何手段都不能再修改它；否则无论身在何处都会消失。/exciting volatile 使下一次此类掉落为易逝物品。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Volatile items drop"
+          "label": "易逝物品掉落"
         },
         "chance": {
           "type": "integer",
           "default": 3000,
           "min": 0,
           "max": 100000000,
-          "label": "1 in this many rare drops in a corrupted map",
-          "description": "0: never."
+          "label": "腐化地图中每 N 次稀有掉落中 1 次",
+          "description": "0：从不。"
         },
         "seconds": {
           "type": "integer",
           "default": 360,
           "min": 10,
           "max": 86400,
-          "label": "Seconds before it vanishes"
+          "label": "消失前的秒数"
         },
         "minModifiers": {
           "type": "integer",
           "default": 7,
           "min": 1,
           "max": 12,
-          "label": "Fewest modifiers"
+          "label": "最少词缀数"
         },
         "maxModifiers": {
           "type": "integer",
           "default": 8,
           "min": 1,
           "max": 12,
-          "label": "Most modifiers"
+          "label": "最多词缀数"
         },
         "bestTiersAtLevel": {
           "type": "integer",
           "default": 83,
           "min": 1,
           "max": 100,
-          "label": "Good tiers only from this item level",
-          "description": "83 is a tier 16 map. Below it any tier can roll."
+          "label": "从此物品等级起才有好阶位",
+          "description": "83 为 16 阶地图。低于此等级时任意阶位都可掷出。"
         },
         "worstTier": {
           "type": "integer",
           "default": 4,
           "min": 1,
           "max": 20,
-          "label": "Worst tier at that level",
-          "description": "5: every modifier is tier 5 or better of those the item level allows."
+          "label": "该等级下的最差阶位",
+          "description": "5：每条词缀都是物品等级允许阶位中的第 5 阶或更好。"
         },
         "stabilisedIsCorrupted": {
           "type": "bool",
           "default": true,
-          "label": "A stabilised item is corrupted",
-          "description": "On: the game itself then refuses the crafting bench and the like. Off: only currencies are refused."
+          "label": "稳定后的物品为腐化状态",
+          "description": "开启：此后游戏本身会拒绝工艺台等操作。关闭：仅拒绝通货。"
         },
         "warnings": {
           "type": "bool",
           "default": true,
-          "label": "Warnings at 60 and 15 seconds"
+          "label": "在 60 秒与 15 秒时警告"
         }
       }
     },
     "limitBreakOrb": {
       "type": "group",
-      "label": "Limit Break Orb",
-      "description": "A currency of this mod's own (content/limitbreakorb.json): one more socket than the item could have, up to the most below. The game's own socket limits stay as they are, so this orb is the only way past them.",
+      "label": "突破极限石",
+      "description": "本模组自带的通货（content/limitbreakorb.json）：比物品原本可拥有的多一个插槽，最多不超过下述数量。游戏自身的插槽上限保持不变，因此该石是突破上限的唯一途径。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Limit Break Orbs drop and work"
+          "label": "突破极限石掉落并生效"
         },
         "dropChance": {
           "type": "integer",
           "default": 1200000,
           "min": 1,
           "max": 100000000,
-          "label": "Drop chance: 1 in",
-          "description": "Per normal monster killed; magic monsters 3 times as likely, rare 6, unique 10."
+          "label": "掉落几率：每",
+          "description": "按击杀的普通怪物计算；魔法怪物的几率是 3 倍，稀有 6 倍，传奇 10 倍。"
         },
         "max": {
           "type": "integer",
           "default": 6,
           "min": 1,
           "max": 6,
-          "label": "Most sockets it gives"
+          "label": "可提供的最大插槽数"
         },
         "anyItem": {
           "type": "bool",
           "default": true,
-          "label": "Also corrupted and mirrored items"
+          "label": "也包含腐化与镜像物品"
         },
         "linkNew": {
           "type": "bool",
           "default": true,
-          "label": "The new socket is linked",
-          "description": "On: it joins the item's last link group. Off: it comes unlinked, for a Fusing to link."
+          "label": "新插槽为已连接",
+          "description": "开启：它并入物品最后一组连接。关闭：它未连接，需用链接石连接。"
         }
       }
     },
     "krangleOrb": {
       "type": "group",
-      "label": "Krangle Orb",
-      "description": "A currency of this mod's own (content/krangleorb.json): the Blood Crucible's and Dream Furnace's transform. The item or map becomes corrupted and gets one Scourge upside and one downside, replacing a pair it had. Off by default; turn on here if you want Krangle Orbs to drop.",
+      "label": "克拉格尔石",
+      "description": "本模组自带的通货（content/krangleorb.json）：血色坩埚与梦之熔炉的转化。物品或地图变为腐化并获得一条异度天灾正面效果与一条负面效果，替换其原有的一对。默认关闭；若想让克拉格尔石掉落请在此开启。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": false,
-          "label": "Krangle Orbs drop and work"
+          "label": "克拉格尔石掉落并生效"
         },
         "dropChance": {
           "type": "integer",
           "default": 9000,
           "min": 1,
           "max": 100000000,
-          "label": "Drop chance: 1 in",
-          "description": "Per normal monster killed; magic monsters 3 times as likely, rare 6, unique 10."
+          "label": "掉落几率：每",
+          "description": "按击杀的普通怪物计算；魔法怪物的几率是 3 倍，稀有 6 倍，传奇 10 倍。"
         },
         "tier4": {
           "type": "integer",
           "default": 8,
           "min": 1,
           "max": 100000,
-          "label": "Tier 4: 1 in",
-          "description": "Of the transforms at item level 68 or more, how many are tier 4 (the strongest upsides)."
+          "label": "第 4 阶：每",
+          "description": "在物品等级 68 及以上的转化中，有多少为第 4 阶（最强的正面效果）。"
         },
         "rarities": {
           "type": "choices",
           "options": [
             {
               "value": "normal",
-              "label": "Normal"
+              "label": "普通"
             },
             {
               "value": "magic",
-              "label": "Magic"
+              "label": "魔法"
             },
             {
               "value": "rare",
-              "label": "Rare"
+              "label": "稀有"
             },
             {
               "value": "unique",
-              "label": "Unique"
+              "label": "传奇"
             }
           ],
           "default": [
@@ -1612,119 +1612,119 @@
             "rare",
             "unique"
           ],
-          "label": "Items it works on",
-          "description": "The Blood Crucible took rares (uniques with a skill of its tree)."
+          "label": "可用于的物品",
+          "description": "血色坩埚接受稀有物品（带其天赋树技能的传奇物品）。"
         },
         "maps": {
           "type": "bool",
           "default": true,
-          "label": "Works on maps"
+          "label": "可用于地图"
         }
       }
     },
     "legacyMods": {
       "type": "group",
-      "label": "Legacy affixes",
-      "description": "Modifiers that could roll in an older patch (3.9 to 3.19 data, and ones that no longer roll at all) and no longer do, such as item quantity on amulets and rings. The list is legacymods.json in this mod's folder: remove a line to stop one. They do not make an item exciting.",
+      "label": "遗产词缀",
+      "description": "在旧版本（3.9 至 3.19 数据，以及完全不再出现的）中可掷出、如今不再出现的词缀，例如项链与戒指上的物品数量。列表为本模组文件夹中的 legacymods.json：删除一行即可停用某条。它们不会使物品成为惊喜装备。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Legacy affixes drop"
+          "label": "遗产词缀掉落"
         },
         "chance": {
           "type": "integer",
           "default": 800,
           "min": 1,
           "max": 100000000,
-          "label": "Chance per item: 1 in",
-          "description": "Of the magic and rare drops that can take one."
+          "label": "每件物品的几率：每",
+          "description": "在可获得一条遗产词缀的魔法与稀有掉落中。"
         },
         "rarities": {
           "type": "choices",
           "options": [
             {
               "value": "magic",
-              "label": "Magic"
+              "label": "魔法"
             },
             {
               "value": "rare",
-              "label": "Rare"
+              "label": "稀有"
             }
           ],
           "default": [
             "magic",
             "rare"
           ],
-          "label": "Items that can get one"
+          "label": "可获得遗产词缀的物品"
         },
         "most": {
           "type": "integer",
           "default": 1,
           "min": 1,
           "max": 6,
-          "label": "Legacy affixes per item"
+          "label": "每件物品的遗产词缀数"
         },
         "replace": {
           "type": "bool",
           "default": true,
-          "label": "Replace an affix when the item is full",
-          "description": "Off: a full item only gets one on its free side."
+          "label": "物品已满时替换一条词缀",
+          "description": "关闭：已满的物品只在其空余一侧获得一条。"
         },
         "mark": {
           "type": "bool",
           "default": true,
-          "label": "Legacy mark",
-          "description": "The item gets the Legacy mark, and the loot filters show it with an orange border and an orange beam (needs content/legacymarker.json applied)."
+          "label": "遗产标记",
+          "description": "物品获得遗产标记，物品过滤器以橙色边框与橙色光柱显示它（需应用 content/legacymarker.json）。"
         }
       }
     },
     "recombinators": {
       "type": "group",
-      "label": "Recombinators",
-      "description": "The Sentinel league's Armour, Weapon and Jewellery Recombinators, as strong as in 3.18. Use one on an item, then on a second item of the same class: both are destroyed and one is made from their properties. Each later change (nerf) is a switch below, off by default.",
+      "label": "重组器",
+      "description": "哨兵联盟的护甲、武器与饰品重组器，强度与 3.18 版本相同。对一件物品使用，再对同类的第二件物品使用：两者都被销毁，并由其属性生成一件。此后的每项改动（削弱）都是下方的一个开关，默认关闭。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Recombinators drop and work"
+          "label": "重组器掉落并生效"
         },
         "armourDrop": {
           "type": "integer",
           "default": 100000,
           "min": 0,
           "max": 100000000,
-          "label": "Armour Recombinator drop chance: 1 in",
-          "description": "Per normal monster killed; magic 3 times as likely, rare 6, unique 10. 0: never."
+          "label": "护甲重组器掉落几率：每",
+          "description": "按击杀的普通怪物计算；魔法 3 倍，稀有 6 倍，传奇 10 倍。0：从不。"
         },
         "weaponDrop": {
           "type": "integer",
           "default": 200000,
           "min": 0,
           "max": 100000000,
-          "label": "Weapon Recombinator drop chance: 1 in"
+          "label": "武器重组器掉落几率：每"
         },
         "jewelleryDrop": {
           "type": "integer",
           "default": 300000,
           "min": 0,
           "max": 100000000,
-          "label": "Jewellery Recombinator drop chance: 1 in"
+          "label": "饰品重组器掉落几率：每"
         },
         "rarities": {
           "type": "choices",
           "options": [
             {
               "value": "normal",
-              "label": "Normal"
+              "label": "普通"
             },
             {
               "value": "magic",
-              "label": "Magic"
+              "label": "魔法"
             },
             {
               "value": "rare",
-              "label": "Rare"
+              "label": "稀有"
             }
           ],
           "default": [
@@ -1732,406 +1732,406 @@
             "magic",
             "rare"
           ],
-          "label": "Items they combine"
+          "label": "它们可组合的物品"
         },
         "corrupted": {
           "type": "bool",
           "default": true,
-          "label": "Combine corrupted items",
-          "description": "3.18: yes. 3.26 stopped it."
+          "label": "组合腐化物品",
+          "description": "3.18：可以。3.26 停止了这一行为。"
         },
         "mirrored": {
           "type": "bool",
           "default": true,
-          "label": "Combine mirrored items",
-          "description": "3.18: yes (the result is not mirrored). 3.19 stopped it."
+          "label": "组合镜像物品",
+          "description": "3.18：可以（结果不镜像）。3.19 停止了这一行为。"
         },
         "averageItemLevel": {
           "type": "bool",
           "default": true,
-          "label": "Item level is the two items' average",
-          "description": "3.18: the average. 3.30: the chosen base's own."
+          "label": "物品等级为两件物品的平均值",
+          "description": "3.18：取平均值。3.30：取所选基底自身的等级。"
         },
         "selection": {
           "type": "choice",
           "options": [
             {
               "value": "equal",
-              "label": "Every modifier as likely (3.18)"
+              "label": "每条词缀等概率（3.18）"
             },
             {
               "value": "common",
-              "label": "Common modifiers more likely"
+              "label": "常见词缀更可能出现"
             },
             {
               "value": "rare",
-              "label": "Rarer modifiers more likely (3.25.1)"
+              "label": "稀有词缀更可能出现（3.25.1）"
             }
           ],
           "default": "equal",
-          "label": "Which modifiers are kept"
+          "label": "保留哪些词缀"
         },
         "sentinelChance": {
           "type": "integer",
           "default": 50,
           "min": 0,
           "max": 100000,
-          "label": "Sentinel modifier: 1 in",
-          "description": "3.18: about 1 in 50 results got one of the 52 Sentinel-only modifiers (keystones on body armours, +1 maximum charges on rings ...). 0: never (3.25)."
+          "label": "哨兵词缀：每",
+          "description": "3.18：约每 50 次结果中有 1 次获得 52 条哨兵专属词缀之一（胸甲上的基石天赋、戒指上的最大充能球 +1……）。0：从不（3.25）。"
         },
         "tierUp": {
           "type": "integer",
           "default": 5,
           "min": 0,
           "max": 100,
-          "label": "Chance a modifier goes up a tier (%)",
-          "description": "3.18 moved tiers up or down at random; 3.25 stopped it."
+          "label": "词缀提升一阶的几率（%）",
+          "description": "3.18 会随机上下移动阶位；3.25 停止了这一行为。"
         },
         "tierDown": {
           "type": "integer",
           "default": 5,
           "min": 0,
           "max": 100,
-          "label": "Chance a modifier goes down a tier (%)"
+          "label": "词缀降低一阶的几率（%）"
         },
         "keepFractured": {
           "type": "bool",
           "default": true,
-          "label": "Fractured modifiers stay fractured",
-          "description": "3.18: up to 6 fractured modifiers on one item."
+          "label": "破裂词缀保持破裂",
+          "description": "3.18：一件物品上最多 6 条破裂词缀。"
         },
         "modGroups": {
           "type": "bool",
           "default": false,
-          "label": "Two modifiers of one group cannot both be kept",
-          "description": "Off: as 3.18's bug, which 3.19 fixed, sometimes allowed."
+          "label": "同一组的两条词缀不能同时保留",
+          "description": "关闭：如 3.18 的错误（3.19 已修复），有时允许。"
         },
         "nativeOnly": {
           "type": "bool",
           "default": false,
-          "label": "Nerf: only modifiers the base can roll",
-          "description": "3.25: a modifier the chosen base could not roll is dropped (spell suppression on a strength base ...)."
+          "label": "削弱：只保留基底可掷出的词缀",
+          "description": "3.25：所选基底无法掷出的词缀会被丢弃（力量基底上的法术压制……）。"
         },
         "nonNativeCount": {
           "type": "bool",
           "default": true,
-          "label": "Nerf off: dropped modifiers still count",
-          "description": "With the nerf above: on, they still raise the number of modifiers (3.25); off, they do not (3.30)."
+          "label": "关闭削弱：丢弃的词缀仍计入",
+          "description": "在上述削弱开启时：开启则它们仍计入词缀数量（3.25）；关闭则不计入（3.30）。"
         },
         "oneExclusive": {
           "type": "bool",
           "default": false,
-          "label": "Nerf: only one exclusive modifier",
-          "description": "3.25: one crafted, essence, veiled, delve, incursion or breach modifier at most."
+          "label": "削弱：仅限一条专属词缀",
+          "description": "3.25：最多一条工艺、精华、隐匿、挖矿、穿越或裂隙词缀。"
         },
         "fracturedNeedsFracturedBase": {
           "type": "bool",
           "default": false,
-          "label": "Nerf: fractured modifiers need a fractured base",
+          "label": "削弱：破裂词缀需要破裂基底",
           "description": "3.25."
         }
       }
     },
     "defiledOrb": {
       "type": "group",
-      "label": "Defiled Vaal Orb",
-      "description": "A currency of this mod's own (content/defiledorb.json): corrupts a corrupted item a second time. Gems can reach two levels over their cap (22) or have their quality moved again; gear can get a second corrupted implicit or another Vaal Orb outcome; a map, jewel or flask that dropped corrupted gets a Vaal Orb's outcome.",
+      "label": "亵渎瓦尔石",
+      "description": "本模组自带的通货（content/defiledorb.json）：对已腐化的物品二次腐化。宝石可超出等级上限两级（22）或再次改变品质；装备可获得第二条腐化固定词缀或另一个瓦尔石结果；掉落时已腐化的地图、珠宝或药剂会获得一个瓦尔石结果。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Defiled Vaal Orbs drop and work"
+          "label": "亵渎瓦尔石掉落并生效"
         },
         "sideAreaMonsters": {
           "type": "integer",
           "default": 4000,
           "min": 0,
           "max": 100000000,
-          "label": "Vaal side area monsters: 1 in",
-          "description": "Magic 3 times as likely, rare 6, unique 10. 0: never."
+          "label": "瓦尔支线区域怪物：每",
+          "description": "魔法 3 倍，稀有 6 倍，传奇 10 倍。0：从不。"
         },
         "vessel": {
           "type": "integer",
           "default": 150,
           "min": 0,
           "max": 100000,
-          "label": "Vaal side area chests (the vessel at the end): 1 in"
+          "label": "瓦尔支线区域宝箱（尽头的容器）：每"
         },
         "corruptedMapMonsters": {
           "type": "integer",
           "default": 12000,
           "min": 0,
           "max": 100000000,
-          "label": "Monsters in corrupted maps: 1 in",
-          "description": "While Vaal side areas do not work."
+          "label": "腐化地图中的怪物：每",
+          "description": "当瓦尔支线区域不生效时。"
         },
         "corruptedStrongbox": {
           "type": "integer",
           "default": 1500,
           "min": 0,
           "max": 100000,
-          "label": "Corrupted strongboxes: 1 in"
+          "label": "腐化宝箱：每"
         },
         "anyItem": {
           "type": "bool",
           "default": true,
-          "label": "Also mirrored items"
+          "label": "也包含镜像物品"
         },
         "levelsOver": {
           "type": "integer",
           "default": 3,
           "min": 0,
           "max": 10,
-          "label": "Gem levels over the cap it can reach",
-          "description": "2: a level 20 gem can reach 22."
+          "label": "宝石可超出上限的等级",
+          "description": "2：20 级宝石可达 22 级。"
         },
         "qualityCap": {
           "type": "integer",
           "default": 30,
           "min": 0,
           "max": 100,
-          "label": "Gem quality cap (%)"
+          "label": "宝石品质上限（%）"
         },
         "nothing": {
           "type": "integer",
           "default": 25,
           "min": 0,
           "max": 10000,
-          "label": "Gem: no change (weight)"
+          "label": "宝石：无变化（权重）"
         },
         "level": {
           "type": "integer",
           "default": 25,
           "min": 0,
           "max": 10000,
-          "label": "Gem: level up or down (weight)"
+          "label": "宝石：升级或降级（权重）"
         },
         "quality": {
           "type": "integer",
           "default": 25,
           "min": 0,
           "max": 10000,
-          "label": "Gem: quality up or down by 1 to 10 (weight)"
+          "label": "宝石：品质上下 1 至 10（权重）"
         },
         "vaalGem": {
           "type": "integer",
           "default": 25,
           "min": 0,
           "max": 10000,
-          "label": "Gem: its Vaal gem (weight)"
+          "label": "宝石：其瓦尔宝石（权重）"
         },
         "secondImplicit": {
           "type": "integer",
           "default": 34,
           "min": 0,
           "max": 10000,
-          "label": "Gear: a second corrupted implicit (weight)"
+          "label": "装备：第二条腐化固定词缀（权重）"
         },
         "vaalOutcome": {
           "type": "integer",
           "default": 33,
           "min": 0,
           "max": 10000,
-          "label": "Gear: a Vaal Orb outcome (weight)"
+          "label": "装备：瓦尔石结果（权重）"
         },
         "gearNothing": {
           "type": "integer",
           "default": 33,
           "min": 0,
           "max": 10000,
-          "label": "Gear: no change (weight)"
+          "label": "装备：无变化（权重）"
         },
         "mostCorruptedImplicits": {
           "type": "integer",
           "default": 3,
           "min": 1,
           "max": 10,
-          "label": "Most corrupted implicits on one item"
+          "label": "一件物品上最多的腐化固定词缀数"
         }
       }
     },
     "reflectingMist": {
       "type": "group",
-      "label": "Reflecting Mist",
-      "description": "The server has no use of its own for Reflecting Mist: this mod gives it one. The item becomes two mirrored halves; each explicit modifier's values are multiplied by one roll, positive on one half and reflected (negative) on the other. content/reflectingmist.json lets the client offer it on any magic, rare or unique item.",
+      "label": "映照之雾",
+      "description": "服务器本身没有映照之雾的用途：本模组为其赋予一个。物品变为两个镜像半体；每条词缀的数值乘以一个掷骰值，在一半为正，在另一半被映照（为负）。content/reflectingmist.json 使客户端可对任意魔法、稀有或传奇物品使用它。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Reflecting Mist drops and works"
+          "label": "映照之雾掉落并生效"
         },
         "dropChance": {
           "type": "integer",
           "default": 150000,
           "min": 0,
           "max": 100000000,
-          "label": "Drop chance: 1 in",
-          "description": "Per monster killed of the kind below; magic 3 times as likely, rare 6, unique 10. 0: never."
+          "label": "掉落几率：每",
+          "description": "按击杀下列种类的怪物计算；魔法 3 倍，稀有 6 倍，传奇 10 倍。0：从不。"
         },
         "dropsFrom": {
           "type": "choice",
           "options": [
             {
               "value": "delirium",
-              "label": "Delirium monsters"
+              "label": "惊悸迷雾怪物"
             },
             {
               "value": "any",
-              "label": "Any monster"
+              "label": "任意怪物"
             },
             {
               "value": "bosses",
-              "label": "Bosses (unique monsters) only"
+              "label": "仅限首领（传奇怪物）"
             }
           ],
           "default": "any",
-          "label": "It drops from"
+          "label": "掉落自"
         },
         "items": {
           "type": "choice",
           "options": [
             {
               "value": "jewellery",
-              "label": "Rare rings and amulets (the game's)"
+              "label": "稀有戒指与项链（游戏原生的）"
             },
             {
               "value": "nonunique",
-              "label": "Any non-unique item with modifiers"
+              "label": "任意带词缀的非传奇物品"
             },
             {
               "value": "any",
-              "label": "Any item, uniques too"
+              "label": "任意物品，也含传奇"
             }
           ],
           "default": "any",
-          "label": "Items it reflects"
+          "label": "可映照的物品"
         },
         "minPercent": {
           "type": "integer",
           "default": 140,
           "min": 1,
           "max": 10000,
-          "label": "Smallest modifier effect (%)",
-          "description": "3.29: 130 to 160 in steps of 1. Before 3.29: 150 to 210 in steps of 2.5."
+          "label": "最小词缀效果（%）",
+          "description": "3.29：130 至 160，步长 1。3.29 之前：150 至 210，步长 2.5。"
         },
         "maxPercent": {
           "type": "integer",
           "default": 250,
           "min": 1,
           "max": 10000,
-          "label": "Largest modifier effect (%)",
-          "description": "250 for more variance, and so on."
+          "label": "最大词缀效果（%）",
+          "description": "250 可获得更大差异，依此类推。"
         },
         "stepPercent": {
           "type": "integer",
           "default": 1,
           "min": 1,
           "max": 1000,
-          "label": "Step (%)"
+          "label": "步长（%）"
         },
         "balanced": {
           "type": "integer",
           "default": 80,
           "min": 0,
           "max": 100,
-          "label": "Chance the halves split evenly (%)",
-          "description": "The game's: about 92% of 6-modifier items split 3 and 3."
+          "label": "两半均分的几率（%）",
+          "description": "游戏原生：约 92% 的 6 词缀物品按 3 与 3 分配。"
         },
         "corrupted": {
           "type": "bool",
           "default": true,
-          "label": "Also corrupted items (twice corrupted too)"
+          "label": "也包含腐化物品（含二次腐化）"
         },
         "mirrored": {
           "type": "bool",
           "default": false,
-          "label": "Also mirrored items"
+          "label": "也包含镜像物品"
         },
         "influenced": {
           "type": "bool",
           "default": true,
-          "label": "Also influenced items"
+          "label": "也包含带势力的物品"
         },
         "veiled": {
           "type": "bool",
           "default": true,
-          "label": "Also veiled items"
+          "label": "也包含隐匿物品"
         },
         "synthesised": {
           "type": "bool",
           "default": true,
-          "label": "Also synthesised items"
+          "label": "也包含合成物品"
         }
       }
     },
     "jackpot": {
       "type": "group",
-      "label": "Jackpots",
-      "description": "Now and then a drop gets several exciting effects at once: a unique implicit, an empowered modifier, an extra fractured modifier and a legacy affix (magic and rare items) and a custom implicit, drawn from those the item can take. On top of the ordinary rolls, which can already land together by chance.",
+      "label": "头奖",
+      "description": "偶尔一次掉落会同时获得多个惊喜效果：传奇固定词缀、强化词缀、一条额外破裂词缀，以及遗产词缀（魔法与稀有物品）和自定义固定词缀，均从该物品可承载的效果中抽取。这叠加在普通掷骰之上，而普通掷骰本身也可能偶然同时出现。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Jackpots"
+          "label": "头奖"
         },
         "two": {
           "type": "integer",
           "default": 20000,
           "min": 0,
           "max": 1000000000,
-          "label": "2 effects at once: 1 in",
-          "description": "Per magic, rare or unique drop. 0: never."
+          "label": "同时 2 个效果：每",
+          "description": "按魔法、稀有或传奇掉落计算。0：从不。"
         },
         "three": {
           "type": "integer",
           "default": 200000,
           "min": 0,
           "max": 1000000000,
-          "label": "3 effects at once: 1 in",
-          "description": "0: never."
+          "label": "同时 3 个效果：每",
+          "description": "0：从不。"
         },
         "four": {
           "type": "integer",
           "default": 2000000,
           "min": 0,
           "max": 1000000000,
-          "label": "4 effects at once: 1 in",
-          "description": "0: never."
+          "label": "同时 4 个效果：每",
+          "description": "0：从不。"
         }
       }
     },
     "customImplicits": {
       "type": "group",
-      "label": "Custom implicits",
-      "description": "New implicits built from effect rules (a trigger and an effect, such as \"8% chance to gain Onslaught for 4 seconds on Critical Strike\"), about 100 per gear slot, each slot with its own kind of effects: damage on weapons and gloves, movement and cleansing on boots, buffs and curses on helmets and shields, defences on body armours, flasks on belts. A roll of their own, apart from the unique implicits. Needs the private build and content/customimplicits.json applied.",
+      "label": "自定义固定词缀",
+      "description": "由效果规则（一个触发器与一个效果，如「暴击时有 8% 几率获得 4 秒猛攻」）构建的新固定词缀，每个装备部位约 100 条，各部位有各自的效果类型：武器与手套为伤害，靴子为移动与净化，头盔与盾牌为增益与诅咒，胸甲为防御，腰带为药剂。独立于传奇固定词缀的单独掷骰。需要私人版本并应用 content/customimplicits.json。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Custom implicits"
+          "label": "自定义固定词缀"
         },
         "chance": {
           "type": "integer",
           "default": 15000,
           "min": 1,
           "max": 1000000000,
-          "label": "Chance per drop: 1 in",
-          "description": "Of the magic, rare and unique drops of the rarities below."
+          "label": "每次掉落的几率：每",
+          "description": "在下列稀有度的魔法、稀有与传奇掉落中。"
         },
         "rarities": {
           "type": "choices",
           "options": [
             {
               "value": "magic",
-              "label": "Magic"
+              "label": "魔法"
             },
             {
               "value": "rare",
-              "label": "Rare"
+              "label": "稀有"
             },
             {
               "value": "unique",
-              "label": "Unique"
+              "label": "传奇"
             }
           ],
           "default": [
@@ -2139,66 +2139,66 @@
             "rare",
             "unique"
           ],
-          "label": "Items that can get one"
+          "label": "可获得遗产词缀的物品"
         },
         "most": {
           "type": "integer",
           "default": 1,
           "min": 1,
           "max": 1,
-          "label": "Custom implicits per roll",
-          "description": "One for now: every custom implicit uses the same pair of item stats (the game cannot take new ones)."
+          "label": "每次掷骰的自定义固定词缀数",
+          "description": "目前为一条：所有自定义固定词缀都使用同一对物品属性（游戏无法接受新的属性）。"
         },
         "slots": {
           "type": "choices",
           "options": [
             {
               "value": "weapon_1h",
-              "label": "One-handed weapons"
+              "label": "单手武器"
             },
             {
               "value": "weapon_2h",
-              "label": "Two-handed weapons"
+              "label": "双手武器"
             },
             {
               "value": "gloves",
-              "label": "Gloves"
+              "label": "手套"
             },
             {
               "value": "boots",
-              "label": "Boots"
+              "label": "靴子"
             },
             {
               "value": "helmet",
-              "label": "Helmets"
+              "label": "头盔"
             },
             {
               "value": "body",
-              "label": "Body armours"
+              "label": "胸甲"
             },
             {
               "value": "shield",
-              "label": "Shields"
+              "label": "盾牌"
             },
             {
               "value": "quiver",
-              "label": "Quivers"
+              "label": "箭袋"
             },
             {
               "value": "amulet",
-              "label": "Amulets"
+              "label": "项链"
             },
             {
               "value": "ring",
-              "label": "Rings"
+              "label": "戒指"
             },
             {
               "value": "belt",
-              "label": "Belts"
+              "label": "腰带"
             },
             {
               "value": "flask",
-              "label": "Flasks"
+              "label": "药剂"
             }
           ],
           "default": [
@@ -2215,68 +2215,68 @@
             "belt",
             "flask"
           ],
-          "label": "Gear slots"
+          "label": "装备部位"
         },
         "anySlot": {
           "type": "bool",
           "default": false,
-          "label": "Any implicit on any slot",
-          "description": "Off: each slot rolls its own list. On: every slot rolls from all of them."
+          "label": "任意部位可出现任意固定词缀",
+          "description": "关闭：每个部位掷自己的列表。开启：所有部位从全部列表中掷取。"
         },
         "categories": {
           "type": "choices",
           "options": [
             {
               "value": "offence",
-              "label": "Offensive boosts (damage, speed, crit ...)"
+              "label": "进攻增益（伤害、速度、暴击……）"
             },
             {
               "value": "defence",
-              "label": "Defensive boosts (armour, resistances, block ...)"
+              "label": "防御增益（护甲、抗性、格挡……）"
             },
             {
               "value": "utility",
-              "label": "Utility boosts (cooldowns, flasks, mana ...)"
+              "label": "功能增益（冷却、药剂、魔力……）"
             },
             {
               "value": "mobility",
-              "label": "Movement speed"
+              "label": "移动速度"
             },
             {
               "value": "buffs",
-              "label": "Onslaught, Arcane Surge, Phasing, Unholy Might"
+              "label": "猛攻、秘术涌动、相位、邪秽之力"
             },
             {
               "value": "charges",
-              "label": "Endurance, Frenzy and Power Charges"
+              "label": "耐力、狂怒与力量充能球"
             },
             {
               "value": "debuffs",
-              "label": "Debuffs and exposures on enemies"
+              "label": "对敌人的减益与暴露"
             },
             {
               "value": "ailments",
-              "label": "Ailments on enemies"
+              "label": "对敌人的异常状态"
             },
             {
               "value": "curses",
-              "label": "Curses"
+              "label": "诅咒"
             },
             {
               "value": "recovery",
-              "label": "Life, Mana and Energy Shield recovery"
+              "label": "生命、魔力与能量护盾回复"
             },
             {
               "value": "reflect",
-              "label": "Damage reflected to attackers"
+              "label": "反射给攻击者的伤害"
             },
             {
               "value": "cleanse",
-              "label": "Removing ailments from yourself"
+              "label": "移除自身异常状态"
             },
             {
               "value": "unique_effects",
-              "label": "Unique effects (flasks, during their effect)"
+              "label": "传奇效果（药剂，在其效果期间）"
             }
           ],
           "default": [
@@ -2294,98 +2294,98 @@
             "cleanse",
             "unique_effects"
           ],
-          "label": "Kinds of effect"
+          "label": "效果种类"
         },
         "triggers": {
           "type": "choices",
           "options": [
             {
               "value": "hit",
-              "label": "On Hit"
+              "label": "击中时"
             },
             {
               "value": "crit",
-              "label": "On Critical Strike"
+              "label": "暴击时"
             },
             {
               "value": "kill",
-              "label": "On Kill"
+              "label": "击杀时"
             },
             {
               "value": "hit_rare",
-              "label": "On Hitting a Rare or Unique"
+              "label": "击中稀有或传奇时"
             },
             {
               "value": "kill_rare",
-              "label": "On Killing a Rare or Unique"
+              "label": "击杀稀有或传奇时"
             },
             {
               "value": "when_hit",
-              "label": "When Hit"
+              "label": "被击中时"
             },
             {
               "value": "when_crit",
-              "label": "When Hit by a Critical Strike"
+              "label": "被暴击时"
             },
             {
               "value": "block",
-              "label": "When you Block"
+              "label": "格挡时"
             },
             {
               "value": "stun",
-              "label": "When you Stun"
+              "label": "眩晕时"
             },
             {
               "value": "flask",
-              "label": "When you use a Flask"
+              "label": "使用药剂时"
             },
             {
               "value": "life_flask",
-              "label": "When you use a Life Flask"
+              "label": "使用生命药剂时"
             },
             {
               "value": "mana_flask",
-              "label": "When you use a Mana Flask"
+              "label": "使用魔力药剂时"
             },
             {
               "value": "utility_flask",
-              "label": "When you use a Utility Flask"
+              "label": "使用功能药剂时"
             },
             {
               "value": "skill",
-              "label": "When you use a Skill"
+              "label": "使用技能时"
             },
             {
               "value": "warcry",
-              "label": "When you use a Warcry"
+              "label": "使用战吼时"
             },
             {
               "value": "movement_skill",
-              "label": "When you use a Movement Skill"
+              "label": "使用位移技能时"
             },
             {
               "value": "spell_cast",
-              "label": "When you Cast a Spell"
+              "label": "施放法术时"
             },
             {
               "value": "attack_use",
-              "label": "When you Attack"
+              "label": "攻击时"
             },
             {
               "value": "spell_hit",
-              "label": "On Spell Hit"
+              "label": "法术击中时"
             },
             {
               "value": "melee_hit",
-              "label": "On Melee Hit"
+              "label": "近战击中时"
             },
             {
               "value": "during",
-              "label": "During a flask's effect"
+              "label": "药剂效果期间"
             },
             {
               "value": "flask_use",
-              "label": "When the flask is used"
+              "label": "使用药剂时"
             }
           ],
           "default": [
@@ -2412,60 +2412,60 @@
             "during",
             "flask_use"
           ],
-          "label": "Triggers"
+          "label": "触发器"
         },
         "tier1": {
           "type": "integer",
           "default": 100,
           "min": 0,
           "max": 100000,
-          "label": "Tier 1 weight (item level 1+)"
+          "label": "第 1 阶权重（物品等级 1+）"
         },
         "tier2": {
           "type": "integer",
           "default": 40,
           "min": 0,
           "max": 100000,
-          "label": "Tier 2 weight (item level 45+)"
+          "label": "第 2 阶权重（物品等级 45+）"
         },
         "tier3": {
           "type": "integer",
           "default": 10,
           "min": 0,
           "max": 100000,
-          "label": "Tier 3 weight (item level 75+)"
+          "label": "第 3 阶权重（物品等级 75+）"
         },
         "ignoreItemLevel": {
           "type": "bool",
           "default": false,
-          "label": "Any tier at any item level"
+          "label": "任意物品等级可出现任意阶位"
         },
         "rareNoLowestTierAbove": {
           "type": "integer",
           "default": 80,
           "min": 0,
           "max": 100,
-          "label": "Exclude lowest tier on rares above item level",
-          "description": "Rare items above this item level skip the lowest custom implicit tier (Tier 1) whenever higher tiers can roll. 0: allow all tiers."
+          "label": "物品等级高于此值时排除稀有物品的最低阶",
+          "description": "物品等级高于此值的稀有物品，在能掷出更高阶时跳过最低的自定义固定词缀阶（第 1 阶）。0：允许所有阶位。"
         },
         "valueScale": {
           "type": "integer",
           "default": 100,
           "min": 1,
           "max": 10000,
-          "label": "Values (% of the rolled numbers)",
-          "description": "200 doubles every custom implicit's number. The text shows the scaled number."
+          "label": "数值（掷出数值的百分比）",
+          "description": "200 会使每条自定义固定词缀的数值翻倍。文本显示缩放后的数值。"
         },
         "inJackpots": {
           "type": "bool",
           "default": true,
-          "label": "Can be one of a jackpot's effects"
+          "label": "可成为头奖效果之一"
         },
         "blacklist": {
           "type": "list",
           "default": [],
-          "label": "Never roll (words)",
-          "description": "Lines whose id or text has one of these words, such as \"Freeze\" or \"curse_\".",
+          "label": "永不掷出（关键词）",
+          "description": "ID 或文本包含这些关键词之一的行，如「Freeze」或「curse_」。",
           "item": {
             "type": "text",
             "minLength": 1
@@ -2476,61 +2476,61 @@
           "default": 300,
           "min": 0,
           "max": 1000000000,
-          "label": "Flasks: a custom implicit, 1 in",
-          "description": "Of the flasks that drop (any rarity): one of 214 flask implicits that act when the flask is used, during its effect (\"During Effect, ...\"), or give a unique's effect during it (Headhunter's and 69 more). Marked, so loot filters show them. 0: never."
+          "label": "药剂：自定义固定词缀，每",
+          "description": "在掉落的药剂（任意稀有度）中：214 条药剂固定词缀之一，在使用药剂时、其效果期间（「效果期间，……」）生效，或在其期间赋予传奇的效果（猎首及另外 69 种）。会被标记，以便物品过滤器显示。0：从不。"
         },
         "rarityWeights": {
           "type": "bool",
           "default": true,
-          "label": "Better effects are rarer",
-          "description": "A unique's effect is as likely as that unique is to drop, as the unique implicits on gear are. Off: every effect as likely."
+          "label": "更好的效果更稀有",
+          "description": "传奇效果的几率与该传奇的掉落几率相同，如同装备上的传奇固定词缀。关闭：每种效果等概率。"
         }
       }
     },
     "legacyUniques": {
       "type": "group",
-      "label": "Legacy uniques",
-      "description": "Old versions of uniques (Kaom's Heart before 1.0.0, Bramblejack before 3.19.0 ...) and uniques the game removed, from Path of Building's records (legacyuniques.json: 819 uniques, 692 with old versions, 163 removed). They drop from bosses.",
+      "label": "遗产传奇",
+      "description": "传奇物品的旧版本（1.0.0 之前的卡姆之心、3.19.0 之前的荆棘夹克……）以及游戏移除的传奇，来自 Path of Building 的记录（legacyuniques.json：819 件传奇，692 件有旧版本，163 件被移除）。它们由首领掉落。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Legacy uniques drop"
+          "label": "遗产传奇掉落"
         },
         "bossChance": {
           "type": "integer",
           "default": 50,
           "min": 0,
           "max": 100000000,
-          "label": "Bosses (unique monsters): 1 in",
-          "description": "0: never."
+          "label": "首领（传奇怪物）：每",
+          "description": "0：从不。"
         },
         "rareChance": {
           "type": "integer",
           "default": 20000,
           "min": 0,
           "max": 100000000,
-          "label": "Rare monsters: 1 in",
-          "description": "0: never (the default)."
+          "label": "稀有怪物：每",
+          "description": "0：从不（默认）。"
         },
         "version": {
           "type": "choice",
           "options": [
             {
               "value": "oldest",
-              "label": "The oldest version"
+              "label": "最旧的版本"
             },
             {
               "value": "newest",
-              "label": "The newest old version"
+              "label": "最新的旧版本"
             },
             {
               "value": "random",
-              "label": "A random old version"
+              "label": "随机的旧版本"
             }
           ],
           "default": "random",
-          "label": "Which version drops"
+          "label": "掉落哪个版本"
         },
         "overrides": {
           "type": "map",
@@ -2538,101 +2538,101 @@
             "type": "text"
           },
           "default": {},
-          "label": "Versions per unique",
-          "description": "A unique's name to the version it drops as (as /exciting legacyuniques lists them: \"Pre 3.25.0\"), or random or newest. The others follow the setting above."
+          "label": "每件传奇的版本",
+          "description": "写出传奇名称及其掉落的版本（如 /exciting legacyuniques 所列：「3.25.0 之前」），或 random、newest。其余遵循上面的设置。"
         },
         "oldVersions": {
           "type": "bool",
           "default": true,
-          "label": "Old versions of uniques still in the game"
+          "label": "仍存在于游戏中的传奇旧版本"
         },
         "removed": {
           "type": "bool",
           "default": true,
-          "label": "Uniques the game removed"
+          "label": "游戏移除的传奇"
         },
         "kinds": {
           "type": "choices",
           "options": [
             {
               "value": "amulet",
-              "label": "Amulet"
+              "label": "项链"
             },
             {
               "value": "axe",
-              "label": "Axe"
+              "label": "斧"
             },
             {
               "value": "belt",
-              "label": "Belt"
+              "label": "腰带"
             },
             {
               "value": "body",
-              "label": "Body"
+              "label": "胸甲"
             },
             {
               "value": "boots",
-              "label": "Boots"
+              "label": "靴子"
             },
             {
               "value": "bow",
-              "label": "Bow"
+              "label": "弓"
             },
             {
               "value": "claw",
-              "label": "Claw"
+              "label": "爪"
             },
             {
               "value": "dagger",
-              "label": "Dagger"
+              "label": "匕首"
             },
             {
               "value": "fishing",
-              "label": "Fishing"
+              "label": "钓鱼"
             },
             {
               "value": "flask",
-              "label": "Flask"
+              "label": "药剂瓶"
             },
             {
               "value": "gloves",
-              "label": "Gloves"
+              "label": "手套"
             },
             {
               "value": "helmet",
-              "label": "Helmet"
+              "label": "头盔"
             },
             {
               "value": "jewel",
-              "label": "Jewel"
+              "label": "珠宝"
             },
             {
               "value": "mace",
-              "label": "Mace"
+              "label": "钉锤"
             },
             {
               "value": "quiver",
-              "label": "Quiver"
+              "label": "箭袋"
             },
             {
               "value": "ring",
-              "label": "Ring"
+              "label": "戒指"
             },
             {
               "value": "shield",
-              "label": "Shield"
+              "label": "盾牌"
             },
             {
               "value": "staff",
-              "label": "Staff"
+              "label": "法杖"
             },
             {
               "value": "sword",
-              "label": "Sword"
+              "label": "剑"
             },
             {
               "value": "wand",
-              "label": "Wand"
+              "label": "权杖"
             }
           ],
           "default": [
@@ -2657,24 +2657,24 @@
             "sword",
             "wand"
           ],
-          "label": "Kinds of item"
+          "label": "物品种类"
         },
         "mark": {
           "type": "bool",
           "default": true,
-          "label": "Legacy mark",
-          "description": "The item gets the Legacy mark: the loot filters show it with an orange border and beam."
+          "label": "遗产标记",
+          "description": "物品获得遗产标记：物品过滤器以橙色边框与光柱显示它。"
         },
         "patchNote": {
           "type": "bool",
           "default": true,
-          "label": "Note which patch a legacy unique is from",
-          "description": "A line at the bottom of the item with the last patch its version was in, e.g. \"Legacy version: last in patch 3.18 (changed in 3.19.0)\" or \"Legacy unique: last in patch 3.18 (removed in 3.19.0)\", as Sealed Cosmetics say where they dropped. Applies to legacy uniques made from now on."
+          "label": "在物品说明中注明遗产传奇来自哪个版本",
+          "description": "物品底部一行标注其版本最后所在的版本，如「遗产版本：最后出现于 3.18 版本（3.19.0 中改动）」或「遗产传奇：最后出现于 3.18 版本（3.19.0 中移除）」，如同封存外观注明其掉落出处。适用于此后生成的遗产传奇。"
         },
         "announce": {
           "type": "bool",
           "default": true,
-          "label": "Say in chat when one drops"
+          "label": "掉落时在聊天中提示"
         },
         "blacklist": {
           "type": "list",
@@ -2683,19 +2683,19 @@
             "minLength": 1
           },
           "default": [],
-          "label": "Never drop (names or parts of names)"
+          "label": "永不掉落（名称或名称片段）"
         }
       }
     },
     "legacyCurrencies": {
       "type": "group",
-      "label": "Legacy currencies",
-      "description": "Currencies the game no longer drops: Harbinger's (Orb of Binding, Ancient Orb, Orb of Horizons, Harbinger's Orb, shards), Scourge's Tainted ones and the Orb of Dominance. The server already uses most of them; this mod gives Orb of Horizons, Harbinger's Orb, Tainted Mythic Orb, Tainted Divine Teardrop and Orb of Dominance their use (private build). Eternal Orbs and Enchants are in the legacy group.",
+      "label": "遗产通货",
+      "description": "游戏不再掉落的通货：先驱的（束缚石、远古石、地平线石、先驱石、碎片）、异度天灾的污秽系列以及统治之石。服务器已能使用其中大多数；本模组为地平线石、先驱石、污秽神话石、污秽神圣泪滴与统治之石赋予用途（私人版本）。永恒石与附魔属于遗产组。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Legacy currencies drop"
+          "label": "遗产通货掉落"
         },
         "monsters": {
           "type": "map",
@@ -2723,8 +2723,8 @@
             "Tainted Blacksmith's Whetstone": 300000,
             "Orb of Dominance": 1500000
           },
-          "label": "Monster drop chances: 1 in",
-          "description": "A currency's name to 1 in this many normal monsters (magic 3 times as likely, rare 6, unique 10). 0 or removing a line: never. Any stackable currency the client has can be added."
+          "label": "怪物掉落几率：每",
+          "description": "写出通货名称及每 N 个普通怪物中 1 个（魔法 3 倍，稀有 6 倍，传奇 10 倍）。0 或删除一行：从不。客户端拥有的任意可堆叠通货都可加入。"
         },
         "strongboxes": {
           "type": "map",
@@ -2752,167 +2752,167 @@
             "Tainted Blacksmith's Whetstone": 1000,
             "Orb of Dominance": 5000
           },
-          "label": "Strongbox drop chances: 1 in",
-          "description": "A currency's name to 1 in this many strongboxes opened (private build)."
+          "label": "宝箱掉落几率：每",
+          "description": "写出通货名称及每 N 个开启的宝箱中 1 个（私人版本）。"
         },
         "uses": {
           "type": "bool",
           "default": true,
-          "label": "Uses for the five without one",
-          "description": "Orb of Horizons (another map of its tier), Harbinger's Orb (a map of the next tier), Tainted Mythic Orb (a corrupted rare becomes a corrupted unique), Tainted Divine Teardrop (a modifier of a corrupted item moves a tier), Orb of Dominance (elevates an influenced modifier)."
+          "label": "为五种尚无用途的通货赋予用途",
+          "description": "地平线石（同阶的另一张地图）、先驱石（高一阶的地图）、污秽神话石（腐化稀有变为腐化传奇）、污秽神圣泪滴（腐化物品的一条词缀移动一阶）、统治之石（提升一条势力词缀）。"
         },
         "harbingerMaxTier": {
           "type": "integer",
           "default": 17,
           "min": 1,
           "max": 17,
-          "label": "Harbinger's Orb: highest map tier"
+          "label": "先驱石：最高地图阶位"
         },
         "horizonsKeepsMods": {
           "type": "bool",
           "default": false,
-          "label": "Orb of Horizons keeps the map's modifiers"
+          "label": "地平线石保留地图词缀"
         },
         "teardropDowngrade": {
           "type": "integer",
           "default": 25,
           "min": 0,
           "max": 100,
-          "label": "Tainted Divine Teardrop: chance to go down a tier instead (%)"
+          "label": "污秽神圣泪滴：反而降低一阶的几率（%）"
         },
         "mythicSameClass": {
           "type": "bool",
           "default": true,
-          "label": "Tainted Mythic Orb: any unique of the item's class",
-          "description": "Off: only uniques of the same base type."
+          "label": "污秽神话石：可变为该物品类别的任意传奇",
+          "description": "关闭：仅同基底类型的传奇。"
         },
         "dominanceRemoves": {
           "type": "bool",
           "default": false,
-          "label": "Orb of Dominance removes another influenced modifier",
-          "description": "As the game did. Off: it only elevates."
+          "label": "统治之石会移除另一条势力词缀",
+          "description": "与游戏原有一致。关闭：它只提升。"
         },
         "announce": {
           "type": "bool",
           "default": false,
-          "label": "Say in chat when one drops"
+          "label": "掉落时在聊天中提示"
         }
       }
     },
     "idols": {
       "type": "group",
-      "label": "Idols",
-      "description": "Legacy of Phrecia's Idols from more places, each with its own chance (1 in X; 0: never). They go in the Idol inventory (the map device's storage grid in the Atlas screen's side panel) when the server's Idols module is on in your league, and work beside the scarabs in the device. Now and then an Idol has a scarab's effect as an implicit.",
+      "label": "神像",
+      "description": "弗雷西亚遗产的神像可从更多地方掉落，各有其几率（1/X；0：从不）。当服务器的神像模块在你的联盟中开启时，它们会进入神像背包（图鉴界面侧栏中地图装置的存储格），并在装置中与圣甲虫一同生效。偶尔神像会将圣甲虫效果作为固定词缀。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Idols drop"
+          "label": "神像掉落"
         },
         "mapsOnly": {
           "type": "bool",
           "default": true,
-          "label": "In maps only"
+          "label": "仅限地图内"
         },
         "normal": {
           "type": "integer",
           "default": 0,
           "min": 0,
           "max": 1000000000,
-          "label": "Normal monsters: 1 in"
+          "label": "普通怪物：每"
         },
         "magic": {
           "type": "integer",
           "default": 0,
           "min": 0,
           "max": 1000000000,
-          "label": "Magic monsters: 1 in"
+          "label": "魔法怪物：每"
         },
         "rare": {
           "type": "integer",
           "default": 600,
           "min": 0,
           "max": 1000000000,
-          "label": "Rare monsters: 1 in"
+          "label": "稀有怪物：每"
         },
         "bosses": {
           "type": "integer",
           "default": 40,
           "min": 0,
           "max": 1000000000,
-          "label": "Bosses (unique monsters): 1 in"
+          "label": "首领（传奇怪物）：每"
         },
         "rogueExiles": {
           "type": "integer",
           "default": 15,
           "min": 0,
           "max": 1000000000,
-          "label": "Rogue Exiles: 1 in"
+          "label": "流亡者：每"
         },
         "strongboxes": {
           "type": "integer",
           "default": 25,
           "min": 0,
           "max": 1000000000,
-          "label": "Strongboxes: 1 in",
-          "description": "Private build."
+          "label": "宝箱：每",
+          "description": "私人版本。"
         },
         "rareShare": {
           "type": "integer",
           "default": 25,
           "min": 0,
           "max": 100,
-          "label": "Rare Idols (%)",
-          "description": "The rest are magic."
+          "label": "稀有神像（%）",
+          "description": "其余为魔法品质。"
         },
         "uniqueShare": {
           "type": "integer",
           "default": 50,
           "min": 0,
           "max": 1000000,
-          "label": "Unique Idols: 1 in",
-          "description": "Of the Idols that drop. 0: never."
+          "label": "传奇神像：每",
+          "description": "在掉落的神像中。0：从不。"
         },
         "scarabImplicit": {
           "type": "integer",
           "default": 100,
           "min": 0,
           "max": 1000000,
-          "label": "A scarab's effect as an implicit: 1 in",
-          "description": "Of the Idols that drop: one of the 198 scarab effects' own map modifiers on the Idol. 0: never."
+          "label": "圣甲虫效果作为固定词缀：每",
+          "description": "在掉落的神像中：198 种圣甲虫效果之一自身的地图词缀出现在神像上。0：从不。"
         },
         "scarabImplicitMost": {
           "type": "integer",
           "default": 1,
           "min": 1,
           "max": 5,
-          "label": "Scarab effects on such an Idol"
+          "label": "此类神像上的圣甲虫效果"
         },
         "unidentified": {
           "type": "bool",
           "default": true,
-          "label": "Drop unidentified",
-          "description": "As the game's: an unidentified Idol does nothing until identified."
+          "label": "未鉴定掉落",
+          "description": "与游戏一致：未鉴定的神像在鉴定前不生效。"
         },
         "announce": {
           "type": "bool",
           "default": true,
-          "label": "Say in chat when one drops"
+          "label": "掉落时在聊天中提示"
         },
         "excitingImplicit": {
           "type": "integer",
           "default": 60,
           "min": 0,
           "max": 1000000,
-          "label": "Exciting Idols: 1 in",
-          "description": "Of the Idols that drop: one of 182 map modifiers (old leaguestones, Atlas sextants and other map modifiers) that change maps in fun ways (more Rogue Exiles, Strongboxes with Rare Items, extra Shrines, Harbingers, Essences, Tormented Spirits ...) as an implicit, and the Exciting mark. 0: never."
+          "label": "惊喜神像：每",
+          "description": "在掉落的神像中：182 种地图词缀之一（旧赛季石、图鉴六分仪及其他地图词缀）作为固定词缀，以有趣的方式改变地图（更多流亡者、含稀有物品的宝箱、额外神龛、先驱、精华、受折磨的灵魂……），并带惊喜标记。0：从不。"
         },
         "excitingImplicitMost": {
           "type": "integer",
           "default": 1,
           "min": 1,
           "max": 5,
-          "label": "Fun map modifiers on such an Idol"
+          "label": "此类神像上的趣味地图词缀"
         },
         "excitingBlacklist": {
           "type": "list",
@@ -2921,190 +2921,190 @@
             "minLength": 1
           },
           "default": [],
-          "label": "Never on Idols (words)",
-          "description": "Map modifiers whose stat or text has one of these words (idolimplicits.json lists them)."
+          "label": "永不出现在神像上（关键词）",
+          "description": "属性或文本包含这些关键词之一的地图词缀（idolimplicits.json 列出了它们）。"
         },
         "excitingWeights": {
           "type": "bool",
           "default": true,
-          "label": "Better ones are rarer",
-          "description": "Atlas sextant modifiers keep their old sextant weights (a Winged Scarab's 50 against a Rusted's 520); the others are as likely as the most common. Off: all as likely."
+          "label": "更好的更稀有",
+          "description": "图鉴六分仪词缀保留其旧的六分仪权重（翼状圣甲虫为 50，锈蚀圣甲虫为 520）；其余与最常见者等概率。关闭：全部等概率。"
         }
       }
     },
     "mirage": {
       "type": "group",
-      "label": "Mirage",
-      "description": "What the Mirage league left that the server can use (its Mirage encounters are not built): The Black Barya, which opens Saresh, of the Weeping Black's arena in the map device, Saresh's Mirage uniques, and Screams of the Desiccated with two shrine buffs. Each chance is 1 in X; 0: never.",
+      "label": "幻象",
+      "description": "幻象联盟遗留、服务器可用之物（其幻象遭遇尚未实装）：黑巴尔雅，可在地图装置中开启「泣黑者」萨雷什的竞技场；萨雷什的幻象传奇；以及带两种神龛加成的干枯尖啸。每项几率为 1/X；0：从不。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Mirage drops"
+          "label": "幻象掉落"
         },
         "mapsOnly": {
           "type": "bool",
           "default": true,
-          "label": "The Black Barya drops in maps only"
+          "label": "黑巴尔雅只在地图内掉落"
         },
         "baryaBosses": {
           "type": "integer",
           "default": 50,
           "min": 0,
           "max": 1000000000,
-          "label": "The Black Barya from bosses (unique monsters): 1 in"
+          "label": "首领（传奇怪物）掉落黑巴尔雅：每"
         },
         "baryaRare": {
           "type": "integer",
           "default": 3000,
           "min": 0,
           "max": 1000000000,
-          "label": "The Black Barya from rare monsters: 1 in"
+          "label": "稀有怪物掉落黑巴尔雅：每"
         },
         "baryaStrongboxes": {
           "type": "integer",
           "default": 150,
           "min": 0,
           "max": 1000000000,
-          "label": "The Black Barya from strongboxes: 1 in",
-          "description": "Private build."
+          "label": "宝箱掉落黑巴尔雅：每",
+          "description": "私人版本。"
         },
         "baryaFaridunExiles": {
           "type": "integer",
           "default": 5,
           "min": 0,
           "max": 1000000000,
-          "label": "The Black Barya from Faridun Rogue Exiles: 1 in"
+          "label": "法里顿流亡者掉落黑巴尔雅：每"
         },
         "sareshUnique": {
           "type": "integer",
           "default": 1,
           "min": 0,
           "max": 1000000,
-          "label": "Saresh drops a Mirage unique: 1 in",
-          "description": "One of the 13, as likely as each drops elsewhere (Screams of the Desiccated and The Sands of Time the rarest)."
+          "label": "萨雷什掉落幻象传奇：每",
+          "description": "13 件之一，其几率与各处掉落时相同（干枯尖啸与时之沙最为稀有）。"
         },
         "sareshScreams": {
           "type": "integer",
           "default": 5,
           "min": 0,
           "max": 1000000,
-          "label": "Saresh drops Screams of the Desiccated: 1 in",
-          "description": "Dedicated chance on Saresh's Mirage unique drop (default 1 in 5 = 20%). 0: use normal global unique weight (~1 in 143)."
+          "label": "萨雷什掉落干枯尖啸：每",
+          "description": "萨雷什掉落幻象传奇时的专属几率（默认 1/5，即 20%）。0：使用普通的全局传奇权重（约 1/143）。"
         },
         "bossMirageUnique": {
           "type": "integer",
           "default": 0,
           "min": 0,
           "max": 1000000000,
-          "label": "Other bosses drop a Mirage unique: 1 in",
-          "description": "0: only Saresh."
+          "label": "其他首领掉落幻象传奇：每",
+          "description": "0：仅萨雷什掉落。"
         },
         "screamsTwoShrines": {
           "type": "bool",
           "default": true,
-          "label": "Screams of the Desiccated has two shrine buffs",
-          "description": "The server's data has only its first version (always Acceleration Shrine)."
+          "label": "干枯尖啸带有两种神龛加成",
+          "description": "服务器数据中只有它的第一版（始终为加速神龛）。"
         },
         "anyShrines": {
           "type": "bool",
           "default": true,
-          "label": "Any two of its thirteen shrines",
-          "description": "On (a buff): any two different ones (Divine Shrine was never one of them). Off: as the game did, one offensive shrine and one other."
+          "label": "其十三种神龛中的任意两种",
+          "description": "开启（加成）：任意两种不同的（神圣神龛从来不在其中）。关闭：与游戏原有一致，一个进攻神龛加另一个。"
         },
         "announce": {
           "type": "bool",
           "default": true,
-          "label": "Say in chat when one drops"
+          "label": "掉落时在聊天中提示"
         }
       }
     },
     "unobtainable": {
       "type": "group",
-      "label": "Unobtainable uniques aquirable?",
-      "description": "Uniques the server has no working source for yet (295 when this was made: their league content, boss or card isn't built, such as Heist's Replicas, Sanctum, the Incursion temple, Abyssal Depths, Breach lords, Delve, Ancestor and race rewards) drop from the normal drops, bosses, Rogue Exiles and strongboxes instead. One the server starts dropping normally leaves the list by itself. Each chance is 1 in X; 0: never.",
+      "label": "不可获得的传奇可获取？",
+      "description": "服务器尚无有效来源的传奇（编写此说明时为 295 件：其联盟内容、首领或卡片尚未实装，如夺宝奇兵复制品、圣所、穿越神庙、深渊、裂隙领主、挖矿、先祖及竞速奖励）改为从普通掉落、首领、流亡者与宝箱中掉落。服务器一旦开始正常掉落某件，它便自动移出列表。每项几率为 1/X；0：从不。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Unobtainable uniques can drop"
+          "label": "不可获得的传奇可掉落"
         },
         "inPlaceOf": {
           "type": "integer",
           "default": 200,
           "min": 0,
           "max": 1000000000,
-          "label": "A unique that drops is one of these instead: 1 in",
-          "description": "Puts them in the normal drop pool without more uniques dropping overall."
+          "label": "掉落的传奇改为这些之一：每",
+          "description": "把它们放入普通掉落池，但传奇掉落总量不会增加。"
         },
         "mapBosses": {
           "type": "integer",
           "default": 40,
           "min": 0,
           "max": 1000000000,
-          "label": "Bosses (unique monsters) drop one: 1 in"
+          "label": "首领（传奇怪物）掉落一件：每"
         },
         "pinnacles": {
           "type": "integer",
           "default": 5,
           "min": 0,
           "max": 1000000000,
-          "label": "Pinnacle bosses drop one: 1 in",
-          "description": "The Shaper, the Elder, the Maven, Sirus, the Eater of Worlds, the Searing Exarch, Atziri and uber bosses."
+          "label": "巅峰首领掉落一件：每",
+          "description": "塑界者、裂界者、释界、赛勒斯、灭界者、焚界者、阿兹里以及终极首领。"
         },
         "rogueExiles": {
           "type": "integer",
           "default": 30,
           "min": 0,
           "max": 1000000000,
-          "label": "Rogue Exiles drop one: 1 in"
+          "label": "流亡者掉落一件：每"
         },
         "strongboxes": {
           "type": "integer",
           "default": 60,
           "min": 0,
           "max": 1000000000,
-          "label": "Strongboxes hold one: 1 in",
-          "description": "Private build."
+          "label": "宝箱含有一件：每",
+          "description": "私人版本。"
         },
         "mapsOnly": {
           "type": "bool",
           "default": false,
-          "label": "Bosses, Rogue Exiles and strongboxes in maps only",
-          "description": "The in-place-of chance works everywhere either way."
+          "label": "仅限地图内的首领、流亡者与宝箱",
+          "description": "无论此开关如何，替代掉落的几率在所有地方都生效。"
         },
         "heist": {
           "type": "bool",
           "default": true,
-          "label": "Heist: Replicas and Curio Display uniques"
+          "label": "夺宝奇兵：复制品与珍品展示传奇"
         },
         "sanctum": {
           "type": "bool",
           "default": true,
-          "label": "Sanctum: Lycia's uniques and the relics"
+          "label": "圣所：莉西亚的传奇与遗物"
         },
         "ultimatum": {
           "type": "bool",
           "default": true,
-          "label": "Ultimatum: the Trialmaster's uniques"
+          "label": "最后通牒：试炼之主的传奇"
         },
         "race": {
           "type": "bool",
           "default": true,
-          "label": "Race and event rewards",
-          "description": "Demigod's items, Star of Wraeclast, Talisman of the Victor. The real game never dropped these."
+          "label": "竞速与活动奖励",
+          "description": "半神物品、瓦拉克拉斯之星、胜利者护符。真实游戏从未掉落这些。"
         },
         "idols": {
           "type": "bool",
           "default": false,
-          "label": "Unique idols",
-          "description": "The Idols part drops these already."
+          "label": "传奇神像",
+          "description": "神像部分已经掉落这些。"
         },
         "other": {
           "type": "bool",
           "default": true,
-          "label": "All the others",
-          "description": "League uniques such as the Incursion temple's, Abyssal Depths', the Breach lords', Delve's, Ancestor's and Betrayal's."
+          "label": "所有其他",
+          "description": "联盟传奇，如穿越神庙、深渊、裂隙领主、挖矿、先祖与背叛的传奇。"
         },
         "blacklist": {
           "type": "list",
@@ -3113,7 +3113,7 @@
             "minLength": 1
           },
           "default": [],
-          "label": "Never these (unique names)"
+          "label": "永不这些（传奇名称）"
         },
         "extra": {
           "type": "list",
@@ -3122,47 +3122,47 @@
             "minLength": 1
           },
           "default": [],
-          "label": "Also these (unique names)",
-          "description": "Any unique, even one that drops normally."
+          "label": "也包括这些（传奇名称）",
+          "description": "任意传奇，即使是可正常掉落的。"
         },
         "rarityWeights": {
           "type": "bool",
           "default": true,
-          "label": "Rarer uniques are rarer",
-          "description": "Each weighs what the server's drop tables give it; off: all weigh the same."
+          "label": "越稀有的传奇越稀有",
+          "description": "每件按其服务器掉落表赋予的权重；关闭：全部等权重。"
         },
         "defaultWeight": {
           "type": "number",
           "default": 0.1,
           "min": 0.0001,
           "max": 100,
-          "label": "Weight of one with no weight of its own (or all, with the setting above off)"
+          "label": "无自身权重者的权重（或上述设置关闭时的全部）"
         },
         "announce": {
           "type": "bool",
           "default": true,
-          "label": "Say in chat when one drops"
+          "label": "掉落时在聊天中提示"
         }
       }
     },
     "cardRate": {
       "type": "group",
-      "label": "Divination cards",
-      "description": "How often divination cards drop, every card in every area (The Doctor in Burial Chambers too), from monsters, chests and strongboxes.",
+      "label": "命运卡",
+      "description": "命运卡掉落的频率，每张卡在每个区域都可掉落（葬骨之室的「医生」亦然），来自怪物、宝箱与宝箱柜。",
       "settings": {
         "dropChance": {
           "type": "number",
           "default": 4,
           "min": 0,
           "max": 1000,
-          "label": "Card drop chance",
-          "description": "How often a kill drops a divination card: 1 as the server has it, 3 three times as often, 0.5 half as often. Each card still drops one at a time."
+          "label": "卡片掉落几率",
+          "description": "每次击杀掉落命运卡的频率：1 为服务器原样，3 为三倍，0.5 为一半。每张卡仍一次掉落一张。"
         },
         "perCardChance": {
           "type": "map",
           "default": {},
-          "label": "One card's own chance (card name: factor)",
-          "description": "How much likelier that card is to be the one that drops, e.g. \"The Doctor\": 5.",
+          "label": "单张卡的几率（卡名：系数）",
+          "description": "该卡成为掉落卡片的几率高多少，如「医生」：5。",
           "value": {
             "type": "number",
             "min": 0,
@@ -3174,14 +3174,14 @@
           "default": 1.0,
           "min": 0,
           "max": 1000,
-          "label": "Copies of each card that drops",
-          "description": "Not the chance: every card that drops comes this many times (2: two of it). 1: one, as the server has it."
+          "label": "每张掉落卡片的份数",
+          "description": "不是几率：每张掉落的卡片都以此份数出现（2：两张）。1：一张，与服务器一致。"
         },
         "perCard": {
           "type": "map",
           "default": {},
-          "label": "One card's own copies (card name: copies)",
-          "description": "Over the copies above, e.g. \"The Doctor\": 2.",
+          "label": "单张卡的份数（卡名：份数）",
+          "description": "覆盖上面的份数，如「医生」：2。",
           "value": {
             "type": "number",
             "min": 0,
@@ -3191,146 +3191,146 @@
         "mapsOnly": {
           "type": "bool",
           "default": false,
-          "label": "In maps only"
+          "label": "仅限地图内"
         }
       }
     },
     "ascendantJewels": {
       "type": "group",
-      "label": "Ascendant jewels",
-      "description": "Jewels can roll \"Allocates <ascendancy passive>\" implicits that grant that Ascendancy node while socketed in the passive tree, on any class. Multi-choice nodes roll one of their options directly on the jewel.",
+      "label": "升华珠宝",
+      "description": "珠宝可掷出「分配〈升华天赋〉」固定词缀，镶嵌在天赋树中时为任意职业授予该升华节点。多选节点会将其某个选项直接掷在珠宝上。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "On"
+          "label": "开启"
         },
         "jewelChance": {
           "type": "number",
           "default": 0.002,
           "min": 0,
           "max": 1,
-          "label": "Normal Jewel chance (0.002 = 0.2%)",
-          "description": "Chance for a dropped normal Jewel to roll Ascendancy node implicit(s)."
+          "label": "普通珠宝几率（0.002 = 0.2%）",
+          "description": "掉落的普通珠宝掷出升华节点固定词缀的几率。"
         },
         "abyssChance": {
           "type": "number",
           "default": 0.001,
           "min": 0,
           "max": 1,
-          "label": "Abyss Jewel chance (0.001 = 0.1%)",
-          "description": "Chance for a dropped Abyss Jewel to roll Ascendancy node implicit(s)."
+          "label": "深渊珠宝几率（0.001 = 0.1%）",
+          "description": "掉落的深渊珠宝掷出升华节点固定词缀的几率。"
         },
         "clusterChance": {
           "type": "number",
           "default": 0,
           "min": 0,
           "max": 1,
-          "label": "Cluster Jewel chance",
-          "description": "Chance for a dropped Cluster Jewel to roll Ascendancy node implicit(s). Works in open cluster sockets too."
+          "label": "星团珠宝几率",
+          "description": "掉落的星团珠宝掷出升华节点固定词缀的几率。对开放的星团插槽也生效。"
         },
         "secondChance": {
           "type": "number",
           "default": 0.15,
           "min": 0,
           "max": 1,
-          "label": "Chance for 2 Ascendancy nodes"
+          "label": "出现 2 个升华节点的几率"
         },
         "thirdChance": {
           "type": "number",
           "default": 0.001,
           "min": 0,
           "max": 1,
-          "label": "Chance for 3 Ascendancy nodes",
-          "description": "Subset of the 2-node roll: e.g. 0.15 and 0.001 give 14.9% two nodes and 0.1% three nodes."
+          "label": "出现 3 个升华节点的几率",
+          "description": "为 2 节点掷骰的子集：如 0.15 与 0.001 产生 14.9% 的两节点与 0.1% 的三节点。"
         },
         "normal": {
           "type": "bool",
           "default": true,
-          "label": "Normal ascendancies' nodes"
+          "label": "普通升华的节点"
         },
         "phrecia": {
           "type": "bool",
           "default": true,
-          "label": "Phrecia ascendancies' nodes",
-          "description": "Their own nodes (Aristocrat, Polytheist, Surfcaster...), in every league. The Harbinger's companion summons stay out: only the Phrecia league runs them."
+          "label": "弗雷西亚升华的节点",
+          "description": "其专属节点（贵族、多神论者、冲浪者……），在所有联盟中生效。先驱者的随从召唤除外：只有弗雷西亚联盟会运行它们。"
         },
         "special": {
           "type": "bool",
           "default": true,
-          "label": "Reliquarian and Luminary nodes"
+          "label": "圣物师与光辉者的节点"
         },
         "unused": {
           "type": "bool",
           "default": true,
-          "label": "Nodes the game no longer uses ([UNUSED])",
-          "description": "Old nodes still in the game data. Some may do little or nothing."
+          "label": "游戏不再使用的节点（[UNUSED]）",
+          "description": "仍存在于游戏数据中的旧节点。有些可能收效甚微或无效。"
         },
         "notablesOnly": {
           "type": "bool",
           "default": true,
-          "label": "Notables only",
-          "description": "Off: the small ascendancy nodes can roll too."
+          "label": "仅核心天赋",
+          "description": "关闭：小型升华节点也可掷出。"
         },
         "uniques": {
           "type": "bool",
           "default": true,
-          "label": "Unique jewels can get them too"
+          "label": "传奇珠宝也可获得"
         },
         "mapsOnly": {
           "type": "bool",
           "default": false,
-          "label": "Only roll in Maps"
+          "label": "仅在地图内掷出"
         },
         "chests": {
           "type": "bool",
           "default": true,
-          "label": "Also roll on Jewels from chests and strongboxes"
+          "label": "也掷出在宝箱与宝箱柜掉落的珠宝上"
         },
         "announce": {
           "type": "bool",
           "default": true,
-          "label": "Say so in chat when one drops"
+          "label": "掉落时在聊天中提示"
         },
         "describeInNote": {
           "type": "bool",
           "default": true,
-          "label": "Describe passives in item note",
-          "description": "Write what each allocated passive or ascendancy does into the jewel's item note when it drops."
+          "label": "在物品说明中描述天赋",
+          "description": "掉落时，将每个已分配的天赋或升华的效果写入珠宝的物品说明。"
         },
         "normalWeight": {
           "type": "number",
           "default": 1,
           "min": 0,
           "max": 1000,
-          "label": "Weight of a normal ascendancy node"
+          "label": "普通升华节点的权重"
         },
         "phreciaWeight": {
           "type": "number",
           "default": 1,
           "min": 0,
           "max": 1000,
-          "label": "Weight of a Phrecia node"
+          "label": "弗雷西亚节点的权重"
         },
         "specialWeight": {
           "type": "number",
           "default": 1,
           "min": 0,
           "max": 1000,
-          "label": "Weight of a Reliquarian or Luminary node"
+          "label": "圣物师或光辉者节点的权重"
         },
         "unusedWeight": {
           "type": "number",
           "default": 0.5,
           "min": 0,
           "max": 1000,
-          "label": "Weight of an unused node"
+          "label": "未使用节点的权重"
         },
         "blacklist": {
           "type": "list",
           "default": [],
-          "label": "Never roll these",
-          "description": "Node names or ascendancy names (Juggernaut, Polytheist...).",
+          "label": "永不掷出这些",
+          "description": "节点名称或升华名称（坚魂、多神论者……）。",
           "item": {
             "type": "text",
             "minLength": 1
@@ -3339,8 +3339,8 @@
         "weights": {
           "type": "map",
           "default": {},
-          "label": "Own weights",
-          "description": "By node name (its weight) or ascendancy name (multiplies its nodes' weight): Unbreakable 5, Surfcaster 0.5.",
+          "label": "自身权重",
+          "description": "按节点名称（其权重）或升华名称（乘以其节点权重）：坚不可摧 5，冲浪者 0.5。",
           "value": {
             "type": "number",
             "min": 0,
@@ -3349,12 +3349,12 @@
         },
         "sources": {
           "type": "group",
-          "label": "Dedicated bonus drop sources (monsters, bosses & chests)",
-          "description": "Optional extra Ascendant Jewel drops from specific monster rarities, bosses, or chests. 3 nodes is rolled first, then 2, then 1 (at most one bonus jewel per kill or chest).",
+          "label": "专属额外掉落来源（怪物、首领与宝箱）",
+          "description": "从特定怪物稀有度、首领或宝箱额外掉落升华珠宝的可选设置。先掷 3 节点，再掷 2 节点，最后 1 节点（每次击杀或每个宝箱最多一颗额外珠宝）。",
           "settings": {
             "normalMonsters": {
               "type": "group",
-              "label": "Normal (white) monsters",
+              "label": "普通（白色）怪物",
               "description": "",
               "settings": {
                 "one": {
@@ -3362,35 +3362,35 @@
                   "default": 0,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with one node (0: never)"
+                  "label": "每 N 中 1：一颗带 1 个节点的珠宝（0：从不）"
                 },
                 "two": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with two nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 2 个节点的珠宝（0：从不）"
                 },
                 "three": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with three nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 3 个节点的珠宝（0：从不）"
                 },
                 "minTier": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 17,
-                  "label": "Lowest map tier (0: anywhere)",
-                  "description": "Above 0: only in maps of that tier or higher (16: T16 and up)."
+                  "label": "最低地图阶位（0：任意）",
+                  "description": "大于 0：仅在该阶位及以上的地图中（16：T16 及以上）。"
                 }
               }
             },
             "magicMonsters": {
               "type": "group",
-              "label": "Magic monsters",
+              "label": "魔法怪物",
               "description": "",
               "settings": {
                 "one": {
@@ -3398,35 +3398,35 @@
                   "default": 0,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with one node (0: never)"
+                  "label": "每 N 中 1：一颗带 1 个节点的珠宝（0：从不）"
                 },
                 "two": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with two nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 2 个节点的珠宝（0：从不）"
                 },
                 "three": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with three nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 3 个节点的珠宝（0：从不）"
                 },
                 "minTier": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 17,
-                  "label": "Lowest map tier (0: anywhere)",
-                  "description": "Above 0: only in maps of that tier or higher (16: T16 and up)."
+                  "label": "最低地图阶位（0：任意）",
+                  "description": "大于 0：仅在该阶位及以上的地图中（16：T16 及以上）。"
                 }
               }
             },
             "rareMonsters": {
               "type": "group",
-              "label": "Rare monsters",
+              "label": "稀有怪物",
               "description": "",
               "settings": {
                 "one": {
@@ -3434,143 +3434,143 @@
                   "default": 10000,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with one node (0: never)"
+                  "label": "每 N 中 1：一颗带 1 个节点的珠宝（0：从不）"
                 },
                 "two": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with two nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 2 个节点的珠宝（0：从不）"
                 },
                 "three": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with three nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 3 个节点的珠宝（0：从不）"
                 },
                 "minTier": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 17,
-                  "label": "Lowest map tier (0: anywhere)",
-                  "description": "Above 0: only in maps of that tier or higher (16: T16 and up)."
+                  "label": "最低地图阶位（0：任意）",
+                  "description": "大于 0：仅在该阶位及以上的地图中（16：T16 及以上）。"
                 }
               }
             },
             "mapBosses": {
               "type": "group",
-              "label": "Map bosses",
-              "description": "Unique monsters in maps that are not pinnacle or uber bosses.",
+              "label": "地图首领",
+              "description": "地图中非巅峰或终极首领的传奇怪物。",
               "settings": {
                 "one": {
                   "type": "integer",
                   "default": 400,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with one node (0: never)"
+                  "label": "每 N 中 1：一颗带 1 个节点的珠宝（0：从不）"
                 },
                 "two": {
                   "type": "integer",
                   "default": 1500,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with two nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 2 个节点的珠宝（0：从不）"
                 },
                 "three": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with three nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 3 个节点的珠宝（0：从不）"
                 },
                 "minTier": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 17,
-                  "label": "Lowest map tier (0: anywhere)",
-                  "description": "Above 0: only in maps of that tier or higher (16: T16 and up)."
+                  "label": "最低地图阶位（0：任意）",
+                  "description": "大于 0：仅在该阶位及以上的地图中（16：T16 及以上）。"
                 }
               }
             },
             "pinnacleBosses": {
               "type": "group",
-              "label": "Pinnacle bosses",
-              "description": "The Shaper, the Elder, the conquerors, Sirus, the Maven, the Searing Exarch, the Eater of Worlds, Atziri and the like.",
+              "label": "巅峰首领",
+              "description": "塑界者、裂界者、征服者、赛勒斯、释界、焚界者、灭界者、阿兹里等。",
               "settings": {
                 "one": {
                   "type": "integer",
                   "default": 40,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with one node (0: never)"
+                  "label": "每 N 中 1：一颗带 1 个节点的珠宝（0：从不）"
                 },
                 "two": {
                   "type": "integer",
                   "default": 150,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with two nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 2 个节点的珠宝（0：从不）"
                 },
                 "three": {
                   "type": "integer",
                   "default": 600,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with three nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 3 个节点的珠宝（0：从不）"
                 },
                 "minTier": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 17,
-                  "label": "Lowest map tier (0: anywhere)",
-                  "description": "Above 0: only in maps of that tier or higher (16: T16 and up)."
+                  "label": "最低地图阶位（0：任意）",
+                  "description": "大于 0：仅在该阶位及以上的地图中（16：T16 及以上）。"
                 }
               }
             },
             "uberBosses": {
               "type": "group",
-              "label": "Uber bosses",
-              "description": "The uber versions of the pinnacle bosses.",
+              "label": "终极首领",
+              "description": "巅峰首领的终极版本。",
               "settings": {
                 "one": {
                   "type": "integer",
                   "default": 15,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with one node (0: never)"
+                  "label": "每 N 中 1：一颗带 1 个节点的珠宝（0：从不）"
                 },
                 "two": {
                   "type": "integer",
                   "default": 50,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with two nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 2 个节点的珠宝（0：从不）"
                 },
                 "three": {
                   "type": "integer",
                   "default": 120,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with three nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 3 个节点的珠宝（0：从不）"
                 },
                 "minTier": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 17,
-                  "label": "Lowest map tier (0: anywhere)",
-                  "description": "Above 0: only in maps of that tier or higher (16: T16 and up)."
+                  "label": "最低地图阶位（0：任意）",
+                  "description": "大于 0：仅在该阶位及以上的地图中（16：T16 及以上）。"
                 }
               }
             },
             "rogueExiles": {
               "type": "group",
-              "label": "Rogue exiles",
+              "label": "流亡者",
               "description": "",
               "settings": {
                 "one": {
@@ -3578,107 +3578,107 @@
                   "default": 600,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with one node (0: never)"
+                  "label": "每 N 中 1：一颗带 1 个节点的珠宝（0：从不）"
                 },
                 "two": {
                   "type": "integer",
                   "default": 3000,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with two nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 2 个节点的珠宝（0：从不）"
                 },
                 "three": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with three nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 3 个节点的珠宝（0：从不）"
                 },
                 "minTier": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 17,
-                  "label": "Lowest map tier (0: anywhere)",
-                  "description": "Above 0: only in maps of that tier or higher (16: T16 and up)."
+                  "label": "最低地图阶位（0：任意）",
+                  "description": "大于 0：仅在该阶位及以上的地图中（16：T16 及以上）。"
                 }
               }
             },
             "izaro": {
               "type": "group",
-              "label": "Izaro",
-              "description": "Each time he dies in the Labyrinth.",
+              "label": "伊泽洛",
+              "description": "它每次在迷宫中死亡时。",
               "settings": {
                 "one": {
                   "type": "integer",
                   "default": 60,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with one node (0: never)"
+                  "label": "每 N 中 1：一颗带 1 个节点的珠宝（0：从不）"
                 },
                 "two": {
                   "type": "integer",
                   "default": 250,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with two nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 2 个节点的珠宝（0：从不）"
                 },
                 "three": {
                   "type": "integer",
                   "default": 1000,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with three nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 3 个节点的珠宝（0：从不）"
                 },
                 "minTier": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 17,
-                  "label": "Lowest map tier (0: anywhere)",
-                  "description": "Above 0: only in maps of that tier or higher (16: T16 and up)."
+                  "label": "最低地图阶位（0：任意）",
+                  "description": "大于 0：仅在该阶位及以上的地图中（16：T16 及以上）。"
                 }
               }
             },
             "labChests": {
               "type": "group",
-              "label": "Labyrinth chests",
-              "description": "The server has no treasure room chests yet: these are rolled when Izaro dies (see below), and from real ones once they exist.",
+              "label": "迷宫宝箱",
+              "description": "服务器尚无宝藏室宝箱：这些在伊扎罗死亡时掷取（见下），待真实宝箱存在后从其掷取。",
               "settings": {
                 "one": {
                   "type": "integer",
                   "default": 120,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with one node (0: never)"
+                  "label": "每 N 中 1：一颗带 1 个节点的珠宝（0：从不）"
                 },
                 "two": {
                   "type": "integer",
                   "default": 500,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with two nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 2 个节点的珠宝（0：从不）"
                 },
                 "three": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with three nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 3 个节点的珠宝（0：从不）"
                 },
                 "minTier": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 17,
-                  "label": "Lowest map tier (0: anywhere)",
-                  "description": "Above 0: only in maps of that tier or higher (16: T16 and up)."
+                  "label": "最低地图阶位（0：任意）",
+                  "description": "大于 0：仅在该阶位及以上的地图中（16：T16 及以上）。"
                 }
               }
             },
             "strongboxes": {
               "type": "group",
-              "label": "Strongboxes",
+              "label": "宝箱",
               "description": "",
               "settings": {
                 "one": {
@@ -3686,86 +3686,86 @@
                   "default": 1500,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with one node (0: never)"
+                  "label": "每 N 中 1：一颗带 1 个节点的珠宝（0：从不）"
                 },
                 "two": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with two nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 2 个节点的珠宝（0：从不）"
                 },
                 "three": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with three nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 3 个节点的珠宝（0：从不）"
                 },
                 "minTier": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 17,
-                  "label": "Lowest map tier (0: anywhere)",
-                  "description": "Above 0: only in maps of that tier or higher (16: T16 and up)."
+                  "label": "最低地图阶位（0：任意）",
+                  "description": "大于 0：仅在该阶位及以上的地图中（16：T16 及以上）。"
                 }
               }
             },
             "campaignBosses": {
               "type": "group",
-              "label": "Bosses outside maps",
-              "description": "Unique monsters in the campaign and elsewhere outside maps (not Izaro).",
+              "label": "地图外的首领",
+              "description": "剧情及地图外其他地方的传奇怪物（不含伊扎罗）。",
               "settings": {
                 "one": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with one node (0: never)"
+                  "label": "每 N 中 1：一颗带 1 个节点的珠宝（0：从不）"
                 },
                 "two": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with two nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 2 个节点的珠宝（0：从不）"
                 },
                 "three": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 100000000,
-                  "label": "1 in N: a jewel with three nodes (0: never)"
+                  "label": "每 N 中 1：一颗带 3 个节点的珠宝（0：从不）"
                 },
                 "minTier": {
                   "type": "integer",
                   "default": 0,
                   "min": 0,
                   "max": 17,
-                  "label": "Lowest map tier (0: anywhere)",
-                  "description": "Above 0: only in maps of that tier or higher (16: T16 and up)."
+                  "label": "最低地图阶位（0：任意）",
+                  "description": "大于 0：仅在该阶位及以上的地图中（16：T16 及以上）。"
                 }
               }
             },
             "quantity": {
               "type": "bool",
               "default": true,
-              "label": "Item quantity raises the monster chances",
-              "description": "Like the other drops: 50% more quantity makes each 1 in N 1.5 times as likely."
+              "label": "物品数量提高怪物几率",
+              "description": "与其他掉落一样：物品数量提高 50% 会使每个 1/N 的几率变为 1.5 倍。"
             },
             "labChestsAtIzaro": {
               "type": "bool",
               "default": true,
-              "label": "Roll the Labyrinth chests when Izaro dies",
-              "description": "Until the server has the treasure room's chests."
+              "label": "伊扎罗死亡时掷取迷宫宝箱",
+              "description": "直到服务器拥有宝藏室的宝箱为止。"
             },
             "labChestCount": {
               "type": "integer",
               "default": 2,
               "min": 0,
               "max": 10,
-              "label": "How many Labyrinth chests that counts as"
+              "label": "这算作多少个迷宫宝箱"
             },
             "bases": {
               "type": "list",
@@ -3778,16 +3778,16 @@
                 "Crimson Jewel",
                 "Viridian Jewel"
               ],
-              "label": "Jewel bases they drop as",
-              "description": "Abyss jewels (Murderous Eye Jewel...) and others can be added."
+              "label": "它们掉落的珠宝基底",
+              "description": "可加入深渊珠宝（凶眼珠宝……）及其他。"
             }
           }
         },
         "mark": {
           "type": "bool",
           "default": true,
-          "label": "Mark them for loot filters",
-          "description": "The Exciting enchantment (filters match it with HasEnchantment \"Exciting\"; the Exciting filter rule gives them the beam, sound and minimap star)."
+          "label": "为物品过滤器标记它们",
+          "description": "惊喜附魔（过滤器以 HasEnchantment \"Exciting\" 匹配它；惊喜过滤器规则为其赋予光柱、音效与小地图星标）。"
         },
         "influence": {
           "type": "choice",
@@ -3803,28 +3803,28 @@
             "warlord",
             "all"
           ],
-          "label": "Their influence look",
-          "description": "The look an influence gives an item, on every ascendant jewel: one influence, both (Shaper and Elder), or all six. Only the look: a jewel has no influenced modifiers."
+          "label": "其势力外观",
+          "description": "势力赋予物品的外观，应用于每颗升华珠宝：一种势力、两种（塑界者与裂界者），或全部六种。仅外观：珠宝不含势力词缀。"
         }
       }
     },
     "awakenedGems": {
       "type": "group",
-      "label": "Awakened gems from map bosses",
-      "description": "Map bosses have a very rare chance to drop an Awakened Support Gem (default: 1 in 150).",
+      "label": "地图首领掉落觉醒宝石",
+      "description": "地图首领有极低几率掉落觉醒辅助宝石（默认：1/150）。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Map bosses can drop Awakened gems"
+          "label": "地图首领可掉落觉醒宝石"
         },
         "chance": {
           "type": "integer",
           "default": 150,
           "min": 0,
           "max": 100000000,
-          "label": "Map boss drop chance: 1 in",
-          "description": "1 in this many map bosses drops an Awakened Support Gem (0: never).",
+          "label": "地图首领掉落几率：每",
+          "description": "每 N 个地图首领中有 1 个掉落觉醒辅助宝石（0：从不）。",
           "when": {
             "enabled": true
           }
@@ -3834,8 +3834,8 @@
           "default": 0,
           "min": 0,
           "max": 17,
-          "label": "Lowest map tier (0: any map)",
-          "description": "Above 0: only map bosses in maps of that tier or higher (14: red maps, 16: T16 and up).",
+          "label": "最低地图阶位（0：任意地图）",
+          "description": "大于 0：仅该阶位及以上地图的首领（14：红色地图，16：T16 及以上）。",
           "when": {
             "enabled": true
           }
@@ -3843,8 +3843,8 @@
         "pinnaclesToo": {
           "type": "bool",
           "default": true,
-          "label": "Also pinnacle and uber bosses",
-          "description": "On: pinnacle, guardian and uber bosses in map arenas can also roll this drop. Off: regular map bosses only.",
+          "label": "也包含巅峰与终极首领",
+          "description": "开启：地图竞技场中的巅峰、守卫与终极首领也可掷出此掉落。关闭：仅普通地图首领。",
           "when": {
             "enabled": true
           }
@@ -3852,8 +3852,8 @@
         "includeExceptional": {
           "type": "bool",
           "default": true,
-          "label": "Include Awakened Empower, Enlighten and Enhance",
-          "description": "Whether the three exceptional Awakened Support Gems are in the drop pool.",
+          "label": "包含觉醒赋能、启蒙与增幅",
+          "description": "三种特殊觉醒辅助宝石是否在掉落池中。",
           "when": {
             "enabled": true
           }
@@ -3864,8 +3864,8 @@
           "min": 0,
           "max": 100,
           "unit": "%",
-          "label": "Exceptional Awakened weight",
-          "description": "Relative weight of Awakened Empower, Enlighten and Enhance compared to a regular Awakened Support Gem (100%: equal odds, 10%: 10x rarer, 0%: excluded).",
+          "label": "特殊觉醒宝石权重",
+          "description": "觉醒赋能、启蒙与增幅相对普通觉醒辅助宝石的权重（100%：等概率，10%：稀有 10 倍，0%：排除）。",
           "when": {
             "enabled": true,
             "includeExceptional": true
@@ -3874,8 +3874,8 @@
         "quantity": {
           "type": "bool",
           "default": false,
-          "label": "Item quantity raises the chance",
-          "description": "Off: flat 1 in N per map boss kill. On: map item quantity scales the chance (e.g. +50% quantity makes it 1.5x as likely).",
+          "label": "物品数量提高几率",
+          "description": "关闭：每次击杀地图首领固定 1/N。开启：地图物品数量会缩放几率（如 +50% 数量使其几率为 1.5 倍）。",
           "when": {
             "enabled": true
           }
@@ -3883,8 +3883,8 @@
         "announce": {
           "type": "bool",
           "default": true,
-          "label": "Tell me in chat",
-          "description": "A chat line when a map boss drops an Awakened Support Gem.",
+          "label": "在聊天中通知",
+          "description": "地图首领掉落觉醒辅助宝石时在聊天中提示。",
           "when": {
             "enabled": true
           }
@@ -3893,20 +3893,20 @@
     },
     "anyUniqueAnywhere": {
       "type": "group",
-      "label": "Any unique anywhere",
-      "description": "Allows normal unique drops to roll any equippable unique in the game (including boss, pinnacle, replica and league uniques) before Twisted Replica rolling is decided. When Vaalforged Drop is installed, follows its tier shares and weights; super-rare boss drops are placed in Tier 2 or Tier 1 (e.g. Original Sin, Progenesis, Nimis, Sublime Vision in Tier 1).",
+      "label": "任意传奇随处掉落",
+      "description": "允许普通传奇掉落在进行扭曲复制品判定前，掷出游戏中任意可装备的传奇（含首领、巅峰、复制品与联盟传奇）。安装 Vaalforged Drop 时，遵循其阶位占比与权重；超稀有首领掉落置于第 2 阶或第 1 阶（如原罪、先驱、尼米斯、崇高视界在第 1 阶）。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": false,
-          "label": "Any unique anywhere",
-          "description": "Off by default. On: any normal unique drop can roll any equippable unique in the game before twisting is decided. Bosses' own dedicated encounter drops are kept as-is."
+          "label": "任意传奇随处掉落",
+          "description": "默认关闭。开启：任意普通传奇掉落可在扭曲判定前掷出游戏中任意可装备的传奇。首领自身的专属遭遇掉落保持原样。"
         },
         "respectDropLevel": {
           "type": "bool",
           "default": false,
-          "label": "Respect item drop level",
-          "description": "Off: any unique can drop in any area regardless of level. On: respects unique drop levels (boss uniques capped at level 68 so they can drop in any map).",
+          "label": "遵循物品掉落等级",
+          "description": "关闭：任意传奇可在任意区域掉落，无视等级。开启：遵循传奇掉落等级（首领传奇上限为 68 级，以便在任何地图中掉落）。",
           "when": {
             "enabled": true
           }
@@ -3914,8 +3914,8 @@
         "includeReplicas": {
           "type": "bool",
           "default": true,
-          "label": "Include Replica uniques",
-          "description": "Include Heist Replica uniques in the pool (chase Replicas like Replica Headhunter, Replica Alberon's Warpath and Replica Farrul's Fur are Tier 1).",
+          "label": "包含复制品传奇",
+          "description": "将夺宝奇兵复制品传奇纳入池中（追求型复制品如复制品猎首、复制品阿尔贝隆的征途与复制品法拉的毛皮为第 1 阶）。",
           "when": {
             "enabled": true
           }
@@ -3923,8 +3923,8 @@
         "includeCorrupted": {
           "type": "bool",
           "default": true,
-          "label": "Include naturally corrupted uniques",
-          "description": "Include uniques that always drop corrupted (such as Forbidden Flame, Forbidden Flesh, Voices and The Adorned).",
+          "label": "包含天然腐化的传奇",
+          "description": "包含总是以腐化状态掉落的传奇（如禁忌之焰、禁忌之肉、群星之音与华服）。",
           "when": {
             "enabled": true
           }

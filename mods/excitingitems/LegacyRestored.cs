@@ -50,6 +50,7 @@ public sealed class LegacyRestoredMod : IDisposable
     const string ImprintsKey = "legacyrestored.imprints";
     const int MostImprints = 20;
     static readonly string[] SetNames = ["Superior", "Anomalous", "Divergent", "Phantasmal"];
+    static readonly string[] SetNamesZh = ["精良", "异常", "分歧", "幻化"];
     static readonly Regex Placeholder = new(@"\{([^}/]+)(?:/([^}]+))?\}", RegexOptions.Compiled);
     static readonly JsonSerializerOptions Lenient = new() { PropertyNameCaseInsensitive = true };
 
@@ -99,7 +100,7 @@ public sealed class LegacyRestoredMod : IDisposable
                     && currency != known.SecondaryLens && currency != imprint)
                     return Task.CompletedTask;
                 if (CurrencyUse(ctx.Player, ctx.Target, currency, ctx.Currency, ctx.Random) is { } res) ctx.Result = res;
-                else ctx.Refusal = "Legacy Restored refused currency use";
+                else ctx.Refusal = "旧版内容：无法对该物品使用这种通货";
                 return Task.CompletedTask;
             });
             found.Add("currency use");
@@ -151,7 +152,7 @@ public sealed class LegacyRestoredMod : IDisposable
         }
         var (px, py) = who.Position;
         await Drop(player, new WorldItemObject(px, py, item), "item from Legacy Restored");
-        await who.Tell("* Your backpack is full: the item is at your feet.");
+        await who.Tell("* 你的背包已满：物品掉落在你脚下。");
     }
 
     void Say(Player player, string text)
@@ -198,11 +199,11 @@ public sealed class LegacyRestoredMod : IDisposable
             && For(items).Gems.TryGetValue(gem.TypeHash, out var alt) ? SetOf(alt, gem.Intangibility) : null;
 
     static readonly Regex Negative = new(@"-(\d+(?:\.\d+)?)% (more|increased)", RegexOptions.Compiled);
-    static readonly Regex AltGemNoteLine = new(@"^(?:Anomalous|Divergent|Phantasmal) Quality \([^\n]*$", RegexOptions.Compiled | RegexOptions.Multiline);
+    static readonly Regex AltGemNoteLine = new(@"^(?:(?:Anomalous|Divergent|Phantasmal) Quality|(?:精良|异常|分歧|幻化)品质)[^\n]*$", RegexOptions.Compiled | RegexOptions.Multiline);
 
     static string AltGemNote(AltSet set, int quality) => quality > 0
-        ? $"{SetNames[set.S]} Quality ({quality}%): {Render(set, quality)}"
-        : $"{SetNames[set.S]} Quality (0%; per 1%): {Render(set, 1)}";
+        ? $"{SetNamesZh[set.S]}品质（{quality}%）：{Render(set, quality)}"
+        : $"{SetNamesZh[set.S]}品质（0%；每 1%）：{Render(set, 1)}";
 
     static string WithAltGemNote(string? note, AltSet set, int quality)
     {
@@ -234,7 +235,7 @@ public sealed class LegacyRestoredMod : IDisposable
     }).Replace("\r", "").Replace("\n", "; "));
 
     string Describe(ItemCatalog items, Item gem, AltSet set) =>
-        $"{SetNames[set.S]} {items.GemName(gem)} ({gem.Quality}% quality): {Render(set, Math.Max(1, (int)gem.Quality))}";
+        $"{SetNamesZh[set.S]}品质 {items.GemName(gem)}（品质 {gem.Quality}%）：{Render(set, Math.Max(1, (int)gem.Quality))}";
 
     // ---- drops ----
 
@@ -277,7 +278,7 @@ public sealed class LegacyRestoredMod : IDisposable
         if (Game.ItemsFor(player).Find(EnchantId) is { Supported: true } type)
         {
             drops.Add(new(ItemCatalog.Create(type), type));
-            Say(player, $"{type.Name} found in the chest.");
+            Say(player, $"宝箱中发现了{type.Name}。");
         }
     }
 
@@ -301,7 +302,7 @@ public sealed class LegacyRestoredMod : IDisposable
             int count = Rolls(perWeight * weight, random);
             if (count == 0) return;
             d.Stacks.Add((id, count));
-            Say(player, $"{items.ByHash(hash)?.Name ?? id} dropped.");
+            Say(player, $"掉落了{items.ByHash(hash)?.Name ?? "通货"}。");
         }
         if (c.EternalOrbs.Enabled) Currency(known.Eternal, EternalId, 1 / Math.Max(0.1, c.EternalOrbs.Rarity), known.EternalLevel);
         if (c.Enchants.Enabled && AfterAct6(player, monster.Level) && (!c.Enchants.LabyrinthOnly || InLabyrinth(player))) Currency(known.Enchant, EnchantId, c.Enchants.Weight, 1);
@@ -315,7 +316,7 @@ public sealed class LegacyRestoredMod : IDisposable
                 if (MakeGem(items, known, monster.Level, random) is { } gem)
                 {
                     d.Made.Add(gem);
-                    if (AltOf(items, gem) is { } set) Say(player, Describe(items, gem, set) + " dropped.");
+                    if (AltOf(items, gem) is { } set) Say(player, "掉落了" + Describe(items, gem, set) + "。");
                 }
         }
     }
@@ -490,11 +491,11 @@ public sealed class LegacyRestoredMod : IDisposable
         else if (currency == known.Enchant) result = c.Enchants.Enabled ? Enchant(player, items, target, random, out why) : Off(out why);
         else if (currency == known.Eternal) result = c.EternalOrbs.Enabled ? MakeImprint(player, items, target, random, out why) : Off(out why);
         else result = c.AltGems.Enabled ? Regrade(player, items, target, currency == known.SecondaryLens, random, out why) : Off(out why);
-        if (result is null && why is not null) Say(player, $"{items.ByHash(currency)?.Name}: {why}");
+        if (result is null && why is not null) Say(player, $"{items.ByHash(currency)?.Name ?? "通货"}：{why}");
         return result;
     }
 
-    static Item? Off(out string? why) { why = "turned off in Legacy Restored's settings."; return null; }
+    static Item? Off(out string? why) { why = "已在旧版内容设置中关闭。"; return null; }
 
     List<ModCatalog.Mod> EnchantPool(ModCatalog mods) => _enchants.GetValue(mods, catalog =>
     {
@@ -506,7 +507,7 @@ public sealed class LegacyRestoredMod : IDisposable
 
     Item? Enchant(Player player, ItemCatalog items, Item target, Random random, out string? why)
     {
-        why = "use it on a helmet, gloves, boots or a belt.";
+        why = "请对头盔、手套、靴子或腰带使用。";
         if (!target.Components.Contains("Mods") || items.ByHash(target.TypeHash) is not { } type) return null;
         var fitting = EnchantPool(items.Mods).Where(m => m.WeightFor(type.Tags) > 0).ToList();
         if (fitting.Count == 0) return null;
@@ -515,28 +516,28 @@ public sealed class LegacyRestoredMod : IDisposable
         int level = levels.Where(l => l <= wanted).DefaultIfEmpty(levels[0]).Max();
         var held = target.Mods.Where(m => m.Section == ModSection.Enchant).Select(m => m.Hash).ToHashSet();
         var pool = fitting.Where(m => m.Level == level && !held.Contains(m.Hash)).ToList();
-        if (pool.Count == 0) { why = "it has the only enchantment it can take."; return null; }
+        if (pool.Count == 0) { why = "该物品已拥有它能获得的唯一附魔。"; return null; }
         var chosen = Weighted(pool, m => m.WeightFor(type.Tags), random)!;
         var rolled = chosen.Roll(ModSection.Enchant, random);
         // An enchantment does not raise the level the item needs, as a modifier of its level would.
         int needed = ItemModStats.LevelRequirement(target, type.DropLevel, items.Mods);
         var mods = new List<ItemMod>(target.Mods.Where(m => m.Section != ModSection.Enchant)) { rolled };
         why = null;
-        Say(player, $"{type.Name} enchanted: {(chosen.Name.Length > 0 ? chosen.Name.Replace("Enchantment ", "") : chosen.Id)} ({string.Join(", ", chosen.Stats.Select((s, i) => $"{s.Id} {(i < rolled.Values.Count ? rolled.Values[i] : 0)}"))})");
+        Say(player, $"{type.Name}已附魔：{(chosen.Name.Length > 0 ? chosen.Name.Replace("Enchantment ", "") : chosen.Id)}（{string.Join("，", chosen.Stats.Select((s, i) => $"{Program.Stats.Name(s.Id) ?? s.Id.ToString()} {(i < rolled.Values.Count ? rolled.Values[i] : 0)}"))}）");
         return target with { Mods = mods, RequiredLevel = needed };
     }
 
     Item? Regrade(Player player, ItemCatalog items, Item target, bool support, Random random, out string? why)
     {
-        why = support ? "use it on a support gem with quality." : "use it on a skill gem with quality.";
+        why = support ? "请对带品质的辅助技能石使用。" : "请对带品质的主动技能石使用。";
         if (!target.Components.Contains("SkillGem") || !For(items).Gems.TryGetValue(target.TypeHash, out var alt) || alt.Sup != support) return null;
-        if (target.GemVariant != 0) { why = "a transfigured gem has no other quality types."; return null; }
+        if (target.GemVariant != 0) { why = "变异技能石没有其他品质类型。"; return null; }
         int current = target.Intangibility is >= 1 and <= 3 ? target.Intangibility : 0;
         var set = Weighted(alt.Sets.Where(s => s.S != current).ToList(), s => s.W, random);
-        if (set is null) { why = "this gem has no other quality type."; return null; }
+        if (set is null) { why = "这颗技能石没有其他品质类型。"; return null; }
         why = null;
         var changed = target with { Intangibility = (byte)set.S, Influences = Look(set.S), Note = WithAltGemNote(target.Note, set, target.Quality) };
-        Say(player, "Regraded: " + Describe(items, changed, set));
+        Say(player, "品质已重铸：" + Describe(items, changed, set));
         return changed;
     }
 
@@ -550,10 +551,10 @@ public sealed class LegacyRestoredMod : IDisposable
 
     Item? MakeImprint(Player player, ItemCatalog items, Item target, Random random, out string? why)
     {
-        why = "use it on a piece of equipment, a jewel or a map.";
+        why = "请对一件装备、珠宝或地图使用。";
         if (!target.Components.Contains("Mods") || target.Components.Contains("Charges") || target.Components.Contains("Stack")
             || items.ByHash(target.TypeHash) is not { } type) return null;
-        if (target.FracturedCount > 0) { why = "an imprint cannot be made of a fractured item."; return null; }
+        if (target.FracturedCount > 0) { why = "无法为带有破裂词缀的物品制作印记。"; return null; }
         // The item carries the imprint's number in Charges, which only flasks use and which is saved with every item:
         // it is how the imprint finds "this specific item" again after the item has been crafted on.
         int marker = target.Charges != 0 ? target.Charges : random.Next(1, int.MaxValue);
@@ -562,7 +563,7 @@ public sealed class LegacyRestoredMod : IDisposable
             // As the game does it: an Imprint item that holds the item as it is now.
             why = null;
             _gifts.GetValue(player, _ => new()).Enqueue(ItemCatalog.Create(imprintType) with { StackSize = 1, OriginalItem = target with { Charges = marker } });
-            Say(player, $"Imprint made of your {Named(target, type)}. Right-click the Imprint, then the item, to restore it.");
+            Say(player, $"已为你的{Named(target, type)}制作印记。右键点击印记，再点击物品即可恢复。");
             return target with { Charges = marker };
         }
         string saved = JsonSerializer.Serialize(CharacterSaves.ToSaved(target with { Charges = 0 }, items.Mods), CharacterSaves.Opts);
@@ -577,24 +578,29 @@ public sealed class LegacyRestoredMod : IDisposable
             list.Add(new(marker, name, saved, DateTime.Now.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)));
             return JsonSerializer.Serialize(list);
         });
-        if (full) { why = $"you have {MostImprints} imprints already: /exciting forget <n> one first."; return null; }
+        if (full) { why = $"印记已达上限 {MostImprints} 个：请先使用 /exciting forget <n> 移除一个。"; return null; }
         why = null;
-        Say(player, $"Imprint made of your {name}. /exciting imprints lists them; /exciting restore <n> puts one back.");
+        Say(player, $"已为你的{name}制作印记。/exciting imprints 可列出印记；/exciting restore <n> 可恢复一个。");
         return target with { Charges = marker };
     }
 
-    static string Named(Item item, ItemCatalog.BaseType type) => $"{item.Rarity} {type.Name}, item level {item.ItemLevel}, {item.Mods.Count} modifiers";
+    static string RarityZh(ItemRarity rarity) => rarity switch
+    {
+        ItemRarity.Normal => "普通", ItemRarity.Magic => "魔法", ItemRarity.Rare => "稀有", ItemRarity.Unique => "传奇",
+        _ => rarity.ToString(),
+    };
+    static string Named(Item item, ItemCatalog.BaseType type) => $"{RarityZh(item.Rarity)} {type.Name}，物品等级 {item.ItemLevel}，{item.Mods.Count} 条词缀";
 
     /// <summary>An Imprint used on an item: the item becomes the one the Imprint holds, when it is that item.</summary>
     Item? RestoreFrom(Player player, ItemCatalog items, Item target, Item? used, out string? why)
     {
-        why = "this imprint holds nothing.";
+        why = "这个印记中没有物品。";
         if (used?.OriginalItem is not { } kept) return null;
-        why = "it restores only the item it was made of.";
+        why = "它只能恢复制作该印记时的原物品。";
         if (kept.TypeHash != target.TypeHash || kept.Charges == 0 || kept.Charges != target.Charges) return null;
-        if (target.FracturedCount > 0) { why = "it cannot be applied to a fractured item."; return null; }
+        if (target.FracturedCount > 0) { why = "无法对带有破裂词缀的物品使用。"; return null; }
         why = null;
-        Say(player, $"Restored your {(items.ByHash(kept.TypeHash) is { } type ? Named(kept, type) : "item")} from the Imprint.");
+        Say(player, $"已从印记恢复你的{(items.ByHash(kept.TypeHash) is { } type ? Named(kept, type) : "物品")}。");
         return kept;
     }
 
@@ -602,7 +608,7 @@ public sealed class LegacyRestoredMod : IDisposable
     {
         var who = Program.PlayerOf(player);
         var list = Imprints(player);
-        if (number < 1 || number > list.Count) { await who.Tell($"Exciting Items: no imprint {number} (/exciting imprints)."); return; }
+        if (number < 1 || number > list.Count) { await who.Tell($"激动人心物品：无印记{number}（/激动人心印记）。"); return; }
         var imprint = list[number - 1];
         void Drop() => Program.WorldOf(player).AccountData.Change(ImprintsKey, old =>
         {
@@ -611,13 +617,13 @@ public sealed class LegacyRestoredMod : IDisposable
             if (at >= 0) now.RemoveAt(at);
             return JsonSerializer.Serialize(now);
         });
-        if (forget) { Drop(); await who.Tell($"Exciting Items: imprint {number} ({imprint.Name}) forgotten."); return; }
+        if (forget) { Drop(); await who.Tell($"令人兴奋的物品：印记{number}（{imprint.Name}）被遗忘。"); return; }
 
         var catalog = Game.ItemsFor(player);
         var items = Game.ItemsOf(player);
         const byte row = PlayerInventories.MainInventory;
         var found = items.Items(row).FirstOrDefault(i => i.Item.Charges == imprint.Marker && i.Item.Components.Contains("Mods") && !i.Item.Components.Contains("Charges"));
-        if (found is null) { await who.Tell("Exciting Items: the imprinted item is not in your backpack (take it off or out of the stash first)."); return; }
+        if (found is null) { await who.Tell("令人兴奋的物品：印有印记的物品不在您的背包中（请先取下或从储物格中取出）。"); return; }
         Item restored;
         try
         {
@@ -626,19 +632,19 @@ public sealed class LegacyRestoredMod : IDisposable
         }
         catch (Exception e) when (e is JsonException or UnknownSavedItemException)
         {
-            await who.Tell($"Exciting Items: imprint {number} no longer reads ({e.Message}); /exciting forget {number} removes it.");
+            await who.Tell($"令人兴奋的物品：烙印{number}不再显示（{e.Message}）；/exciting forget {number}会将其移除。");
             return;
         }
-        if (restored.TypeHash != found.Item.TypeHash) { await who.Tell("Exciting Items: that imprint is of another item."); return; }
+        if (restored.TypeHash != found.Item.TypeHash) { await who.Tell("令人兴奋的物品：该印记属于另一件物品。"); return; }
         // Another imprint of the same item keeps finding it.
         bool others = list.Where((other, at) => at != number - 1).Any(other => other.Marker == imprint.Marker);
         var changed = items.Change(row, found.Id, _ => restored with { Charges = others ? imprint.Marker : 0 });
-        if (changed is null) { await who.Tell("Exciting Items: the item could not be changed."); return; }
+        if (changed is null) { await who.Tell("令人兴奋的物品：该物品无法更改。"); return; }
         Drop();
         await who.Send(InstanceItems.InventoryChange(PlayerInventories.InventoryId(row), items.NextRevision(row), new List<uint> { found.Id }, new List<InventoryItem> { changed }),
             $"0x00bf inventory: item {found.Id} restored from an imprint");
         _log($"imprint restored: {imprint.Name}");
-        await who.Tell($"Exciting Items: your {imprint.Name} is restored.");
+        await who.Tell($"令人兴奋的物品：您的{imprint.Name}已恢复。");
     }
 
     // ---- /exciting legacy | gems | imprints | restore | forget | use | give ----
@@ -655,9 +661,9 @@ public sealed class LegacyRestoredMod : IDisposable
             var items = Game.ItemsOf(player);
             var lines = new List<string>();
             foreach (var held in items.Items(PlayerInventories.MainInventory).ToList())
-                if (AltOf(catalog, held.Item) is { } set) lines.Add("Backpack: " + Describe(catalog, held.Item, set));
+                if (AltOf(catalog, held.Item) is { } set) lines.Add("背包：" + Describe(catalog, held.Item, set));
             foreach (var (_, _, _, gem) in items.SocketedGemPlaces())
-                if (AltOf(catalog, gem) is { } set) lines.Add("Socketed: " + Describe(catalog, gem, set));
+                if (AltOf(catalog, gem) is { } set) lines.Add("已镶嵌：" + Describe(catalog, gem, set));
             return [.. lines];
         }
         catch (Exception e) when (e is InvalidOperationException or ArgumentException) { return []; }
@@ -683,7 +689,7 @@ public sealed class LegacyRestoredMod : IDisposable
                 foreach (var held in items.Items(PlayerInventories.MainInventory).ToList())
                     if (AltOf(catalog, held.Item) is { } set)
                     {
-                        lines.Add("backpack: " + Describe(catalog, held.Item, set));
+                        lines.Add("背包：" + Describe(catalog, held.Item, set));
                         string wantedNote = WithAltGemNote(held.Item.Note, set, held.Item.Quality);
                         if ((held.Item.Influences != Look(set.S) || held.Item.Note != wantedNote)
                             && items.Change(PlayerInventories.MainInventory, held.Id, gem => gem with { Influences = Look(set.S), Note = wantedNote }) is { } now) relooked.Add(now);
@@ -710,21 +716,21 @@ public sealed class LegacyRestoredMod : IDisposable
                             new List<uint> { updated.Id }, new List<InventoryItem> { updated }), "0x00bf equipment: socketed alternate quality gems updated");
                 }
                 foreach (var (_, _, _, gem) in items.SocketedGemPlaces())
-                    if (AltOf(catalog, gem) is { } set) lines.Add("socketed: " + Describe(catalog, gem, set));
-                await who.Tell(lines.Count == 0 ? "Exciting Items: no alternate quality gems in your backpack or sockets." : $"Exciting Items: {lines.Count} alternate quality gem(s):");
+                    if (AltOf(catalog, gem) is { } set) lines.Add("已镶嵌：" + Describe(catalog, gem, set));
+                await who.Tell(lines.Count == 0 ? "惊喜装备：背包或插槽中没有异质宝石。" : $"惊喜装备：共有 {lines.Count} 颗异质宝石：");
                 foreach (string line in lines.Take(40)) await who.Tell("  " + line);
                 return;
             }
             case "imprints":
             {
                 var list = Imprints(player);
-                await who.Tell(list.Count == 0 ? (known.ImprintType is null ? "Exciting Items: no imprints. Use an Eternal Orb on an item to make one."
-                    : "Exciting Items: no imprints kept in this list: an Eternal Orb now makes an Imprint item in your backpack.") : $"Exciting Items: {list.Count} imprint(s); /exciting restore <n> with the item in your backpack:");
-                for (int i = 0; i < list.Count; i++) await who.Tell($"  {i + 1}. {list[i].Name} ({list[i].At})");
+                await who.Tell(list.Count == 0 ? (known.ImprintType is null ? "惊喜装备：没有印记。对一件物品使用永恒宝珠即可制作一个。"
+                    : "惊喜装备：列表中没有保留的印记；永恒宝珠现在会在背包中生成印记物品。") : $"惊喜装备：共有 {list.Count} 个印记；使用 /exciting restore <序号> 恢复：");
+                for (int i = 0; i < list.Count; i++) await who.Tell($"  第 {i + 1} 项：{list[i].Name}（{list[i].At}）");
                 return;
             }
             case "restore" or "forget":
-                if (args.Length < 2 || !int.TryParse(args[1], out int number)) { await who.Tell($"Exciting Items: /exciting {verb} <n> (the number in /exciting imprints)."); return; }
+                if (args.Length < 2 || !int.TryParse(args[1], out int number)) { await who.Tell($"惊喜装备：用法为 /exciting {verb} <序号>。序号见 /exciting imprints。"); return; }
                 await Restore(player, number, verb == "forget");
                 return;
             case "use":
@@ -734,13 +740,13 @@ public sealed class LegacyRestoredMod : IDisposable
                 await Give(player, args);
                 return;
         }
-        await who.Tell($"Exciting Items: unnerfs {(c.Unnerfs.Enabled ? "on" : "off")}{(c.Unnerfs.Enabled && c.Unnerfs.Cyclone ? " (Cyclone)" : "")}, " +
-            $"Eternal Orbs {(c.EternalOrbs.Enabled ? $"on ({c.EternalOrbs.Rarity:0.#}x rarer than a Divine Orb)" : "off")}, " +
-            $"enchantments {(c.Enchants.Enabled ? $"on ({c.Enchants.Tier})" : "off")}, " +
-            $"alternate quality gems {(c.AltGems.Enabled ? $"on ({known.Gems.Count} gems)" : "off")}.");
-        if (_hooks.Length > 0) await who.Tell("Exciting Items: " + _hooks);
-        await who.Tell("  /exciting gems | imprints | restore <n> | forget <n> | use enchant|eternal|lens|lens2 (on the item in your backpack's top-left cell)" +
-            (c.TestCommands ? " | give eternal|enchant|lens|lens2 [n] | give gem anomalous|divergent|phantasmal <gem name> [level]" : ""));
+        await who.Tell($"惊喜装备：削弱解除{(c.Unnerfs.Enabled ? "开启" : "关闭")}{(c.Unnerfs.Enabled && c.Unnerfs.Cyclone ? "（旋风斩）" : "")}，" +
+            $"永恒宝珠{(c.EternalOrbs.Enabled ? $"开启（稀有度为神圣石的 {c.EternalOrbs.Rarity:0.#} 倍）" : "关闭")}，" +
+            $"附魔{(c.Enchants.Enabled ? $"开启（阶级 {c.Enchants.Tier}）" : "关闭")}，" +
+            $"异质宝石{(c.AltGems.Enabled ? $"开启（{known.Gems.Count} 颗）" : "关闭")}。");
+        if (_hooks.Length > 0) await who.Tell("精彩物品：" + _hooks);
+        await who.Tell("用法：/exciting gems | imprints | restore <n> | forget <n> | use <enchant|eternal|imprint|lens|lens2>（作用于背包左上格物品）" +
+            (c.TestCommands ? " | give <eternal|enchant|lens|lens2> [n] | give gem <anomalous|divergent|phantasmal> <宝石名> [等级]" : ""));
     }
 
     uint CurrencyNamed(Currencies known, string name) => name switch
@@ -756,14 +762,14 @@ public sealed class LegacyRestoredMod : IDisposable
         var who = Program.PlayerOf(player);
         var known = For(Game.ItemsFor(player));
         uint hash = CurrencyNamed(known, name);
-        if (hash == 0) { await who.Tell("Exciting Items: /exciting use enchant|eternal|imprint|lens|lens2."); return; }
+        if (hash == 0) { await who.Tell("惊喜装备：用法为 /exciting use enchant|eternal|imprint|lens|lens2。"); return; }
         var items = Game.ItemsOf(player);
         const byte row = PlayerInventories.MainInventory;
         var used = items.Items(row).FirstOrDefault(i => i.Item.TypeHash == hash);
         var target = items.Items(row).FirstOrDefault(i => i.X == 0 && i.Y == 0);
-        if (used is null) { await who.Tell($"Exciting Items: no {Game.ItemsFor(player).ByHash(hash)?.Name} in your backpack."); return; }
-        if (target is null || target.Id == used.Id) { await who.Tell("Exciting Items: put the item to change in the top-left cell of your backpack."); return; }
-        if (target.Item.Corrupted || target.Item.Mirrored) { await who.Tell("Exciting Items: a corrupted or mirrored item cannot be changed."); return; }
+        if (used is null) { await who.Tell($"惊喜装备：背包里没有{Game.ItemsFor(player).ByHash(hash)?.Name}。"); return; }
+        if (target is null || target.Id == used.Id) { await who.Tell("惊喜装备：将要使用的目标物品放入背包左上格。"); return; }
+        if (target.Item.Corrupted || target.Item.Mirrored) { await who.Tell("惊喜装备：已腐化或镜像的物品无法更改。"); return; }
         if (CurrencyUse(player, target.Item, hash, used.Item, Random.Shared) is not { } result) return;
         if (items.Change(row, target.Id, _ => result) is not { } changed) return;
         var taken = items.ConsumeOne(row, used.Id);
@@ -796,16 +802,16 @@ public sealed class LegacyRestoredMod : IDisposable
             var type = known.Droppable.Concat(known.Gems.Select(g => (Type: catalog.ByHash(g.Key)!, Gem: g.Value)))
                 .FirstOrDefault(g => g.Type is not null && g.Type.Name.Equals(name, StringComparison.OrdinalIgnoreCase)).Type;
             if (kind < 1 || type is null || MakeGem(catalog, known, 100, Random.Shared, type, kind, 20, gemLevel) is not { } gem)
-            { await who.Tell("Exciting Items: /exciting give gem anomalous|divergent|phantasmal <gem name> [level] (a gem that has that quality type)."); return; }
+            { await who.Tell("惊喜装备：用法为 /exciting give gem anomalous|divergent|phantasmal <宝石名称> [等级]。"); return; }
             await Drop(player, new WorldItemObject(x, y, gem), "alternate quality gem");
-            if (AltOf(catalog, gem) is { } set) await who.Tell("Exciting Items: " + Describe(catalog, gem, set));
+            if (AltOf(catalog, gem) is { } set) await who.Tell("惊喜装备：" + Describe(catalog, gem, set));
             return;
         }
         uint hash = CurrencyNamed(known, what);
-        if (what == "imprint" || hash == 0 || catalog.ByHash(hash) is not { } currency) { await who.Tell("Exciting Items: /exciting give eternal|enchant|lens|lens2 [n] | give gem <type> <gem name> [level]."); return; }
+        if (what == "imprint" || hash == 0 || catalog.ByHash(hash) is not { } currency) { await who.Tell("惊喜装备：用法为 /exciting give eternal|enchant|lens|lens2 [数量] 或 give gem <品质类型> <宝石名> [等级]。"); return; }
         int count = args.Length > 2 && int.TryParse(args[2], out int n) ? Math.Clamp(n, 1, currency.MaxStack) : 1;
         await Drop(player, new WorldItemObject(x, y, ItemCatalog.Create(currency) with { StackSize = (ushort)count }), currency.Name);
-        await who.Tell($"Exciting Items: {count} {currency.Name} at your feet.");
+        await who.Tell($"惊喜装备：{count} 个{currency.Name}已掉落在你脚下。");
     }
 }
 

@@ -12,23 +12,29 @@ public sealed partial class ExcitingItemsMod
     const string ChiselDefaultNote = "Choose tag: /exciting chisel <tag> (e.g. fire, life, cold, attack, caster, speed), then right-click this chisel and left-click a normal, magic or rare item.";
     const string DivineId = "Metadata/Items/Currency/CurrencyModValues";
 
-    static Item MakeOrbItem(ItemCatalog.BaseType type, ushort stack = 1) =>
-        type.Id == ChiselId
-            ? ItemCatalog.Create(type) with { StackSize = stack, Note = ChiselDefaultNote }
-            : ItemCatalog.Create(type) with { StackSize = stack };
+    static Item MakeOrbItem(ItemCatalog.BaseType type, ushort stack = 1)
+    {
+        var item = ItemCatalog.Create(type) with { StackSize = stack };
+        return type.Id == ChiselId
+            ? ItemNotes.With(item, ChiselDefaultNote,
+                "请选择标签：/exciting chisel <标签>（例如 fire、life、cold、attack、caster、speed），然后右键点击此物品，再左键点击一件普通、魔法或稀有物品。")
+            : item;
+    }
 
     sealed record VolatileChoices(bool Enabled = true, int Chance = 3000, int Seconds = 360, int MinModifiers = 7, int MaxModifiers = 8,
         int BestTiersAtLevel = 83, int WorstTier = 4, bool StabilisedIsCorrupted = true, bool Warnings = true);
 
     static readonly System.Text.RegularExpressions.Regex LockNote = new(@"Scribe's lock: ([A-Za-z_]+)[^\n]*");
     static readonly System.Text.RegularExpressions.Regex VolatileNote = new(@"Volatile until (\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) UTC[^\n]*");
+    static readonly System.Text.RegularExpressions.Regex ZhLockNote = new(@"^抄写员锁定：[^\n]*$", System.Text.RegularExpressions.RegexOptions.Multiline);
+    static readonly System.Text.RegularExpressions.Regex ZhVolatileNote = new(@"^易逝期限至 [^\n]*$", System.Text.RegularExpressions.RegexOptions.Multiline);
     const string StabilisedNote = "Stabilised: nothing can modify this item";
 
-    static string? LockOf(Item item) => item.Note is { Length: > 0 } n && LockNote.Match(n) is { Success: true } m ? m.Groups[1].Value : null;
-    static DateTime? VolatileUntil(Item item) => item.Note is { Length: > 0 } n && VolatileNote.Match(n) is { Success: true } m
+    static string? LockOf(Item item) => ItemNotes.State(item) is { Length: > 0 } n && LockNote.Match(n) is { Success: true } m ? m.Groups[1].Value : null;
+    static DateTime? VolatileUntil(Item item) => ItemNotes.State(item) is { Length: > 0 } n && VolatileNote.Match(n) is { Success: true } m
         && DateTime.TryParseExact(m.Groups[1].Value, "yyyy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture,
             System.Globalization.DateTimeStyles.AssumeUniversal | System.Globalization.DateTimeStyles.AdjustToUniversal, out var until) ? until : null;
-    static bool Stabilised(Item item) => item.Note?.Contains(StabilisedNote, StringComparison.Ordinal) == true;
+    static bool Stabilised(Item item) => ItemNotes.State(item)?.Contains(StabilisedNote, StringComparison.Ordinal) == true;
     static string WithLine(string? note, string line) => string.IsNullOrEmpty(note) ? line : note + "\n" + line;
     static string? WithoutLine(string? note, System.Text.RegularExpressions.Regex line) =>
         note is null ? null : line.Replace(note, "").Replace("\n\n", "\n").Trim('\n') is { Length: > 0 } left ? left : null;
@@ -42,31 +48,33 @@ public sealed partial class ExcitingItemsMod
     /// <summary>"/exciting chisel [tag]": the tag the next Scribe's Chisel locks (none: a random one of the item's).</summary>
     void ChiselTag(Player player, string? tag)
     {
-        if (string.IsNullOrWhiteSpace(tag)) { _chiselTag.Remove(player); Tell(player, "Scribe's Chisel: the next one locks a random tag of the item's modifiers. /exciting chisel fire (or life, cold, attack, caster, speed, defences, resistance ...) chooses one."); return; }
+        if (string.IsNullOrWhiteSpace(tag)) { _chiselTag.Remove(player); Tell(player, "书记员磨刀石：下一颗会锁定物品词缀的一个随机标签。输入 /exciting chisel fire（或 life、cold、attack、caster、speed、defences、resistance 等）选择标签。"); return; }
         _chiselTag.AddOrUpdate(player, new StrongBox<string>(tag.Trim().ToLowerInvariant()));
-        Tell(player, $"Scribe's Chisel: the next one locks the tag \"{tag.Trim().ToLowerInvariant()}\".");
+        Tell(player, $"书记员磨刀石：下一颗会锁定标签“{tag.Trim().ToLowerInvariant()}”。");
     }
 
     Item ChiselUse(Player player, Item target, Random random)
     {
-        const string name = "Scribe's Chisel";
+        const string name = "抄写员的制图钉";
         var catalog = Game.ItemsFor(player);
-        if (catalog.ByHash(target.TypeHash) is not { } type || target.Rarity is not (ItemRarity.Normal or ItemRarity.Magic or ItemRarity.Rare)) { Tell(player, $"{name}: use it on a normal, magic or rare item."); return target; }
-        if (LockOf(target) is { } had) { Tell(player, $"{name}: that item is already locked to \"{had}\"."); return target; }
+        if (catalog.ByHash(target.TypeHash) is not { } type || target.Rarity is not (ItemRarity.Normal or ItemRarity.Magic or ItemRarity.Rare)) { Tell(player, $"{name}：请对普通、魔法或稀有物品使用。"); return target; }
+        if (LockOf(target) is { } had) { Tell(player, $"{name}：该物品已锁定为“{had}”。"); return target; }
         var mods = catalog.Mods;
         var pool = Game.RollsFor(player).Pool(type, target).Select(p => p.Mod).SelectMany(TagsOf).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var own = target.Mods.Where(m => m.Section == ModSection.Explicit).Select(m => mods.ByHash(m.Hash)).Where(m => m is not null).SelectMany(m => TagsOf(m!)).Distinct().ToList();
-        if (pool.Count == 0 && own.Count == 0) { Tell(player, $"{name}: that item has no modifiers with tags."); return target; }
+        if (pool.Count == 0 && own.Count == 0) { Tell(player, $"{name}：该物品没有带标签的词缀。"); return target; }
         string tag;
         if (_chiselTag.TryGetValue(player, out var wanted))
         {
             if (!pool.Contains(wanted.Value!) && !own.Contains(wanted.Value!, StringComparer.OrdinalIgnoreCase))
-            { Tell(player, $"{name}: no modifier of this item has the tag \"{wanted.Value}\". Its tags: {string.Join(", ", pool.Concat(own).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(t => t))}."); return target; }
+            { Tell(player, $"{name}：该物品没有带有标签“{wanted.Value}”的词缀。可用标签：{string.Join(", ", pool.Concat(own).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(t => t))}。"); return target; }
             tag = wanted.Value!;
         }
         else tag = own.Count > 0 ? own[random.Next(own.Count)] : pool.ElementAt(random.Next(pool.Count));
-        Tell(player, $"{name}: locked to \"{tag}\". The next currency used on the item will add, remove or reroll a {tag} modifier.");
-        return target with { Note = WithLine(target.Note, $"Scribe's lock: {tag} (the next currency must touch a {tag} modifier)") };
+        Tell(player, $"{name}：已锁定为“{tag}”。下次对该物品使用通货时，会添加、移除或重掷一条 {tag} 词缀。");
+        string canonical = WithLine(ItemNotes.State(target), $"Scribe's lock: {tag} (the next currency must touch a {tag} modifier)");
+        string display = WithLine(target.Note, $"抄写员锁定：{tag}（下次使用通货必须影响带 {tag} 标签的词缀）");
+        return ItemNotes.With(target, canonical, display);
     }
 
     /// <summary>GameEvents.CurrencyCrafting: a Divine Orb on a Volatile item stabilises it; a currency on a locked item
@@ -78,8 +86,10 @@ public sealed partial class ExcitingItemsMod
         {
             if (DateTime.UtcNow >= until) return Task.FromResult<Item?>(null);
             var c = _choices.VolatileItems ?? new();
-            Tell(player, "The Volatile item is stabilised: it stays, and nothing can modify it again.");
-            return Task.FromResult<Item?>(target with { Note = WithLine(WithoutLine(target.Note, VolatileNote), StabilisedNote), Corrupted = target.Corrupted || c.StabilisedIsCorrupted });
+            Tell(player, "该易逝物品已稳定：物品会保留，且无法再被修改。");
+            string? canonical = WithLine(WithoutLine(ItemNotes.State(target), VolatileNote), StabilisedNote);
+            string? display = WithLine(WithoutLine(target.Note, ZhVolatileNote), "已稳定：该物品无法再被修改");
+            return Task.FromResult<Item?>(ItemNotes.With(target, canonical, display) with { Corrupted = target.Corrupted || c.StabilisedIsCorrupted });
         }
         if (LockOf(target) is not { } tag) return Task.FromResult<Item?>(null);
         var mods = catalog.Mods;
@@ -94,18 +104,20 @@ public sealed partial class ExcitingItemsMod
             var after = made.Mods.Select(Key).ToList();
             bool touched = made.Mods.Any(m => Has(m) && !before.Contains(Key(m))) || target.Mods.Any(m => Has(m) && !after.Contains(Key(m)));
             if (!touched) continue;
-            Tell(player, $"Scribe's lock: the currency touched a {tag} modifier (try {attempt + 1}); the lock is spent.");
-            return Task.FromResult<Item?>(made with { Note = WithoutLine(made.Note, LockNote) });
+            Tell(player, $"书记员锁定：该通货影响了 {tag} 词缀（第 {attempt + 1} 次尝试）；锁定已消耗。");
+            string? canonical = WithoutLine(ItemNotes.State(made), LockNote);
+            string? display = WithoutLine(made.Note, ZhLockNote);
+            return Task.FromResult<Item?>(ItemNotes.With(made, canonical, display));
         }
-        if (last is not null) Tell(player, $"Scribe's lock: that currency cannot touch a {tag} modifier on this item; it worked as usual and the lock stays.");
+        if (last is not null) Tell(player, $"书记员锁定：该通货无法影响此物品上的 {tag} 词缀；通货照常生效，锁定仍保留。");
         return Task.FromResult<Item?>(last);
     }
 
     /// <summary>GameEvents.CurrencyRefusal: nothing changes a stabilised item, and a Volatile one past its time is gone.</summary>
     string? VolatileRefusal(Player player, Item target, uint currency)
     {
-        if (Stabilised(target)) { Tell(player, "That item is stabilised: nothing can modify it."); return "a stabilised Volatile item"; }
-        if (VolatileUntil(target) is { } until && DateTime.UtcNow >= until) { Tell(player, "That Volatile item has run out of time."); return "an expired Volatile item"; }
+        if (Stabilised(target)) { Tell(player, "该物品已稳定：无法再修改。"); return "a stabilised Volatile item"; }
+        if (VolatileUntil(target) is { } until && DateTime.UtcNow >= until) { Tell(player, "该易逝物品已超时。"); return "an expired Volatile item"; }
         return null;
     }
 
@@ -146,14 +158,15 @@ public sealed partial class ExcitingItemsMod
         }
         if (fresh.Count < Math.Min(c.MinModifiers, c.MaxModifiers)) return null;
         var until = DateTime.UtcNow.AddSeconds(Math.Max(10, c.Seconds));
-        effects = $"{fresh.Count} modifiers, Volatile: {Math.Max(10, c.Seconds) / 60} min {Math.Max(10, c.Seconds) % 60} s to stabilise it with a Divine Orb";
+        effects = $"{fresh.Count} 条词缀，易逝：在 {Math.Max(10, c.Seconds) / 60} 分 {Math.Max(10, c.Seconds) % 60} 秒内使用神圣石使其稳定";
+        string canonicalNote = WithLine(ItemNotes.State(item), $"Volatile until {until:yyyy-MM-dd HH:mm:ss} UTC: stabilise it with a Divine Orb or it vanishes");
+        string displayNote = WithLine(item.Note, $"易逝期限至 {until:yyyy-MM-dd HH:mm:ss} UTC：使用神圣石使其稳定，否则物品会消失");
         var made = item with
         {
             Identified = true, FracturedCount = 0, RequiredLevel = null,
             Mods = [.. item.Mods.Where(m => m.Section != ModSection.Explicit), .. fresh],
-            Note = WithLine(item.Note, $"Volatile until {until:yyyy-MM-dd HH:mm:ss} UTC: stabilise it with a Divine Orb or it vanishes"),
         };
-        return Marked(catalog, made);
+        return Marked(catalog, ItemNotes.With(made, canonicalNote, displayNote));
     }
 
     int _nextVolatile;
@@ -191,7 +204,7 @@ public sealed partial class ExcitingItemsMod
                 if (time < until) { anyGroundVolatile = true; continue; }
                 if (ground.Take(id, lying) is null) continue;
                 await Game.SendWorldRemoval(player, id, $"excitingitems: a Volatile item vanished (0x{id:x})");
-                Tell(player, "A Volatile item on the ground crumbled to dust.");
+                Tell(player, "地上的一个易变物品化为齑粉。");
             }
             if (!anyGroundVolatile) Volatile.Write(ref gflag!.Value, 0);
         }
@@ -207,14 +220,14 @@ public sealed partial class ExcitingItemsMod
                 double left = (until - time).TotalSeconds;
                 if (left <= 0)
                 {
-                    if (Destroy(player, row, item.Id, "volatile")) Tell(player, "Your Volatile item ran out of time and crumbled to dust.");
+                    if (Destroy(player, row, item.Id, "volatile")) Tell(player, "你的易逝物品超时并化为尘土。");
                     continue;
                 }
                 anyHeldVolatile = true;
                 if (!c.Warnings) continue;
                 foreach (int mark in new[] { 60, 15 })
                     if (left <= mark && watch.Warned.Add((until.Ticks, mark)))
-                    { Tell(player, $"* Volatile item: {(int)left} seconds left. Use a Divine Orb on it to keep it."); break; }
+                    { Tell(player, $"* 不稳定物品：还剩{(int)left}秒。对它使用神圣宝珠即可保留。"); break; }
             }
             watch.HeldChecked = true;
             watch.HasHeld = anyHeldVolatile;

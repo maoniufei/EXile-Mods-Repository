@@ -116,8 +116,12 @@ public sealed partial class ExcitingItemsMod
         return Math.Max(0, group);
     }
 
+    static string AscendantGroupZh(string group) => group switch
+    {
+        "normal" => "常规", "phrecia" => "弗雷西亚", "special" => "特殊", "unused" => "未使用", _ => group,
+    };
     static string AscendantLabel(AscendantNode n) =>
-        n.ChoiceOf is { } parent ? $"{n.Name} ({n.Ascendancy}, a choice of {parent})" : $"{n.Name} ({n.Ascendancy})";
+        n.ChoiceOf is { } parent ? $"{n.Name}（{n.Ascendancy}，{parent}的选项）" : $"{n.Name}（{n.Ascendancy}）";
 
     /// <summary>The jewel with count "Allocates" implicits (different nodes), the named node first when given; null if
     /// it is not a jewel this part touches or nothing can be rolled.</summary>
@@ -183,7 +187,7 @@ public sealed partial class ExcitingItemsMod
         if (c.MapsOnly && Game.MapRunOf(player) is not { Atlas: true }) return [drop with { Item = WithNotes(drop.Item) }];
         if (drop.Item.Rarity == ItemRarity.Unique && !c.Uniques) return [drop with { Item = WithNotes(drop.Item) }];
         if (MakeAscendant(player, drop.Item, rng, AscendantCount(c, rng)) is not { } made) return [drop with { Item = WithNotes(drop.Item) }];
-        if (c.Announce) Tell(player, $"* An ascendant jewel dropped: allocates {string.Join(", ", made.Nodes.Select(AscendantLabel))}.");
+        if (c.Announce) Tell(player, $"* 掉落了一颗升阶宝石：分配{string.Join(", ", made.Nodes.Select(AscendantLabel))}。");
         return [drop with { Item = made.Item }];
     }
 
@@ -225,7 +229,7 @@ public sealed partial class ExcitingItemsMod
     {
         d.Made.Add(made.Item);
         if ((_choices.AscendantJewels ?? new()).Announce)
-            Tell(d.Player, $"* An ascendant jewel dropped from {from}: allocates {string.Join(", ", made.Nodes.Select(AscendantLabel))}.");
+            Tell(d.Player, $"* {from}掉落了一颗升华珠宝：分配{string.Join(", ", made.Nodes.Select(AscendantLabel))}。");
     }
 
     /// <summary>A source's roll: three nodes, else two, else one, each at its own "1 in N"; null when none hits or the
@@ -267,7 +271,7 @@ public sealed partial class ExcitingItemsMod
             : kind.EndsWith("strongbox", StringComparison.Ordinal) ? (s.Strongboxes, "a strongbox") : (null, "");
         if (AscendantSourceRoll(player, source, 1, Game.MapRunOf(player)?.Area.Level ?? 68) is not { } made) return;
         if (Game.ItemsFor(player).ByHash(made.Item.TypeHash) is { } type) drops.Add(new ItemDrops.Drop(made.Item, type));
-        if (c.Announce) Tell(player, $"* An ascendant jewel dropped from {label}: allocates {string.Join(", ", made.Nodes.Select(AscendantLabel))}.");
+        if (c.Announce) Tell(player, $"* 从{label}掉落的升华宝石：分配{string.Join(", ", made.Nodes.Select(AscendantLabel))}。");
     }
 
     /// <summary>"/exciting ascendant [list [filter] | node or ascendancy name] [count]": a test jewel, or what can roll.</summary>
@@ -280,9 +284,9 @@ public sealed partial class ExcitingItemsMod
             string filter = string.Join(' ', args.Skip(2));
             var pool = AscendantPool(c).Where(n => filter.Length == 0 || n.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)
                 || n.Ascendancy.Contains(filter, StringComparison.OrdinalIgnoreCase)).ToList();
-            await who.Tell($"Exciting Items: {pool.Count} nodes can roll ({string.Join(", ", pool.GroupBy(n => n.Group).Select(g => $"{g.Key} {g.Count()}"))}).");
+            await who.Tell($"惊喜装备：可掷出 {pool.Count} 个节点（{string.Join("，", pool.GroupBy(n => n.Group).Select(g => $"{AscendantGroupZh(g.Key)}：{g.Count()} 个"))}）。");
             foreach (var g in pool.GroupBy(n => n.Ascendancy).Take(filter.Length > 0 ? 40 : 0))
-                await who.Tell($"  {g.Key}: {string.Join(", ", g.Select(n => n.ChoiceOf is { } p ? $"{n.Name} [{p}]" : n.Name))}");
+                await who.Tell($"  类别 {g.Key}：{string.Join(", ", g.Select(n => n.ChoiceOf is { } p ? $"{n.Name}（{p}的选项）" : n.Name))}");
             return;
         }
         int count = 1;
@@ -297,15 +301,15 @@ public sealed partial class ExcitingItemsMod
                 ?? _ascendantNodes.FirstOrDefault(x => x.Name.Contains(want, StringComparison.OrdinalIgnoreCase));
             if (first is null && _ascendantNodes.Where(x => x.Ascendancy.Equals(want, StringComparison.OrdinalIgnoreCase) && x.Notable).ToList() is { Count: > 0 } of)
                 first = of[Random.Shared.Next(of.Count)];
-            if (first is null) { await who.Tell($"Exciting Items: no ascendancy node or ascendancy like \"{want}\"."); return; }
+            if (first is null) { await who.Tell($"令人兴奋的物品：没有升华节点或类似“{want}”的升华。"); return; }
         }
         var catalog = Game.ItemsFor(player);
         string[] bases = ["Cobalt Jewel", "Crimson Jewel", "Viridian Jewel"];
-        if (catalog.All.FirstOrDefault(t => t.Name == bases[Random.Shared.Next(bases.Length)] && t.Supported) is not { } type) { await who.Tell("Exciting Items: the client data has no jewel base."); return; }
+        if (catalog.All.FirstOrDefault(t => t.Name == bases[Random.Shared.Next(bases.Length)] && t.Supported) is not { } type) { await who.Tell("令人兴奋的物品：客户端数据中没有宝石底座。"); return; }
         var jewel = ItemCatalog.Create(type);
-        if (MakeAscendant(player, jewel, Random.Shared, count, first) is not { } made) { await who.Tell("Exciting Items: no ascendancy node can roll with these settings."); return; }
+        if (MakeAscendant(player, jewel, Random.Shared, count, first) is not { } made) { await who.Tell("令人兴奋的物品：使用这些设置无法掷出升华节点。"); return; }
         await GiveItem(player, made.Item, type.Name);
-        await who.Tell($"Exciting Items: a {type.Name} that allocates {string.Join(", ", made.Nodes.Select(AscendantLabel))}.");
+        await who.Tell($"惊喜装备：{type.Name}分配了以下天赋：{string.Join("，", made.Nodes.Select(AscendantLabel))}。");
     }
 
     // ---- Jewel Passive/Ascendancy Notes (from client stat_descriptions) ----
@@ -343,7 +347,7 @@ public sealed partial class ExcitingItemsMod
         }
         if (graphs is null) return item;
 
-        string? note = item.Note;
+        string? note = ItemNotes.State(item);
         foreach (ushort g in graphs)
         {
             string entry = _passiveNotes[g];
@@ -353,7 +357,8 @@ public sealed partial class ExcitingItemsMod
                 continue;
             note = WithLine(note, entry);
         }
-        return ReferenceEquals(note, item.Note) ? item : item with { Note = note };
+        if (ReferenceEquals(note, ItemNotes.State(item))) return item;
+        return ItemNotes.With(item, note, WithLine(item.Note, "先祖珠宝：附加的天赋效果详见物品词缀与天赋树。"));
     }
 
     static Dictionary<ushort, string> BuildPassiveNotes(

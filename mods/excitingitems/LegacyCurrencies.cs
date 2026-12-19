@@ -41,7 +41,7 @@ sealed class LegacyCurrencies(Func<LegacyCurrencyChoices> choices, Action<Player
             if (chance > 0 && Random.Shared.NextDouble() * chance < weight * Math.Max(0, d.Quantity))
             {
                 d.Stacks.Add((name, 1));
-                if (c.Announce) tell(d.Player, $"* A legacy currency dropped: {name}.");
+                if (c.Announce) tell(d.Player, "* 掉落了一枚旧版通货。");
             }
     }
 
@@ -62,7 +62,7 @@ sealed class LegacyCurrencies(Func<LegacyCurrencyChoices> choices, Action<Player
     {
         var c = choices();
         if (currency.Id is not (Horizons or HarbingersOrb or TaintedMythic or TaintedTeardrop or Dominance)) return null;
-        if (!c.Enabled || !c.Uses) { tell(player, $"{currency.Name}: turned off in Exciting Items' settings."); return target; }
+        if (!c.Enabled || !c.Uses) { tell(player, $"{currency.Name}：已在惊喜装备设置中关闭。"); return target; }
         if (target.Foreseeing) return target;
         var catalog = Game.ItemsFor(player);
         if (catalog.ByHash(target.TypeHash) is not { } type) return target;
@@ -79,23 +79,23 @@ sealed class LegacyCurrencies(Func<LegacyCurrencyChoices> choices, Action<Player
     {
         var devices = Game.MapDevices;
         if (type.Class != "Map" || devices.AreaOf(type.Hash) is not { } area || target.Rarity == ItemRarity.Unique)
-        { tell(player, $"{currency.Name}: use it on a map that is not unique."); return target; }
+        { tell(player, $"{currency.Name}：请对一张非传奇地图使用。"); return target; }
         bool up = currency.Id == HarbingersOrb;
         int tier = up ? area.Tier + 1 : area.Tier;
-        if (up && tier > Math.Clamp(c.HarbingerMaxTier, 1, 17)) { tell(player, "Harbinger's Orb: that map is at the highest tier already."); return target; }
+        if (up && tier > Math.Clamp(c.HarbingerMaxTier, 1, 17)) { tell(player, "先驱者宝珠：这张地图已是允许的最高阶级。"); return target; }
         var options = Game.ItemsFor(player).All.Where(t => t.Class == "Map" && t.Supported && t.Hash != type.Hash
             && devices.AreaOf(t.Hash) is { } a && a.Tier == tier).ToList();
-        if (options.Count == 0) { tell(player, $"{currency.Name}: no map of tier {tier} to turn it into."); return target; }
+        if (options.Count == 0) { tell(player, $"{currency.Name}：没有可变为该阶级 {tier} 的地图。"); return target; }
         var next = options[random.Next(options.Count)];
         var made = target with { TypeHash = next.Hash, VisualIdentity = next.VisualIdentity, Components = next.Components, RequiredLevel = null };
         if (!up && !c.HorizonsKeepsMods) made = made with { Mods = [.. made.Mods.Where(m => m.Section != ModSection.Explicit)] };
-        tell(player, $"{currency.Name}: {next.Name} (tier {tier}).");
+        tell(player, $"{currency.Name}：变为{next.Name}（阶级 {tier}）。");
         return made;
     }
 
     Item Mythic(Player player, Item target, ItemCatalog.BaseType type, Random random, LegacyCurrencyChoices c)
     {
-        if (!target.Corrupted || target.Rarity != ItemRarity.Rare) { tell(player, "Tainted Mythic Orb: use it on a corrupted rare item."); return target; }
+        if (!target.Corrupted || target.Rarity != ItemRarity.Rare) { tell(player, "腐化神话宝珠：请对一件已腐化的稀有物品使用。"); return target; }
         var catalog = Game.ItemsFor(player);
         var uniques = Game.UniquesFor(player);
         var pool = uniques.All.Where(u => catalog.Find(u.BaseTypeId) is { Supported: true } b
@@ -105,28 +105,28 @@ sealed class LegacyCurrencies(Func<LegacyCurrencyChoices> choices, Action<Player
             var u = pool[random.Next(pool.Count)];
             if (uniques.Create(u, random) is { } made)
             {
-                tell(player, $"Tainted Mythic Orb: {u.Name}.");
+                tell(player, $"腐化神话宝珠：变为{u.Name}。");
                 return made with { Corrupted = true, ItemLevel = target.ItemLevel };
             }
             pool.Remove(u);
         }
-        tell(player, "Tainted Mythic Orb: no unique of that kind of item.");
+        tell(player, "腐化神话宝珠：该类别没有可变成的传奇物品。");
         return target;
     }
 
     Item Teardrop(Player player, Item target, Random random, LegacyCurrencyChoices c)
     {
-        if (!target.Corrupted || target.Rarity is not (ItemRarity.Magic or ItemRarity.Rare)) { tell(player, "Tainted Divine Teardrop: use it on a corrupted magic or rare item."); return target; }
+        if (!target.Corrupted || target.Rarity is not (ItemRarity.Magic or ItemRarity.Rare)) { tell(player, "腐化神圣泪滴：请对一件已腐化的魔法或稀有物品使用。"); return target; }
         var mods = Game.ItemsFor(player).Mods;
         var list = target.Mods.ToList();
         var explicits = list.Select((m, i) => (m, i)).Where(p => p.m.Section == ModSection.Explicit && mods.ByHash(p.m.Hash) is { Stats.Count: > 0 }).ToList();
-        if (explicits.Count == 0) { tell(player, "Tainted Divine Teardrop: the item has no modifier to change."); return target; }
+        if (explicits.Count == 0) { tell(player, "腐化神圣泪滴：该物品没有可改变的词缀。"); return target; }
         var (mod, at) = explicits[random.Next(explicits.Count)];
         var def = mods.ByHash(mod.Hash)!;
         int dir = random.Next(100) < Math.Clamp(c.TeardropDowngrade, 0, 100) ? -1 : 1;
-        if (ExcitingItemsMod.TierNeighbour(mods, def, dir) is not { } shifted) { tell(player, "Tainted Divine Teardrop: that modifier has no other tier; nothing changed."); return target with { Quality = target.Quality }; }
+        if (ExcitingItemsMod.TierNeighbour(mods, def, dir) is not { } shifted) { tell(player, "腐化神圣泪滴：该词缀没有其他阶级，未发生变化。"); return target with { Quality = target.Quality }; }
         list[at] = shifted.Roll(ModSection.Explicit, random);
-        tell(player, $"Tainted Divine Teardrop: a modifier went {(dir > 0 ? "up" : "down")} a tier.");
+        tell(player, $"腐化神圣泪滴：一条词缀的阶级{(dir > 0 ? "提高" : "降低")}了。");
         return target with { Mods = list, RequiredLevel = null };
     }
 
@@ -140,7 +140,7 @@ sealed class LegacyCurrencies(Func<LegacyCurrencyChoices> choices, Action<Player
             && p.def.Id.Contains("Uber", StringComparison.Ordinal) && !p.def.Id.Contains("Maven", StringComparison.Ordinal)).ToList();
         var can = influenced.Where(p => Elevated(p.def!) is not null).ToList();
         if (target.Influences == ItemInfluence.None || can.Count == 0 || (c.DominanceRemoves && influenced.Count < 2))
-        { tell(player, "Orb of Dominance: use it on an item with at least two influenced modifiers, one of which can be elevated."); return target; }
+        { tell(player, "统御宝珠：请对一件至少带有两条势力词缀、且其中一条可以升阶的物品使用。"); return target; }
         var pick = can[random.Next(can.Count)];
         list[pick.i] = Elevated(pick.def!)!.Roll(ModSection.Explicit, random);
         if (c.DominanceRemoves)
@@ -148,7 +148,7 @@ sealed class LegacyCurrencies(Func<LegacyCurrencyChoices> choices, Action<Player
             var others = influenced.Where(p => p.i != pick.i).ToList();
             list.RemoveAt(others[random.Next(others.Count)].i);
         }
-        tell(player, "Orb of Dominance: an influenced modifier was elevated" + (c.DominanceRemoves ? ", another was removed." : "."));
+        tell(player, "统御宝珠：一条势力词缀已升阶" + (c.DominanceRemoves ? "，另一条已被移除。" : "。"));
         return target with { Mods = list, RequiredLevel = null };
     }
 }

@@ -104,6 +104,6 @@ public sealed partial class ExcitingItemsMod
         if (Random.Shared.NextDouble() * c.Chance >= scale) return;
         if (MakeAwakenedGem(d.Player, c, Random.Shared) is not { } made) return;
         d.Made.Add(made.Item);
-        if (c.Announce) Tell(d.Player, $"* An Awakened gem dropped from {label}: {made.Name}.");
+        if (c.Announce) Tell(d.Player, $"* {label}掉落了一颗觉醒宝石：{made.Name}。");
     }
 }

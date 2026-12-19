@@ -21,7 +21,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_movement_speed",
-"Name": "Increased Movement Speed",
+"Name": "移动速度提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -40,7 +40,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_attack_speed",
-"Name": "Increased Attack Speed",
+"Name": "攻击速度提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -59,7 +59,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_cast_speed",
-"Name": "Increased Cast Speed",
+"Name": "施法速度提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -78,7 +78,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_damage",
-"Name": "Increased Damage",
+"Name": "伤害提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -97,7 +97,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_spell_damage",
-"Name": "Increased Spell Damage",
+"Name": "法术伤害提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -116,7 +116,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_attack_damage",
-"Name": "Increased Attack Damage",
+"Name": "攻击伤害提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -135,7 +135,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_physical_damage",
-"Name": "Increased Physical Damage",
+"Name": "物理伤害提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -154,7 +154,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_fire_damage",
-"Name": "Increased Fire Damage",
+"Name": "火焰伤害提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -173,7 +173,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_cold_damage",
-"Name": "Increased Cold Damage",
+"Name": "冰霜伤害提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -192,7 +192,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_lightning_damage",
-"Name": "Increased Lightning Damage",
+"Name": "闪电伤害提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -211,7 +211,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_chaos_damage",
-"Name": "Increased Chaos Damage",
+"Name": "混沌伤害提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -230,7 +230,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_elemental_damage",
-"Name": "Increased Elemental Damage",
+"Name": "元素伤害提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -249,7 +249,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_crit_chance",
-"Name": "Increased Critical Strike Chance",
+"Name": "暴击率提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -268,7 +268,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_crit_multi",
-"Name": "To Critical Strike Multiplier",
+"Name": "暴击伤害加成",
 "Description": "",
 "StatsKeys": [
 {
@@ -287,7 +287,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_accuracy",
-"Name": "Increased Accuracy Rating",
+"Name": "命中值提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -306,7 +306,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_projectile_speed",
-"Name": "Increased Projectile Speed",
+"Name": "投射物速度提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -325,7 +325,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_area",
-"Name": "Increased Area of Effect",
+"Name": "效果范围扩大",
 "Description": "",
 "StatsKeys": [
 {
@@ -344,7 +344,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_minion_damage",
-"Name": "Minions deal  increased Damage",
+"Name": "召唤生物伤害提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -363,7 +363,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_cooldown",
-"Name": "Increased Cooldown Recovery Rate",
+"Name": "冷却回复速度提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -382,7 +382,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_skill_duration",
-"Name": "Increased Skill Effect Duration",
+"Name": "技能效果持续时间延长",
 "Description": "",
 "StatsKeys": [
 {
@@ -401,7 +401,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_mana_regen",
-"Name": "Increased Mana Regeneration Rate",
+"Name": "魔力回复速度提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -420,7 +420,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_flask_charges",
-"Name": "Increased Flask Charges gained",
+"Name": "获得的药剂充能提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -439,7 +439,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_armour",
-"Name": "Increased Armour",
+"Name": "护甲提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -458,7 +458,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_evasion",
-"Name": "Increased Evasion Rating",
+"Name": "闪避值提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -477,7 +477,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_es_recharge",
-"Name": "Increased Energy Shield Recharge Rate",
+"Name": "能量护盾充能速度提高",
 "Description": "",
 "StatsKeys": [
 {
@@ -496,7 +496,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_resists",
-"Name": "To all Elemental Resistances",
+"Name": "所有元素抗性",
 "Description": "",
 "StatsKeys": [
 {
@@ -515,7 +515,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_chaos_res",
-"Name": "To Chaos Resistance",
+"Name": "混沌抗性",
 "Description": "",
 "StatsKeys": [
 {
@@ -534,7 +534,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_block",
-"Name": "Chance to Block Attack Damage",
+"Name": "攻击伤害格挡几率",
 "Description": "",
 "StatsKeys": [
 {
@@ -553,7 +553,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_suppression",
-"Name": "Chance to Suppress Spell Damage",
+"Name": "法术伤害压制几率",
 "Description": "",
 "StatsKeys": [
 {
@@ -572,7 +572,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_less_damage_taken",
-"Name": "Reduced Damage taken",
+"Name": "承受伤害降低",
 "Description": "",
 "StatsKeys": [
 {
@@ -591,7 +591,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_avoid_stun",
-"Name": "Chance to Avoid being Stunned",
+"Name": "避免晕眩几率",
 "Description": "",
 "StatsKeys": [
 {
@@ -610,7 +610,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_avoid_status",
-"Name": "Chance to Avoid Elemental Ailments",
+"Name": "避免元素异常状态几率",
 "Description": "",
 "StatsKeys": [
 {
@@ -629,7 +629,7 @@
 },
 "set": {
 "Id": "localexile_custom_boost_mana_before_life",
-"Name": "Of Damage is taken from Mana before Life",
+"Name": "承受伤害优先扣除魔力",
 "Description": "",
 "StatsKeys": [
 {

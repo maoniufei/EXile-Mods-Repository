@@ -7,7 +7,7 @@
       "set": { "Id": "LocalExileRadiantOrb", "DDSFile": "Art/2DItems/Currency/LocalExile/RadiantOrb.dds" } },
     { "table": "BaseItemTypes", "copyOf": { "Id": "Metadata/Items/Currency/CurrencyModValues" },
       "set": {
-        "Id": "Metadata/Items/Currency/LocalExileRadiantOrb", "Name": "Radiant Orb", "DropLevel": 1,
+        "Id": "Metadata/Items/Currency/LocalExileRadiantOrb", "Name": "辉光宝珠", "DropLevel": 1,
         "ItemVisualIdentity": { "row": { "table": "ItemVisualIdentity", "Id": "LocalExileRadiantOrb" } },
         "VendorRecipe_AchievementItems": [], "Identify_AchievementItems": [], "IdentifyMagic_AchievementItems": []
       } },
@@ -16,8 +16,8 @@
       "set": {
         "BaseItemTypesKey": { "row": { "table": "BaseItemTypes", "Id": "Metadata/Items/Currency/LocalExileRadiantOrb" } },
         "StackSize": 20, "CurrencyTab_StackSize": 5000,
-        "Description": "Fills an item with the sun's radiance, giving it an Exciting effect",
-        "Directions": "Right click this item then left click a magic, rare or unique item to apply it.",
+        "Description": "让阳光充盈物品，使其获得惊喜效果",
+        "Directions": "右键点击此物品，再左键点击一件魔法、稀有或传奇物品以使用。",
         "Usage_AchievementItemsKeys": [], "Possession_AchievementItemsKey": null
       } }
     ,{ "table": "StashTabAffinityByBaseItemType",

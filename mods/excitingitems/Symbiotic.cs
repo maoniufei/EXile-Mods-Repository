@@ -32,7 +32,7 @@ public sealed partial class ExcitingItemsMod
     static readonly System.Text.RegularExpressions.Regex PairNote = new(@"Symbiotic pair #([0-9A-F]{6})-([AB])[^\n]*\nResonance \(([^)]+)\)[^\n]*");
 
     static (string Pair, char Half, string Resonance)? PairOf(Item item) =>
-        item.Note is { Length: > 0 } n && PairNote.Match(n) is { Success: true } m ? (m.Groups[1].Value, m.Groups[2].Value[0], m.Groups[3].Value) : null;
+        ItemNotes.State(item) is { Length: > 0 } n && PairNote.Match(n) is { Success: true } m ? (m.Groups[1].Value, m.Groups[2].Value[0], m.Groups[3].Value) : null;
 
     Dictionary<string, uint>? _statIds;
     readonly ConditionalWeakTable<ModCatalog, Dictionary<string, (List<(ModCatalog.Mod Mod, int Value)> Mods, List<(uint Stat, int Value)> Stats, string Text)>> _resonanceCache = new();
@@ -85,6 +85,30 @@ public sealed partial class ExcitingItemsMod
         .Select(p => p.Split(' ', StringSplitOptions.RemoveEmptyEntries)).Where(b => b.Length == 2)
         .Select(b => ResonanceWords.TryGetValue(b[0], out string? words) ? string.Format(words, b[1]) : $"{b[0]} {b[1]}"));
 
+    static readonly Dictionary<string, string> ResonanceNamesZh = new()
+    {
+        ["Vitality"] = "活力", ["Aegis"] = "神盾", ["Tailwind"] = "尾流", ["Strider"] = "疾行者",
+        ["Unbroken"] = "不破", ["Tide"] = "潮汐", ["Ascendance"] = "登神", ["Bulwark"] = "壁垒",
+        ["Tempo"] = "节奏", ["Precision"] = "精准", ["Conflux"] = "汇流", ["Ruin"] = "毁灭", ["Stonehide"] = "石皮",
+    };
+    static readonly Dictionary<string, string> ResonanceWordsZh = new()
+    {
+        ["base_maximum_life"] = "最大生命 +{0}", ["base_maximum_energy_shield"] = "最大能量护盾 +{0}",
+        ["should_have_tailwind_from_stat"] = "你拥有尾流（行动速度提高 8%）",
+        ["base_movement_velocity_+%"] = "移动速度提高 {0}%", ["base_cannot_be_frozen"] = "免疫冰冻",
+        ["base_cannot_be_stunned"] = "免疫晕眩", ["cannot_be_inflicted_by_corrupted_blood"] = "不会受到腐化之血影响",
+        ["num_magic_utility_flasks_always_apply_rightmost"] = "你的 {0} 个最右侧魔法功能药剂总是生效",
+        ["magic_utility_flask_effect_+%"] = "魔法功能药剂的效果提高 {0}%", ["all_skill_gem_level_+"] = "所有技能石等级 +{0}",
+        ["additional_maximum_all_resistances_%"] = "所有最大抗性 +{0}%", ["base_resist_all_elements_%"] = "所有元素抗性 +{0}%",
+        ["attack_and_cast_speed_+%"] = "攻击与施法速度提高 {0}%", ["base_critical_strike_multiplier_+"] = "暴击伤害加成 +{0}%",
+        ["max_frenzy_charges"] = "最大狂怒球 +{0}", ["max_power_charges"] = "最大暴击球 +{0}", ["max_endurance_charges"] = "最大耐力球 +{0}",
+        ["damage_+%"] = "伤害提高 {0}%", ["base_additional_physical_damage_reduction_%"] = "额外物理伤害减免 {0}%",
+    };
+    static string ResonanceNameZh(string name) => ResonanceNamesZh.GetValueOrDefault(name, name);
+    static string ResonanceTextZh(string stats) => string.Join("；", stats.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+        .Select(p => p.Split(' ', StringSplitOptions.RemoveEmptyEntries)).Where(b => b.Length == 2)
+        .Select(b => ResonanceWordsZh.TryGetValue(b[0], out string? words) ? string.Format(words, b[1]) : "特殊属性加成"));
+
     /// <summary>Two linked rares for this level, or none when the data has no bases or no Resonance.</summary>
     List<ItemDrops.Drop> MakePair(Player player, int level, Random random)
     {
@@ -114,10 +138,12 @@ public sealed partial class ExcitingItemsMod
         var (name, (_, _, stats)) = resonances.ElementAt(random.Next(resonances.Count));
         string Note(char half, string partner) =>
             $"Symbiotic pair #{pair}-{half}: linked to the {partner} of the same pair\nResonance ({name}) while both are worn: {ResonanceText(stats)}";
+        string ZhNote(char half, string partner) =>
+            $"共生装备对 #{pair}-{half}：与同一对的 {partner} 相连\n同时装备时获得共鸣（{ResonanceNameZh(name)}）：{ResonanceTextZh(stats)}";
         return
         [
-            new(Marked(catalog, made[0].Item with { Note = Note('A', made[1].Type.Name) }), made[0].Type),
-            new(Marked(catalog, made[1].Item with { Note = Note('B', made[0].Type.Name) }), made[1].Type),
+            new(Marked(catalog, ItemNotes.With(made[0].Item, Note('A', made[1].Type.Name), ZhNote('A', made[1].Type.Name))), made[0].Type),
+            new(Marked(catalog, ItemNotes.With(made[1].Item, Note('B', made[0].Type.Name), ZhNote('B', made[0].Type.Name))), made[1].Type),
         ];
     }
 
@@ -133,7 +159,7 @@ public sealed partial class ExcitingItemsMod
         if (pair.Count != 2) return;
         Interlocked.Exchange(ref _nextPair, 0);
         d.AddTransform(drops => drops.AddRange(pair));
-        if (c.Announce) Tell(d.Player, $"* A Symbiotic pair dropped: {pair[0].Type.Name} and {pair[1].Type.Name}, linked. Wear both for their Resonance.");
+        if (c.Announce) Tell(d.Player, $"* 掉落了一对共生装备：{pair[0].Type.Name}和{pair[1].Type.Name}，已关联。同时佩戴以获得共鸣效果。");
     }
 
     void SymbioticChests(Player player, string kind, string id, List<ItemDrops.Drop> drops)
@@ -144,7 +170,7 @@ public sealed partial class ExcitingItemsMod
         var pair = MakePair(player, level, Random.Shared);
         if (pair.Count != 2) return;
         drops.AddRange(pair);
-        if (c.Announce) Tell(player, $"* A Symbiotic pair was in the strongbox: {pair[0].Type.Name} and {pair[1].Type.Name}, linked.");
+        if (c.Announce) Tell(player, $"* 保险箱中有一对共生体：{pair[0].Type.Name}和{pair[1].Type.Name}，它们相互关联。");
     }
 
     sealed class SymbioticCheck { public long Next; public int Dirty = 1; }
@@ -202,7 +228,7 @@ public sealed partial class ExcitingItemsMod
                 && resonance.Mods.Count == 0
                 && held.Item.Mods.Any(m => m.Section == ModSection.Enchant && mods.ByHash(m.Hash) is { Stats: [{ Id: Stat.BaseMovementVelocityPlusPct }] });
             bool legacyTailwindNote = pair.Resonance.Equals("Tailwind", StringComparison.OrdinalIgnoreCase)
-                && held.Item.Note is { Length: > 0 } note
+                && ItemNotes.State(held.Item) is { Length: > 0 } note
                 && note.Contains("Resonance (Tailwind) while both are worn: 30% increased Movement Speed", StringComparison.Ordinal);
             bool has = resonance.Mods.Count > 0 && held.Item.Mods.Any(m => m.Section == ModSection.Enchant && hashes.Contains(m.Hash));
             bool modChanged = resonance.Mods.Count > 0 && has != should;
@@ -213,13 +239,17 @@ public sealed partial class ExcitingItemsMod
                     && !(legacyTailwindEnchant && m.Section == ModSection.Enchant && mods.ByHash(m.Hash) is { Stats: [{ Id: Stat.BaseMovementVelocityPlusPct }] })).ToList();
                 if (should && resonance.Mods.Count > 0) list.InsertRange(0, resonance.Mods.Select(m => new ItemMod(ModSection.Enchant, m.Mod.Hash, [m.Value])));
                 string? updatedNote = legacyTailwindNote
-                    ? held.Item.Note!.Replace("Resonance (Tailwind) while both are worn: 30% increased Movement Speed",
+                    ? ItemNotes.State(held.Item)!.Replace("Resonance (Tailwind) while both are worn: 30% increased Movement Speed",
                         $"Resonance (Tailwind) while both are worn: {ResonanceText(resonance.Text)}", StringComparison.Ordinal)
+                    : ItemNotes.State(held.Item);
+                string? updatedDisplay = legacyTailwindNote
+                    ? held.Item.Note!.Replace("Resonance (Tailwind) while both are worn: 30% increased Movement Speed",
+                        $"共鸣（尾流）：{ResonanceTextZh(resonance.Text)}", StringComparison.Ordinal)
                     : held.Item.Note;
-                Swap(player, row, held, held.Item with { Mods = list, Note = updatedNote }, should ? "resonance on" : "resonance off");
+                Swap(player, row, held, ItemNotes.With(held.Item with { Mods = list }, updatedNote, updatedDisplay), should ? "共鸣开启" : "共鸣关闭");
                 changedWorn |= isWorn || should;
                 if (modChanged)
-                    Tell(player, should ? $"Resonance ({pair.Resonance}): {ResonanceText(resonance.Text)}." : $"Resonance ({pair.Resonance}) faded: its pair is no longer worn together.");
+                    Tell(player, should ? $"共鸣（{ResonanceNameZh(pair.Resonance)}）：{ResonanceTextZh(resonance.Text)}。" : $"共鸣（{ResonanceNameZh(pair.Resonance)}）已消退：对应的另一件物品已不再同时穿戴。");
             }
             if (should && resonance.Stats.Count > 0)
                 nextDirect[pair.Pair] = (pair.Resonance, resonance.Stats, resonance.Text);
@@ -238,14 +268,14 @@ public sealed partial class ExcitingItemsMod
                 {
                     directChanged = true;
                     if (hadKnown && !knownPairs!.Contains(pairId))
-                        (directMessages ??= []).Add($"Resonance ({info.Resonance}): {ResonanceText(info.Text)}.");
+                        (directMessages ??= []).Add($"共鸣（{ResonanceNameZh(info.Resonance)}）：{ResonanceTextZh(info.Text)}。");
                 }
             foreach (var (pairId, info) in currentDirect)
                 if (!nextDirect.ContainsKey(pairId))
                 {
                     directChanged = true;
                     if (hadKnown && knownPairs!.Contains(pairId))
-                        (directMessages ??= []).Add($"Resonance ({info.Resonance}) faded: its pair is no longer worn together.");
+                        (directMessages ??= []).Add($"共鸣（{ResonanceNameZh(info.Resonance)}）已消退：对应的另一件物品已不再同时穿戴。");
                 }
             if (directChanged)
             {

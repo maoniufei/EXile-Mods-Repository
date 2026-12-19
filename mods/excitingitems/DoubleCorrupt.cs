@@ -26,7 +26,7 @@ public sealed partial class ExcitingItemsMod
         if (Random.Shared.NextDouble() * chance < weight * Math.Max(0, d.Quantity))
         {
             d.Stacks.Add((DefiledId, 1));
-            if (_choices.Announce) Tell(d.Player, "* A Defiled Vaal Orb dropped.");
+            if (_choices.Announce) Tell(d.Player, "* 掉落了一颗玷污的瓦尔宝珠。");
         }
     }
 
@@ -39,16 +39,16 @@ public sealed partial class ExcitingItemsMod
         int chance = kind == "corrupted strongbox" ? c.CorruptedStrongbox : kind == "chest" && InVaalSideArea(player) ? c.Vessel : 0;
         if (chance <= 0 || Random.Shared.Next(chance) != 0) return;
         drops.Add(new ItemDrops.Drop(ItemCatalog.Create(orb) with { StackSize = 1 }, orb));
-        if (_choices.Announce) Tell(player, "* A Defiled Vaal Orb dropped.");
+        if (_choices.Announce) Tell(player, "* 掉落了一颗玷污的瓦尔宝珠。");
     }
 
     Item? DefiledUse(Player player, Item target, Random random)
     {
         var c = _choices.DefiledOrb ?? new();
         if (target.Foreseeing) return target;
-        if (!c.Enabled) { Tell(player, "Defiled Vaal Orb: turned off in Exciting Items' settings."); return target; }
-        if (!target.Corrupted) { Tell(player, "Defiled Vaal Orb: it works only on corrupted items (use a Vaal Orb first)."); return target; }
-        if (target.Mirrored && !c.AnyItem) { Tell(player, "Defiled Vaal Orb: not on mirrored items."); return target; }
+        if (!c.Enabled) { Tell(player, "玷污的瓦尔宝珠：已在“惊喜装备”设置中关闭。"); return target; }
+        if (!target.Corrupted) { Tell(player, "玷污的瓦尔宝珠：仅对腐化物品有效（先使用瓦尔宝珠）。"); return target; }
+        if (target.Mirrored && !c.AnyItem) { Tell(player, "玷污的瓦尔宝珠：不能用于镜像物品。"); return target; }
         var catalog = Game.ItemsFor(player);
         if (catalog.ByHash(target.TypeHash) is not { Supported: true } type) return target;
         if (target.Components.Contains("SkillGem")) return DefiledGem(player, catalog, type, target, c, random);
@@ -58,8 +58,8 @@ public sealed partial class ExcitingItemsMod
             && !target.Components.Contains("Flask") && (type.CanBeMirrored || type.CanBeCorrupted);
         if (!gear)
         {
-            if (Vaal() is not { } other) { Tell(player, "Defiled Vaal Orb: nothing can corrupt that item further."); return target; }
-            Tell(player, "Defiled Vaal Orb: corrupted again.");
+            if (Vaal() is not { } other) { Tell(player, "玷污的瓦尔宝珠：没有任何东西能进一步腐化该物品。"); return target; }
+            Tell(player, "玷污的瓦尔宝珠：再次腐化。");
             return other;
         }
         var outcomes = new List<(string Name, int Weight)> { ("implicit", c.SecondImplicit), ("vaal", c.VaalOutcome), ("nothing", c.GearNothing) };
@@ -72,10 +72,10 @@ public sealed partial class ExcitingItemsMod
             switch (o.Name)
             {
                 case "nothing":
-                    Tell(player, "Defiled Vaal Orb: the corruption held; nothing changed.");
+                    Tell(player, "玷污的瓦尔宝珠：腐化被遏制；一切未变。");
                     return target with { RequiredLevel = target.RequiredLevel };
                 case "vaal":
-                    if (Vaal() is { } vaal) { Tell(player, "Defiled Vaal Orb: a Vaal Orb's outcome."); return vaal; }
+                    if (Vaal() is { } vaal) { Tell(player, "玷污的瓦尔宝珠：瓦尔宝珠的结果。"); return vaal; }
                     break;
                 case "implicit":
                     int have = target.Mods.Count(m => m.Section == ModSection.Implicit && catalog.Mods.ByHash(m.Hash)?.GenerationType == CorruptedGeneration);
@@ -88,11 +88,11 @@ public sealed partial class ExcitingItemsMod
                     var mods = target.Mods.ToList();
                     int after = mods.FindLastIndex(m => m.Section == ModSection.Implicit);
                     mods.Insert(after + 1, mod);
-                    Tell(player, $"Defiled Vaal Orb: a second corrupted implicit, \"{catalog.Mods.Describe(mod)}\".");
+                    Tell(player, $"玷污的瓦尔宝珠：第二个腐化的基底词缀，“{catalog.Mods.Describe(mod)}”。");
                     return target with { Mods = mods, RequiredLevel = null };
             }
         }
-        Tell(player, "Defiled Vaal Orb: nothing can corrupt that item further.");
+        Tell(player, "玷污的瓦尔宝珠：没有任何东西能进一步腐化该物品。");
         return target;
     }
 
@@ -112,17 +112,17 @@ public sealed partial class ExcitingItemsMod
             switch (o.Name)
             {
                 case "nothing":
-                    Tell(player, "Defiled Vaal Orb: the corruption held; nothing changed.");
+                    Tell(player, "玷污的瓦尔宝珠：腐化被遏制；一切未变。");
                     return gemItem with { Quality = gemItem.Quality };
                 case "level":
                     int next = Math.Clamp(level + (random.Next(2) == 0 ? -1 : 1), 1, gem.MaxLevel + Math.Max(0, c.LevelsOver));
                     if (next == level) break;
-                    Tell(player, $"Defiled Vaal Orb: level {level} → {next}.");
+                    Tell(player, $"玷污的瓦尔宝珠：等级{level} → {next}。");
                     return gemItem with { GemExperience = next > gem.MaxLevel ? gem.MaxLevel - next : gem.ExperienceFor(next) };
                 case "quality":
                     int quality = Math.Clamp(gemItem.Quality + random.Next(1, 11) * (random.Next(2) == 0 ? -1 : 1), 0, Math.Max(0, c.QualityCap));
                     if (quality == gemItem.Quality) break;
-                    Tell(player, $"Defiled Vaal Orb: quality {gemItem.Quality}% → {quality}%.");
+                    Tell(player, $"玷污的瓦尔宝珠：品质{gemItem.Quality}% → {quality}%。");
                     return gemItem with { Quality = (byte)quality };
                 case "vaal":
                     // A gem that is not a Vaal gem yet: the Vaal Orb's own gem outcome does it, so it is asked until it
@@ -132,13 +132,13 @@ public sealed partial class ExcitingItemsMod
                         if (VaalCorruption.Apply(catalog, Game.RollsFor(player), Game.UniquesFor(player), Game.MapDevices,
                             Game.DropsFor(player).UniqueWeight, gemItem with { Corrupted = false }, random) is { } vaal && vaal.TypeHash != gemItem.TypeHash)
                         {
-                            Tell(player, "Defiled Vaal Orb: it became its Vaal gem.");
+                            Tell(player, "玷污的瓦尔宝珠：它变成了瓦尔宝石。");
                             return vaal with { Corrupted = true, GemExperience = gemItem.GemExperience < 0 ? gemItem.GemExperience : vaal.GemExperience, Quality = gemItem.Quality };
                         }
                     break;
             }
         }
-        Tell(player, "Defiled Vaal Orb: nothing can corrupt that gem further.");
+        Tell(player, "玷污的瓦尔宝珠：没有任何东西能进一步腐化该宝石。");
         return gemItem;
     }
 }

@@ -82,7 +82,7 @@ public sealed partial class ExcitingItemsMod
                         opening = opening with { Mods = opening.Mods.WithFragmentStats(boostedFragments) };
                         request.Opening = opening;
                     }
-                    Tell(request.Player, $"Horned Scarab of the Kaleidoscope: preserved {otherScarabSlots.Count} scarab(s) at {mult}x effect.");
+                    Tell(request.Player, $"万花筒圣甲虫：保留了 {otherScarabSlots.Count} 个圣甲虫，效果为 {mult} 倍。");
                 }
             }
         });
@@ -115,7 +115,7 @@ public sealed partial class ExcitingItemsMod
                 {
                     var pick = pool[Random.Shared.Next(pool.Count)];
                     d.Made.Add(ItemCatalog.Create(pick.Type) with { GemVariant = pick.Variant.Index });
-                    Tell(d.Player, $"* Apocrypha Uber Boss dropped {pick.Variant.Name}!");
+                    Tell(d.Player, $"* 异闻录超级头目掉落了{pick.Variant.Name}！");
                     return;
                 }
             }
@@ -123,7 +123,7 @@ public sealed partial class ExcitingItemsMod
             if (MakeFoilT0Unique(d.Player, Random.Shared) is { } foil)
             {
                 d.Made.Add(foil.Item);
-                Tell(d.Player, $"* Apocrypha Uber Boss dropped Foil T0 Unique: {foil.Name}!");
+                Tell(d.Player, $"* 伪经超级头目掉落了闪卡T0专属：{foil.Name}！");
             }
         });
     }
@@ -206,7 +206,7 @@ public sealed partial class ExcitingItemsMod
             MonsterRarity.Unique,
             x,
             y,
-            name: $"Apocryphal {variety.Name}",
+            name: $"伪经·{variety.Name}",
             friendly: false,
             log: true,
             damagedLife: null,
@@ -217,7 +217,7 @@ public sealed partial class ExcitingItemsMod
         if (id != 0)
         {
             _apocryphaBosses[(player.InstanceNumber, id)] = true;
-            Tell(player, $"Horned Scarab of the Apocrypha: Apocryphal {variety.Name} awaits in this map!");
+            Tell(player, $"异端圣书的角圣甲虫：异端{variety.Name}正等着您在这张地图中！");
         }
     }
 
@@ -245,23 +245,23 @@ public sealed partial class ExcitingItemsMod
 
     Item UnwrittenUse(Player player, Item target, Random random)
     {
-        const string name = "Orb of the Unwritten";
+        const string name = "未书写宝珠";
         if (target.Rarity != ItemRarity.Rare)
-        { Tell(player, $"{name}: use it on a Rare item."); return target; }
+        { Tell(player, $"{name}：请对稀有物品使用。"); return target; }
         var catalog = Game.ItemsFor(player);
         if (catalog.ByHash(target.TypeHash) is not { } targetType
             || targetType.Class is "Jewel" or "AbyssJewel" or "Map" or "MapKey" or "AtlasRelic" or "Trinket"
             || target.Components.Contains("Flask"))
-        { Tell(player, $"{name}: use it on a Rare piece of equipment."); return target; }
+        { Tell(player, $"{name}：请对稀有装备使用。"); return target; }
 
-        if (GivenUp(player, target, UnwrittenId, name, "the first Rare item (to absorb)", "the second Rare item of the same class") is not { } donor)
+        if (GivenUp(player, target, UnwrittenId, name, "第一件稀有物品（作为材料）", "第二件同类别稀有物品") is not { } donor)
             return target;
 
         if (catalog.ByHash(donor.Item.TypeHash) is not { } donorType || donorType.Class != targetType.Class)
-        { Tell(player, $"{name}: both items must be of the same class ({targetType.Class})."); return target; }
+        { Tell(player, $"{name}：两件物品必须属于同一类别（{targetType.Class}）。"); return target; }
 
         if (!Destroy(player, donor.Row, donor.Id, "orb of the unwritten"))
-        { Tell(player, $"{name}: the first item moved; choose again."); _chosen.Remove(player); return target; }
+        { Tell(player, $"{name}：第一件物品已移动，请重新选择。"); _chosen.Remove(player); return target; }
         _chosen.Remove(player);
 
         var mods = catalog.Mods;
@@ -331,31 +331,33 @@ public sealed partial class ExcitingItemsMod
         finalMods.AddRange(normalExp);
         finalMods.AddRange(target.Mods.Where(m => m.Section is not (ModSection.Implicit or ModSection.Explicit)));
 
-        Tell(player, $"{name}: forged an {allExplicits.Count}-mod item ({pickedPrefixes.Count}P/{pickedSuffixes.Count}S) with {implicits.Count} implicit(s).");
-        return target with
+        Tell(player, $"{name}：锻造出一件含 {allExplicits.Count} 条词缀的物品（{pickedPrefixes.Count} 条前缀/{pickedSuffixes.Count} 条后缀），并带有 {implicits.Count} 条基底词缀。");
+        var changed = target with
         {
             Mods = finalMods,
             FracturedCount = (byte)fracturedExp.Count,
             Influences = target.Influences | donor.Item.Influences,
             ItemLevel = Math.Max(target.ItemLevel, donor.Item.ItemLevel),
             RequiredLevel = null,
-            Note = WithLine(target.Note, $"Orb of the Unwritten: {pickedPrefixes.Count}P/{pickedSuffixes.Count}S"),
         };
+        return ItemNotes.With(changed,
+            ItemNotes.WithLine(ItemNotes.State(target), $"Orb of the Unwritten: {pickedPrefixes.Count}P/{pickedSuffixes.Count}S"),
+            ItemNotes.WithLine(target.Note, $"未书写宝珠：{pickedPrefixes.Count} 条前缀／{pickedSuffixes.Count} 条后缀"));
     }
 
     // ---- Tears of Kalandra (Corrupted/Mirrored Unique -> Uncorrupted Rare keeping 1 signature mod as permanent Implicit) ----
 
     Item KalandraTearsUse(Player player, Item target, Random random)
     {
-        const string name = "Tears of Kalandra";
+        const string name = "卡兰德拉之泪";
         if (target.Rarity != ItemRarity.Unique || (!target.Corrupted && !target.Mirrored))
-        { Tell(player, $"{name}: use it on a Corrupted or Mirrored Unique item."); return target; }
+        { Tell(player, $"{name}：请对已腐化或镜像的传奇物品使用。"); return target; }
 
         var catalog = Game.ItemsFor(player);
         if (catalog.ByHash(target.TypeHash) is not { } type
             || target.Components.Contains("Flask")
             || type.Class is "Map" or "MapKey" or "AtlasRelic" or "Trinket")
-        { Tell(player, $"{name}: use it on Corrupted or Mirrored Unique equipment or a jewel."); return target; }
+        { Tell(player, $"{name}：请对已腐化或镜像的传奇装备或珠宝使用。"); return target; }
 
         var mods = catalog.Mods;
         _ordinaryStats ??= [.. mods.All.Where(m => m.GenerationType is ItemRolls.Prefix or ItemRolls.Suffix && m.Domain == 1 && m.Stats.Count > 0 && MostWeight(m) > 0)
@@ -367,7 +369,7 @@ public sealed partial class ExcitingItemsMod
             .ToList();
 
         if (explicits.Count == 0)
-        { Tell(player, $"{name}: that unique has no signature modifier to preserve."); return target; }
+        { Tell(player, $"{name}：该传奇物品没有可保留的标志性词缀。"); return target; }
 
         // Prefer signature unique-only mods over ordinary rollable life/res stats
         var signaturePool = explicits.Where(p => p.Def!.Stats.Any(s => !_ordinaryStats.Contains(s.Id))).ToList();
@@ -395,8 +397,8 @@ public sealed partial class ExcitingItemsMod
         var finalMods = implicits.Concat(freshExplicits).ToList();
 
         string sigText = mods.Describe(picked.Mod);
-        Tell(player, $"{name}: preserved [{sigText}] as a permanent implicit on an uncorrupted Rare {type.Name}!");
-        return rolled with
+        Tell(player, $"{name}：已将 [{sigText}] 保留为未腐化稀有 {type.Name} 上的永久基底词缀！");
+        var changed = rolled with
         {
             Mods = finalMods,
             Corrupted = false,
@@ -404,8 +406,10 @@ public sealed partial class ExcitingItemsMod
             FracturedCount = 0,
             Identified = true,
             RequiredLevel = null,
-            Note = WithLine(target.Note, $"Tears of Kalandra: preserved {sigText}"),
         };
+        return ItemNotes.With(changed,
+            ItemNotes.WithLine(ItemNotes.State(target), $"Tears of Kalandra: preserved {sigText}"),
+            ItemNotes.WithLine(target.Note, "卡兰德拉之泪：已将一项标志性词缀保留为永久基底词缀"));
     }
 
     async Task GiveT0TestItems(Player player)
@@ -420,7 +424,7 @@ public sealed partial class ExcitingItemsMod
             given++;
         }
         Tell(player, given > 0
-            ? $"Exciting Items: granted 5 each of {given} T0 currencies & scarabs (Orb of the Unwritten, Tears of Kalandra, Apocrypha & Kaleidoscope Scarabs)."
-            : "Exciting Items: T0 currency/scarab items are not registered yet.");
+            ? $"令人兴奋的物品：各获得5个{given} T0货币和圣甲虫（未书之球、卡兰德拉之泪、伪经和万花筒圣甲虫）。"
+            : "令人兴奋的物品：T0货币/圣甲虫物品尚未登记。");
     }
 }

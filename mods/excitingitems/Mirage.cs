@@ -82,7 +82,7 @@ public sealed partial class ExcitingItemsMod
             // The Black Barya has StackSize 1 (Stackable == false), so d.Stacks (ModStacks) would reject it;
             // emit the created item directly via d.Made so every announced drop actually spawns on the ground.
             d.Made.Add(ItemCatalog.Create(baryaType) with { StackSize = 1 });
-            if (c.Announce) Tell(player, "* The Black Barya dropped. Put it in the map device (or use /open) to face Saresh, of the Weeping Black.");
+            if (c.Announce) Tell(player, "* 黑巴利亚掉落。将其放入地图装置（或使用/open）以面对哭泣黑的萨雷什。");
         }
     }
 
@@ -121,7 +121,7 @@ public sealed partial class ExcitingItemsMod
         if (uniques.Create(pick, Random.Shared) is not { } item) return;
         item = WithTwoShrines(d.Player, item, Random.Shared) ?? item;
         d.Made.Add(item);
-        if (c.Announce) Tell(d.Player, $"* A Mirage unique dropped: {pick.Name}.");
+        if (c.Announce) Tell(d.Player, $"* 掉落了一个幻影传奇物品：{pick.Name}。");
     }
 
     void MirageChests(Player player, string kind, string id, List<ItemDrops.Drop> drops)
@@ -130,6 +130,6 @@ public sealed partial class ExcitingItemsMod
         if (!c.Enabled || c.BaryaStrongboxes <= 0 || !kind.EndsWith("strongbox", StringComparison.Ordinal) || Random.Shared.Next(c.BaryaStrongboxes) != 0) return;
         if (FindBaryaType(player) is not { } type) return;
         drops.Add(new ItemDrops.Drop(ItemCatalog.Create(type) with { StackSize = 1 }, type));
-        if (c.Announce) Tell(player, "* The Black Barya came from the strongbox.");
+        if (c.Announce) Tell(player, "* 黑币来自保险箱。");
     }
 }

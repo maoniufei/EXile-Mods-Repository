@@ -98,13 +98,13 @@ public sealed partial class ExcitingItemsMod
         if (chance > 0 && Random.Shared.NextDouble() * chance < Math.Max(0, d.Quantity) && MakeUnobtainable(player, Random.Shared) is { } made)
         {
             d.Made.Add(made.Item);
-            if (c.Announce) Tell(player, $"* An unobtainable unique dropped: {made.Name}.");
+            if (c.Announce) Tell(player, $"* 掉落了一件无法获得的传奇物品：{made.Name}。");
         }
     }
 
     ItemDrops.Drop Announced(Player player, UnobtainableChoices c, ItemDrops.Drop drop, string name)
     {
-        if (c.Announce) Tell(player, $"* An unobtainable unique dropped in place of a unique: {name}.");
+        if (c.Announce) Tell(player, $"* 一件无法获得的传奇装备掉落，取代了一件传奇装备：{name}。");
         return drop;
     }
 
@@ -115,6 +115,6 @@ public sealed partial class ExcitingItemsMod
         if (c.MapsOnly && Game.MapRunOf(player) is not { Atlas: true }) return;
         if (MakeUnobtainable(player, Random.Shared) is not { } made || Game.ItemsFor(player).ByHash(made.Item.TypeHash) is not { } type) return;
         drops.Add(new ItemDrops.Drop(made.Item, type));
-        if (c.Announce) Tell(player, $"* An unobtainable unique came from the strongbox: {made.Name}.");
+        if (c.Announce) Tell(player, $"* 无法获得的传奇物品来自保险箱：{made.Name}。");
     }
 }

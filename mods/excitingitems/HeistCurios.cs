@@ -124,15 +124,15 @@ public sealed partial class ExcitingItemsMod
                         {
                             forged = excited;
                             if (forced is not null) Interlocked.CompareExchange(ref _forced, null, forced);
-                            summary = $"{summary} + Exciting ({exciteEffects})";
+                            summary = $"{summary}；惊喜效果：{exciteEffects}";
                         }
 
                         string label = rareTitle is not null
-                            ? $"Twisted Replica: {uniqueName} [Rare: {rareTitle}]"
-                            : $"Twisted Replica: {uniqueName}";
+                            ? $"扭曲复制品：{rareTitle}"
+                            : "扭曲复制品";
                         et.GetProperty("Item")?.SetValue(entry, forged);
                         et.GetProperty("Type")?.SetValue(entry, forgedType);
-                        et.GetProperty("Category")?.SetValue(entry, "Twisted Replica");
+                        et.GetProperty("Category")?.SetValue(entry, "扭曲复制品");
                         et.GetProperty("Label")?.SetValue(entry, label);
                         _log($"Heist Curio: spawned {label} ({summary})");
                     }
@@ -155,7 +155,7 @@ public sealed partial class ExcitingItemsMod
                     var orbItem = MakeOrbItem(chosenOrb, 1);
                     et.GetProperty("Item")?.SetValue(entry, orbItem);
                     et.GetProperty("Type")?.SetValue(entry, chosenOrb);
-                    et.GetProperty("Category")?.SetValue(entry, "Exciting Rare Orb");
+                    et.GetProperty("Category")?.SetValue(entry, "惊喜稀有宝珠");
                     et.GetProperty("Label")?.SetValue(entry, chosenOrb.Name);
                     _log($"Heist Curio: spawned rare orb {chosenOrb.Name} in {category} case");
                 }

@@ -113,7 +113,7 @@ public sealed partial class ExcitingItemsMod
                 if (heresy.Maps <= 0) all.Remove(map.Owner);
                 SaveHeresies();
                 if (Program.InGame.Keys.FirstOrDefault(p => !p.Closed && Program.CharacterName(p).Equals(map.Owner, StringComparison.OrdinalIgnoreCase)) is { } online)
-                    Tell(online, heresy.Maps > 0 ? $"Compass of Heresy: {keystone} is inverted in this map; {heresy.Maps} map(s) left." : $"Compass of Heresy: {keystone} is inverted in this map. That was the last one.");
+                    Tell(online, heresy.Maps > 0 ? $"异端罗盘：{keystone}在此地图中被颠倒；还剩{heresy.Maps}张地图。" : $"异端罗盘：{keystone}在这张地图中是颠倒的。那是最后一个。");
                 return new StrongBox<string?>(keystone);
             });
             inverted = box.Value;
@@ -161,22 +161,22 @@ public sealed partial class ExcitingItemsMod
         {
             lock (_heresyLock)
                 Tell(player, Heresies().TryGetValue(Program.CharacterName(player), out var active) && active.Maps > 0
-                    ? $"Compass of Heresy: {active.Keystone} is inverted for {active.Maps} more map(s)." : "Compass of Heresy: nothing is inverted.");
-            Tell(player, can.Count > 0 ? $"Your keystones a Compass can invert: {string.Join(", ", can)}. /exciting heresy <name> chooses one."
-                : $"None of your allocated keystones can be inverted ({(mine.Count > 0 ? string.Join(", ", mine) : "you have none")}).");
+                    ? $"异端罗盘：{active.Keystone}在另外{active.Maps}张地图上被颠倒。" : "异端罗盘：没有任何东西被颠倒。");
+            Tell(player, can.Count > 0 ? $"罗盘可反转的基石天赋：{string.Join(", ", can)}。输入 /exciting heresy <名称> 选择一个。"
+                : $"你分配的基石天赋中没有可被反转的天赋（{(mine.Count > 0 ? string.Join(", ", mine) : "你尚未分配任何基石天赋")}）。");
             return;
         }
         var found = can.FirstOrDefault(k => k.Equals(keystone, StringComparison.OrdinalIgnoreCase)) ?? can.FirstOrDefault(k => k.Contains(keystone, StringComparison.OrdinalIgnoreCase));
-        if (found is null) { Tell(player, $"Compass of Heresy: \"{keystone}\" is not one of your keystones it can invert ({(can.Count > 0 ? string.Join(", ", can) : "none")})."); return; }
+        if (found is null) { Tell(player, $"异端罗盘：“{keystone}”不是它可以颠倒的基石之一（{(can.Count > 0 ? string.Join(", ", can) : "无")}）。"); return; }
         _heresyChoice.AddOrUpdate(player, new StrongBox<string>(found));
-        Tell(player, $"Compass of Heresy: the next Compass inverts {found}.");
+        Tell(player, $"异端罗盘：下一个罗盘将反转{found}。");
     }
 
     async Task<bool> CompassItemUse(Player player, byte row, InventoryItem used, ItemCatalog.BaseType type)
     {
         if (type.Id != CompassId) return false;
         var c = _choices.CraftOrbs ?? new();
-        if (!c.Enabled) { Tell(player, "Cartographer's Compass of Heresy: turned off in Exciting Items' settings."); return true; }
+        if (!c.Enabled) { Tell(player, "异端制图师指南针：在“令人兴奋的物品”设置中已关闭。"); return true; }
         if (!TryApplyCompass(player, c)) return true;
         var inventory = Game.ItemsOf(player);
         if (inventory.ConsumeOne(row, used.Id) is { } taken)
@@ -190,11 +190,11 @@ public sealed partial class ExcitingItemsMod
 
     bool TryApplyCompass(Player player, CraftOrbChoices c)
     {
-        const string name = "Cartographer's Compass of Heresy";
-        if (!_atlasHooked) { Tell(player, $"{name}: this server has no Atlas hook yet (update the server, then start again); nothing was spent."); return false; }
+        const string name = "制图师的异端罗盘";
+        if (!_atlasHooked) { Tell(player, $"{name}：此服务器尚无异界天赋树接口（请更新服务器并重新启动）；没有消耗物品。"); return false; }
         var rules = HeresyRules();
         var can = AllocatedKeystones(player).Select(n => n.Name).Where(rules.ContainsKey).ToList();
-        if (can.Count == 0) { Tell(player, $"{name}: none of your allocated Atlas keystones can be inverted."); return false; }
+        if (can.Count == 0) { Tell(player, $"{name}：你分配的异界天赋树核心天赋中没有可被反转的天赋。"); return false; }
         string keystone;
         if (_heresyChoice.TryGetValue(player, out var chosen) && can.Contains(chosen.Value!, StringComparer.OrdinalIgnoreCase)) keystone = chosen.Value!;
         else if (can.Count == 1) keystone = can[0];
@@ -203,7 +203,7 @@ public sealed partial class ExcitingItemsMod
             lock (_heresyLock)
             {
                 if (Heresies().TryGetValue(Program.CharacterName(player), out var now) && now.Maps > 0 && can.Contains(now.Keystone, StringComparer.OrdinalIgnoreCase)) keystone = now.Keystone;
-                else { Tell(player, $"{name}: choose the keystone first with /exciting heresy <name>: {string.Join(", ", can)}. Nothing was spent."); return false; }
+                else { Tell(player, $"{name}：请先使用 /exciting heresy <名称> 选择基石天赋：{string.Join(", ", can)}。没有消耗物品。"); return false; }
             }
         }
         int maps = Math.Max(1, c.HeresyMaps), total;
@@ -215,37 +215,36 @@ public sealed partial class ExcitingItemsMod
             if (all.TryGetValue(who, out var had) && had.Maps > 0 && had.Keystone.Equals(keystone, StringComparison.OrdinalIgnoreCase)) had.Maps += maps;
             else
             {
-                if (had is { Maps: > 0 }) Tell(player, $"{name}: the {had.Maps} map(s) left on {had.Keystone} are lost.");
+                if (had is { Maps: > 0 }) Tell(player, $"{name}：剩余的 {had.Maps} 张地图（{had.Keystone}）将被移除。");
                 all[who] = had = new Heresy { Keystone = keystone, Maps = maps };
             }
             total = had.Maps;
             SaveHeresies();
         }
-        Tell(player, $"{name}: {keystone} is inverted for your next {total} Atlas map(s); rare monsters are more often Possessed in them.");
+        Tell(player, $"{name}：{keystone} 将在接下来的 {total} 张地图中被反转；其中稀有怪物更常被附身。");
         return true;
     }
 
     Item PendulumUse(Player player, Item target, Random random, CraftOrbChoices c)
     {
-        const string name = "Cartographer's Pendulum";
-        if (!_atlasHooked) { Tell(player, $"{name}: this server has no Atlas hook yet (update the server, then start again); nothing was spent."); return target; }
+        const string name = "制图师的钟摆";
+        if (!_atlasHooked) { Tell(player, $"{name}：此服务器尚无异界天赋树接口（请更新服务器并重新启动）；没有消耗物品。"); return target; }
         var catalog = Game.ItemsFor(player);
         if (catalog.ByHash(target.TypeHash) is not { } targetType
             || !(targetType.Class is "Map" or "MapKey" || targetType.Components.Contains("Map") || targetType.Components.Contains("MapKey"))
             || target.Rarity is not (ItemRarity.Rare or ItemRarity.Unique))
-        { Tell(player, $"{name}: use it on a rare or unique map."); return target; }
-        if (catalog.Mods.ById(PendulumMod) is not { } carrier) { Tell(player, $"{name}: its modifier is not in the game data yet (it comes with the next start); nothing was spent."); return target; }
-        if (target.Mods.Any(m => m.Hash == carrier.Hash)) { Tell(player, $"{name}: that map has swung already."); return target; }
+        { Tell(player, $"{name}：请对稀有或传奇地图使用。"); return target; }
+        if (catalog.Mods.ById(PendulumMod) is not { } carrier) { Tell(player, $"{name}：该词缀尚未加入游戏数据（将在下次启动时加载）；没有消耗物品。"); return target; }
+        if (target.Mods.Any(m => m.Hash == carrier.Hash)) { Tell(player, $"{name}：该地图已经被摆动过。"); return target; }
         int more = random.Next(Math.Min(c.PendulumMin, c.PendulumMax), Math.Max(c.PendulumMin, c.PendulumMax) + 1);
         double harsher = Math.Max(100, c.PendulumModPercent) / 100.0;
         var list = target.Mods.Select(m => m.Section == ModSection.Explicit ? Stronger(catalog.Mods, m, harsher) : m).ToList();
         list.Insert(0, new ItemMod(ModSection.Enchant, carrier.Hash, [more]));
-        Tell(player, $"{name}: Atlas Notables have {more}% more effect in this map; its modifiers are {c.PendulumModPercent}% of what they were.");
-        return SanitizeItemBounds(catalog, targetType, target with
-        {
-            Mods = list,
-            Note = WithLine(target.Note, $"Pendulum: Atlas Notables have {more}% more effect in this map"),
-        }, out _);
+        Tell(player, $"{name}：此地图中的异界天赋树核心天赋效果提高 {more}%；其词缀效果变为原来的 {c.PendulumModPercent}%。");
+        var changed = ItemNotes.Append(target with { Mods = list },
+            $"Pendulum: Atlas Notables have {more}% more effect in this map",
+            $"钟摆：该地图中异界天赋大点的效果提高 {more}%");
+        return SanitizeItemBounds(catalog, targetType, changed, out _);
     }
 
     /// <summary>The Pendulum only drops in the highest maps: from monsters of the level, more often from their unique
@@ -263,6 +262,6 @@ public sealed partial class ExcitingItemsMod
         bool drop = unique && boss > 0 ? Random.Shared.Next(boss) == 0 : c.PendulumDrop > 0 && Random.Shared.NextDouble() * c.PendulumDrop < weight;
         if (!drop) return;
         d.Stacks.Add((PendulumId, 1));
-        if (_choices.Announce) Tell(d.Player, "* A Cartographer's Pendulum dropped.");
+        if (_choices.Announce) Tell(d.Player, "* 掉落了制图师的钟摆。");
     }
 }

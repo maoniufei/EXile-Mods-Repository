@@ -78,7 +78,7 @@ public sealed partial class ExcitingItemsMod
         while (parts.Count < 3) parts.Add(0);
         if (parts[2] > 0) return $"{parts[0]}.{parts[1]}.{parts[2] - 1}";
         if (parts[1] > 0) return $"{parts[0]}.{parts[1] - 1}";
-        return parts[0] switch { 3 => "2.6", 2 => "1.3", 1 => "0.11", _ => $"before {digits}" };
+        return parts[0] switch { 3 => "2.6", 2 => "1.3", 1 => "0.11", _ => $"早于 {digits}" };
     }
 
     /// <summary>The line a legacy unique carries at the bottom of its text (the item's note): the last patch its version
@@ -89,18 +89,18 @@ public sealed partial class ExcitingItemsMod
         var before = System.Text.RegularExpressions.Regex.Match(name, @"Pre (\d+(?:\.\d+)+)");
         if (before.Success)
         {
-            string patch = before.Groups[1].Value, rest = name.Remove(before.Index, before.Length).Trim(' ', '(', ')', ':');
-            return $"Legacy version: last in patch {PatchBefore(patch)} (changed in {patch})" + (rest.Length > 0 ? $", {rest}" : "");
+            string patch = before.Groups[1].Value;
+            return $"旧版：最后存在于 {PatchBefore(patch)} 之前（在 {patch} 中变更）";
         }
-        if (System.Text.RegularExpressions.Regex.IsMatch(name, @"^\d+(\.\d+)+$")) return $"Legacy version: from patch {name}";
+        if (System.Text.RegularExpressions.Regex.IsMatch(name, @"^\d+(\.\d+)+$")) return $"旧版：来自 {name} 版本";
         bool gone = u.Removed || !u.InGame;
         string? removedIn = gone && _legacyRemovedIn.TryGetValue(u.Name, out string? r) ? r : null;
         if (name.Equals("Legacy", StringComparison.OrdinalIgnoreCase))
-            return removedIn is not null ? $"Legacy version: an older one; the unique was last in patch {PatchBefore(removedIn)} (removed in {removedIn})"
-                : "Legacy version: no longer obtainable (its last patch is not recorded)";
+            return removedIn is not null ? $"旧版：较旧的版本；该传奇最后存在于 {PatchBefore(removedIn)} 之前（于 {removedIn} 移除）"
+                : "旧版：已无法获得（未记录其最后的版本）";
         if (!gone) return null;
-        return removedIn is not null ? $"Legacy unique: last in patch {PatchBefore(removedIn)} (removed in {removedIn})"
-            : "Legacy unique: removed from the game (its last patch is not recorded)";
+        return removedIn is not null ? $"旧版传奇：最后存在于 {PatchBefore(removedIn)} 之前（于 {removedIn} 移除）"
+            : "旧版传奇：已从游戏中移除（未记录其最后的版本）";
     }
 
     /// <summary>The item of one version of a legacy unique, or null when the server cannot make it (its base or its
@@ -134,7 +134,7 @@ public sealed partial class ExcitingItemsMod
         if (chance <= 0 || Random.Shared.Next(chance) != 0) return;
         if (RandomLegacyUnique(d.Player, c, Random.Shared, out string label) is not { } item) return;
         d.Made.Add(item);
-        if (c.Announce) Tell(d.Player, $"* A legacy unique dropped: {label}.");
+        if (c.Announce) Tell(d.Player, $"* 掉落了一件旧版独特物品：{label}。");
     }
 
     Item? RandomLegacyUnique(Player player, LegacyUniqueChoices c, Random rng, out string label, string? name = null, string? version = null)

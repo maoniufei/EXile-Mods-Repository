@@ -18,7 +18,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileLimitBreakOrb",
-    "Name": "Limit Break Orb",
+    "Name": "极限突破宝珠",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -50,8 +50,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Adds a socket to an item, even beyond the most it could have, up to six",
-    "Directions": "Right click this item then left click a socketable item to apply it.",
+    "Description": "为物品添加一个插槽，即使超过其原本上限，最多可达六个",
+    "Directions": "右键点击此物品，再左键点击一件可镶嵌的物品以使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }

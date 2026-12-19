@@ -30,13 +30,13 @@ public sealed partial class ExcitingItemsMod
     Item? KrangleUse(Player player, Item target, Random random)
     {
         var c = _choices.KrangleOrb ?? new();
-        if (!c.Enabled) { Tell(player, "Krangle Orb: turned off in Exciting Items' settings."); return target; }
+        if (!c.Enabled) { Tell(player, "克朗格尔宝珠：已在 Exciting Items 设置中关闭。"); return target; }
         if (target.Foreseeing) return target;
         var items = Game.ItemsFor(player);
-        if (items.ByHash(target.TypeHash) is not { } type || !type.Components.Contains("Mods")) { Tell(player, "Krangle Orb: use it on equipment or a map."); return target; }
+        if (items.ByHash(target.TypeHash) is not { } type || !type.Components.Contains("Mods")) { Tell(player, "克朗格尔宝珠：请对装备或地图使用。"); return target; }
         bool map = type.Class is "Map" or "MapKey";
         var rarities = (c.Rarities ?? ["rare", "unique"]).Select(r => Enum.TryParse<ItemRarity>(r, true, out var v) ? v : (ItemRarity?)null).OfType<ItemRarity>().ToHashSet();
-        if (map ? !c.Maps : !rarities.Contains(target.Rarity)) { Tell(player, "Krangle Orb: that item cannot be scourged."); return target; }
+        if (map ? !c.Maps : !rarities.Contains(target.Rarity)) { Tell(player, "克朗格尔宝珠：该物品无法被天灾腐化。"); return target; }
         var tags = Game.RollsFor(player).TagsWith(type, target.Influences);
         int top = target.ItemLevel >= 68 ? 3 : target.ItemLevel >= 45 ? 2 : 1;
         int tier = 1 + random.Next(top);
@@ -55,9 +55,9 @@ public sealed partial class ExcitingItemsMod
             }
             return null;
         }
-        if (Pick(Upside) is not { } up || Pick(Downside) is not { } down) { Tell(player, "Krangle Orb: nothing can scourge that item."); return target; }
+        if (Pick(Upside) is not { } up || Pick(Downside) is not { } down) { Tell(player, "克朗格尔宝珠：该物品无法被天灾腐化。"); return target; }
         var mods = target.Mods.Where(m => m.Section != ModSection.Scourge).Append(up).Append(down).ToList();
-        Tell(player, $"Krangle Orb: tier {tier} scourge: {items.Mods.Describe(up)} / {items.Mods.Describe(down)}.");
+        Tell(player, $"克朗格尔宝珠：T{tier} 阶天灾词缀：{items.Mods.Describe(up)} / {items.Mods.Describe(down)}。");
         return target with { Mods = mods, Corrupted = true, RequiredLevel = null };
     }
 }

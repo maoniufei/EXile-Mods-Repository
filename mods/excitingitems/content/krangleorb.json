@@ -18,7 +18,7 @@
    },
    "set": {
     "Id": "Metadata/Items/Currency/LocalExileKrangleOrb",
-    "Name": "Krangle Orb",
+    "Name": "克拉格尔宝珠",
     "DropLevel": 1,
     "ItemVisualIdentity": {
      "row": {
@@ -50,8 +50,8 @@
     },
     "StackSize": 20,
     "CurrencyTab_StackSize": 5000,
-    "Description": "Scourges an item or a map, as the Blood Crucible and the Dream Furnace did",
-    "Directions": "Right click this item then left click an item or a map to apply it.",
+    "Description": "像血肉熔炉与梦境熔炉一样侵蚀一件物品或一张地图",
+    "Directions": "右键点击此物品，再左键点击一件物品或一张地图以使用。",
     "Usage_AchievementItemsKeys": [],
     "Possession_AchievementItemsKey": null
    }

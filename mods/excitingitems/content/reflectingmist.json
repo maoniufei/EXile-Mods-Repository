@@ -17,7 +17,7 @@
     "Action": "reroll_mod_values",
     "__col14": 100,
     "__col22": 1,
-    "Directions": "Right click this item then left click an item to reflect it. Which items it reflects is in Exciting Items' settings."
+    "Directions": "右键点击此物品，再左键点击一件物品以映照。可映照的物品类型可在惊喜装备设置中选择。"
    }
   }
  ]
