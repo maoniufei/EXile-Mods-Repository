@@ -97,10 +97,11 @@ public sealed partial class QolMod
             if (File.Exists(leceFile)) File.Delete(leceFile);
             return;
         }
-        var tables = new[] { "CurrencyItems", "BaseItemTypes", "ItemClasses" };
+        var tables = new[] { "CurrencyItems", "BaseItemTypes", "ItemClasses", "item_types" };
         if (!tables.All(GameServer.Core.ClientTables.Has)) return;
         var bases = GameServer.Core.ClientTables.Table("BaseItemTypes");
         var classes = GameServer.Core.ClientTables.Table("ItemClasses");
+        var stockTypes = GameServer.Core.ClientTables.Table("item_types");
         var edits = new System.Text.Json.Nodes.JsonArray();
         var leceModify = new System.Text.Json.Nodes.JsonArray();
         int overlayCount = 0;
@@ -113,9 +114,11 @@ public sealed partial class QolMod
             string cls = baseRow.LongOrNull("ItemClassesKey") is long k && k >= 0 && k < classes.Count ? classes[(int)k].Text("Id") ?? "" : "";
             // Already raised (a patched client.db) or never more than one: judged by the class and the full stack only.
             if (id is null || cls is "DivinationCard" or "Gold" or "Microtransaction" or "InstanceLocalItem" || r.LongOrNull("FullStack_BaseItemTypesKey") is not null) continue;
-            // Never emit edits for mod-added custom items (e.g. Cosmetic Drops / Exciting Items' LocalExile* rows):
+            // Only stock currency types keep their stack limit. A mod's appended currency (not listed in the stock
+            // item_types table) owns its MaxStack: raising Forbidden Crafting's 20 to 65000 makes its loaded-row
+            // check reject the catalog as a conflicting currency after a reload. Never emit edits for them either:
             // if the owning mod is later disabled in Waypoint, ContentPatch would fail to find that BaseItemTypes row.
-            if (id.Contains("LocalExile", StringComparison.OrdinalIgnoreCase)) continue;
+            if (stockTypes.First("type", id) is null) continue;
             if (r.Int("StackSize") <= 1) continue;
             var set = new System.Text.Json.Nodes.JsonObject { ["StackSize"] = size };
             var leceFields = new System.Text.Json.Nodes.JsonObject { ["StackSize"] = size };
