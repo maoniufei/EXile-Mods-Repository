@@ -250,7 +250,7 @@
       "min": 1,
       "max": 65535,
       "label": "堆叠数量",
-      "description": "除命运卡与碎片外所有可堆叠物品的堆叠上限；写入 content/stacks.json，下次启动时生效。设为 1 时沿用游戏原始堆叠上限。"
+      "description": "除命运卡与碎片外，所有原版可堆叠物品的堆叠上限（模组新增通货保留自身的堆叠上限）；写入 content/stacks.json，下次启动时生效。设为 1 时沿用游戏原始堆叠上限。"
     },
     "uniqueCopies": {
       "type": "bool",

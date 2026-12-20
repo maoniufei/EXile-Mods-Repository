@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.1.1] - 2026-12-20
+
+- Fixed the stack-size pack touching currencies added by other mods. It now raises only stock currency types from `item_types`; mod-added currencies keep their owner's stack limits. This prevents Forbidden Crafting's loaded-row check from rejecting the catalog as a conflicting currency when QoL is reloaded after raising its `MaxStack` from 20 to 65,000.
+
 ## [2.1.0] - 2026-12-19
 
 - Added a bundled Simplified Chinese (`zh-CN`) localization for player-visible QoL text: chat replies, status and error messages, LECE button captions and state labels, keybind names, pagination and selection hints, Harvest craft menu labels, panel captions, settings and Waypoint metadata.
