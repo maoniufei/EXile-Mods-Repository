@@ -114,10 +114,10 @@ public sealed partial class QolMod
             string cls = baseRow.LongOrNull("ItemClassesKey") is long k && k >= 0 && k < classes.Count ? classes[(int)k].Text("Id") ?? "" : "";
             // Already raised (a patched client.db) or never more than one: judged by the class and the full stack only.
             if (id is null || cls is "DivinationCard" or "Gold" or "Microtransaction" or "InstanceLocalItem" || r.LongOrNull("FullStack_BaseItemTypesKey") is not null) continue;
-            // Only stock currency types: mod-added ones (BaseItemTypes rows appended by a mod's datpatch, not listed
-            // in stock item_types) keep their own stack sizes. One mod can depend on that value (Forbidden Crafting's
-            // loaded-row check rejects a MaxStack other than its declared 20), and if the owning mod is later disabled
-            // in Waypoint, a ContentPatch edit would fail to find its BaseItemTypes row.
+            // Only stock currency types keep their stack limit. A mod's appended currency (not listed in the stock
+            // item_types table) owns its MaxStack: raising Forbidden Crafting's 20 to 65000 makes its loaded-row
+            // check reject the catalog as a conflicting currency after a reload. Never emit edits for them either:
+            // if the owning mod is later disabled in Waypoint, ContentPatch would fail to find that BaseItemTypes row.
             if (stockTypes.First("type", id) is null) continue;
             if (r.Int("StackSize") <= 1) continue;
             var set = new System.Text.Json.Nodes.JsonObject { ["StackSize"] = size };
