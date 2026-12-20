@@ -1,0 +1,14 @@
+{
+  "id": "owlstorage",
+  "name": "猫头鹰仓库（Owlstorage）",
+  "description": "背包没有所需通货时，让保险箱、精华和瓦尔支线区域入口（需清醒梦境）的原生快捷按钮也能使用个人仓库中的通货。",
+  "author": "maoniufei",
+  "version": "1.1.0",
+  "compatibleClientVersions": [
+    "0.9.1-beta"
+  ],
+  "kind": "feature",
+  "depends": ["Game"],
+  "leagues": "all",
+  "enabled": true
+}
