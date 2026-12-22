@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.4.0] - 2026-12-22
+
+- Added the `赏金宝藏` category to Autoloot pickup for Heist targets (`HeistObjective`). It is enabled by default and always keeps these non-stackable rewards in the main inventory; it has no stash switch and never attempts to deposit them.
+- `/qol autoloot 赏金宝藏|赏金目标|bounty on|off` toggles the new category. An attempted stash switch reports that bounty treasures stay in the backpack.
+
 ## [2.3.0] - 2026-12-22
 
 - Added `deposit.includeRucksack` to the **Deposit All** settings. When checked, F7 and `/qol deposit` also deposit items from the 20-slot Rucksack; when unchecked, only the main inventory is deposited and Rucksack items are left untouched.

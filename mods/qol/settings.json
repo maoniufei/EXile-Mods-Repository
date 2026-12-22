@@ -346,6 +346,13 @@
               "applies": "now",
               "description": "开启时该类物品直接进入仓库；关闭时只拾取并留在主背包。"
             },
+            "bountyTreasure": {
+              "type": "bool",
+              "default": true,
+              "label": "赏金宝藏 · 启用拾取",
+              "applies": "now",
+              "description": "夺宝赏金目标（HeistObjective 类物品）。这类物品不堆放也不入仓，开启后走近会自动拾取并固定留在主背包。"
+            },
             "others": {
               "type": "bool",
               "default": false,

@@ -9,6 +9,7 @@ public sealed partial class QolMod
     enum AutoLootCategory
     {
         MagicEquipment, RareEquipment, UniqueEquipment, Flasks, Gems, Currency, Maps, Cards, Fragments, Others, Gold,
+        BountyTreasure,
     }
 
     static readonly HashSet<string> AutoLootCurrencyClasses = new(StringComparer.Ordinal)
@@ -112,6 +113,7 @@ public sealed partial class QolMod
         AutoLootCategory.Fragments => profile.Fragments,
         AutoLootCategory.Others => profile.Others,
         AutoLootCategory.Gold => profile.Gold,
+        AutoLootCategory.BountyTreasure => profile.BountyTreasure,
         _ => false,
     };
 
@@ -129,6 +131,7 @@ public sealed partial class QolMod
         AutoLootCategory.Fragments => profile.FragmentsStash,
         AutoLootCategory.Others => profile.OthersStash,
         AutoLootCategory.Gold => true,
+        AutoLootCategory.BountyTreasure => false,
         _ => true,
     };
 
@@ -144,6 +147,7 @@ public sealed partial class QolMod
         AutoLootCategory.Cards => "命运卡",
         AutoLootCategory.Fragments => "碎片",
         AutoLootCategory.Gold => "金币",
+        AutoLootCategory.BountyTreasure => "赏金宝藏",
         _ => "其他",
     };
 
@@ -151,6 +155,8 @@ public sealed partial class QolMod
     {
         if (type.Quest is not null || type.Class == "QuestItem" || item.Components.Contains("Quest")) return null;
         if (type.Class == ItemDrops.GoldClass) return AutoLootCategory.Gold;
+        // Heist targets / bounty treasures are non-stackable rewards that belong in the backpack, never the stash.
+        if (type.Class == "HeistObjective") return AutoLootCategory.BountyTreasure;
         if (AutoLootCurrencyClasses.Contains(type.Class)) return AutoLootCategory.Currency;
         if (AutoLootFragmentClasses.Contains(type.Class)) return AutoLootCategory.Fragments;
         if (type.Class.EndsWith("Flask", StringComparison.Ordinal) || type.Class == "Tincture")
@@ -416,6 +422,7 @@ public sealed partial class QolMod
         "fragment" or "fragments" or "碎片" => AutoLootCategory.Fragments,
         "other" or "others" or "其他" => AutoLootCategory.Others,
         "gold" or "金币" => AutoLootCategory.Gold,
+        "bounty" or "bountytreasure" or "赏金宝藏" or "赏金目标" => AutoLootCategory.BountyTreasure,
         _ => null,
     };
 
@@ -431,6 +438,7 @@ public sealed partial class QolMod
         AutoLootCategory.Cards => p with { Cards = on },
         AutoLootCategory.Fragments => p with { Fragments = on },
         AutoLootCategory.Gold => p with { Gold = on },
+        AutoLootCategory.BountyTreasure => p with { BountyTreasure = on },
         _ => p with { Others = on },
     };
 
@@ -446,6 +454,7 @@ public sealed partial class QolMod
         AutoLootCategory.Cards => p with { CardsStash = on },
         AutoLootCategory.Fragments => p with { FragmentsStash = on },
         AutoLootCategory.Gold => p,
+        AutoLootCategory.BountyTreasure => p,
         _ => p with { OthersStash = on },
     };
 
@@ -553,6 +562,11 @@ public sealed partial class QolMod
             else if (args.Length == 3 && (args[1] is "stash" or "入仓" or "pick" or "拾取")
                 && (AutoLootWordOn(args[2]) || AutoLootWordOff(args[2])))
             {
+                if (named == AutoLootCategory.BountyTreasure && (args[1] is "stash" or "入仓"))
+                {
+                    Tell(player, "赏金宝藏固定只拾取并留在主背包，不入仓");
+                    return;
+                }
                 profile = args[1] is "stash" or "入仓"
                     ? SwitchAutoLootStash(named, profile, AutoLootWordOn(args[2]))
                     : SwitchAutoLoot(named, profile, AutoLootWordOn(args[2]));

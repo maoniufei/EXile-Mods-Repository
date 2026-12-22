@@ -32,7 +32,7 @@ public sealed partial class QolMod : IMod, IDisposable
         bool Cards = false, bool CardsStash = true,
         bool Fragments = true, bool FragmentsStash = true,
         bool Others = false, bool OthersStash = true,
-        bool Gold = true);
+        bool Gold = true, bool BountyTreasure = true);
     sealed record DepositChoices(string[] Keep, bool ShownTabLast = true, bool ChartLocker = true, bool SulphurToLocker = true,
         bool IncludeRucksack = true);
     sealed record StashOpenChoices(bool DefaultLeftmost = true, bool ShiftOpensCurrency = true, bool CollapseTabList = true);
