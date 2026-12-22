@@ -33,8 +33,10 @@ public sealed partial class QolMod : IMod, IDisposable
         bool Fragments = true, bool FragmentsStash = true,
         bool Others = false, bool OthersStash = true,
         bool Gold = true);
-    sealed record DepositChoices(string[] Keep, bool ShownTabLast = true, bool ChartLocker = true, bool SulphurToLocker = true);
+    sealed record DepositChoices(string[] Keep, bool ShownTabLast = true, bool ChartLocker = true, bool SulphurToLocker = true,
+        bool IncludeRucksack = true);
     sealed record StashOpenChoices(bool DefaultLeftmost = true, bool ShiftOpensCurrency = true, bool CollapseTabList = true);
+    // Deposit is the pre-2.3 location of the extra-backpack switch, kept only so an existing user value can be migrated.
     sealed record RucksackChoices(bool Identify = true, bool Deposit = true, bool Sort = true);
     sealed record MapChoices(string[] Rarities, bool Corrupted = false, int Top = 16);
     sealed record KeybindChoices(
@@ -110,7 +112,7 @@ public sealed partial class QolMod : IMod, IDisposable
         _rucksackIdentifyOn.TryGetValue(player.Character.Name ?? "", out bool on) ? on : (_choices.Rucksack?.Identify ?? true);
 
     bool RucksackDepositOn(Player player) =>
-        _rucksackDepositOn.TryGetValue(player.Character.Name ?? "", out bool on) ? on : (_choices.Rucksack?.Deposit ?? true);
+        _rucksackDepositOn.TryGetValue(player.Character.Name ?? "", out bool on) ? on : _choices.Deposit.IncludeRucksack;
 
     bool RucksackSortOn(Player player) =>
         _rucksackSortOn.TryGetValue(player.Character.Name ?? "", out bool on) ? on : (_choices.Rucksack?.Sort ?? true);
@@ -150,6 +152,7 @@ public sealed partial class QolMod : IMod, IDisposable
         _choices = mod.Settings<Choices>();
         _mod = mod;
         _log = mod.Log;
+        MigrateRucksackDepositSetting();
         LoadPrices();
         LoadAutoLootProfiles();
         GameEvents.AreaTick.Add(id, GameEvents.Always(Tick));
@@ -220,6 +223,22 @@ public sealed partial class QolMod : IMod, IDisposable
             return Task.CompletedTask;
         });
         mod.Log($"native LECE bridge + chat fallback ready, stacks {_choices.StackSize}, loot mode {NormalizeLootMode(_choices.Loot.Mode)}");
+    }
+
+    void MigrateRucksackDepositSetting()
+    {
+        // Older versions kept this switch under rucksack.deposit. Move an explicit "off" to the new
+        // deposit.includeRucksack setting and restore the legacy value so it cannot win on a later reload.
+        if (_choices.Rucksack?.Deposit is false)
+        {
+            var next = _choices with
+            {
+                Deposit = _choices.Deposit with { IncludeRucksack = false },
+                Rucksack = _choices.Rucksack with { Deposit = true },
+            };
+            _mod.SaveSettings(next);
+            _choices = next;
+        }
     }
 
     sealed class Cleanup(Action clean) : IDisposable { public void Dispose() => clean(); }

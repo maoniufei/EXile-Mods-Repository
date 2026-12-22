@@ -33,6 +33,13 @@
           "default": true,
           "label": "亡者硫磺存入图表柜",
           "description": "关闭：硫磺会像其他通货一样存入通货页。无论此开关如何，航行都会从图表柜、物品栏或仓库中取用硫磺。"
+        },
+        "includeRucksack": {
+          "type": "bool",
+          "default": true,
+          "label": "同时存入额外背包（20 格）",
+          "description": "勾选时，“全部存入”（F7）与 /qol deposit 会同时处理主背包和额外背包中的物品；不勾选时只处理主背包，额外背包中的物品全部保留。也可用 /qol rucksack deposit [on|off] 切换。",
+          "applies": "now"
         }
       }
     },
@@ -50,9 +57,10 @@
         "deposit": {
           "type": "bool",
           "default": true,
-          "label": "存放背包中的物品",
-          "description": "开启时，“全部存入”与 /qol deposit 也会存放背包中的物品（保留 deposit.keep 中列出的物品）。也可用 /qol rucksack deposit [on|off] 切换。",
-          "applies": "now"
+          "label": "兼容旧版：存放额外背包中的物品",
+          "description": "旧版本的设置位置。当前值会在加载时迁移到“全部存入 → 同时存入额外背包（20 格）”；新设置生效后该项保持默认即可。",
+          "applies": "now",
+          "advanced": true
         },
         "sort": {
           "type": "bool",

@@ -3,7 +3,7 @@
   "name": "生活质量",
   "description": "一站式生活质量套件：集刷图、拾取、仓库整理、批量鉴定、通货价格弹窗与 65,000 堆叠上限于一身，并提供可选的 LECE 原生游戏内面板。拾取可在 QoL 设置中单独选择“无”“QoL 拾取”或“Autoloot 拾取”。",
   "author": "marshmellion",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],

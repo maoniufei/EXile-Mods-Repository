@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.3.0] - 2026-12-22
+
+- Added `deposit.includeRucksack` to the **Deposit All** settings. When checked, F7 and `/qol deposit` also deposit items from the 20-slot Rucksack; when unchecked, only the main inventory is deposited and Rucksack items are left untouched.
+- Migrates an existing explicit `rucksack.deposit: false` to the new setting and keeps the old key only as a hidden compatibility setting.
+
 ## [2.2.0] - 2026-12-22
 
 - Added one QoL pickup-mode setting: **None**, **QoL pickup**, or **Autoloot pickup**. Only the selected engine runs; the other engine's settings are kept and ignored.
