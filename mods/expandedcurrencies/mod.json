@@ -3,7 +3,7 @@
   "name": "扩展通货",
   "description": "可搜索的虚拟仓库页，用于存放《流放之路》中没有专属仓库槽位的通货，包括纪念币、侦查报告、符文、预兆、文身、重组器、倒映薄雾、窥视宝珠、圣物钥匙，以及各 mod 的自定义宝珠。",
   "author": "marshmellion",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],

@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.1.1] - 2026-12-23
+
+- Fixed registered mod currencies that carry display text in `Item.Note` (such as Exciting Items' Scribe's Chisel) being refused by quick-stash, Deposit All and auto-stash. Vanilla currencies with a player price note still require an empty note.
+
 ## [2.1.0] - 2026-12-19
 
 - Added a bundled Simplified Chinese (`zh-CN`) localization for the LECE panel, chat commands, toast messages, settings and 253 supported currency names with 108 item descriptions.

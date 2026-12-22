@@ -668,14 +668,17 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
     static string CleanDesc(string s) =>
         string.IsNullOrEmpty(s) ? "" : s.Replace("\r", "").Replace("\n", " ").Trim();
 
-    static bool IsFungibleCurrencyItem(Item item) =>
+    static bool IsFungibleCurrencyItem(Item item, string modId) =>
         item.Rarity == ItemRarity.Normal
         && !item.Corrupted
         && !item.Mirrored
         && item.Mods.Count == 0
         && item.Sockets.Count == 0
         && (item.ScryingAreaHash is null or 0)
-        && string.IsNullOrEmpty(item.Note);
+        // A registering mod may put display text in Item.Note (Exciting Items' Scribe's Chisel
+        // always carries its tag instructions there). Vanilla currencies keep the empty-Note
+        // requirement so a player's price note is not dropped by this count-only stash.
+        && (string.IsNullOrEmpty(item.Note) || !string.Equals(modId, "vanilla", StringComparison.OrdinalIgnoreCase));
 
     static bool CanUseStash(Player player) =>
         player.StashOpen && !player.Closed && !player.LeavingArea && player.PlayerLife > 0;
@@ -683,9 +686,8 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
     bool TryGetSlot(Player player, Item item, out SlotDef slot)
     {
         slot = null!;
-        if (!IsFungibleCurrencyItem(item)) return false;
         var snap = EnsureCatalog(Game.ItemsFor(player));
-        return snap.ByHash.TryGetValue(item.TypeHash, out slot!);
+        return snap.ByHash.TryGetValue(item.TypeHash, out slot!) && IsFungibleCurrencyItem(item, slot.ModId);
     }
 
     // ---- Persistence via AccountStash.ModuleData (zero STJ type caching, migrates legacy qol key) ----
@@ -842,11 +844,11 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
             if (items.RowOf(itemId) is not byte r || r is not (MainRow or ExpandedRow))
                 return ((byte)0, "", (List<uint>?)null, 0L);
             var clicked = items.Items(r).FirstOrDefault(i => i.Id == itemId);
-            if (clicked is null || !IsFungibleCurrencyItem(clicked.Item) || !snap.ByHash.TryGetValue(clicked.Item.TypeHash, out var slot))
+            if (clicked is null || !snap.ByHash.TryGetValue(clicked.Item.TypeHash, out var slot) || !IsFungibleCurrencyItem(clicked.Item, slot.ModId))
                 return ((byte)0, "", (List<uint>?)null, 0L);
 
             var targets = moveAll
-                ? items.Items(r).Where(i => i.Item.TypeHash == clicked.Item.TypeHash && IsFungibleCurrencyItem(i.Item)).ToList()
+                ? items.Items(r).Where(i => i.Item.TypeHash == clicked.Item.TypeHash && IsFungibleCurrencyItem(i.Item, slot.ModId)).ToList()
                 : [clicked];
 
             var removedIds = new List<uint>(targets.Count);
@@ -903,7 +905,7 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
                 var gone = new List<uint>();
                 foreach (var it in items.Items(row).ToList())
                 {
-                    if (!IsFungibleCurrencyItem(it.Item) || !snap.ByHash.TryGetValue(it.Item.TypeHash, out var slot)) continue;
+                    if (!snap.ByHash.TryGetValue(it.Item.TypeHash, out var slot) || !IsFungibleCurrencyItem(it.Item, slot.ModId)) continue;
                     if (_keepNames.Contains(slot.Name) || _keepNames.Contains(ExpandedCurrenciesZh.Name(slot.Id, slot.Name))) continue;
                     if (items.Remove(row, it.Id) is not { } removed) continue;
                     long amt = Math.Max(1, (int)removed.Item.StackSize);
@@ -957,7 +959,7 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
             foreach (byte row in scanRows)
             {
                 var matches = items.Items(row)
-                    .Where(i => i.Item.TypeHash == slot.TypeHash && IsFungibleCurrencyItem(i.Item))
+                    .Where(i => i.Item.TypeHash == slot.TypeHash && IsFungibleCurrencyItem(i.Item, slot.ModId))
                     .ToList();
                 if (matches.Count == 0) continue;
                 if (!allStacks) matches = [matches[0]];
@@ -1000,10 +1002,11 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
         if (!player.StashOpen) return (0, "请先打开仓库。");
         if (player.Closed || player.LeavingArea || player.PlayerLife == 0) return (0, "当前无法使用仓库。");
         var catalog = Game.ItemsFor(player);
-        EnsureCatalog(catalog);
+        var snap = EnsureCatalog(catalog);
         if (catalog.Find(metadataId) is not { Supported: true } baseType)
             return (0, $"未知通货“{metadataId}”。");
         string currencyName = ExpandedCurrenciesZh.Name(baseType.Id, baseType.Name);
+        string storedModId = snap.ById.TryGetValue(baseType.Id, out var storedSlot) ? storedSlot.ModId : "vanilla";
 
         var stash = Game.PersonalStashOf(player);
         var items = Game.ItemsOf(player);
@@ -1028,7 +1031,7 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
                 foreach (var existing in items.Items(MainRow).ToList())
                 {
                     if (placed >= toTake) break;
-                    if (existing.Item.TypeHash != baseType.Hash || !IsFungibleCurrencyItem(existing.Item)) continue;
+                    if (existing.Item.TypeHash != baseType.Hash || !IsFungibleCurrencyItem(existing.Item, storedModId)) continue;
                     int room = maxPerStack - existing.Item.StackSize;
                     if (room <= 0) continue;
                     int add = (int)Math.Min(room, toTake - placed);
