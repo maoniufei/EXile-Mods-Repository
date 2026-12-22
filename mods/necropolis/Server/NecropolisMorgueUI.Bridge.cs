@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Diagnostics;
 using GameServer.Core;
 using GameServer.Core.Protocol.Instance;
 using GameServer.Modding;
@@ -10,6 +11,25 @@ public sealed partial class NecropolisMorgueUI
 {
     bool ValidateBridgeCaller(Player player) =>
         _bridge?.IsPluginReady(player) == true && _service.TryResolveOwner(player, out _);
+
+    // The LECE client raises HandshakeCompleted once per mod's ServerHandshake acknowledgement (7 times for one
+    // connection in the 0.3.0 host). Its 1.2.8 client sent RequestState for every one of them, rebuilding this
+    // account's 1179-coffin snapshot ten times on entering one area. Collapse duplicate null requests server-side too.
+    bool IsDuplicateStateRequest(Player player)
+    {
+        const long WindowMs = 1500;
+        long now = Environment.TickCount64;
+        while (true)
+        {
+            if (!_lastStateRequestAt.TryGetValue(player, out long last))
+            {
+                if (_lastStateRequestAt.TryAdd(player, now)) return false;
+                continue;
+            }
+            if (now - last >= 0 && now - last < WindowMs) return true;
+            if (_lastStateRequestAt.TryUpdate(player, now, last)) return false;
+        }
+    }
 
     static bool TryNormalizeArchetype(string? raw, NecropolisCatalogSnapshot catalog, out string normalized)
     {
@@ -83,6 +103,9 @@ public sealed partial class NecropolisMorgueUI
         mod.Lifetime.Own(bridge.On<MorgueRequestStateMsg>(async (player, req) =>
         {
             if (req is null || !ValidateBridgeCaller(player))
+                return;
+
+            if (req.ArchetypeOverride is null && IsDuplicateStateRequest(player))
                 return;
 
             if (req.ArchetypeOverride is not null)
@@ -401,11 +424,15 @@ public sealed partial class NecropolisMorgueUI
         if (!_autoLootInFlight.TryAdd(player, 0))
             return;
 
+        long startedAt = Stopwatch.GetTimestamp(), scannedAt = startedAt, collectedAt = startedAt;
+        long storedAt = startedAt, removedAt = startedAt, countedAt = startedAt, updatedAt = startedAt, endedAt = startedAt;
+        int gc0 = GC.CollectionCount(0), gc1 = GC.CollectionCount(1), gc2 = GC.CollectionCount(2);
         try
         {
             var here = player.Walk.Position(now);
             double radius = _service.GetAutoCollectRadius();
             var nearby = instance.Ground.Within(here.X, here.Y, radius, IsFilledCoffinGroundItem);
+            scannedAt = Stopwatch.GetTimestamp();
             if (nearby.Count == 0 || !_service.TryResolveOwner(player, out var owner) || !_service.GetPreferences(owner).AutoCollect)
                 return;
 
@@ -442,6 +469,7 @@ public sealed partial class NecropolisMorgueUI
                     collected.Add(data);
                 }
             }
+            collectedAt = Stopwatch.GetTimestamp();
 
             if (taken.Count > 0)
             {
@@ -453,19 +481,31 @@ public sealed partial class NecropolisMorgueUI
                         instance.Ground.Restore(entry.Id, entry.Item, entry.Origin.By, entry.Origin.Shared, entry.Held);
                     throw;
                 }
+                storedAt = Stopwatch.GetTimestamp();
                 foreach (var entry in taken)
                     await global::Game.SendWorldRemoval(player, entry.Id, $"0x02bd magnetic auto-loot Filled Coffin 0x{entry.Id:x}");
+                removedAt = Stopwatch.GetTimestamp();
+                countedAt = updatedAt = removedAt;
                 if (addedIds.Count > 0)
                 {
                     var added = new List<(long Id, NecropolisCoffinData Data)>(addedIds.Count);
                     for (int i = 0; i < addedIds.Count; i++)
                         added.Add((addedIds[i], batchItems[i].Data));
-                    await PushLootUpdateAsync(player, added, CountInventoryCoffins(player));
+                    int inventoryCount = CountInventoryCoffins(player);
+                    countedAt = Stopwatch.GetTimestamp();
+                    await PushLootUpdateAsync(player, added, inventoryCount);
+                    updatedAt = Stopwatch.GetTimestamp();
                 }
                 if (collected.Count > 0)
                     await SendCoffinToastsAsync(player, collected, isDeleted: false);
                 if (deleted.Count > 0)
                     await SendCoffinToastsAsync(player, deleted, isDeleted: true);
+                endedAt = Stopwatch.GetTimestamp();
+                double totalMs = Stopwatch.GetElapsedTime(startedAt, endedAt).TotalMilliseconds;
+                if (totalMs >= 30)
+                {
+                    _mod?.Log($"auto-loot slow {totalMs:0} ms: scan {Stopwatch.GetElapsedTime(startedAt, scannedAt).TotalMilliseconds:0}, collect {Stopwatch.GetElapsedTime(scannedAt, collectedAt).TotalMilliseconds:0}, db {Stopwatch.GetElapsedTime(collectedAt, storedAt).TotalMilliseconds:0}, removal {Stopwatch.GetElapsedTime(storedAt, removedAt).TotalMilliseconds:0}, inventory {Stopwatch.GetElapsedTime(removedAt, countedAt).TotalMilliseconds:0}, update {Stopwatch.GetElapsedTime(countedAt, updatedAt).TotalMilliseconds:0}, toast {Stopwatch.GetElapsedTime(updatedAt, endedAt).TotalMilliseconds:0}, GC {GC.CollectionCount(0) - gc0}/{GC.CollectionCount(1) - gc1}/{GC.CollectionCount(2) - gc2}");
+                }
             }
         }
         finally

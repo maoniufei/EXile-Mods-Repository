@@ -150,7 +150,10 @@ public sealed class NecropolisMorgueService
         {
             DataSource = owner.DbPath,
             Mode = SqliteOpenMode.ReadWriteCreate,
-            Pooling = false,
+            // Keep the pooled connection (and its WAL) alive between the frequent auto-collect operations.
+            // Opening a brand-new connection and closing it each time made every coffin wait for SQLite's
+            // per-connection setup and last-connection checkpoint on this HDD (40-80 ms each, more under load).
+            Pooling = true,
         }.ToString());
         try
         {
@@ -158,7 +161,7 @@ public sealed class NecropolisMorgueService
             using var pragma = conn.CreateCommand();
             pragma.CommandText = """
                 PRAGMA journal_mode=WAL;
-                PRAGMA synchronous=FULL;
+                PRAGMA synchronous=NORMAL;
                 PRAGMA busy_timeout=5000;
                 """;
             pragma.ExecuteNonQuery();

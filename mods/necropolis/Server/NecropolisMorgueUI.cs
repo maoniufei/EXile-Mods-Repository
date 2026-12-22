@@ -25,6 +25,7 @@ public sealed partial class NecropolisMorgueUI : IDisposable
     readonly ConcurrentDictionary<Player, byte> _autoLootInFlight = new();
     readonly ConcurrentDictionary<Player, double> _nextAutoLootAt = new();
     readonly ConcurrentDictionary<Player, int> _lastInventoryCoffinCount = new();
+    readonly ConcurrentDictionary<Player, long> _lastStateRequestAt = new();
     ServerBridgeLite<Player>? _bridge;
     IModContext? _mod;
 
@@ -72,6 +73,7 @@ public sealed partial class NecropolisMorgueUI : IDisposable
             _autoLootInFlight.TryRemove(player, out _);
             _nextAutoLootAt.TryRemove(player, out _);
             _lastInventoryCoffinCount.TryRemove(player, out _);
+            _lastStateRequestAt.TryRemove(player, out _);
             _bridge?.Remove(player);
             return Task.CompletedTask;
         }));
@@ -132,6 +134,7 @@ public sealed partial class NecropolisMorgueUI : IDisposable
         _autoLootInFlight.Clear();
         _nextAutoLootAt.Clear();
         _lastInventoryCoffinCount.Clear();
+        _lastStateRequestAt.Clear();
     }
 
     // -------------------------------------------------------------------------

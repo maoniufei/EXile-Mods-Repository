@@ -280,6 +280,7 @@ public sealed class NecropolisClientMod : IClientMod
 
     bool _simInFlight;
     long _simInFlightSinceTicks;
+    long _lifecycleStateRequestAtTicks;
     bool _simStale;
     long _lastSimSignature;
     MorgueSimulationDto? _cachedSimulation;
@@ -668,7 +669,7 @@ public sealed class NecropolisClientMod : IClientMod
     {
         _simInFlight = false;
         _simInFlightSinceTicks = 0;
-        RequestState();
+        RequestLifecycleState();
     }
 
     void OnAreaEntered(AreaEventArgs _)
@@ -685,7 +686,7 @@ public sealed class NecropolisClientMod : IClientMod
         lock (_toastLock) _coffinToasts.Clear();
         lock (_stateLock)
             _state = new([], [], null, [], "Auto", ["Auto"]);
-        RequestState();
+        RequestLifecycleState();
     }
 
     void OnScreenChanged(ScreenChangedEventArgs args)
@@ -693,7 +694,7 @@ public sealed class NecropolisClientMod : IClientMod
         if (_unloading || args.Panel is not (GamePanel.Stash or GamePanel.Inventory))
             return;
         if (_open)
-            RequestState();
+            RequestLifecycleState();
     }
 
     // Quick-access buttons on the game HUD, using the game's own .ui Button (the same native
@@ -701,6 +702,11 @@ public sealed class NecropolisClientMod : IClientMod
     void OnFrame(float deltaSeconds)
     {
         if (_unloading || _ctx is not { } ctx) return;
+        if (_lifecycleStateRequestAtTicks != 0 && Stopwatch.GetTimestamp() >= _lifecycleStateRequestAtTicks)
+        {
+            _lifecycleStateRequestAtTicks = 0;
+            RequestState();
+        }
         if (_hudUiRetryDelay > 0f) _hudUiRetryDelay -= deltaSeconds;
         if (!ctx.Game.Screens.IsInGame)
         {
@@ -1248,6 +1254,12 @@ public sealed class NecropolisClientMod : IClientMod
         }
         catch { }
     }
+
+    // The host raises HandshakeCompleted for every mod's ServerHandshake acknowledgement (7 times for one
+    // connection), and AreaEntered/ScreenChanged can follow right behind it. Coalesce those lifecycle requests
+    // into one after the burst; explicit buttons and menu actions still call RequestState immediately.
+    void RequestLifecycleState() =>
+        _lifecycleStateRequestAtTicks = Stopwatch.GetTimestamp() + (long)(0.25 * Stopwatch.Frequency);
 
     void SendAction<T>(T msg, string msgType)
     {
