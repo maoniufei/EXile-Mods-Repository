@@ -431,6 +431,26 @@ public sealed class NecropolisClientMod : IClientMod
             }
         }, NecropolisProtocol.MsgMorgueState));
 
+        context.TrackDisposable(context.Net.OnGameThread<MorgueLootUpdateMsg>(msg =>
+        {
+            lock (_stateLock)
+            {
+                var state = _state;
+                var locker = state.LockerCoffins;
+                if (msg.AddedCoffins.Count > 0)
+                {
+                    var known = new HashSet<long>(locker.Count);
+                    foreach (var coffin in locker) known.Add(coffin.Id);
+                    locker = new List<MorgueLockerItemDto>(locker.Count + msg.AddedCoffins.Count);
+                    locker.AddRange(state.LockerCoffins);
+                    foreach (var coffin in msg.AddedCoffins)
+                        if (known.Add(coffin.Id)) locker.Add(coffin);
+                }
+                _state = state with { LockerCoffins = locker, InventoryCoffinCount = msg.InventoryCoffinCount };
+                RebuildStateCaches(_state);
+            }
+        }, NecropolisProtocol.MsgMorgueLootUpdate));
+
         RegisterHubTab();
         context.Game.Frame += OnFrame;
 

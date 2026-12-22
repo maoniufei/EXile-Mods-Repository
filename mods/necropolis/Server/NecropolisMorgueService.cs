@@ -458,9 +458,33 @@ public sealed class NecropolisMorgueService
         return list;
     }
 
-    internal void AddCoffinsToLockerBatch(MorgueOwner owner, IReadOnlyList<(Item Coffin, NecropolisCoffinData Data)> items)
+    /// <summary>Locker counts by stack key for the owned-count toasts, without reading or formatting every stored item.</summary>
+    public List<(int CorpseLevel, string CorpseType, string ModId, int Count)> GetLockerCoffinCountsByMod(Player player)
     {
-        if (items.Count == 0) return;
+        var list = new List<(int, string, string, int)>();
+        if (!TryResolveOwner(player, out var owner))
+            return list;
+
+        lock (GetDbLock(owner))
+        {
+            using var conn = OpenConnectionLocked(owner);
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = """
+                SELECT corpse_level, corpse_type, mod_id, COUNT(*)
+                FROM necropolis_coffin_locker
+                GROUP BY corpse_level, corpse_type, mod_id
+                """;
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+                list.Add((reader.GetInt32(0), reader.GetString(1), reader.GetString(2), reader.GetInt32(3)));
+        }
+        return list;
+    }
+
+    internal List<long> AddCoffinsToLockerBatch(MorgueOwner owner, IReadOnlyList<(Item Coffin, NecropolisCoffinData Data)> items)
+    {
+        var ids = new List<long>(items.Count);
+        if (items.Count == 0) return ids;
         string now = DateTimeOffset.UtcNow.ToString("O");
         lock (GetDbLock(owner))
         {
@@ -480,6 +504,9 @@ public sealed class NecropolisMorgueService
             var pType = cmd.Parameters.Add("$type", SqliteType.Text);
             var pNow = cmd.Parameters.Add("$now", SqliteType.Text);
             pNow.Value = now;
+            using var idCmd = conn.CreateCommand();
+            idCmd.Transaction = tx;
+            idCmd.CommandText = "SELECT last_insert_rowid()";
 
             foreach (var (coffin, data) in items)
             {
@@ -488,10 +515,12 @@ public sealed class NecropolisMorgueService
                 pMod.Value = data.CraftingModId;
                 pType.Value = data.CorpseType;
                 cmd.ExecuteNonQuery();
+                ids.Add(Convert.ToInt64(idCmd.ExecuteScalar()));
             }
 
             tx.Commit();
         }
+        return ids;
     }
 
     public async Task<int> CollectCoffinsFromInventoryAsync(Player player) =>
@@ -501,7 +530,8 @@ public sealed class NecropolisMorgueService
         Player player,
         Func<NecropolisCoffinData, bool>? shouldAutoDelete = null,
         List<NecropolisCoffinData>? deletedOut = null,
-        bool firstOnly = false)
+        bool firstOnly = false,
+        List<(long Id, NecropolisCoffinData Data)>? addedOut = null)
     {
         if (!TryResolveOwner(player, out var owner))
             return [];
@@ -544,7 +574,12 @@ public sealed class NecropolisMorgueService
                     }
                 }
                 Saves.FlushSession(player.Character.Name!, owner.AccountLabel, owner.League);
-                AddCoffinsToLockerBatch(owner, batch);
+                var addedIds = AddCoffinsToLockerBatch(owner, batch);
+                if (addedOut is not null)
+                {
+                    for (int i = 0; i < addedIds.Count; i++)
+                        addedOut.Add((addedIds[i], batch[i].Data));
+                }
             });
 
             if (removedIds.Count > 0)

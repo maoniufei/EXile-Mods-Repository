@@ -370,6 +370,17 @@ public sealed partial class NecropolisMorgueUI
     static bool IsFilledCoffinGroundItem(WorldItemObject ground) =>
         ground.Item.TypeHash == NecropolisCoffin.FilledCoffinTypeHash;
 
+    static MorgueLockerItemDto LockerItemDto(long id, NecropolisCoffinData data, NecropolisCatalogSnapshot catalog) =>
+        new(
+            Id: id,
+            CorpseLevel: data.CorpseLevel,
+            CorpseType: data.CorpseType,
+            ModId: data.CraftingModId,
+            ModText: FormatModText(data, catalog),
+            MonsterName: FormatMonsterName(data.MonsterVarietyId),
+            IsAdjacencyBuffer: IsAdjacencyBuffer(data, catalog),
+            ModTextZh: NecropolisText.On ? FormatModTextZh(data, catalog) : null);
+
     async Task OnAreaTickAsync(Player player, double seconds)
     {
         if (player.Closed || player.LeavingArea || !player.HasClient || player.PlayerLife == 0 || player.Paused)
@@ -434,7 +445,8 @@ public sealed partial class NecropolisMorgueUI
 
             if (taken.Count > 0)
             {
-                try { _service.AddCoffinsToLockerBatch(owner, batchItems); }
+                List<long> addedIds;
+                try { addedIds = _service.AddCoffinsToLockerBatch(owner, batchItems); }
                 catch
                 {
                     foreach (var entry in taken)
@@ -443,7 +455,13 @@ public sealed partial class NecropolisMorgueUI
                 }
                 foreach (var entry in taken)
                     await global::Game.SendWorldRemoval(player, entry.Id, $"0x02bd magnetic auto-loot Filled Coffin 0x{entry.Id:x}");
-                await PushMorgueStateAsync(player);
+                if (addedIds.Count > 0)
+                {
+                    var added = new List<(long Id, NecropolisCoffinData Data)>(addedIds.Count);
+                    for (int i = 0; i < addedIds.Count; i++)
+                        added.Add((addedIds[i], batchItems[i].Data));
+                    await PushLootUpdateAsync(player, added, CountInventoryCoffins(player));
+                }
                 if (collected.Count > 0)
                     await SendCoffinToastsAsync(player, collected, isDeleted: false);
                 if (deleted.Count > 0)
@@ -485,17 +503,19 @@ public sealed partial class NecropolisMorgueUI
             var (autoDeleteEnabled, autoDeleteRules, autoDeleteMinLevel) = _service.GetAutoDeleteFilter(player);
             bool checkDelete = autoDeleteEnabled && (autoDeleteRules.Count > 0 || autoDeleteMinLevel > 1);
             var deleted = checkDelete ? new List<NecropolisCoffinData>() : null;
+            var added = new List<(long Id, NecropolisCoffinData Data)>();
 
             var collected = await _service.CollectCoffinsWithDetailsAsync(
                 player,
                 shouldAutoDelete: checkDelete
                     ? d => ShouldAutoDeleteCoffin(d, catalog, autoDeleteRules, autoDeleteMinLevel)
                     : null,
-                deletedOut: deleted);
+                deletedOut: deleted,
+                addedOut: added);
 
             if (collected.Count > 0 || (deleted is { Count: > 0 }))
             {
-                await PushMorgueStateAsync(player);
+                await PushLootUpdateAsync(player, added, CountInventoryCoffins(player));
                 if (collected.Count > 0)
                     await SendCoffinToastsAsync(player, collected, isDeleted: false);
                 if (deleted is { Count: > 0 })
@@ -520,12 +540,19 @@ public sealed partial class NecropolisMorgueUI
             return;
 
         var catalog = NecropolisCatalog.Current;
-        var locker = _service.GetLockerCoffins(player);
-        var lockerCounts = new Dictionary<(int Level, string Type, string ModText), int>(locker.Count);
-        foreach (var entry in locker)
+        var lockerCounts = new Dictionary<(int Level, string Type, string ModText), int>();
+        var textByModId = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var group in _service.GetLockerCoffinCountsByMod(player))
         {
-            var key = (entry.Data.CorpseLevel, entry.Data.CorpseType, FormatModText(entry.Data, catalog));
-            lockerCounts[key] = lockerCounts.GetValueOrDefault(key) + 1;
+            if (!textByModId.TryGetValue(group.ModId, out string? modText))
+            {
+                if (!catalog.CraftingModById.TryGetValue(group.ModId, out var mod))
+                    continue;
+                modText = FormatStatsText(NecropolisCoffin.BuildStats(mod), mod.Id, catalog);
+                textByModId[group.ModId] = modText;
+            }
+            var key = (group.CorpseLevel, group.CorpseType, modText);
+            lockerCounts[key] = lockerCounts.GetValueOrDefault(key) + group.Count;
         }
 
         Dictionary<(int Level, string Type, string ModText), int>? batchTotals = null;
@@ -567,6 +594,26 @@ public sealed partial class NecropolisMorgueUI
                 new CoffinToastMsg(c.CorpseLevel, c.CorpseType, tag, summary, isDeleted, ownedCount, summaryZh),
                 NecropolisProtocol.MsgCoffinToast);
         }
+    }
+
+    /// <summary>
+    /// Sends the small state delta for an auto-collect batch. Building a full MorgueState snapshot reads the whole locker
+    /// and re-formats every coffin, so doing that on the area frame stalls the whole server (the 1.2.8 auto-loot hitch).
+    /// </summary>
+    async Task PushLootUpdateAsync(Player player, IReadOnlyList<(long Id, NecropolisCoffinData Data)> added, int inventoryCount)
+    {
+        if (!ValidateBridgeCaller(player))
+            return;
+
+        var catalog = NecropolisCatalog.Current;
+        var dtos = new List<MorgueLockerItemDto>(added.Count);
+        foreach (var (id, data) in added)
+            dtos.Add(LockerItemDto(id, data, catalog));
+        _lastInventoryCoffinCount[player] = inventoryCount;
+        await _bridge!.TrySendAsync(
+            player,
+            new MorgueLootUpdateMsg(dtos, inventoryCount),
+            NecropolisProtocol.MsgMorgueLootUpdate);
     }
 
     static string ResolveShortTag(string modId, string modText)
@@ -671,17 +718,7 @@ public sealed partial class NecropolisMorgueUI
         var locker = _service.GetLockerCoffins(player);
         var lockerDtos = new List<MorgueLockerItemDto>(locker.Count);
         foreach (var entry in locker)
-        {
-            lockerDtos.Add(new MorgueLockerItemDto(
-                Id: entry.Id,
-                CorpseLevel: entry.Data.CorpseLevel,
-                CorpseType: entry.Data.CorpseType,
-                ModId: entry.Data.CraftingModId,
-                ModText: FormatModText(entry.Data, catalog),
-                MonsterName: FormatMonsterName(entry.Data.MonsterVarietyId),
-                IsAdjacencyBuffer: IsAdjacencyBuffer(entry.Data, catalog),
-                ModTextZh: NecropolisText.On ? FormatModTextZh(entry.Data, catalog) : null));
-        }
+            lockerDtos.Add(LockerItemDto(entry.Id, entry.Data, catalog));
 
         var graves = _service.GetGraves(player);
         var (summary, topBases) = _service.ComputePreview(player, archOverride);

@@ -16,6 +16,7 @@ public static class NecropolisProtocol
     public const string MsgOpenMorgue = "OpenMorgue";
     public const string MsgMorgueState = "MorgueState";
     public const string MsgCoffinToast = "CoffinToast";
+    public const string MsgMorgueLootUpdate = "MorgueLootUpdate";
 
     // Client -> Server message types
     public const string MsgRequestState = "RequestState";
@@ -77,6 +78,11 @@ public sealed record CoffinToastMsg(
     bool IsDeleted = false,
     int OwnedCount = 0,
     string? SummaryTextZh = null);
+
+/// <summary>Appended to the client's cached Morgue state after a batch of auto-collected coffins.</summary>
+public sealed record MorgueLootUpdateMsg(
+    List<MorgueLockerItemDto> AddedCoffins,
+    int InventoryCoffinCount);
 
 public sealed record MorgueLockerItemDto(
     long Id,
