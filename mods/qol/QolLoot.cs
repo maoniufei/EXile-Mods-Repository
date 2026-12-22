@@ -353,17 +353,20 @@ public sealed partial class QolMod
     {
         GameEvents.Drops.Add(id, d =>
         {
-            if (!AutoCollectGoldOn(d.Player) || !GameEvents.AllowsLoot(d.Player) || HasPeers(d.Player)) return;
+            if (LootModeOf(d.Player) != "qol" || !AutoCollectGoldOn(d.Player)
+                || !GameEvents.AllowsLoot(d.Player) || HasPeers(d.Player)) return;
             d.AddTransform(drops => InterceptGoldDrops(d.Player, drops));
         });
         GameEvents.ChestDrops.Add(id, (player, _, _, drops) =>
         {
-            if (!AutoCollectGoldOn(player) || !GameEvents.AllowsLoot(player) || HasPeers(player)) return;
+            if (LootModeOf(player) != "qol" || !AutoCollectGoldOn(player)
+                || !GameEvents.AllowsLoot(player) || HasPeers(player)) return;
             InterceptGoldDrops(player, drops);
         });
         GameEvents.GroundItemPreparing.Add(id, (player, item) =>
         {
-            if (AutoCollectGoldOn(player) && Game.ItemsFor(player).ByHash(item.TypeHash)?.Class == ItemDrops.GoldClass)
+            if (LootModeOf(player) == "qol" && AutoCollectGoldOn(player)
+                && Game.ItemsFor(player).ByHash(item.TypeHash)?.Class == ItemDrops.GoldClass)
                 Volatile.Write(ref StateOf(player).SawGroundGold, 1);
             return item;
         });
@@ -400,7 +403,8 @@ public sealed partial class QolMod
     {
         if (player.Closed || player.LeavingArea || Game.HardcoreProgressBlocked(player) || !GameEvents.AllowsLoot(player)) return;
         long added = 0;
-        if (Interlocked.Exchange(ref state.SawGroundGold, 0) != 0 && AutoCollectGoldOn(player) && player.PlayerLife > 0)
+        if (LootModeOf(player) == "qol" && Interlocked.Exchange(ref state.SawGroundGold, 0) != 0
+            && AutoCollectGoldOn(player) && player.PlayerLife > 0)
         {
             // Only runs on the rare tick when gold was added directly to InstanceGround outside Drops/ChestDrops.
             var ground = player.Instance.Ground;
@@ -505,6 +509,7 @@ public sealed partial class QolMod
 
     async Task SweepAutoLoot(Player player, PlayerState state)
     {
+        if (LootModeOf(player) != "qol") return;
         if (player.Closed || player.LeavingArea || player.PlayerLife == 0 || Game.HardcoreProgressBlocked(player) || !GameEvents.AllowsLoot(player))
             return;
         var ground = player.Instance.Ground;

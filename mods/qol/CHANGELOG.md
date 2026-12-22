@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0] - 2026-12-22
+
+- Added one QoL pickup-mode setting: **None**, **QoL pickup**, or **Autoloot pickup**. Only the selected engine runs; the other engine's settings are kept and ignored.
+- Added the built-in Autoloot pickup: radius and per-item speed, independent 拾取／入仓 switches for equipment, flasks, gems, currency, maps, cards, fragments and other items plus gold, optional filter/All-Uniques rules, and per-character command profiles.
+- Added `/qol autoloot` for the mode, current-character rules, nearby classification, and reset. Existing `/qol autostash`, `/qol autogold` and `/qol autohide` remain QoL-pickup settings.
+- Kept QoL pickup's full-area auto-stash, direct gold collection, hidden-item cleanup, price popups and Expanded Currencies integration. In QoL pickup mode, the new Autoloot switches are not read.
+
 ## [2.1.1] - 2026-12-20
 
 - Fixed the stack-size pack touching currencies added by other mods. It now raises only stock currency types from `item_types`; mod-added currencies keep their owner's stack limits. This prevents Forbidden Crafting's loaded-row check from rejecting the catalog as a conflicting currency when QoL is reloaded after raising its `MaxStack` from 20 to 65,000.

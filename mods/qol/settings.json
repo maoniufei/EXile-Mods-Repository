@@ -67,6 +67,27 @@
       "type": "group",
       "label": "拾取掉落物",
       "settings": {
+        "mode": {
+          "type": "choice",
+          "default": "qol",
+          "label": "拾取模式",
+          "description": "唯一的自动拾取启动开关。“无”时两套自动拾取都不运行；选中哪套，就只按那套自己的设置执行。",
+          "options": [
+            {
+              "value": "none",
+              "label": "无"
+            },
+            {
+              "value": "qol",
+              "label": "QoL 拾取"
+            },
+            {
+              "value": "autoloot",
+              "label": "Autoloot 拾取"
+            }
+          ],
+          "applies": "now"
+        },
         "maxItems": {
           "type": "integer",
           "default": 250,
@@ -89,15 +110,15 @@
         "autoCollectGold": {
           "type": "bool",
           "default": false,
-          "label": "自动收集金币（不掉落至地面）",
-          "description": "开启时，金币不再掉在地上；击杀、宝箱、保险箱或遭遇战产生的金币会通过金币弹窗直接收入仓库。也可用 /qol autogold [on|off] 切换。",
+          "label": "金币直接入仓（不落地） · QoL 拾取",
+          "description": "仅在拾取模式为“QoL 拾取”时生效。开启时，金币不再掉在地上；击杀、宝箱、保险箱或遭遇战产生的金币会通过金币弹窗直接收入仓库。也可用 /qol autogold [on|off] 切换。",
           "applies": "now"
         },
         "autoRemoveHidden": {
           "type": "bool",
           "default": false,
-          "label": "自动移除被过滤器隐藏的地面掉落物（金币除外）",
-          "description": "开启时，掉在地上且不符合你当前物品过滤器的物品会被自动移除（金币、任务物品与你丢出的物品永不自动移除）。若未启用物品过滤器则不会生效。也可用 /qol autohide [on|off] 切换。",
+          "label": "自动清理过滤器隐藏物品 · QoL 拾取",
+          "description": "仅在拾取模式为“QoL 拾取”时生效。开启时，掉在地上且不符合你当前物品过滤器的物品会被自动移除（金币、任务物品与你丢出的物品永不自动移除）。若未启用物品过滤器则不会生效。也可用 /qol autohide [on|off] 切换。",
           "applies": "now"
         },
         "autoRemoveKeepUniques": {
@@ -117,8 +138,8 @@
         "autoStashCurrency": {
           "type": "bool",
           "default": false,
-          "label": "自动存放掉落的通货、碎片与圣甲虫",
-          "description": "开启时，通货类掉落（宝珠、卷轴、碎片、圣甲虫、精华、化石、共鸣器、油、催化剂、残片、裂隙石、惊悸迷雾宝珠、命运卡、孵化器、金库钥匙）在你所在区域掉落时会被自动拾取并存入相应仓库页。你自己丢出的物品不受影响，放不下的物品留在地上。也可用 /qol autostash [on|off] 切换。",
+          "label": "自动存放掉落的通货、碎片、圣甲虫等 · QoL 拾取",
+          "description": "仅在拾取模式为“QoL 拾取”时生效。开启时，通货类掉落（宝珠、卷轴、碎片、圣甲虫、精华、化石、共鸣器、油、催化剂、残片、裂隙石、惊悸迷雾宝珠、命运卡、孵化器、金库钥匙）在你所在区域掉落时会被自动拾取并存入相应仓库页。你自己丢出的物品不受影响，放不下的物品留在地上。也可用 /qol autostash [on|off] 切换。",
           "applies": "now"
         },
         "autoStashFilterOnly": {
@@ -159,6 +180,185 @@
           "type": "bool",
           "default": false,
           "label": "忽略物品过滤器（拾取全部）"
+        },
+        "autoloot": {
+          "type": "group",
+          "label": "Autoloot 拾取设置",
+          "description": "仅当拾取模式为“Autoloot 拾取”时生效，不读取 QoL 拾取的开关；两套配置可分别保留。",
+          "settings": {
+            "range": {
+              "type": "integer",
+              "default": 60,
+              "min": 5,
+              "max": 100,
+              "label": "拾取半径",
+              "unit": "格",
+              "applies": "now",
+              "description": "人物走近后，半径内符合条件的掉落会被拾取。"
+            },
+            "speed": {
+              "type": "number",
+              "default": 4,
+              "min": 0.5,
+              "max": 10,
+              "step": 0.5,
+              "format": "multiplier",
+              "label": "拾取速度",
+              "applies": "now",
+              "description": "人物自身的逐件拾取节奏：每秒拾取 速度×5 件。4 为每秒 20 件，10 接近瞬时。"
+            },
+            "respectFilter": {
+              "type": "bool",
+              "default": false,
+              "label": "遵守物品过滤器",
+              "applies": "now",
+              "description": "开启时只拾取当前物品过滤器显示的物品；关闭时按分类直接拾取，不受过滤器隐藏影响。"
+            },
+            "allUniques": {
+              "type": "bool",
+              "default": false,
+              "label": "所有传奇均可拾取",
+              "applies": "now",
+              "description": "开启时，即使对应主类别未勾选，也会拾取传奇物品；入仓仍由物品主类别的入仓开关决定。"
+            },
+            "magicEquipment": {
+              "type": "bool",
+              "default": false,
+              "label": "魔法装备 · 启用拾取",
+              "applies": "now"
+            },
+            "magicEquipmentStash": {
+              "type": "bool",
+              "default": true,
+              "label": "魔法装备 · 启用入仓",
+              "applies": "now",
+              "description": "开启时该类物品直接进入仓库；关闭时只拾取并留在主背包。"
+            },
+            "rareEquipment": {
+              "type": "bool",
+              "default": false,
+              "label": "稀有装备 · 启用拾取",
+              "applies": "now"
+            },
+            "rareEquipmentStash": {
+              "type": "bool",
+              "default": true,
+              "label": "稀有装备 · 启用入仓",
+              "applies": "now",
+              "description": "开启时该类物品直接进入仓库；关闭时只拾取并留在主背包。"
+            },
+            "uniqueEquipment": {
+              "type": "bool",
+              "default": false,
+              "label": "传奇装备 · 启用拾取",
+              "applies": "now"
+            },
+            "uniqueEquipmentStash": {
+              "type": "bool",
+              "default": true,
+              "label": "传奇装备 · 启用入仓",
+              "applies": "now",
+              "description": "开启时该类物品直接进入仓库；关闭时只拾取并留在主背包。"
+            },
+            "flasks": {
+              "type": "bool",
+              "default": false,
+              "label": "药剂 · 启用拾取",
+              "applies": "now"
+            },
+            "flasksStash": {
+              "type": "bool",
+              "default": true,
+              "label": "药剂 · 启用入仓",
+              "applies": "now",
+              "description": "开启时该类物品直接进入仓库；关闭时只拾取并留在主背包。"
+            },
+            "gems": {
+              "type": "bool",
+              "default": false,
+              "label": "技能宝石 · 启用拾取",
+              "applies": "now"
+            },
+            "gemsStash": {
+              "type": "bool",
+              "default": true,
+              "label": "技能宝石 · 启用入仓",
+              "applies": "now",
+              "description": "开启时该类物品直接进入仓库；关闭时只拾取并留在主背包。"
+            },
+            "currency": {
+              "type": "bool",
+              "default": true,
+              "label": "通货 · 启用拾取",
+              "applies": "now"
+            },
+            "currencyStash": {
+              "type": "bool",
+              "default": true,
+              "label": "通货 · 启用入仓",
+              "applies": "now",
+              "description": "开启时该类物品直接进入仓库；关闭时只拾取并留在主背包。"
+            },
+            "maps": {
+              "type": "bool",
+              "default": false,
+              "label": "地图 · 启用拾取",
+              "applies": "now"
+            },
+            "mapsStash": {
+              "type": "bool",
+              "default": true,
+              "label": "地图 · 启用入仓",
+              "applies": "now",
+              "description": "开启时该类物品直接进入仓库；关闭时只拾取并留在主背包。"
+            },
+            "cards": {
+              "type": "bool",
+              "default": false,
+              "label": "命运卡 · 启用拾取",
+              "applies": "now"
+            },
+            "cardsStash": {
+              "type": "bool",
+              "default": true,
+              "label": "命运卡 · 启用入仓",
+              "applies": "now",
+              "description": "开启时该类物品直接进入仓库；关闭时只拾取并留在主背包。"
+            },
+            "fragments": {
+              "type": "bool",
+              "default": true,
+              "label": "碎片 · 启用拾取",
+              "applies": "now"
+            },
+            "fragmentsStash": {
+              "type": "bool",
+              "default": true,
+              "label": "碎片 · 启用入仓",
+              "applies": "now",
+              "description": "开启时该类物品直接进入仓库；关闭时只拾取并留在主背包。"
+            },
+            "others": {
+              "type": "bool",
+              "default": false,
+              "label": "其他 · 启用拾取",
+              "applies": "now"
+            },
+            "othersStash": {
+              "type": "bool",
+              "default": true,
+              "label": "其他 · 启用入仓",
+              "applies": "now",
+              "description": "开启时该类物品直接进入仓库；关闭时只拾取并留在主背包。"
+            },
+            "gold": {
+              "type": "bool",
+              "default": true,
+              "label": "金币 · 启用拾取",
+              "applies": "now",
+              "description": "走近拾取地面金币并直接计入仓库金币；不会执行 QoL 的“金币直接入仓（不落地）”。"
+            }
+          }
         }
       }
     },

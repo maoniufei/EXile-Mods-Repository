@@ -19,7 +19,20 @@ public sealed partial class QolMod : IMod, IDisposable
         bool AutoRemoveHidden = false, bool AutoRemoveKeepUniques = true, bool AutoRemoveKeepGems = true,
         bool AutoStashCurrency = false, bool AutoStashFilterOnly = true, double AutoLootIntervalSeconds = 1.5,
         bool PlayerDropped = false, int LeaveWithin = 12, string FilterFolder = "", bool IgnoreFilter = false,
-        bool MergeStacks = true);
+        bool MergeStacks = true, string Mode = "qol", AutoLootChoices? AutoLoot = null);
+    sealed record AutoLootChoices(
+        int Range = 60, double Speed = 4, bool RespectFilter = false, bool AllUniques = false,
+        bool MagicEquipment = false, bool MagicEquipmentStash = true,
+        bool RareEquipment = false, bool RareEquipmentStash = true,
+        bool UniqueEquipment = false, bool UniqueEquipmentStash = true,
+        bool Flasks = false, bool FlasksStash = true,
+        bool Gems = false, bool GemsStash = true,
+        bool Currency = true, bool CurrencyStash = true,
+        bool Maps = false, bool MapsStash = true,
+        bool Cards = false, bool CardsStash = true,
+        bool Fragments = true, bool FragmentsStash = true,
+        bool Others = false, bool OthersStash = true,
+        bool Gold = true);
     sealed record DepositChoices(string[] Keep, bool ShownTabLast = true, bool ChartLocker = true, bool SulphurToLocker = true);
     sealed record StashOpenChoices(bool DefaultLeftmost = true, bool ShiftOpensCurrency = true, bool CollapseTabList = true);
     sealed record RucksackChoices(bool Identify = true, bool Deposit = true, bool Sort = true);
@@ -45,6 +58,7 @@ public sealed partial class QolMod : IMod, IDisposable
         KeybindChoices? Keybinds = null);
 
     Choices _choices = new(new(["Portal Scroll", "Scroll of Wisdom"]), new(), new(), new(["normal", "magic", "rare"]));
+    IModContext _mod = null!;
     Action<string> _log = _ => { };
     readonly QolNativeBridge _bridge = new();
 
@@ -67,6 +81,9 @@ public sealed partial class QolMod : IMod, IDisposable
         public string AutoLootFilterKey = "";
         public string LastFilterWarning = "";
         public DateTime NextAutoLootSweep;
+        public DateTime NextAutoPickupAt;
+        public readonly HashSet<uint> AutoLootRefused = [];
+        public string LastAutoLootFilterWarning = "";
         public DateTime LastPortalAt;
         public bool Busy;
         public DateTime NextWatch;
@@ -131,8 +148,10 @@ public sealed partial class QolMod : IMod, IDisposable
     {
         string id = mod.Manifest.Id;
         _choices = mod.Settings<Choices>();
+        _mod = mod;
         _log = mod.Log;
         LoadPrices();
+        LoadAutoLootProfiles();
         GameEvents.AreaTick.Add(id, GameEvents.Always(Tick));
         HookStashOpen(id);
         HookAutoGold(id);
@@ -158,10 +177,17 @@ public sealed partial class QolMod : IMod, IDisposable
                 AppDomain.CurrentDomain.SetData("localexile.qol.toast", null);
         }));
         GameEvents.Command(id, "qol",
-            "/qol deposit | vendor | sort | sorttab | id | idtab | idground | maps | loot | filter | portal | open | recipes | rucksack [deposit|sort|id] [on|off] | autogold [on|off] | autohide [on|off] | autostash [on|off] | prices [on|off] | status (生活质量；LECE 面板提供相同操作)",
+            "/qol deposit | vendor | sort | sorttab | id | idtab | idground | maps | loot | filter | portal | open | recipes | rucksack [deposit|sort|id] [on|off] | autogold [on|off] | autohide [on|off] | autostash [on|off] | prices [on|off] | autoloot [status|mode none|qol|autoloot|范围|速度|类别 开|关|类别 入仓 开|关|alluniques 开|关|filter 开|关|nearby|reset] | status (生活质量；LECE 面板提供相同操作)",
             async (player, args) =>
             {
                 string what = args.Length > 0 ? args[0].ToLowerInvariant() : "status";
+                if (what == "autoloot")
+                {
+                    string rest = string.Join(" ", args.Skip(1));
+                    Ask(player, rest.Length == 0 ? "autoloot" : "autoloot " + rest);
+                    await Task.CompletedTask;
+                    return;
+                }
                 if (what == "rucksack" && args.Length > 1)
                 {
                     what = args.Length > 2
@@ -193,7 +219,7 @@ public sealed partial class QolMod : IMod, IDisposable
             _bridge.RemovePlayer(player);
             return Task.CompletedTask;
         });
-        mod.Log($"native LECE bridge + chat fallback ready, stacks {_choices.StackSize}");
+        mod.Log($"native LECE bridge + chat fallback ready, stacks {_choices.StackSize}, loot mode {NormalizeLootMode(_choices.Loot.Mode)}");
     }
 
     sealed class Cleanup(Action clean) : IDisposable { public void Dispose() => clean(); }
@@ -248,7 +274,8 @@ public sealed partial class QolMod : IMod, IDisposable
         if (nowUtc >= state.NextWatch)
         {
             state.NextWatch = nowUtc.AddMilliseconds(100);
-            if (nowUtc >= state.NextAutoLootSweep && (AutoRemoveHiddenOn(player) || AutoStashCurrencyOn(player)))
+            if (LootModeOf(player) == "qol" && nowUtc >= state.NextAutoLootSweep
+                && (AutoRemoveHiddenOn(player) || AutoStashCurrencyOn(player)))
             {
                 double secs = Math.Clamp(_choices.Loot.AutoLootIntervalSeconds, 0.5, 10.0);
                 state.NextAutoLootSweep = nowUtc.AddSeconds(secs);
@@ -257,6 +284,8 @@ public sealed partial class QolMod : IMod, IDisposable
             await WatchPrices(player, state);
             await RefillUniques(player);
         }
+        if (LootModeOf(player) == "autoloot")
+            await TickAutoLoot(player, state);
         if (!state.Busy)
         {
             while (state.Asked.TryDequeue(out string? what))
@@ -293,6 +322,11 @@ public sealed partial class QolMod : IMod, IDisposable
         else
         {
             what = what.ToLowerInvariant();
+        }
+        if (what == "autoloot" || what.StartsWith("autoloot ", StringComparison.Ordinal))
+        {
+            await AutoLootCommand(player, state, what.Length > 9 ? what[9..].Split(' ', StringSplitOptions.RemoveEmptyEntries) : []);
+            return;
         }
         switch (what)
         {
@@ -468,7 +502,8 @@ public sealed partial class QolMod : IMod, IDisposable
                 var activeFilter = Filter(out string filterWhy, allowCache: false);
                 string filterInfo = activeFilter is not null ? Path.GetFileName(activeFilter.Path) : $"无（{filterWhy}）";
                 Tell(player, $"仓库：{(player.StashOpen ? "已打开" : "已关闭")}；价格弹窗：{(state.Prices ? "开启" : "关闭")}；" +
-                    $"自动拾取金币：{(AutoCollectGoldOn(player) ? "开启" : "关闭")}；" +
+                    $"拾取模式：{LootModeName(LootModeOf(player))}；Autoloot 设置：{AutoLootSummary(player, AutoLootProfileOf(player))}；" +
+                    $"QoL 自动拾取金币：{(AutoCollectGoldOn(player) ? "开启" : "关闭")}；" +
                     $"自动移除隐藏掉落物：{(AutoRemoveHiddenOn(player) ? "开启" : "关闭")}；" +
                     $"自动存放通货：{(AutoStashCurrencyOn(player) ? "开启" : "关闭")}（仅处理过滤器显示的物品={_choices.Loot.AutoStashFilterOnly}）；" +
                     $"背包（鉴定：{(RucksackIdentifyOn(player) ? "开启" : "关闭")}，存放：{(RucksackDepositOn(player) ? "开启" : "关闭")}，整理：{(RucksackSortOn(player) ? "开启" : "关闭")}）；" +

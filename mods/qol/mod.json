@@ -1,9 +1,9 @@
 {
   "id": "qol",
   "name": "生活质量",
-  "description": "一站式生活质量套件：集刷图、拾取、仓库整理、批量鉴定、通货价格弹窗与 65,000 堆叠上限于一身，并提供可选的 LECE 原生游戏内面板。",
+  "description": "一站式生活质量套件：集刷图、拾取、仓库整理、批量鉴定、通货价格弹窗与 65,000 堆叠上限于一身，并提供可选的 LECE 原生游戏内面板。拾取可在 QoL 设置中单独选择“无”“QoL 拾取”或“Autoloot 拾取”。",
   "author": "marshmellion",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "compatibleClientVersions": [
     "0.8.0-beta"
   ],
@@ -78,6 +78,10 @@
     {
       "id": "petloot",
       "reason": "QoL 可选的“自动存放通货”与 Pet Loot 的自动收集通货功能存在重叠。"
+    },
+    {
+      "id": "autoloot",
+      "reason": "QoL 已内置 Autoloot 拾取，应与独立的自动拾取 mod 二选一启用，避免两套引擎同时运行。"
     }
   ],
   "commands": [
@@ -199,6 +203,12 @@
       "command": "/qol autostash [on|off]",
       "description": "切换是否自动拾取并存放掉落的通货、碎片、圣甲虫和其他可堆叠物品。",
       "category": "Toggles",
+      "scope": "Player"
+    },
+    {
+      "command": "/qol autoloot [status|mode none|qol|autoloot|range|speed|类别 开|关|类别 入仓 开|关|alluniques 开|关|filter 开|关|nearby|reset]",
+      "description": "查看、切换或调整 Autoloot 拾取模式；当前角色可单独保存类别、半径、速度与只拾取／入仓设置。",
+      "category": "Loot",
       "scope": "Player"
     },
     {
