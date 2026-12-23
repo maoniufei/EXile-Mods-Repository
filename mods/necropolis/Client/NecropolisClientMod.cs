@@ -173,9 +173,29 @@ public sealed class NecropolisClientMod : IClientMod
     float _hudLayoutX = -1f;
     float _hudLayoutY = -1f;
     int _hudLayoutAttempts;
-    GamePanel _hudTopmostPanels = (GamePanel)(-1);
     long _hudOpenClickTicks;
     long _hudClaimClickTicks;
+
+    // Extra copies of the two quick buttons, attached directly to the Stash and Inventory panels
+    // (the qol upstream pattern: CreateWindowInto(panel, ...) + Visible + IButton.Clicked).
+    // They never reorder HUD children, so opening those panels can show the buttons without
+    // reparenting native controls.
+    sealed class PanelQuickButtons
+    {
+        public GamePanel Panel;
+        public nint PanelHandle;
+        public IUiWindow? OpenWindow, ClaimWindow;
+        public IUiControl? OpenFrame, ClaimFrame;
+        public IButton? OpenButton, ClaimButton;
+        public ILabel? OpenLabel, ClaimLabel;
+        public IDisposable? OpenFile, ClaimFile;
+        public string OpenText = string.Empty, ClaimText = string.Empty;
+        public float OpenX = float.NaN, OpenY = float.NaN, ClaimX = float.NaN, ClaimY = float.NaN;
+    }
+    readonly Dictionary<GamePanel, PanelQuickButtons> _panelQuickButtons = new();
+    static readonly GamePanel[] PanelQuickButtonPanels = [GamePanel.Stash, GamePanel.Inventory];
+    int _panelQuickSeq;
+    float _panelQuickRetryDelay;
 
     readonly object _stateLock = new();
     MorgueStateSyncMsg _state = new([], [], null, [], "Auto", ["Auto"]);
@@ -201,7 +221,7 @@ public sealed class NecropolisClientMod : IClientMod
     MorgueLockerItemDto? _draggingLockerItem;
     bool _isPaintingGraves;
     bool _isLmbDown;
-    int _hudPressedButton;   // 0 = none, 1 = open, 2 = claim; click fires only on a matching Up
+    int _hudPressedButton;   // 0 = none, 1 = open, 2 = claim; handled on down, its up is swallowed
     bool _wasLmbDown;
     bool _suppressDragDropUntilLmbUp;
     long _suppressEscapeUntilTicks;
@@ -654,6 +674,7 @@ public sealed class NecropolisClientMod : IClientMod
     {
         _unloading = true;
         CloseHudQuickButtons();
+        ClosePanelQuickButtons();
         _hubTab?.Dispose();
         _hubTab = null;
         if (_zhFont.IsValid && _ctx is { } zctx)
@@ -757,9 +778,11 @@ public sealed class NecropolisClientMod : IClientMod
     {
         if (_unloading || _ctx is not { } ctx) return;
         if (_hudUiRetryDelay > 0f) _hudUiRetryDelay -= deltaSeconds;
+        if (_panelQuickRetryDelay > 0f) _panelQuickRetryDelay -= deltaSeconds;
         if (!ctx.Game.Screens.IsInGame)
         {
             HideHudQuickButtons();
+            HidePanelQuickButtons();
             return;
         }
         if (_open)
@@ -767,6 +790,7 @@ public sealed class NecropolisClientMod : IClientMod
             // Keep the native windows alive and just hide them. Recreating them on every open
             // was leaking the loader-tracked virtual file/window registrations.
             HideHudQuickButtons();
+            HidePanelQuickButtons();
             return;
         }
 
@@ -775,18 +799,30 @@ public sealed class NecropolisClientMod : IClientMod
         if (!snap.ShowHideoutWidget)
         {
             HideHudQuickButtons();
-            return;
-        }
-
-        if ((ctx.Game.Screens.ActivePanels & HudBlockers) != 0)
-        {
-            HideHudQuickButtons();
-            _hudTopmostPanels = (GamePanel)(-1);
+            HidePanelQuickButtons();
             return;
         }
 
         IUiControl? hud = null;
         try { hud = ctx.Game.Screens.GetPanelControl(GamePanel.Hud); } catch { }
+        UiRect hudRect = default;
+        if (hud is not null && hud.NativeHandle != 0)
+        {
+            try { hudRect = hud.Rect; } catch { }
+        }
+
+        bool claimVisible = snap.RewardTray.Count > 0;
+        string openText = NecropolisText.T("Necropolis Morgue");
+        string claimText = $"{NecropolisText.T("Claim All")} ({snap.RewardTray.Count})";
+        // qol-style per-panel copies: the Stash and Inventory panels get their own windows
+        // shown with Visible while open. This replaces re-appending HUD children for topmost.
+        UpdatePanelQuickButtons(ctx, hud, hudRect, claimVisible, openText, claimText);
+
+        if ((ctx.Game.Screens.ActivePanels & HudBlockers) != 0)
+        {
+            HideHudQuickButtons();
+            return;
+        }
         if (hud is null || hud.NativeHandle == 0)
         {
             HideHudQuickButtons();
@@ -796,7 +832,6 @@ public sealed class NecropolisClientMod : IClientMod
         if (_hudNativeHandle != 0 && _hudNativeHandle != hud.NativeHandle)
             CloseHudQuickButtons();
         _hudNativeHandle = hud.NativeHandle;
-        UiRect hudRect = hud.Rect;
         if (hudRect.Width <= 0f || hudRect.Height <= 0f)
         {
             HideHudQuickButtons();
@@ -813,12 +848,6 @@ public sealed class NecropolisClientMod : IClientMod
                 return;
             }
         }
-
-        bool claimVisible = snap.RewardTray.Count > 0;
-        // The local build keeps the localized native-HUD labels; the English-only fallback
-        // is only needed when the game UI font cannot render Chinese on that client.
-        string openText = NecropolisText.T("Necropolis Morgue");
-        string claimText = $"{NecropolisText.T("Claim All")} ({snap.RewardTray.Count})";
 
         try
         {
@@ -853,67 +882,13 @@ public sealed class NecropolisClientMod : IClientMod
         // The claim button starts hidden in its .ui template so it never appears
         // as an empty button above the HUD while the Reward Tray is empty.
         float hudW = hudRect.Width, hudH = hudRect.Height;
-        bool claimBecameVisible = claimVisible && !_hudLayoutClaimVisible;
         bool layoutOk = true;
         if (_hudLayoutWidth != hudW || _hudLayoutHeight != hudH || _hudLayoutClaimVisible != claimVisible
             || _hudLayoutX != hudRect.X || _hudLayoutY != hudRect.Y)
         {
             layoutOk = LayoutHudQuickButtons(hud, claimVisible);
         }
-        // GetChildren() lists managed children before native HUD children, so its last item is not the
-        // real topmost control. Re-appending every frame made these native Buttons lose mouse-leave
-        // events while moving between the adjacent QOL buttons. Raise them only when the
-        // unblocked panel set changes or a visible Claim button appears.
-        GamePanel activePanels = ctx.Game.Screens.ActivePanels;
-        if (activePanels != _hudTopmostPanels || claimBecameVisible)
-        {
-            EnsureHudQuickButtonsTopmost(claimOnly: claimBecameVisible && _hudClaimFrame is { Visible: true });
-            _hudTopmostPanels = activePanels;
-        }
         if (!layoutOk) return;
-    }
-
-    // CreateWindowInto appends below existing HUD children and native panels/bars can be added
-    // later. Re-append the two frames as the last children so they stay visible above the HUD.
-    void EnsureHudQuickButtonsTopmost(bool claimOnly = false)
-    {
-        if (_hudOpenFrame is null) return;
-        if (!claimOnly && !_hudOpenFrame.Visible) return;
-        try
-        {
-            static void Reappend(IUiControl container, IUiControl child)
-            {
-                container.RemoveChild(child);
-                try
-                {
-                    container.AddChild(child, -1);
-                }
-                catch
-                {
-                    // AddChild may fail after RemoveChild detached the frame. Try to leave it
-                    // parented before letting the outer handler report the reorder failure.
-                    if (child.Parent is null)
-                    {
-                        try { container.AddChild(child, -1); } catch { }
-                    }
-                    throw;
-                }
-            }
-
-            if (!claimOnly)
-            {
-                IUiControl? parent = _hudOpenFrame.Parent;
-                if (parent is null) return;
-                Reappend(parent, _hudOpenFrame);
-            }
-            if (_hudClaimFrame is { Visible: true } claimFrame && claimFrame.Parent is { } claimParent)
-                Reappend(claimParent, claimFrame);
-        }
-        catch (Exception e)
-        {
-            if (_ctx is { } ctx)
-                ctx.Logger.Warn($"necropolis: HUD quick button topmost reorder failed: {e.Message}");
-        }
     }
 
     void HideHudQuickButtons()
@@ -921,6 +896,203 @@ public sealed class NecropolisClientMod : IClientMod
         try { if (_hudOpenFrame is { Visible: true } f) f.Visible = false; } catch { }
         try { if (_hudClaimFrame is { Visible: true } f) f.Visible = false; } catch { }
         _hudPressedButton = 0;
+    }
+
+    // ---- qol-style buttons attached to the Stash and Inventory panels ----------------------------
+
+    void HidePanelQuickButtons(GamePanel panel)
+    {
+        if (!_panelQuickButtons.TryGetValue(panel, out PanelQuickButtons? set)) return;
+        try { if (set.OpenFrame is { Visible: true } openFrame) openFrame.Visible = false; } catch { }
+        try { if (set.ClaimFrame is { Visible: true } claimFrame) claimFrame.Visible = false; } catch { }
+    }
+
+    void HidePanelQuickButtons()
+    {
+        foreach (GamePanel panel in PanelQuickButtonPanels) HidePanelQuickButtons(panel);
+    }
+
+    void ClosePanelQuickButtons(GamePanel panel)
+    {
+        if (!_panelQuickButtons.Remove(panel, out PanelQuickButtons? set)) return;
+        try { set.OpenWindow?.Close(); } catch { }
+        try { set.ClaimWindow?.Close(); } catch { }
+        try { set.OpenFile?.Dispose(); } catch { }
+        try { set.ClaimFile?.Dispose(); } catch { }
+    }
+
+    void ClosePanelQuickButtons()
+    {
+        foreach (GamePanel panel in PanelQuickButtonPanels) ClosePanelQuickButtons(panel);
+        _panelQuickButtons.Clear();
+        _panelQuickRetryDelay = 0f;
+    }
+
+    static void PositionPanelQuickButton(IUiWindow? window, UiRect panelRect, float absLeft, float absTop,
+        ref float lastX, ref float lastY)
+    {
+        if (window is null) return;
+        // Panel-attached frames use panel-local coordinates measured from the panel's centre
+        // (qol upstream does the same conversion for its stash/inventory buttons).
+        float x = absLeft - panelRect.X - (panelRect.Width - HudQuickButtonWidth) * 0.5f;
+        float y = absTop - panelRect.Y - (panelRect.Height - HudQuickButtonHeight) * 0.5f;
+        if (float.IsNaN(lastX) || MathF.Abs(lastX - x) > 0.5f || MathF.Abs(lastY - y) > 0.5f)
+        {
+            window.SetPosition(x, y);
+            lastX = x;
+            lastY = y;
+        }
+    }
+
+    bool CreatePanelQuickButton(IClientContext ctx, IUiControl panel, PanelQuickButtons set, bool claim)
+    {
+        int seq = ++_panelQuickSeq;
+        string tag = claim ? "claim" : "open";
+        string panelTag = set.Panel.ToString().ToLowerInvariant();
+        string rootId = $"necropolis_panel_{panelTag}_{tag}_{seq}";
+        string virtualPath = $"Metadata/UI/Mods/Necropolis/PanelQuick_{tag}_{seq}.ui";
+        IDisposable? fileReg = null;
+        IUiWindow? window = null;
+        try
+        {
+            // visible=false until positioned and shown: never leave a new control at (0,0).
+            fileReg = ctx.Game.Files.RegisterVirtualTextFile(
+                virtualPath, BuildHudQuickButtonUi(rootId, visible: false), priority: 60);
+            window = ctx.Game.Ui.CreateWindowInto(panel, virtualPath, rootId);
+            IButton? button = window is { IsOpen: true } ? window.Find<IButton>("necropolis_hud_button") : null;
+            ILabel? label = window is { IsOpen: true } ? window.Find<ILabel>("necropolis_hud_label") : null;
+            IUiControl? frame = window is { IsOpen: true }
+                ? (window.Find<IUiControl>(rootId) ?? window as IUiControl)
+                : null;
+            if (window is null || window.NativeHandle == 0 || !window.IsOpen
+                || button is null || label is null || frame is null)
+            {
+                ctx.Logger.Warn($"necropolis: could not create the {panelTag} {tag} quick button");
+                try { window?.Close(); } catch { }
+                try { fileReg?.Dispose(); } catch { }
+                return false;
+            }
+            label.ForegroundColor = HudQuickTextColour;
+            if (claim)
+            {
+                set.ClaimWindow = window;
+                set.ClaimButton = button;
+                set.ClaimLabel = label;
+                set.ClaimFrame = frame;
+                set.ClaimFile = fileReg;
+                button.Clicked += OnHudClaimClicked;
+            }
+            else
+            {
+                set.OpenWindow = window;
+                set.OpenButton = button;
+                set.OpenLabel = label;
+                set.OpenFrame = frame;
+                set.OpenFile = fileReg;
+                button.Clicked += OnHudOpenClicked;
+            }
+            return true;
+        }
+        catch (Exception e)
+        {
+            ctx.Logger.Warn($"necropolis: {set.Panel} {tag} quick button failed: {e.Message}");
+            try { window?.Close(); } catch { }
+            try { fileReg?.Dispose(); } catch { }
+            return false;
+        }
+    }
+
+    PanelQuickButtons? GetOrCreatePanelQuickButtons(IClientContext ctx, GamePanel panelId, IUiControl panel)
+    {
+        if (_panelQuickButtons.TryGetValue(panelId, out PanelQuickButtons? existing))
+        {
+            if (existing.PanelHandle == panel.NativeHandle) return existing;
+            ClosePanelQuickButtons(panelId); // owning panel was rebuilt: drop the stale window
+        }
+        if (_panelQuickRetryDelay > 0f) return null;
+        PanelQuickButtons set = new() { Panel = panelId, PanelHandle = panel.NativeHandle };
+        if (!CreatePanelQuickButton(ctx, panel, set, claim: false)
+            || !CreatePanelQuickButton(ctx, panel, set, claim: true))
+        {
+            try { set.OpenWindow?.Close(); } catch { }
+            try { set.ClaimWindow?.Close(); } catch { }
+            try { set.OpenFile?.Dispose(); } catch { }
+            try { set.ClaimFile?.Dispose(); } catch { }
+            _panelQuickRetryDelay = 2f;
+            return null;
+        }
+        _panelQuickButtons[panelId] = set;
+        ctx.Logger.Info($"necropolis: {panelId} quick buttons created");
+        return set;
+    }
+
+    void UpdatePanelQuickButtons(IClientContext ctx, IUiControl? hud, UiRect hudRect, bool claimVisible,
+        string openText, string claimText)
+    {
+        // Other blocking panels (vendor, escape menu, npc dialogue, ...) still hide the copies,
+        // matching qol's gating; Stash and Inventory are the two panels that get their own buttons.
+        if (hud is null || hud.NativeHandle == 0 || hudRect.Width <= 0f || hudRect.Height <= 0f
+            || (ctx.Game.Screens.ActivePanels & (HudBlockers & ~(GamePanel.Stash | GamePanel.Inventory))) != 0)
+        {
+            HidePanelQuickButtons();
+            return;
+        }
+
+        float left = hudRect.X + HudQuickLeft;
+        float top = hudRect.Y + hudRect.Height * HudQuickCentreY - HudQuickButtonHeight * 0.5f;
+        float claimLeft = left + HudQuickButtonWidth + HudQuickButtonGap;
+
+        foreach (GamePanel panelId in PanelQuickButtonPanels)
+        {
+            bool isOpen = false;
+            try { isOpen = ctx.Game.Screens.IsPanelOpen(panelId); } catch { }
+            IUiControl? panel = null;
+            if (isOpen) { try { panel = ctx.Game.Screens.GetPanelControl(panelId); } catch { } }
+            if (!isOpen || panel is null || panel.NativeHandle == 0 || !panel.Visible)
+            {
+                HidePanelQuickButtons(panelId);
+                continue;
+            }
+            UiRect rect;
+            try { rect = panel.Rect; } catch { rect = default; }
+            if (rect.Width <= 100f || rect.Height <= 100f)
+            {
+                HidePanelQuickButtons(panelId);
+                continue;
+            }
+
+            PanelQuickButtons? set = GetOrCreatePanelQuickButtons(ctx, panelId, panel);
+            if (set is null)
+            {
+                HidePanelQuickButtons(panelId);
+                continue;
+            }
+            try
+            {
+                if (set.OpenLabel is not null && set.OpenText != openText)
+                {
+                    set.OpenLabel.Text = openText;
+                    set.OpenText = openText;
+                }
+                if (claimVisible && set.ClaimLabel is not null && set.ClaimText != claimText)
+                {
+                    set.ClaimLabel.Text = claimText;
+                    set.ClaimText = claimText;
+                }
+                PositionPanelQuickButton(set.OpenWindow, rect, left, top, ref set.OpenX, ref set.OpenY);
+                if (claimVisible)
+                    PositionPanelQuickButton(set.ClaimWindow, rect, claimLeft, top, ref set.ClaimX, ref set.ClaimY);
+                if (set.OpenFrame is not null && !set.OpenFrame.Visible) set.OpenFrame.Visible = true;
+                if (set.ClaimFrame is not null && set.ClaimFrame.Visible != claimVisible)
+                    set.ClaimFrame.Visible = claimVisible;
+            }
+            catch (Exception e)
+            {
+                ctx.Logger.Warn($"necropolis: {panelId} quick button visibility failed: {e.Message}");
+                ClosePanelQuickButtons(panelId);
+                _panelQuickRetryDelay = 2f;
+            }
+        }
     }
 
     void CloseHudQuickButtons()
@@ -952,7 +1124,6 @@ public sealed class NecropolisClientMod : IClientMod
         _hudLayoutX = -1f;
         _hudLayoutY = -1f;
         _hudLayoutAttempts = 0;
-        _hudTopmostPanels = (GamePanel)(-1);
         _hudPressedButton = 0;
     }
 
