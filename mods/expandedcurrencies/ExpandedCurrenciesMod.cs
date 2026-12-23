@@ -186,7 +186,10 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
         "Metadata/Items/Currency/CurrencyIncursionCorrupt1",
         "Metadata/Items/Currency/CurrencyIncursionCorrupt2",
         "Metadata/Items/Currency/CurrencyIncursionCorruptGem",
-        "Metadata/Items/Currency/CurrencyLabyrinthEnchant",
+        // CurrencyLabyrinthEnchant ("Enchant"/符咒) is a single StackableCurrency row whose only
+        // item-types components are Base/Usable/Stack/RenderItem: it carries no per-instance
+        // enchantment data, so it is a normal count-based currency and belongs in the catalog.
+        // CurrencyStashTabLayout has no row for it, so this is the only place it can be kept.
         "Metadata/Items/Currency/LocalExileSealedCosmetic",
         "Metadata/Items/Deepwater/DeepwaterBottledItem",
     };

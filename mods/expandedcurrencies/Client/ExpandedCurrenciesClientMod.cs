@@ -83,8 +83,7 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
     IDisposable? _panelFileReg;
     IDisposable? _gridFileReg;
     IUiControl? _gridHost;
-    IUiControl? _searchBoxControl;
-    ILabel? _searchLabel;
+    ITextBox? _searchInput;
     ILabel? _summaryLabel;
     ILabel? _pageLabel;
     ILabel? _infoTitle;
@@ -100,14 +99,12 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
     string _layoutSig = "";
     nint _panelParentHandle;
     UiRect _gridRect;
-    UiRect _searchBoxRect;
     bool _cellRectsValid;
     int _rectSettleTicks;
     int _hoverCell = -1;
 
     volatile bool _showPanel;
     volatile bool _stashOpen;
-    bool _searchFocused;
     bool _heldOnly;
     int _categoryIndex;
     int _page;
@@ -151,9 +148,9 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
             allowWhenTextInputFocused: false,
             suppressGameInput: false));
 
-        context.TrackDisposable(game.Input.OnKey(OnKey, priority: -100, allowWhenTextInputFocused: true));
-        context.TrackDisposable(game.Input.OnChar(OnChar, priority: -100, allowWhenTextInputFocused: true));
-        context.TrackDisposable(game.Input.OnMouse(OnMouse, priority: 20, allowWhenTextInputFocused: false));
+        // Mouse handling must keep working while the native search TextBox (or any PoE text field) has
+        // keyboard focus: clicking a slot has to act immediately, not be dropped by the SDK focus guard.
+        context.TrackDisposable(game.Input.OnMouse(OnMouse, priority: 20, allowWhenTextInputFocused: true));
 
         context.TrackDisposable(context.Net.On<ExpandedCatalogChunk>(
             chunk => context.Scheduler.RunOnGameThread(() => OnCatalogChunk(chunk)),
@@ -185,7 +182,6 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
         _unloading = true;
         _showPanel = false;
         _stashOpen = false;
-        _searchFocused = false;
         _lastSyncedToggleKey = null;
         if (_ctx is { } ctx)
         {
@@ -268,7 +264,6 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
         _areaTransition = true;
         _showPanel = false;
         _stashOpen = false;
-        _searchFocused = false;
         _dirty = true;
     }
 
@@ -462,8 +457,7 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
         ReplaceReg(ref _gridFileReg, null);
         ReplaceReg(ref _panelFileReg, null);
         _gridHost = null;
-        _searchBoxControl = null;
-        _searchLabel = null;
+        _searchInput = null;
         _summaryLabel = null;
         _pageLabel = null;
         _infoTitle = null;
@@ -479,11 +473,9 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
         _layoutSig = "";
         _panelParentHandle = 0;
         _gridRect = default;
-        _searchBoxRect = default;
         _cellRectsValid = false;
         _rectSettleTicks = 0;
         _hoverCell = -1;
-        _searchFocused = false;
         _panelFailed = false;
         _renderDirty = true;
     }
@@ -606,7 +598,6 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
         if (!stashPanelOpen)
         {
             _showPanel = false;
-            _searchFocused = false;
         }
 
         if (_panelWindow is { IsOpen: true } && _panelParentHandle != _hudHandle)
@@ -614,7 +605,6 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
 
         if (!_showPanel || !stashPanelOpen)
         {
-            _searchFocused = false;
             if (_panelWindow is { IsOpen: true })
                 ClosePanel();
             return;
@@ -786,17 +776,6 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
 
     void RefreshGridAndCellRects()
     {
-        if (_searchBoxControl is { NativeHandle: not 0 } sb)
-        {
-            try
-            {
-                UiRect sr = sb.Rect;
-                if (sr.Width > 10f && sr.Height > 10f)
-                    _searchBoxRect = sr;
-            }
-            catch (Exception) { }
-        }
-
         if (_gridHost is null) return;
         try
         {
@@ -833,41 +812,25 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
         catch (Exception) { }
     }
 
-    bool HitTestSearchBox(float mouseX, float mouseY)
+    // LECE 1.8.1's real native host never raises OnChar: its native WndProc hook only forwards
+    // WM_KEYDOWN/WM_KEYUP and mouse messages (no WM_CHAR case), so INativeBridge.RegisterCharCallback
+    // resolves to the interface's no-op default. The panel therefore uses a real PoE TextBox for
+    // input: the game itself handles ASCII keys, Chinese IME composition and clipboard paste, the
+    // same way as the stash search field. IInputService.OnKey was also not a workaround, because a
+    // virtual-key to character mapping cannot represent IME composition.
+    void OnSearchTextChanged(string text)
     {
-        if (_searchBoxControl is { NativeHandle: not 0 } sb)
-        {
-            try
-            {
-                UiRect sr = sb.Rect;
-                if (sr.Width > 10f && sr.Height > 10f)
-                    _searchBoxRect = sr;
-            }
-            catch (Exception) { }
-        }
-        UiRect r = _searchBoxRect;
-        if (r.Width <= 10f || r.Height <= 10f) return false;
-        var (mx, my) = PixelsToUi(mouseX, mouseY);
-        return mx >= r.X && my >= r.Y && mx < r.X + r.Width && my < r.Y + r.Height;
-    }
-
-    void UpdateSearchDisplay()
-    {
-        if (_searchLabel is null) return;
-        string text = _searchFocused
-            ? $"{_searchPending}|"
-            : string.IsNullOrEmpty(_searchPending)
-                ? "点击或按 Ctrl+F 搜索……"
-                : _searchPending;
-        if (_searchLabel.Text != text)
-            _searchLabel.Text = text;
-    }
-
-    void ScheduleSearchUpdate()
-    {
-        UpdateSearchDisplay();
+        if (_unloading) return;
+        _searchPending = text ?? "";
         _searchTimer = 0.14;
         _searchDirty = true;
+    }
+
+    void OnSearchSubmitted(string text)
+    {
+        if (_unloading) return;
+        _searchPending = text ?? "";
+        CommitSearchNow();
     }
 
     void CommitSearchNow()
@@ -880,128 +843,6 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
             _renderDirty = true;
             _dirty = true;
         }
-    }
-
-    static bool IsModifierVirtualKey(int vk) =>
-        vk is 0x10 or 0x11 or 0x12 or 0x14 or (>= 0xA0 and <= 0xA5);
-
-    void OnKey(KeyEventArgs e)
-    {
-        if (_unloading) return;
-
-        if (!_showPanel || !_stashOpen || _panelWindow is not { IsOpen: true })
-        {
-            _searchFocused = false;
-            return;
-        }
-
-        bool ctrl = (e.Modifiers & KeyModifiers.Control) != 0;
-        bool alt = (e.Modifiers & KeyModifiers.Alt) != 0;
-        bool shift = (e.Modifiers & KeyModifiers.Shift) != 0;
-
-        // Ctrl+F focuses our managed search bar whenever the panel is open (and PoE chat/text isn't focused).
-        if (!_searchFocused)
-        {
-            if (e.IsDown && !e.IsRepeat && !e.IsTextInputFocused && e.VirtualKey == 0x46 && ctrl && !alt && !shift)
-            {
-                e.Handled = true;
-                _searchFocused = true;
-                UpdateSearchDisplay();
-            }
-            return;
-        }
-
-        // Leave pure modifier keys alone so OS/SDK modifier state stays accurate.
-        if (IsModifierVirtualKey(e.VirtualKey)) return;
-
-        // Swallow ALL non-modifier keys (both down and up) so PoE hotkeys and other mod keybinds cannot fire while typing.
-        e.Handled = true;
-        if (!e.IsDown) return;
-
-        int vk = e.VirtualKey;
-        if (vk == 0x1B) // Escape: exit search cleanly without closing stash or panel
-        {
-            _searchFocused = false;
-            UpdateSearchDisplay();
-            return;
-        }
-
-        if (vk == 0x0D) // Enter: apply filter immediately and exit search
-        {
-            _searchFocused = false;
-            CommitSearchNow();
-            UpdateSearchDisplay();
-            return;
-        }
-
-        if (vk == 0x08) // Backspace (Ctrl+Backspace clears all)
-        {
-            if (ctrl)
-                _searchPending = "";
-            else if (_searchPending.Length > 0)
-                _searchPending = _searchPending[..^1];
-            ScheduleSearchUpdate();
-            return;
-        }
-
-        if (vk == 0x2E) // Delete: clear search
-        {
-            _searchPending = "";
-            ScheduleSearchUpdate();
-            return;
-        }
-
-        if (ctrl && !alt)
-        {
-            if (vk == 0x56) // Ctrl+V paste
-            {
-                try
-                {
-                    string? clip = _ctx?.Game.Clipboard.GetText();
-                    if (!string.IsNullOrEmpty(clip))
-                    {
-                        var sb = new StringBuilder(_searchPending, 64);
-                        for (int i = 0; i < clip.Length && sb.Length < 64; i++)
-                        {
-                            char c = clip[i];
-                            if (c is '\r' or '\n' or '\t')
-                                c = ' ';
-                            if (!char.IsControl(c))
-                                sb.Append(c);
-                        }
-                        _searchPending = sb.ToString();
-                        ScheduleSearchUpdate();
-                    }
-                }
-                catch (Exception) { }
-            }
-            else if (vk == 0x43 && _searchPending.Length > 0) // Ctrl+C copy
-            {
-                try { _ctx?.Game.Clipboard.SetText(_searchPending); } catch (Exception) { }
-            }
-            else if (vk == 0x58 && _searchPending.Length > 0) // Ctrl+X cut
-            {
-                try { _ctx?.Game.Clipboard.SetText(_searchPending); } catch (Exception) { }
-                _searchPending = "";
-                ScheduleSearchUpdate();
-            }
-            return;
-        }
-
-        if (alt) return;
-    }
-
-    // All printable input, including Chinese IME composition results, arrives here as WM_CHAR.
-    // Keeping this separate from OnKey avoids injecting raw pinyin letters while the IME is composing.
-    void OnChar(CharEventArgs e)
-    {
-        if (_unloading || !_showPanel || !_stashOpen || !_searchFocused) return;
-        e.Handled = true;
-        char ch = e.Character;
-        if (char.IsControl(ch)) return;
-        if (_searchPending.Length >= 64) return;
-        _searchPending += ch;
-        ScheduleSearchUpdate();
     }
 
     int HitTestCell(float mouseX, float mouseY)
@@ -1058,23 +899,9 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
                 return;
             }
 
-            if (e.Kind == InputEventKind.Down && !e.IsTextInputFocused
+            if (e.Kind == InputEventKind.Down
                 && (e.Button == MouseButton.Left || e.Button == MouseButton.Right))
             {
-                if (e.Button == MouseButton.Left && HitTestSearchBox(e.X, e.Y))
-                {
-                    _searchFocused = true;
-                    e.Handled = true;
-                    UpdateSearchDisplay();
-                    return;
-                }
-
-                if (_searchFocused)
-                {
-                    _searchFocused = false;
-                    UpdateSearchDisplay();
-                }
-
                 int cell = HitTestCell(e.X, e.Y);
                 if (cell >= 0 && _pageSlots[cell] is { } slot)
                 {
@@ -1215,11 +1042,7 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
         string sumText = EscapeUiString($"已存 {storedKinds} / {totalKinds} 种（共 {totalUnits:N0} 个）");
         string pageText = EscapeUiString($"第 {_page + 1} / {totalPages} 页（{filteredCount} 项）");
         string heldText = _heldOnly ? "仅显示已存：开" : "仅显示已存：关";
-        string searchText = EscapeUiString(_searchFocused
-            ? $"{_searchPending}|"
-            : string.IsNullOrEmpty(_searchPending)
-                ? "点击或按 Ctrl+F 搜索……"
-                : _searchPending);
+        string searchText = EscapeUiString(_searchPending);
 
         sb.Append("// 扩展通货静态面板\r\n");
         sb.Append("<DEFINITIONS>\r\n\r\n");
@@ -1244,8 +1067,9 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
 
         // Title bar
         sb.Append("\t\tbegin Frame\r\n\t\t\tid = ec_title_bar;\r\n\t\t\tsize = 780, 42;\r\n");
-        sb.Append("\t\t\tbegin Label\r\n\t\t\t\tid = title_label;\r\n\t\t\t\tlocation = 0, 0;\r\n\t\t\t\tsize = 390, 42;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleLeft;\r\n\t\t\t\tfont = Fonts.LargeSC;\r\n\t\t\t\tforeground_colour = rgb( 236, 202, 142 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"扩展通货\";\r\n\t\t\tend\r\n");
-        sb.Append($"\t\t\tbegin Label\r\n\t\t\t\tid = summary_label;\r\n\t\t\t\tlocation = 394, 0;\r\n\t\t\t\tsize = 338, 42;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleRight;\r\n\t\t\t\tfont = Fonts.SmallNormal;\r\n\t\t\t\tforeground_colour = rgb( 196, 212, 224 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"{sumText}\";\r\n\t\t\tend\r\n");
+        sb.Append("\t\t\tbegin Label\r\n\t\t\t\tid = title_label;\r\n\t\t\t\tlocation = 0, 0;\r\n\t\t\t\tsize = 232, 42;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleLeft;\r\n\t\t\t\tfont = Fonts.LargeSC;\r\n\t\t\t\tforeground_colour = rgb( 236, 202, 142 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"扩展通货\";\r\n\t\t\tend\r\n");
+        // Wide enough (496 px) for the longest Chinese summary so it stays on one line instead of wrapping.
+        sb.Append($"\t\t\tbegin Label\r\n\t\t\t\tid = summary_label;\r\n\t\t\t\tlocation = 236, 0;\r\n\t\t\t\tsize = 496, 42;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleRight;\r\n\t\t\t\tfont = Fonts.SmallNormal;\r\n\t\t\t\tforeground_colour = rgb( 196, 212, 224 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"{sumText}\";\r\n\t\t\tend\r\n");
         sb.Append("\t\t\tbegin BasicButton\r\n\t\t\t\tid = close_button;\r\n\t\t\t\tlocation = 740, 1;\r\n\t\t\t\tsize = 40, 40;\r\n\t\t\t\tmouse_enabled = true;\r\n\t\t\t\tbackground = \"Art/2DArt/UIImages/Common/ButtonCloseNormal\", stretch;\r\n\t\t\tend\r\n");
         sb.Append("\t\tend\r\n");
 
@@ -1253,12 +1077,11 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
         sb.Append("\t\tbegin Frame\r\n\t\t\tid = ec_divider;\r\n\t\t\tsize = 780, 2;\r\n\t\t\tbackground_colour = rgb( 132, 98, 58 );\r\n\t\tend\r\n");
         sb.Append("\t\tbegin Frame\r\n\t\t\tid = ec_sp_2;\r\n\t\t\tsize = 10, 8;\r\n\t\tend\r\n");
 
-        // Search bar (managed keybind-proof input box backed by IInputService.OnKey)
+        // Search bar: a real PoE TextBox so the game itself handles keyboard, Chinese IME composition
+        // and clipboard paste. LECE's managed OnChar path never receives events from the native host.
         sb.Append("\t\tbegin Frame\r\n\t\t\tid = ec_search_bar;\r\n\t\t\tsize = 780, 42;\r\n");
         sb.Append("\t\t\tbegin Label\r\n\t\t\t\tid = search_label;\r\n\t\t\t\tlocation = 0, 0;\r\n\t\t\t\tsize = 114, 40;\r\n\t\t\t\tauto_size = false;\r\n\t\t\t\ttext_align = MiddleLeft;\r\n\t\t\t\tfont = Fonts.NormalSC;\r\n\t\t\t\tforeground_colour = rgb( 227, 194, 146 );\r\n\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\ttext = \"搜索：\";\r\n\t\t\tend\r\n");
-        sb.Append("\t\t\tbegin Frame\r\n\t\t\t\tid = search_box;\r\n\t\t\t\tlocation = 118, 2;\r\n\t\t\t\tsize = 382, 38;\r\n\t\t\t\tbackground_colour = argb( 235, 8, 9, 13 );\r\n\t\t\t\tpixel_border_colour = rgb( 148, 118, 78 );\r\n");
-        sb.Append($"\t\t\t\tbegin Label\r\n\t\t\t\t\tid = search_text;\r\n\t\t\t\t\tlocation = 10, 0;\r\n\t\t\t\t\tsize = 362, 38;\r\n\t\t\t\t\tauto_size = false;\r\n\t\t\t\t\ttext_align = MiddleLeft;\r\n\t\t\t\t\tfont = Fonts.Normal;\r\n\t\t\t\t\tforeground_colour = rgb( 245, 245, 245 );\r\n\t\t\t\t\toutline_colour = rgb( 0, 0, 0 );\r\n\t\t\t\t\ttext = \"{searchText}\";\r\n\t\t\t\tend\r\n");
-        sb.Append("\t\t\tend\r\n");
+        sb.Append($"\t\t\tbegin TextBox\r\n\t\t\t\tid = search_input;\r\n\t\t\t\tlocation = 118, 2;\r\n\t\t\t\tsize = 382, 38;\r\n\t\t\t\tmax_length = 64;\r\n\t\t\t\tfont = Fonts[ \"TextBox\" ].Normal;\r\n\t\t\t\tcaret_colour = Colours.White;\r\n\t\t\t\tforeground_colour = rgb( 245, 245, 245 );\r\n\t\t\t\tbackground_colour = argb( 235, 8, 9, 13 );\r\n\t\t\t\tpixel_border_colour = rgb( 148, 118, 78 );\r\n\t\t\t\ttext = \"{searchText}\";\r\n\t\t\tend\r\n");
         sb.Append("\t\t\tbegin Button\r\n\t\t\t\tid = clear_button;\r\n\t\t\t\tlocation = 510, 1;\r\n\t\t\t\tsize = 120, 40;\r\n\t\t\t\ttext = \"清空\";\r\n\t\t\tend\r\n");
         sb.Append($"\t\t\tbegin Button\r\n\t\t\t\tid = held_button;\r\n\t\t\t\tlocation = 640, 1;\r\n\t\t\t\tsize = 140, 40;\r\n\t\t\t\ttext = \"{heldText}\";\r\n\t\t\tend\r\n");
         sb.Append("\t\tend\r\n");
@@ -1453,8 +1276,6 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
                 if (cb.Text != lbl) cb.Text = lbl;
             }
         }
-        UpdateSearchDisplay();
-
         // Only rebuild the inner 40-slot child grid window when the page's visible icons/borders change.
         bool needGridRebuild = _gridWindow is not { IsOpen: true }
             || !string.Equals(_layoutSig, sig, StringComparison.Ordinal);
@@ -1540,7 +1361,7 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
         };
 
         if (w.Find<IButton>("close_button") is { } closeBtn)
-            closeBtn.Clicked += () => { _showPanel = false; _searchFocused = false; _dirty = true; };
+            closeBtn.Clicked += () => { _showPanel = false; _dirty = true; };
 
         if (w.Find<IButton>("deposit_button") is { } depBtn)
             depBtn.Clicked += () => SendAction(new ExpandedActionRequest("deposit"));
@@ -1574,17 +1395,25 @@ public sealed class ExpandedCurrenciesClientMod : IClientMod
             };
         }
 
-        _searchBoxControl = w.Find("search_box");
-        _searchLabel = w.Find<ILabel>("search_text");
+        _searchInput = w.Find<ITextBox>("search_input");
+        if (_searchInput is not null)
+        {
+            _searchInput.Placeholder = "点击输入名称或描述……";
+            _searchInput.TextChanged += OnSearchTextChanged;
+            _searchInput.Submitted += OnSearchSubmitted;
+            if (!string.Equals(_searchInput.Text, _searchPending, StringComparison.Ordinal))
+                _searchInput.Text = _searchPending;
+        }
 
         if (w.Find<IButton>("clear_button") is { } clearBtn)
         {
             clearBtn.Clicked += () =>
             {
+                if (_searchInput is not null)
+                    _searchInput.Text = "";
                 _searchDirty = false;
                 _searchPending = "";
                 _search = "";
-                UpdateSearchDisplay();
                 _page = 0;
                 _renderDirty = true;
                 _dirty = true;
