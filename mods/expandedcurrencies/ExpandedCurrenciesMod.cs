@@ -186,7 +186,10 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
         "Metadata/Items/Currency/CurrencyIncursionCorrupt1",
         "Metadata/Items/Currency/CurrencyIncursionCorrupt2",
         "Metadata/Items/Currency/CurrencyIncursionCorruptGem",
-        "Metadata/Items/Currency/CurrencyLabyrinthEnchant",
+        // CurrencyLabyrinthEnchant ("Enchant"/符咒) is a single StackableCurrency row whose only
+        // item-types components are Base/Usable/Stack/RenderItem: it carries no per-instance
+        // enchantment data, so it is a normal count-based currency and belongs in the catalog.
+        // CurrencyStashTabLayout has no row for it, so this is the only place it can be kept.
         "Metadata/Items/Currency/LocalExileSealedCosmetic",
         "Metadata/Items/Deepwater/DeepwaterBottledItem",
     };
@@ -1079,7 +1082,12 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
 
     async Task OnPluginReadyAsync(IClientChannel channel)
     {
-        await SendCatalogAndCountsAsync(channel, clientCatalogVersion: 0).ConfigureAwait(false);
+        // The client keeps its catalog across area connections. Its Load/AreaEntered sync sends the version it
+        // already has, and HandleActionAsync only sends the 285-slot catalog (10 chunks, ~333 KB) when it is stale.
+        // Always passing 0 here made every area connection resend the whole catalog inside the handshake,
+        // blocking the server for ~1.2-1.3 s and producing a large network spike. Push only the small counts
+        // snapshot on handshake; a fresh client has no catalog version and its own sync requests the catalog.
+        await SendCatalogAndCountsAsync(channel, clientCatalogVersion: 0, includeCatalog: false).ConfigureAwait(false);
     }
 
     async Task HandleActionAsync(IClientChannel channel, ExpandedActionRequest req)
@@ -1117,7 +1125,7 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
         }
     }
 
-    async Task SendCatalogAndCountsAsync(IClientChannel channel, int clientCatalogVersion)
+    async Task SendCatalogAndCountsAsync(IClientChannel channel, int clientCatalogVersion, bool includeCatalog = true)
     {
         Player player = channel.Player;
         if (player.Closed || player.LeavingArea) return;
@@ -1126,7 +1134,7 @@ public sealed class ExpandedCurrenciesMod : IMod, IDisposable
         var snap = EnsureCatalog(catalog);
 
         int ver = snap.CatalogVersion;
-        if (clientCatalogVersion != ver)
+        if (includeCatalog && clientCatalogVersion != ver)
         {
             var metas = new List<ExpandedSlotMeta>(snap.SlotMetas.Count);
             foreach (var m in snap.SlotMetas)

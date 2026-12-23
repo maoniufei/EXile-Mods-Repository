@@ -20,7 +20,7 @@
     },
     "keybinds": {
       "type": "group",
-      "label": "热键（LECE）",
+      "label": "快捷键（LECE）",
       "description": "自定义 LECE 热键（在游戏内实时同步）。留空则取消绑定。",
       "settings": {
         "toggle": {
