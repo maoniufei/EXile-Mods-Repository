@@ -778,13 +778,6 @@ public sealed class NecropolisClientMod : IClientMod
             return;
         }
 
-        if ((ctx.Game.Screens.ActivePanels & HudBlockers) != 0)
-        {
-            HideHudQuickButtons();
-            _hudTopmostPanels = (GamePanel)(-1);
-            return;
-        }
-
         IUiControl? hud = null;
         try { hud = ctx.Game.Screens.GetPanelControl(GamePanel.Hud); } catch { }
         if (hud is null || hud.NativeHandle == 0)
@@ -833,25 +826,9 @@ public sealed class NecropolisClientMod : IClientMod
                 _hudClaimButtonText = claimText;
             }
 
-            float openWidth = MeasureHudButtonWidth(_hudOpenLabel, openText);
-            if (MathF.Abs(openWidth - _hudOpenWidth) > 0.5f)
-            {
-                _hudOpenWidth = openWidth;
-                ApplyHudButtonWidth(_hudOpenFrame, _hudOpenButton, _hudOpenLabel, openWidth);
-                _hudLayoutWidth = -1f;
-            }
-            float claimWidth = claimVisible ? MeasureHudButtonWidth(_hudClaimLabel, claimText) : _hudClaimWidth;
-            if (claimVisible && MathF.Abs(claimWidth - _hudClaimWidth) > 0.5f)
-            {
-                _hudClaimWidth = claimWidth;
-                ApplyHudButtonWidth(_hudClaimFrame, _hudClaimButton, _hudClaimLabel, claimWidth);
-                _hudLayoutWidth = -1f;
-            }
-
-            // Visibility is applied before MoveTo: a hidden Frame measures at its default
-            // (0,0) location. LayoutHudQuickButtons hides only the button whose placement
-            // could not be verified; a placed Open button is never hidden because Claim is
-            // still settling.
+            // Keep the native .ui labels on the fixed 140-wide template and only update
+            // their text when it changes. The per-frame MeasureText + SetWidth rewrite
+            // added in the 1.2.10 merge blanks the localized label on these live controls.
             if (_hudOpenFrame is not null && !_hudOpenFrame.Visible) _hudOpenFrame.Visible = true;
             if (_hudClaimFrame is not null && _hudClaimFrame.Visible != claimVisible)
                 _hudClaimFrame.Visible = claimVisible;
@@ -1060,25 +1037,6 @@ public sealed class NecropolisClientMod : IClientMod
             """;
     }
 
-    static float MeasureHudButtonWidth(ILabel? label, string text)
-    {
-        if (label is null || text.Length == 0) return HudQuickButtonWidth;
-        try
-        {
-            UiSize measured = label.MeasureText(text);
-            if (measured.Width > 0f) return MathF.Max(HudQuickButtonWidth, MathF.Ceiling(measured.Width) + 24f);
-        }
-        catch { }
-        return HudQuickButtonWidth;
-    }
-
-    static void ApplyHudButtonWidth(IUiControl? frame, IButton? button, ILabel? label, float width)
-    {
-        try { frame?.SetWidth(width); } catch { }
-        try { button?.SetWidth(width); } catch { }
-        try { label?.SetWidth(width); } catch { }
-    }
-
     bool LayoutHudQuickButtons(IUiControl hud, bool claimVisible)
     {
         if (_hudOpenFrame is null || _hudClaimFrame is null) return false;
@@ -1217,43 +1175,24 @@ public sealed class NecropolisClientMod : IClientMod
         if (e.Button == MouseButton.Left)
         {
             if (e.Kind == InputEventKind.Down)
+            {
                 _isLmbDown = true;
-            else if (e.Kind == InputEventKind.Up) _isLmbDown = false;
+                _hudPressedButton = 0;
+            }
+            else if (e.Kind == InputEventKind.Up)
+            {
+                _isLmbDown = false;
+            }
         }
 
-        if (e.Kind == InputEventKind.Down && e.Button == MouseButton.Left)
+        if (e.Kind == InputEventKind.Up && e.Button == MouseButton.Left && _hudPressedButton != 0)
         {
+            // LECE suppresses the matching Up after a handled Down before it reaches mod
+            // mouse handlers, so the HUD button has to fire on the press itself. If the Up
+            // is delivered anyway, swallow it here instead of treating it as a click.
             _hudPressedButton = 0;
-            if (!_unloading && !e.Handled && _ctx is { } dctx && dctx.Game.Screens.IsInGame
-                && (dctx.Game.Screens.ActivePanels & HudBlockers) == 0
-                && !dctx.Game.Overlay.GetState().WantCaptureMouse
-                && TryHitHudQuickButton(e.X, e.Y, out bool claimDown))
-            {
-                _hudPressedButton = claimDown ? 2 : 1;
-                e.Handled = true;
-                return;
-            }
-        }
-        else if (e.Kind == InputEventKind.Up && e.Button == MouseButton.Left)
-        {
-            int pressed = _hudPressedButton;
-            _hudPressedButton = 0;
-            if (pressed != 0)
-            {
-                e.Handled = true;
-                // Fire on Up only when the pointer is still on the pressed button; dragging
-                // off cancels the click. The Down and its matching Up are both ours.
-                if (!_unloading && _ctx is { } uctx && uctx.Game.Screens.IsInGame
-                    && (uctx.Game.Screens.ActivePanels & HudBlockers) == 0
-                    && !uctx.Game.Overlay.GetState().WantCaptureMouse
-                    && TryHitHudQuickButton(e.X, e.Y, out bool claimUp)
-                    && (claimUp ? 2 : 1) == pressed)
-                {
-                    if (claimUp) OnHudClaimClicked();
-                    else OnHudOpenClicked();
-                }
-                return;
-            }
+            e.Handled = true;
+            return;
         }
 
         if (_unloading || e.Handled || _ctx is null || !_ctx.Game.Screens.IsInGame)
@@ -1261,6 +1200,20 @@ public sealed class NecropolisClientMod : IClientMod
 
         if (e.Kind is not (InputEventKind.Down or InputEventKind.Up or InputEventKind.Wheel))
             return;
+
+        if (e.Kind == InputEventKind.Down && e.Button == MouseButton.Left)
+        {
+            if ((_ctx.Game.Screens.ActivePanels & HudBlockers) == 0
+                && !_ctx.Game.Overlay.GetState().WantCaptureMouse
+                && TryHitHudQuickButton(e.X, e.Y, out bool claimDown))
+            {
+                _hudPressedButton = claimDown ? 2 : 1;
+                e.Handled = true;
+                if (claimDown) OnHudClaimClicked();
+                else OnHudOpenClicked();
+                return;
+            }
+        }
 
         // Right-click, middle-click and wheel over our buttons belong to the button, not to
         // the world behind it.
@@ -4281,7 +4234,9 @@ public sealed class NecropolisClientMod : IClientMod
             ui.SetNextItemWidth(270f);
             bool sliderChanged = ui.SliderInt("##autodel_min_ilvl_slider", ref minLvl, 0, 100, minLvl > 1 ? "%d" : NecropolisText.T("Off"));
             ui.SameLine(0f, 8f);
-            ui.SetNextItemWidth(110f);
+            // ImGui's InputInt reserves room for its -/+ step buttons inside this width;
+            // 110 was too narrow for the two-digit value in the Chinese font.
+            ui.SetNextItemWidth(160f);
             bool inputChanged = ui.InputInt("##autodel_min_ilvl_input", ref minLvl, 1);
             if (sliderChanged || inputChanged)
             {
@@ -4483,11 +4438,31 @@ public sealed class NecropolisClientMod : IClientMod
         bool changed = false;
         cleared = false;
 
-        ui.SetNextItemWidth(260f);
+        string q = searchQuery.Trim();
+        bool GroupMatches(NecropolisCoffinFilter.TagGroup group)
+        {
+            if (string.IsNullOrEmpty(q)) return true;
+            return group.GroupName.Contains(q, StringComparison.OrdinalIgnoreCase)
+                || NecropolisText.T(group.GroupName).Contains(q, StringComparison.OrdinalIgnoreCase)
+                || group.Options.Any(o => o.Label.Contains(q, StringComparison.OrdinalIgnoreCase)
+                    || NecropolisText.T(o.Label).Contains(q, StringComparison.OrdinalIgnoreCase));
+        }
+
+        // Search box + Clear All + Select All share one row. Size the search box from the
+        // measured buttons so all three fit inside the default 520-wide window.
+        float rowW = ui.GetContentRegionAvail().X;
+        if (rowW < 220f) rowW = 520f;
+        string clearRulesLabel = NecropolisText.T($"Clear All ({selectedRules.Count})##{prefix}_clear");
+        string selectAllLabel = NecropolisText.T($"Select All##{prefix}_select_all");
+        float clearW = FitWidth(ui, clearRulesLabel, 130f);
+        float buttonH = FitHeight(ui, 26f);
+        float selectW = FitWidth(ui, selectAllLabel, 90f);
+        float searchW = Math.Clamp(rowW - clearW - selectW - 20f, 120f, 260f);
+
+        ui.SetNextItemWidth(searchW);
         ui.InputText($"##{prefix}_search", ref searchQuery, hint: NecropolisText.T("Filter tags / sub-tags..."), maxLength: 64);
         ui.SameLine();
-        string clearRulesLabel = NecropolisText.T($"Clear All ({selectedRules.Count})##{prefix}_clear");
-        if (ui.Button(clearRulesLabel, FitWidth(ui, clearRulesLabel, 130f), FitHeight(ui, 26f)))
+        if (ui.Button(clearRulesLabel, clearW, buttonH))
         {
             if (selectedRules.Count > 0)
             {
@@ -4495,20 +4470,31 @@ public sealed class NecropolisClientMod : IClientMod
                 cleared = true;
             }
         }
+        ui.SameLine();
+        if (ui.Button(selectAllLabel, selectW, buttonH))
+        {
+            // "Select All" ticks every leaf sub-tag currently shown by the search filter.
+            // Whole-group rules stay untouched; they are separate checkboxes.
+            q = searchQuery.Trim();
+            int before = selectedRules.Count;
+            foreach (var group in NecropolisCoffinFilter.Groups)
+            {
+                if (!GroupMatches(group)) continue;
+                foreach (var opt in group.Options)
+                    selectedRules.Add(opt.RuleKey);
+            }
+            if (selectedRules.Count != before)
+                changed = true;
+        }
 
         var (_, availH) = ui.GetContentRegionAvail();
         float listH = Math.Clamp(availH - 42f, 180f, 360f);
         ui.BeginChild($"{prefix}_scroll", 0f, listH, OverlayChildFlags.Borders);
 
-        string q = searchQuery.Trim();
+        q = searchQuery.Trim();
         foreach (var group in NecropolisCoffinFilter.Groups)
         {
-            bool groupMatches = string.IsNullOrEmpty(q)
-                || group.GroupName.Contains(q, StringComparison.OrdinalIgnoreCase)
-                || NecropolisText.T(group.GroupName).Contains(q, StringComparison.OrdinalIgnoreCase)
-                || group.Options.Any(o => o.Label.Contains(q, StringComparison.OrdinalIgnoreCase)
-                    || NecropolisText.T(o.Label).Contains(q, StringComparison.OrdinalIgnoreCase));
-            if (!groupMatches)
+            if (!GroupMatches(group))
                 continue;
 
             int activeInGroup = (group.WholeTagKey is not null && selectedRules.Contains(group.WholeTagKey) ? 1 : 0)
