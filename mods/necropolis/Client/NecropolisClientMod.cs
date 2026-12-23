@@ -151,6 +151,11 @@ public sealed class NecropolisClientMod : IClientMod
         | GamePanel.CraftingBench | GamePanel.DeathScreen | GamePanel.CurrencyExchange
         | GamePanel.TradeMarket | GamePanel.DynamicCraftingBench | GamePanel.MercenaryEncounter
         | GamePanel.ChatBox | GamePanel.MapReceptacle | GamePanel.Cosmetics;
+    // The panels that still hide the Stash/Inventory copies, matching qol upstream's show gating
+    // (escape menu, vendor/trade, npc dialogue). Stash and Inventory themselves are not here.
+    const GamePanel PanelQuickOtherBlockers = GamePanel.EscapeMenu | GamePanel.Vendor
+        | GamePanel.VendorBuy | GamePanel.VendorSell | GamePanel.PlayerTrade | GamePanel.TradeStash
+        | GamePanel.GuildStash | GamePanel.TradeMarket | GamePanel.CurrencyExchange | GamePanel.NpcDialogue;
     IUiWindow? _hudOpenWindow;
     IUiWindow? _hudClaimWindow;
     IUiControl? _hudOpenFrame;
@@ -1032,7 +1037,7 @@ public sealed class NecropolisClientMod : IClientMod
         // Other blocking panels (vendor, escape menu, npc dialogue, ...) still hide the copies,
         // matching qol's gating; Stash and Inventory are the two panels that get their own buttons.
         if (hud is null || hud.NativeHandle == 0 || hudRect.Width <= 0f || hudRect.Height <= 0f
-            || (ctx.Game.Screens.ActivePanels & (HudBlockers & ~(GamePanel.Stash | GamePanel.Inventory))) != 0)
+            || (ctx.Game.Screens.ActivePanels & PanelQuickOtherBlockers) != 0)
         {
             HidePanelQuickButtons();
             return;
