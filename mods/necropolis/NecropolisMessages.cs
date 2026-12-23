@@ -37,7 +37,7 @@ public static class NecropolisProtocol
 // Client -> Server requests
 // -------------------------------------------------------------------------
 
-public sealed record MorgueRequestStateMsg(string? ArchetypeOverride = null);
+public sealed record MorgueRequestStateMsg(string? ArchetypeOverride = null, bool? ClientCanRenderChinese = null);
 
 public sealed record MorgueCollectMsg();
 
@@ -186,4 +186,5 @@ public sealed record MorgueStateSyncMsg(
     double AdjacencyEffectMultiplier = 1.0,
     int AutoDeleteMinItemLevel = 0,
     MorgueSimulationDto? Simulation = null,
-    string Language = "en");
+    string Language = "en",
+    string? DisplayLanguage = null);

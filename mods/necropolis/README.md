@@ -16,8 +16,8 @@ With magnetic Auto-Collect enabled in the settings, Filled Coffins are automatic
 - **Quick Deposit ("Paint" Mode):** Select a coffin stack and hold Left Mouse Button while dragging across empty graveyard plots to rapidly bury one coffin per slot.
 - **Adaptive Coffin Locker & Auto-Delete:** Full-width responsive grid with multi-layer filtering (search, corpse category, base tags, modifier types `All`/`More`/`Tier Rating`/`Scarcer`, and `More Tags` / `Reset Filters`), bulk deletion, and **Auto-Delete Filtered Coffins** with tag/sub-tag rules and minimum `iLvl` threshold.
 - **Magnetic Auto-Collect:** Automatically collects dropped Filled Coffins within a configurable radius directly into your Coffin Locker and displays a customizable HUD toast (`+ Coffin Stored: ...`).
-- **Instant Morgue Access & `Esc` Navigation:** Click the native `Necropolis Morgue` HUD button above the Shop button, in the Hideout or in any other area, to open Morgue Craft directly; when rewards are waiting, the adjacent `Claim All (N)` HUD button claims them without a command. Press `Esc` at any time to close modal windows cleanly and return focus to the game.
-- **Hideout Integration:** Talk to **Undertaker Arimor** (`Visit Necropolis` / `View Necropolis Corpses`), click the **Necropolis Locker** hideout station, use the HUD quick buttons above the Shop button, or run `/necro_morgue` (`/necro_morgue claim` still exists).
+- **Instant Morgue Access & `Esc` Navigation:** Click the native `Necropolis Morgue` HUD button at its calibrated bottom-left HUD position, in the Hideout or any other area, to open Morgue Craft directly; when rewards are waiting, the adjacent `Claim All (N)` HUD button claims them without a command. The buttons do not activate while another game panel or overlay owns the mouse. Press `Esc` at any time to close modal windows cleanly and return focus to the game.
+- **Hideout Integration:** Talk to **Undertaker Arimor** (`Visit Necropolis` / `View Necropolis Corpses`), click the **Necropolis Locker** hideout station, use the bottom-left HUD quick buttons, or run `/necro_morgue` (`/necro_morgue claim` still exists).
 - **Reward Tray:** Persistent crafted item output supporting Fractured, Split, Mirrored, and Additional Copy outcomes.
 - **Account & League Isolation:** All Morgue graveyard layouts, Coffin Locker inventories, Reward Trays, and auto-delete filters are stored per account and league under `data/mods/necropolis/`.
 
@@ -40,7 +40,7 @@ Waypoint sets the server defaults. The in-game auto-collect and toast duration c
 | `auto_collect_radius` | `140` | Radius (in game units) for magnetic auto-collection (`50–300`, step `10`). |
 | `toast_duration_sec` | `3.5` | Duration in seconds of the auto-collect toast notification (`0.0–10.0`, step `0.5`; `0.0` disables). |
 | `adjacency_effect_multiplier` | `1.0` | Multiplier for graveyard adjacency, row, and column bonuses (`0.5–2.0`, step `0.1`). |
-| `show_hideout_widget` | `true` | Show the native HUD quick-access buttons above the Shop button in every area: `Necropolis Morgue` and (when rewards wait) `Claim All`. |
+| `show_hideout_widget` | `true` | Show the native HUD quick-access buttons at the calibrated bottom-left HUD position in every area: `Necropolis Morgue` and (when rewards wait) `Claim All`. |
 | `enableMonsterDrops` | `true` | Allow slain monsters to drop Filled Coffins with Necropolis crafting mods. |
 | `coffinDropChancePct` | `3.0` | Base percentage chance for a normal monster to drop a Filled Coffin (`0–100`, step `0.5`). |
 | `debugLogging` | `false` | Log Necropolis catalog loads and coffin drops to the Gateway console. |
@@ -49,12 +49,12 @@ The mod locker is separate from the game’s native locker. Move native coffins 
 
 ## Language
 
-The `language` setting picks the mod's display and reply language:
+The `language` setting picks the mod's display and reply language. English is the default:
 
-- `zh-CN` (default) — Simplified Chinese: server chat replies, toasts, reward-tray item names and crafting-modifier wording, the bilingual setting labels above, and every window, tooltip and notification drawn by the LECE client plugin.
-- `en` — the original English wording, unchanged.
+- `en` (default) — the original English wording.
+- `zh-CN` — Simplified Chinese: server chat replies, toasts, reward-tray item names and crafting-modifier wording, and every window, tooltip and notification drawn by the LECE client plugin.
 
-The server sends the chosen language with every Morgue state; the LECE client plugin switches its wording and loads the game's own Chinese font (`Art/2DArt/Fonts/hkyt.ttf`) when Chinese is active. LECE stays optional: without the client plugin the chat and command replies still follow the setting, while the 2D UI does not open. Monster variety identifiers shown in a few tooltips remain game ids.
+The server sends the chosen language with every Morgue state; the LECE client plugin switches its wording and loads the game's own Chinese font (`Art/2DArt/Fonts/hkyt.ttf`) when Chinese is active. If that font is unavailable, the client display falls back to English and logs the reason. LECE stays optional: without the client plugin the chat and command replies still follow the setting, while the 2D UI does not open. Monster variety identifiers shown in a few tooltips remain game ids.
 
 All Chinese wording ships inside the mod itself: the server composition table is embedded in `necropolis.dll`, the client table in `necropolis.Client.dll`, and the Chinese stat-description, affix-name, base-name and item-class memory is compiled into the server assembly. No file from a localization workspace or another mod is read at runtime. See [docs/LOCALIZATION.md](docs/LOCALIZATION.md) for the layers, sources and fallback rules.
 
@@ -63,18 +63,18 @@ All Chinese wording ships inside the mod itself: the server composition table is
 > **Server restart required:** Because this mod ships world database migrations in `sql/updates/world/`, **installing, enabling, or disabling `necropolis` requires a server restart** so the database updater runs cleanly at startup.
 
 ### Via Waypoint
-1. Add the mod repository URL in Waypoint's **Browse** panel (or install `necropolis-1.0.7.zip` from disk).
+1. Add the mod repository URL in Waypoint's **Browse** panel (or install `necropolis-1.2.7.zip` from disk).
 2. Enable **Necropolis Craft & Coffins** on the **Mods** page.
 3. **Restart the server** so the `sql/updates/world/` migrations are applied at startup.
 
 ### Manual Installation
-1. Extract `necropolis-1.0.7.zip` into `Mods/Binaries/necropolis/` in your LocalExile directory (so `mod.json`, `necropolis.dll`, `necropolis.Client.dll`, `settings.json`, `icon.png`, `README.md`, and `sql/` sit inside `Mods/Binaries/necropolis/`).
+1. Extract `necropolis-1.2.7.zip` into `Mods/Binaries/necropolis/` in your LocalExile directory (so `mod.json`, `necropolis.dll`, `necropolis.Client.dll`, `settings.json`, `icon.png`, `README.md`, and `sql/` sit inside `Mods/Binaries/necropolis/`).
 2. **Restart LocalExile (`LocalExile.exe`)** so the Gateway loads the mod and applies `sql/updates/world/` migrations.
 3. For the 2D in-game UI, ensure **LECE (NativeMods)** is enabled in Waypoint (`sdkVersionRange: >=1.6.0 <2.0.0`, client builds `3.29.3c` / `3.29.3d`).
 
 ### Troubleshooting Client UI (Manual Client Setup)
 Waypoint occasionally installs only the server files and skips the client folder. If the 2D Morgue/Locker interface does not open in-game:
-- **From Release / Binaries:** Copy `necropolis.Client.dll` from `LocalExile/Mods/Binaries/necropolis/` (or from `necropolis-1.0.7.zip`) into `LocalExile/Client/Mods/necropolis/` so the final path is `LocalExile/Client/Mods/necropolis/necropolis.Client.dll`.
+- **From Release / Binaries:** Copy `necropolis.Client.dll` from `LocalExile/Mods/Binaries/necropolis/` (or from `necropolis-1.2.7.zip`) into `LocalExile/Client/Mods/necropolis/` so the final path is `LocalExile/Client/Mods/necropolis/necropolis.Client.dll`.
 - **From Source:** Run `dotnet build mods/necropolis/Client/necropolis.Client.csproj -c Release -p:NativeModsRoot=<path-to-LECE> -p:LocalExileRoot=<path-to-LocalExile>` (or copy the compiled `necropolis.Client.dll` into `LocalExile/Client/Mods/necropolis/`).
 
 ## Compatibility

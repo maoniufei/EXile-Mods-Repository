@@ -150,12 +150,12 @@ public static class NecropolisCraftingEngine
         double adjacencyEffectMultiplier = 1.0)
     {
         if (graves.Count == 0)
-            throw new ArgumentException(NecropolisText.T("At least one coffin must be buried in the graveyard."), nameof(graves));
+                throw new ArgumentException("At least one coffin must be buried in the graveyard.", nameof(graves));
 
         foreach (int slotId in graves.Keys)
         {
             if ((uint)slotId >= NecropolisGraveyardGraph.GraveCount)
-                throw new ArgumentOutOfRangeException(nameof(graves), slotId, NecropolisText.T("Grave SlotId must be 0..63."));
+                throw new ArgumentOutOfRangeException(nameof(graves), slotId, "Grave SlotId must be 0..63.");
         }
 
         // 1. Precompute row/column/adjacent effect multipliers per occupied grave.
@@ -556,7 +556,7 @@ public static class NecropolisCraftingEngine
         var summary = ComputeSummary(graves, catalog, overrideArchetype, adjacencyEffectMultiplier);
         var weightedBases = BuildWeightedBasePool(summary, catalog, itemCatalog);
         if (weightedBases.Count == 0)
-            throw new InvalidOperationException(NecropolisText.T($"No eligible base items found for archetype '{summary.TargetCraftItemTypeName}' at iLvl {summary.FinalItemLevel}."));
+                throw new InvalidOperationException($"No eligible base items found for archetype '{summary.TargetCraftItemTypeName}' at iLvl {summary.FinalItemLevel}.");
 
         int totalToMake = 1 + (int)(summary.AdditionalCopyChancePct / 100.0);
         if (rng.NextDouble() * 100.0 < (summary.AdditionalCopyChancePct % 100.0))

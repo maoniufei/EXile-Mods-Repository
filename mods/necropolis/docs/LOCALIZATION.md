@@ -1,7 +1,7 @@
 # Simplified Chinese localization
 
 Necropolis Craft & Coffins supports English (`en`) and Simplified Chinese (`zh-CN`) as optional display languages.
-The Waypoint setting `language` selects one; `zh-CN` is the default. The value is read by the server at load and
+The Waypoint setting `language` selects one; English is the default. The value is read by the server at load and
 sent to the LECE client with every `MorgueState` message, so both halves always use the same language.
 
 ## Layers
@@ -39,9 +39,8 @@ optional record parameters at the end.
 
 - **Wording tables:** `Server/lang/zh-CN.tsv` and `Client/lang/zh-CN.tsv` are the reviewed English → Simplified
   Chinese source. They are compiled as embedded resources named `necropolis.zh-CN.tsv`.
-- **Display memory:** `Server/NecropolisZhData.cs` is generated at build time from the reviewed 3.29 Simplified
-  Chinese item-editor dump `Mods/localization-zh/reference/crafter.zh-CN.jsonl` in the LocalExile localization
-  workspace. It contains 10,871 stat-description blocks (the client's inline tier/emphasis markup is unwrapped;
+- **Display memory:** `Server/NecropolisZhData.cs` is generated at build time from the project's reviewed 3.29
+  Simplified Chinese item-editor export. It contains 10,871 stat-description blocks (the client's inline tier/emphasis markup is unwrapped;
   156 blocks with placeholder syntax this formatter cannot render are omitted and use the English wording),
   18,777 affix names, 1,617 base-item names and 63 item class names. Four UTF-8/gzip/base64 payloads are compiled into `necropolis.dll`; nothing is read from disk,
   another mod or the network at runtime. Missing descriptions fall back to the existing English stat wording.
@@ -50,13 +49,17 @@ optional record parameters at the end.
   (Undertaker Arimor), 词缀等阶 (Modifier Tier Rating), 外延词缀 / 基底词缀, 破裂 / 分裂 / 镜像.
   Mod-specific names were reviewed against that vocabulary and recorded in the localization glossary.
 
+This identifies the export and generation process; it does not establish redistribution permission for the embedded
+Chinese game-derived descriptions or names. Maintainers must decide whether this display memory is permitted under
+the repository's policy before merge or release.
+
 ## Fonts and rendering
 
 In Chinese mode the client plugin loads the game's own `Art/2DArt/Fonts/hkyt.ttf` at the ImGui base size, pushes
-it around every Necropolis renderer/tab callback and warms every glyph of the active translation table, as the
-other bilingual LocalExile mods do. The font is a game asset resolved by the existing LECE `LoadFontFromFile`
-path, not copied into the mod. When LECE or the font is unavailable the mod falls back to English text; no
-placeholder glyphs are required. In English mode the font is not loaded or pushed.
+it around every Necropolis renderer/tab callback and warms every glyph of the active translation table. The font
+is a game asset resolved by the existing LECE `LoadFontFromFile` path, not copied into the mod. If the font is
+missing or invalid, the client translator switches to English and logs the fallback. In English mode the font is
+not loaded or pushed.
 
 The Chinese glyphs are wider and taller than the font the fixed button boxes were sized for. In Chinese mode
 `FitWidth` / `FitHeight` measure the label about to be drawn (`IOverlayDraw.CalcTextSize`, ignoring the `##` id)

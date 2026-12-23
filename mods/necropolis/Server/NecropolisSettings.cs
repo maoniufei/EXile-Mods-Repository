@@ -5,7 +5,7 @@ namespace Necropolis;
 /// Property names match <c>settings.json</c> keys for <c>IModContext.Settings&lt;T&gt;</c>.
 /// </summary>
 public sealed record NecropolisSettings(
-    string language = "zh-CN",
+    string language = "en",
     double coffin_drop_rate_multiplier = 1.0,
     bool boss_guaranteed_coffin = true,
     bool auto_collect_coffins = true,

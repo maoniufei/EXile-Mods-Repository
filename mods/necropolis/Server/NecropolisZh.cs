@@ -114,6 +114,9 @@ internal static class NecropolisZh
         _ => en,
     };
 
+    static bool HasUniqueFamily(string en) => en.ToLowerInvariant() is
+        "perandus" or "phrecia" or "veruso" or "nevalius" or "grattus";
+
     static string TagName(string tag) => tag.ToLowerInvariant() switch
     {
         "physical" => "物理",
@@ -163,7 +166,11 @@ internal static class NecropolisZh
 
     static string Signed(int value) => value >= 0 ? "+" + value.ToString(CultureInfo.InvariantCulture) : value.ToString(CultureInfo.InvariantCulture);
 
-    static string StatLine(string statId, int value)
+    /// <summary>Pick the direction word from the sign so a negative value never reads "increased -20%".</summary>
+    static string Direction(int value, string positive, string negative) =>
+        value >= 0 ? $"{positive} {value.ToString(CultureInfo.InvariantCulture)}%" : $"{negative} {Math.Abs(value).ToString(CultureInfo.InvariantCulture)}%";
+
+    static string? StatLine(string statId, int value)
     {
         string sv = Signed(value);
         string iv = value.ToString(CultureInfo.InvariantCulture);
@@ -179,14 +186,14 @@ internal static class NecropolisZh
             return $"{TagName(statId["necropolis_rarer_".Length..^"_mod_+%".Length].Replace('_', ' '))}词缀等阶 {sv}";
         if (statId.StartsWith("necropolis_", StringComparison.OrdinalIgnoreCase) &&
             statId.EndsWith("_mod_weight_+%", StringComparison.OrdinalIgnoreCase))
-            return $"{TagName(statId["necropolis_".Length..^"_mod_weight_+%".Length].Replace('_', ' '))}词缀权重提高 {value}%";
+            return $"{TagName(statId["necropolis_".Length..^"_mod_weight_+%".Length].Replace('_', ' '))}词缀权重{Direction(value, "提高", "降低")}";
         if (statId.StartsWith("necropolis_", StringComparison.OrdinalIgnoreCase) &&
             statId.EndsWith("_mod_condensing_%", StringComparison.OrdinalIgnoreCase))
-            return $"{TagName(statId["necropolis_".Length..^"_mod_condensing_%".Length].Replace('_', ' '))}词缀出现率降低 {value}%";
+            return $"{TagName(statId["necropolis_".Length..^"_mod_condensing_%".Length].Replace('_', ' '))}词缀出现率{Direction(value, "降低", "提高")}";
 
         if (statId.StartsWith("necropolis_adjacent_", StringComparison.OrdinalIgnoreCase) &&
             statId.EndsWith("_corpse_effect_+%", StringComparison.OrdinalIgnoreCase))
-            return $"相邻{CorpseType(statId["necropolis_adjacent_".Length..^"_corpse_effect_+%".Length])}灵柩效果提高 {value}%";
+            return $"相邻{CorpseType(statId["necropolis_adjacent_".Length..^"_corpse_effect_+%".Length])}灵柩效果{Direction(value, "提高", "降低")}";
         if (statId.StartsWith("necropolis_", StringComparison.OrdinalIgnoreCase) &&
             statId.EndsWith("_corpses_not_consumed_chance_%", StringComparison.OrdinalIgnoreCase))
             return $"{CorpseType(statId["necropolis_".Length..^"_corpses_not_consumed_chance_%".Length])}灵柩不被消耗几率 {sv}%";
@@ -230,13 +237,16 @@ internal static class NecropolisZh
         }
         if (statId.StartsWith("necropolis_unique_", StringComparison.OrdinalIgnoreCase))
         {
-            string fam = statId.Split('_').Length >= 3 ? statId.Split('_')[2] : "";
-            if (fam.Length > 0) return $"可制作{UniqueFamily(fam)}家族传奇";
+            // e.g. necropolis_unique_perandus_1 -> known family "perandus"; anything else keeps English.
+            string[] parts = statId.Split('_');
+            string fam = parts.Length >= 3 ? parts[2] : "";
+            if (HasUniqueFamily(fam)) return $"可制作{UniqueFamily(fam)}家族传奇";
         }
-        if (statId.StartsWith("necropolis_minimum_linked_sockets_+_up_to_", StringComparison.OrdinalIgnoreCase))
+        const string linkedPrefix = "necropolis_minimum_linked_sockets_+_up_to_";
+        if (statId.StartsWith(linkedPrefix, StringComparison.OrdinalIgnoreCase) &&
+            int.TryParse(statId[linkedPrefix.Length..], NumberStyles.None, CultureInfo.InvariantCulture, out int cap))
         {
-            string cap = statId[^1..];
-            return $"最低连接插槽 {sv}（上限 {cap}）";
+            return $"最低连接插槽 {sv}（上限 {cap.ToString(CultureInfo.InvariantCulture)}）";
         }
 
         switch (statId)
@@ -255,8 +265,8 @@ internal static class NecropolisZh
             case "necropolis_display_requires_matching_monster": return $"需要 {iv} 个同名怪物灵柩";
             case "necropolis_this_and_adjacent_graves_random_when_buried": return "埋葬时随机化此灵柩及相邻灵柩的工艺效果";
             case "necropolis_random_craft_rare_crafts_more_common": return "用随机词缀替换一条已制作的外延词缀";
-            case "necropolis_row_effect_+%": return $"该行灵柩效果提高 {value}%";
-            case "necropolis_column_effect_+%": return $"该列灵柩效果提高 {value}%";
+            case "necropolis_row_effect_+%": return $"该行灵柩效果{Direction(value, "提高", "降低")}";
+            case "necropolis_column_effect_+%": return $"该列灵柩效果{Direction(value, "提高", "降低")}";
             case "necropolis_reroll_links_x_times": return $"重置连接 {iv} 次";
             case "necropolis_reroll_sockets_x_times": return $"重置插槽 {iv} 次";
             case "necropolis_reroll_base_defences_x_times": return $"重置基底防御 {iv} 次";
@@ -268,7 +278,7 @@ internal static class NecropolisZh
             case "necropolis_add_elder_or_shaper_influence": return "添加塑界者或裂界者影响";
             case "necropolis_add_conqueror_influence": return "添加征服者影响";
         }
-        return null!;
+        return null;
     }
 
     /// <summary>Chinese wording for a Necropolis crafting stat, or null when the stat has no reviewed wording.</summary>
@@ -287,8 +297,9 @@ internal static class NecropolisZh
     {
         // "cuts up to ~T5 / ~20% lowest tiers"
         int slash = hint.IndexOf(" / ~", StringComparison.Ordinal);
-        int pct = hint.IndexOf('%', slash + 3);
-        if (slash < 0 || pct < 0) return hint;
+        if (slash < 0) return hint;
+        int pct = hint.IndexOf('%', slash + 4);
+        if (pct < 0) return hint;
         string tier = hint[(hint.IndexOf('T') + 1)..slash];
         string percent = hint[(slash + 4)..pct];
         return $"约剔除至 T{tier} / 最低约 {percent}% 的词缀";

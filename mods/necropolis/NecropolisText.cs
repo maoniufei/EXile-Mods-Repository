@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -13,16 +14,26 @@ namespace Necropolis;
 /// </summary>
 public static class NecropolisText
 {
+    static readonly object Gate = new();
+    static readonly TimeSpan RegexTimeout = TimeSpan.FromMilliseconds(250);
     public const string English = "en";
     public const string Chinese = "zh-CN";
 
-    public static string Code { get; private set; } = English;
+    static string _code = English;
+    static bool _imguiIds;
+    static string _chars = "";
+    static Action<string>? _log;
+    public static string Code { get { lock (Gate) return _code; } }
     public static bool On => Code == Chinese;
     /// <summary>Every non-ASCII character the active translation table uses (glyph warm-up on the client).</summary>
-    public static string Chars { get; private set; } = "";
-    public static Action<string>? Log;
+    public static string Chars { get { lock (Gate) return _chars; } }
+    public static Action<string>? Log
+    {
+        get { lock (Gate) return _log; }
+        set { lock (Gate) _log = value; }
+    }
 
-    sealed record Pat(Regex Re, string To, string Chunk, int Fixed);
+    sealed record Pat(Regex Re, string To, string Chunk, int Fixed, int MaxArg);
     static Dictionary<string, string> _exact = new(StringComparer.Ordinal);
     static Dictionary<string, string> _folded = new(StringComparer.Ordinal);   // lower-cased keys: "Cap"-ed and UPPER-cased lines
     static List<Pat> _pats = [];
@@ -31,25 +42,45 @@ public static class NecropolisText
 
     public static string Normalize(string? code) => code is "zh-CN" or "zh" or "zh_cn" or "zh_CN" ? Chinese : English;
 
-    public static void Set(string? code)
+    /// <summary>
+    /// Select the translation table. <paramref name="imguiIds"/> keeps the ImGui <c>##id</c> suffix
+    /// on client labels and is off for server-authored strings, where <c>##</c> is ordinary text.
+    /// </summary>
+    public static void Set(string? code, bool imguiIds = false)
     {
-        code = Normalize(code);
-        if (code == Code) return;
-        Code = code;
-        _memo.Clear(); _missed.Clear();
-        _exact = new(StringComparer.Ordinal); _folded = new(StringComparer.Ordinal); _pats = []; Chars = "";
-        if (code == English) { Log?.Invoke("language en"); return; }
-        int lines = Load("necropolis.zh-CN.tsv");
-        Log?.Invoke($"language {code}: {lines} lines, {_pats.Count} patterns, {Chars.Length} glyphs");
+        Action<string>? log;
+        string? message = null;
+        lock (Gate)
+        {
+            code = Normalize(code);
+            if (code == _code && imguiIds == _imguiIds) return;
+            _code = code;
+            _imguiIds = imguiIds;
+            _memo.Clear(); _missed.Clear();
+            _exact = new(StringComparer.Ordinal); _folded = new(StringComparer.Ordinal); _pats = []; _chars = "";
+            if (code == English)
+            {
+                message = "language en";
+            }
+            else
+            {
+                int lines = Load("necropolis.zh-CN.tsv", out string? missing);
+                message = missing ?? $"language {code}: {lines} lines, {_pats.Count} patterns, {_chars.Length} glyphs";
+            }
+            log = _log;
+        }
+        // The log sink belongs to the host mod context: never call it while Gate is held.
+        if (message is not null) log?.Invoke(message);
     }
 
-    static int Load(string file)
+    static int Load(string file, out string? missing)
     {
+        missing = null;
         var asm = typeof(NecropolisText).Assembly;
         using var s = asm.GetManifestResourceStream(file);
-        if (s is null) { Log?.Invoke($"language file {file} missing"); return 0; }
+        if (s is null) { missing = $"language file {file} missing"; return 0; }
         using var r = new StreamReader(s, Encoding.UTF8);
-        var chars = new HashSet<char>(Chars);
+        var chars = new HashSet<char>(_chars);
         int n = 0;
         for (string? l = r.ReadLine(); l is not null; l = r.ReadLine())
         {
@@ -64,17 +95,34 @@ public static class NecropolisText
             {
                 var parts = Regex.Split(en, @"(\{\d+\??\})");   // "{1?}" = optional part that may be empty
                 var re = new StringBuilder("^");
+                var seen = new HashSet<string>(StringComparer.Ordinal);
                 string chunk = "";
                 int fixedLen = 0;
+                int maxArg = 0;
                 foreach (var p in parts)
                 {
-                    if (Regex.IsMatch(p, @"^\{\d+\??\}$"))
-                        re.Append("(?<a").Append(p[1]).Append(p.Length == 4 ? ">.*?)" : ">.+?)");
+                    var ph = Regex.Match(p, @"^\{(?<index>\d+)(?<optional>\?)?\}$");
+                    if (ph.Success)
+                    {
+                        string index = ph.Groups["index"].Value;
+                        if (!int.TryParse(index, NumberStyles.None, CultureInfo.InvariantCulture, out int idx))
+                            continue;
+                        maxArg = Math.Max(maxArg, idx);
+                        if (seen.Add(index))
+                            re.Append("(?<a").Append(index).Append('>')
+                              .Append(ph.Groups["optional"].Success ? ".*?)" : ".+?)");
+                        else
+                            // A placeholder may be repeated in the source line. Back-reference the
+                            // first capture instead of declaring the same named group twice.
+                            re.Append(@"\k<a").Append(index).Append('>');
+                    }
                     else { re.Append(Regex.Escape(p)); fixedLen += p.Length; if (p.Trim().Length > chunk.Length) chunk = p.Trim(); }
                 }
                 re.Append('$');
                 if (chunk.Length == 0) continue;   // a bare "{0}" would match anything
-                _pats.Add(new Pat(new Regex(re.ToString(), RegexOptions.CultureInvariant | RegexOptions.IgnoreCase), to, chunk, fixedLen));
+                _pats.Add(new Pat(
+                    new Regex(re.ToString(), RegexOptions.CultureInvariant | RegexOptions.IgnoreCase, RegexTimeout),
+                    to, chunk, fixedLen, maxArg));
                 continue;
             }
             if (!_exact.ContainsKey(en)) _exact[en] = to;
@@ -82,24 +130,41 @@ public static class NecropolisText
         }
         // More fixed text first: "Monsters deal {0}% increased damage" before "{0}% increased damage".
         _pats.Sort((a, b) => b.Fixed.CompareTo(a.Fixed));
-        Chars = new string([.. chars]);
+        _chars = new string([.. chars]);
         return n;
     }
 
     public static string T(string? s)
     {
+        string result;
+        Action<string>? log;
+        string? message = null;
+        lock (Gate)
+        {
+            log = _log;
+            result = Translate(s, ref log, ref message);
+        }
+        if (log is not null && message is not null) log(message);
+        return result;
+    }
+
+    static string Translate(string? s, ref Action<string>? log, ref string? message)
+    {
         if (s is null) return "";
-        if (Code == English || s.Length == 0) return s;
+        if (_code == English || s.Length == 0) return s;
         if (_memo.TryGetValue(s, out var hit)) return hit;
         if (_memo.Count > 40000) _memo.Clear();
         string res;
-        int id = s.IndexOf("##", StringComparison.Ordinal);   // ImGui ids stay as they are
-        if (id >= 0) res = (id > 0 ? T(s[..id]) : "") + s[id..];
+        int id = _imguiIds ? s.IndexOf("##", StringComparison.Ordinal) : -1;   // ImGui ids stay as they are
+        if (id >= 0) res = (id > 0 ? Translate(s[..id], ref log, ref message) : "") + s[id..];
         else
         {
             res = Line(s, 0) ?? s;
             if (NeedsWords(res) && _missed.Add(s) && _missed.Count < 2000)
-                Log?.Invoke($"lang miss{(ReferenceEquals(res, s) ? "" : " (part)")}: {s.Replace("\n", "\\n")}");
+            {
+                log = _log;
+                message = $"lang miss{(ReferenceEquals(res, s) ? "" : " (part)")}: {s.Replace("\n", "\\n")}";
+            }
         }
         _memo[s] = res;
         return res;
@@ -131,26 +196,29 @@ public static class NecropolisText
     static string? Core(string s, int depth)
     {
         if (_exact.TryGetValue(s, out var t)) return t;
-        bool upper = s.Any(char.IsLetter) && !s.Any(char.IsLower), capped = char.IsUpper(s[0]);
-        if (_folded.TryGetValue(s.ToLowerInvariant(), out t)) return upper ? t.ToUpperInvariant() : capped ? Cap(t) : t;
+        bool capped = char.IsUpper(s[0]);
+        if (_folded.TryGetValue(s.ToLowerInvariant(), out t))
+            return capped && t.Length > 0 && char.IsLower(t[0]) ? Cap(t) : t;
         foreach (var p in _pats)
         {
             if (s.IndexOf(p.Chunk, StringComparison.OrdinalIgnoreCase) < 0) continue;
-            var m = p.Re.Match(s);
+            Match m;
+            try { m = p.Re.Match(s); }
+            catch (RegexMatchTimeoutException) { continue; }
             if (!m.Success) continue;
             // A value never spans a line break or a "label: value" join: that match is the wrong pattern.
             bool joined = false;
-            for (int i = 0; i < 10 && !joined; i++) { var g = m.Groups["a" + i]; joined = g.Success && (g.Value.Contains(": ") || g.Value.Contains('\n')); }
+            for (int i = 0; i <= p.MaxArg && !joined; i++) { var g = m.Groups["a" + i]; joined = g.Success && (g.Value.Contains(": ") || g.Value.Contains('\n')); }
             if (joined) continue;
-            var args = new object[10];
-            for (int i = 0; i < 10; i++)
+            var args = new object[p.MaxArg + 1];
+            for (int i = 0; i <= p.MaxArg; i++)
             {
                 var g = m.Groups["a" + i];
                 args[i] = g.Success ? Arg(g.Value, depth) : "";
             }
             string r;
-            try { r = string.Format(p.To, args); } catch (FormatException) { continue; }
-            return upper ? r.ToUpperInvariant() : capped && r.Length > 0 && char.IsLower(r[0]) ? Cap(r) : r;
+            try { r = string.Format(CultureInfo.InvariantCulture, p.To, args); } catch (FormatException) { continue; }
+            return capped && r.Length > 0 && char.IsLower(r[0]) ? Cap(r) : r;
         }
         // A joined line: translate its parts.
         foreach (var sep in Seps)
@@ -175,7 +243,4 @@ public static class NecropolisText
     }
 
     public static string Cap(string t) => t.Length > 0 ? char.ToUpperInvariant(t[0]) + t[1..] : t;
-
-    /// <summary>Translate a template built with <see cref="string.Format(string, object?[])"/> style placeholders.</summary>
-    public static string F(string enTemplate, params object?[] args) => T(string.Format(System.Globalization.CultureInfo.InvariantCulture, enTemplate, args));
 }

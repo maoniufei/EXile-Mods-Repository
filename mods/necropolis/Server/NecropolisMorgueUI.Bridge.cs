@@ -85,6 +85,9 @@ public sealed partial class NecropolisMorgueUI
             if (req is null || !ValidateBridgeCaller(player))
                 return;
 
+            if (req.ClientCanRenderChinese is bool canRenderZh)
+                _clientCanRenderChinese[player] = canRenderZh ? (byte)1 : (byte)0;
+
             if (req.ArchetypeOverride is not null)
             {
                 if (!TryNormalizeArchetype(req.ArchetypeOverride, NecropolisCatalog.Current, out string validArch))
@@ -559,9 +562,10 @@ public sealed partial class NecropolisMorgueUI
                 ownedCount = lockerCounts.GetValueOrDefault(key);
             }
 
+            bool zh = UseChinese(player);
             string tag = ResolveShortTag(c.CraftingModId, rawMod);
             string summary = FormatCompactToastSummary(c, rawMod);
-            string? summaryZh = NecropolisText.On ? FormatCompactToastSummaryZh(c, FormatModTextZh(c, catalog)) : null;
+            string? summaryZh = zh ? FormatCompactToastSummaryZh(c, FormatModTextZh(c, catalog)) : null;
             await _bridge!.TrySendAsync(
                 player,
                 new CoffinToastMsg(c.CorpseLevel, c.CorpseType, tag, summary, isDeleted, ownedCount, summaryZh),
@@ -629,7 +633,7 @@ public sealed partial class NecropolisMorgueUI
     {
         string id = data.CraftingModId;
         if (id.Equals("ModCondensing", StringComparison.OrdinalIgnoreCase))
-            return "词缀等阶";
+            return string.IsNullOrWhiteSpace(rawZh) ? "词缀等阶" : rawZh;
         if (id.StartsWith("More", StringComparison.OrdinalIgnoreCase) && id.Contains("ModWeighting", StringComparison.OrdinalIgnoreCase))
             return $"{NecropolisZh.TagNameForShortTag(data.CraftingModId)}词缀权重";
         if (id.StartsWith("Rarer", StringComparison.OrdinalIgnoreCase) && id.Contains("ModWeighting", StringComparison.OrdinalIgnoreCase))
@@ -665,6 +669,7 @@ public sealed partial class NecropolisMorgueUI
 
         var catalog = NecropolisCatalog.Current;
         var itemsCatalog = global::Game.ItemsFor(player);
+        bool zh = UseChinese(player);
         string selectedArch = _selectedArchetype.GetValueOrDefault(player, "Auto");
         string? archOverride = NormalizeArchetypeOverride(selectedArch);
 
@@ -680,7 +685,7 @@ public sealed partial class NecropolisMorgueUI
                 ModText: FormatModText(entry.Data, catalog),
                 MonsterName: FormatMonsterName(entry.Data.MonsterVarietyId),
                 IsAdjacencyBuffer: IsAdjacencyBuffer(entry.Data, catalog),
-                ModTextZh: NecropolisText.On ? FormatModTextZh(entry.Data, catalog) : null));
+                ModTextZh: zh ? FormatModTextZh(entry.Data, catalog) : null));
         }
 
         var graves = _service.GetGraves(player);
@@ -704,13 +709,12 @@ public sealed partial class NecropolisMorgueUI
                 ModText: FormatModText(data, catalog),
                 MonsterName: FormatMonsterName(data.MonsterVarietyId),
                 EffectMultiplier: multiplierBySlot.GetValueOrDefault(slotId, 1.0),
-                ModTextZh: NecropolisText.On ? FormatModTextZh(data, catalog) : null));
+                ModTextZh: zh ? FormatModTextZh(data, catalog) : null));
         }
 
         MorguePreviewDto? previewDto = null;
         if (summary is not null)
         {
-            bool zh = NecropolisText.On;
             var topBaseDtos = topBases
                 .Select(b => new MorgueBasePreviewDto(zh ? NecropolisZh.BaseName(b.BaseType) : b.BaseType.Name, b.ProbabilityPct))
                 .ToList();
@@ -817,16 +821,16 @@ public sealed partial class NecropolisMorgueUI
         {
             var bt = itemsCatalog.ByHash(entry.Item.TypeHash);
             string baseName = bt is null
-                ? (NecropolisText.On ? "物品" : "Item")
-                : (NecropolisText.On ? NecropolisZh.BaseName(bt) : bt.Name);
-            string itemClass = FormatItemClass(bt?.Class ?? "");
+                ? (zh ? "物品" : "Item")
+                : (zh ? NecropolisZh.BaseName(bt) : bt.Name);
+            string itemClass = FormatItemClass(bt?.Class ?? "", zh);
             string itemName = !string.IsNullOrWhiteSpace(entry.Item.CustomName) ? entry.Item.CustomName : baseName;
             var mods = new List<string>(entry.Item.Mods.Count);
             int explicitIdx = 0;
             foreach (var m in entry.Item.Mods)
             {
                 bool isFractured = m.Section == ModSection.Explicit && explicitIdx++ < entry.Item.FracturedCount;
-                mods.Add(NecropolisModFormatter.FormatItemMod(m, itemsCatalog.Mods, isFractured));
+                mods.Add(NecropolisModFormatter.FormatItemMod(m, itemsCatalog.Mods, isFractured, zh));
             }
 
             trayDtos.Add(new MorgueTrayItemDto(
@@ -864,7 +868,7 @@ public sealed partial class NecropolisMorgueUI
             RewardTray: trayDtos,
             SelectedArchetype: selectedArch,
             AvailableArchetypes: archetypes,
-            StatusToast: toast is null ? null : NecropolisText.T(toast),
+            StatusToast: toast is null ? null : (zh ? NecropolisText.T(toast) : toast),
             InventoryCoffinCount: invCount,
             IsInHideout: isInHideout,
             AutoCollectEnabled: preferences.AutoCollect,
@@ -875,7 +879,8 @@ public sealed partial class NecropolisMorgueUI
             AdjacencyEffectMultiplier: _service.GetAdjacencyEffectMultiplier(),
             AutoDeleteMinItemLevel: autoDeleteMinLevel,
             Simulation: simulationDto,
-            Language: NecropolisText.On ? NecropolisText.Chinese : NecropolisText.English);
+            Language: NecropolisText.On ? NecropolisText.Chinese : NecropolisText.English,
+            DisplayLanguage: zh ? NecropolisText.Chinese : NecropolisText.English);
 
         await _bridge!.TrySendAsync(player, msg, NecropolisProtocol.MsgMorgueState);
     }
@@ -986,11 +991,11 @@ public sealed partial class NecropolisMorgueUI
             || data.CraftingModId.Contains("ColumnEffect", StringComparison.OrdinalIgnoreCase);
     }
 
-    static string FormatItemClass(string rawClass)
+    static string FormatItemClass(string rawClass, bool zh)
     {
         if (string.IsNullOrWhiteSpace(rawClass))
             return "";
-        if (NecropolisText.On && NecropolisZh.ItemClass(rawClass, "") is { Length: > 0 } zhClass)
+        if (zh && NecropolisZh.ItemClass(rawClass, "") is { Length: > 0 } zhClass)
             return zhClass;
         return rawClass switch
         {
@@ -1043,7 +1048,7 @@ public sealed partial class NecropolisMorgueUI
             }
             parts.Add(NecropolisZh.Humanize(statId, st.Value) ?? HumanizeStat(statId, st.Value));
         }
-        return string.Join("; ", parts);
+        return string.Join("；", parts);
     }
 
     internal static string FormatStatsText(IReadOnlyList<NecropolisStatValue> stats, string modId, NecropolisCatalogSnapshot catalog)
@@ -1066,8 +1071,6 @@ public sealed partial class NecropolisMorgueUI
 
     static string HumanizeStat(string statId, int value)
     {
-        if (NecropolisText.On && NecropolisZh.Humanize(statId, value) is { Length: > 0 } zh)
-            return zh;
         if (statId.Equals("necropolis_mod_condensing_%", StringComparison.OrdinalIgnoreCase))
             return $"+{value} to Modifier Tier Rating";
 
