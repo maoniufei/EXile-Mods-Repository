@@ -1523,6 +1523,29 @@ public sealed class ServerBridgeLite<TClient> : IDisposable where TClient : clas
         bool isChatFallback,
         CancellationToken cancellationToken)
     {
+        long started = System.Diagnostics.Stopwatch.GetTimestamp();
+        bool handled = false;
+        try
+        {
+            handled = await DispatchIncomingEnvelopeCoreAsync(client, state, envelope, rawEnvelopeBytes, isChatFallback, cancellationToken).ConfigureAwait(false);
+            return handled;
+        }
+        finally
+        {
+            double ms = System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+            if (ms >= 50)
+                Console.WriteLine($"[necropolis-perf] {envelope.MessageType} handled={handled} took {ms:0} ms (payload {envelope.PayloadJson.Length})");
+        }
+    }
+
+    private async Task<bool> DispatchIncomingEnvelopeCoreAsync(
+        TClient client,
+        ClientState state,
+        LiteEnvelope envelope,
+        byte[] rawEnvelopeBytes,
+        bool isChatFallback,
+        CancellationToken cancellationToken)
+    {
         if (string.Equals(envelope.Channel, LiteWireCodec.SystemChannel, StringComparison.OrdinalIgnoreCase) &&
             string.Equals(envelope.MessageType, LiteWireCodec.ClientHandshakeType, StringComparison.Ordinal))
         {
