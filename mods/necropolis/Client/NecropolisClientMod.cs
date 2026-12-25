@@ -216,22 +216,20 @@ public sealed class NecropolisClientMod : IClientMod
     int _modTypeFilterIndex;
     string _moreFilterTag = "All";
 
-    // Windows IME bridge for the search boxes: LECE's overlay does not forward WM_IME_*
-    // to ImGui.  The game-thread frame poll reads the IME composition/result and sends
-    // committed text through OverlaySyntheticInputKind.Char (the same WM_CHAR path that
-    // typing and Ctrl+V already use).  0 = no search box focused, 1 = locker search,
-    // 2 = auto-delete tag search, 3 = delete tag search.
+    // Windows IME support for the search boxes.  LECE's overlay WndProc handles WM_CHAR
+    // but passes WM_IME_* to the game's WndProc; the game window however has no IMM
+    // context (and can detach it), so the IME never starts.  Ensure an IME context on
+    // the window thread; Windows then delivers the result through WM_IME_CHAR ->
+    // DefWindowProc -> WM_CHAR, which LECE's existing handler feeds to ImGui.
+    // Do not inject the result a second time via SendSyntheticInput(Char).
+    // 0 = no search box focused, 1 = locker search, 2 = auto-delete tag search, 3 = delete tag search.
     int _imeField;
     long _imeFocusTicks;
     string _imePreviousComposition = string.Empty;
-    string _imeLastResult = string.Empty;
     string _imeObservedResult = string.Empty;
-    string _imePendingChars = string.Empty;
-    bool _imeAwaitingResult;
     bool _imePlaceAttempted;
     bool _imePlacePendingLogged;
     bool _imeAnchorValid;
-    bool _imeSendWarned;
     int _imeAnchorX;
     int _imeAnchorY;
     nint _imeContextHwnd;
@@ -248,7 +246,6 @@ public sealed class NecropolisClientMod : IClientMod
     // Quick Deposit (Paint) & Drag-and-Drop state
     MorgueLockerItemDto? _draggingLockerItem;
     bool _isPaintingGraves;
-    bool _isLmbDown;
     int _hudPressedButton;   // 0 = none, 1 = open, 2 = claim; handled on down, its up is swallowed
     bool _wasLmbDown;
     bool _suppressDragDropUntilLmbUp;
@@ -688,26 +685,10 @@ public sealed class NecropolisClientMod : IClientMod
     }
 
     void DrawHubTabLocalized(IOverlayDraw ui) => DrawLocalized(ui, DrawHubTab);
-
-    void DrawMorgueWindowLocalized(IOverlayDraw ui)
-    {
-        FlushPendingIme(1);
-        DrawLocalized(ui, DrawMorgueWindow, warmGlyphs: _open);
-    }
-
+    void DrawMorgueWindowLocalized(IOverlayDraw ui) => DrawLocalized(ui, DrawMorgueWindow, warmGlyphs: _open);
     void DrawCoffinToastLocalized(IOverlayDraw ui) => DrawLocalized(ui, DrawCoffinToast, warmGlyphs: HasCoffinToasts());
-
-    void DrawAutoDeleteFilterWindowLocalized(IOverlayDraw ui)
-    {
-        FlushPendingIme(2);
-        DrawLocalized(ui, DrawAutoDeleteFilterWindow, warmGlyphs: _showAutoDeleteFilterWindow);
-    }
-
-    void DrawDeleteCoffinsWindowLocalized(IOverlayDraw ui)
-    {
-        FlushPendingIme(3);
-        DrawLocalized(ui, DrawDeleteCoffinsWindow, warmGlyphs: _showDeleteCoffinsWindow);
-    }
+    void DrawAutoDeleteFilterWindowLocalized(IOverlayDraw ui) => DrawLocalized(ui, DrawAutoDeleteFilterWindow, warmGlyphs: _showAutoDeleteFilterWindow);
+    void DrawDeleteCoffinsWindowLocalized(IOverlayDraw ui) => DrawLocalized(ui, DrawDeleteCoffinsWindow, warmGlyphs: _showDeleteCoffinsWindow);
 
     bool HasCoffinToasts()
     {
@@ -950,14 +931,10 @@ public sealed class NecropolisClientMod : IClientMod
         _imeField = 0;
         _imeFocusTicks = 0;
         _imePreviousComposition = string.Empty;
-        _imeAwaitingResult = false;
-        _imeLastResult = string.Empty;
         _imeObservedResult = string.Empty;
-        _imePendingChars = string.Empty;
         _imePlaceAttempted = false;
         _imePlacePendingLogged = false;
         _imeAnchorValid = false;
-        _imeSendWarned = false;
         _imeAnchorX = 0;
         _imeAnchorY = 0;
     }
@@ -1034,36 +1011,9 @@ public sealed class NecropolisClientMod : IClientMod
 
         bool traceChanged = composition != _imePreviousComposition || result != _imeObservedResult;
         if (_imeTrace && traceChanged)
-            ctx.Logger.Info($"necropolis IME trace: compLen={composition.Length} resultLen={result.Length} awaiting={_imeAwaitingResult} field={_imeField}");
+            ctx.Logger.Info($"necropolis IME trace: compLen={composition.Length} resultLen={result.Length} field={_imeField}");
+        _imePreviousComposition = composition;
         _imeObservedResult = result;
-
-        if (composition.Length != 0)
-        {
-            if (_imePreviousComposition.Length == 0)
-                _imeAwaitingResult = true;
-            _imePreviousComposition = composition;
-            return;
-        }
-
-        _imePreviousComposition = string.Empty;
-        if (_imeAwaitingResult)
-        {
-            if (result.Length == 0)
-                return;
-            _imeAwaitingResult = false;
-            _imeLastResult = result;
-            QueueImeText(result);
-            if (_imeTrace)
-                ctx.Logger.Info($"necropolis IME: commit after composition, {result.Length} chars");
-            return;
-        }
-        if (result.Length != 0 && result != _imeLastResult)
-        {
-            _imeLastResult = result;
-            QueueImeText(result);
-            if (_imeTrace)
-                ctx.Logger.Info($"necropolis IME: direct commit, {result.Length} chars");
-        }
     }
 
     void RestoreImeContext()
@@ -1073,62 +1023,6 @@ public sealed class NecropolisClientMod : IClientMod
         _imeContextHwnd = 0;
         _imeOwnContext = 0;
         _imePreviousContext = 0;
-    }
-
-    void QueueImeText(string text)
-    {
-        if (string.IsNullOrEmpty(text))
-            return;
-        int limit = _imeField == 1 ? 96 : 64;
-        int existing = _imeField switch
-        {
-            1 => _searchQuery.Length,
-            2 => _autoDeleteSearch.Length,
-            3 => _deleteSearch.Length,
-            _ => 0,
-        };
-        int room = limit - existing - _imePendingChars.Length;
-        if (room <= 0)
-            return;
-        if (text.Length > room)
-            text = text[..room];
-        _imePendingChars += text;
-    }
-
-    void FlushPendingIme(int field)
-    {
-        if (_unloading || _imeField != field || _imePendingChars.Length == 0)
-            return;
-        if (_ctx is not { } ctx)
-        {
-            _imePendingChars = string.Empty;
-            return;
-        }
-
-        string pending = _imePendingChars;
-        _imePendingChars = string.Empty;
-        for (int i = 0; i < pending.Length; i++)
-        {
-            uint codePoint;
-            if (char.IsHighSurrogate(pending[i]) && i + 1 < pending.Length && char.IsLowSurrogate(pending[i + 1]))
-            {
-                codePoint = (uint)char.ConvertToUtf32(pending[i], pending[i + 1]);
-                i++;
-            }
-            else if (char.IsSurrogate(pending[i]))
-            {
-                continue;
-            }
-            else
-            {
-                codePoint = pending[i];
-            }
-            if (!ctx.Game.Overlay.SendSyntheticInput(OverlaySyntheticInputKind.Char, codePoint) && !_imeSendWarned)
-            {
-                _imeSendWarned = true;
-                _ctx?.Logger.Warn("necropolis IME: the overlay rejected a synthetic character; committed IME text was dropped.");
-            }
-        }
     }
 
     void HideHudQuickButtons()
@@ -1590,18 +1484,8 @@ public sealed class NecropolisClientMod : IClientMod
     {
         _mouseX = e.X;
         _mouseY = e.Y;
-        if (e.Button == MouseButton.Left)
-        {
-            if (e.Kind == InputEventKind.Down)
-            {
-                _isLmbDown = true;
-                _hudPressedButton = 0;
-            }
-            else if (e.Kind == InputEventKind.Up)
-            {
-                _isLmbDown = false;
-            }
-        }
+        if (e.Button == MouseButton.Left && e.Kind == InputEventKind.Down)
+            _hudPressedButton = 0;
 
         if (e.Kind == InputEventKind.Up && e.Button == MouseButton.Left && _hudPressedButton != 0)
         {
@@ -1626,6 +1510,10 @@ public sealed class NecropolisClientMod : IClientMod
                 && TryHitHudQuickButton(e.X, e.Y, out bool claimDown))
             {
                 _hudPressedButton = claimDown ? 2 : 1;
+                // LECE does not call mod mouse handlers for the Up of a handled Down.
+                // Suppress row-drag until the real button is released instead of
+                // tracking that Up with our own flag (which would stay true forever).
+                _suppressDragDropUntilLmbUp = true;
                 e.Handled = true;
                 if (claimDown) OnHudClaimClicked();
                 else OnHudOpenClicked();
@@ -1684,7 +1572,7 @@ public sealed class NecropolisClientMod : IClientMod
         if (!anyOpen)
             return false;
 
-        if (_draggingLockerItem is not null || _isPaintingGraves || _isLmbDown)
+        if (_draggingLockerItem is not null || _isPaintingGraves || _ctx?.Game.Input.IsMouseButtonDown(MouseButton.Left) == true)
             _suppressDragDropUntilLmbUp = true;
 
         _open = false;
@@ -1962,7 +1850,7 @@ public sealed class NecropolisClientMod : IClientMod
             return;
         }
 
-        if (_suppressDragDropUntilLmbUp && !_isLmbDown && !_ctx.Game.Input.IsMouseButtonDown(MouseButton.Left))
+        if (_suppressDragDropUntilLmbUp && _ctx?.Game.Input.IsMouseButtonDown(MouseButton.Left) != true)
             _suppressDragDropUntilLmbUp = false;
 
         MorgueStateSyncMsg snap;
@@ -2616,7 +2504,7 @@ public sealed class NecropolisClientMod : IClientMod
                     }
                 }
 
-                bool sbLmbDown = !_suppressDragDropUntilLmbUp && (_isLmbDown || (_ctx?.Game.Input.IsMouseButtonDown(MouseButton.Left) == true));
+                bool sbLmbDown = !_suppressDragDropUntilLmbUp && _ctx?.Game.Input.IsMouseButtonDown(MouseButton.Left) == true;
                 if (sbLmbDown && _draggingLockerItem is null && (ui.IsItemActive() || ui.IsItemHovered()))
                     _draggingLockerItem = c;
 
@@ -3155,7 +3043,7 @@ public sealed class NecropolisClientMod : IClientMod
 
         var canvas = ui.BeginCanvas("necro_graveyard_canvas", canvasW, canvasH, OverlayColors.Rgba(10, 10, 14));
 
-        bool lmbDown = !_suppressDragDropUntilLmbUp && (_isLmbDown || canvas.IsDragging || (_ctx?.Game.Input.IsMouseButtonDown(MouseButton.Left) == true));
+        bool lmbDown = !_suppressDragDropUntilLmbUp && (canvas.IsDragging || _ctx?.Game.Input.IsMouseButtonDown(MouseButton.Left) == true);
         if (!lmbDown)
         {
             _isPaintingGraves = false;
@@ -4115,7 +4003,6 @@ public sealed class NecropolisClientMod : IClientMod
     {
         _draggingLockerItem = null;
         _isPaintingGraves = false;
-        _isLmbDown = false;
         _wasLmbDown = false;
         _hoveredSlotId = -1;
         _paintedSlotsThisDrag.Clear();
