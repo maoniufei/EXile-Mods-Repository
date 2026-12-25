@@ -689,11 +689,7 @@ public sealed partial class NecropolisMorgueUI
         }
 
         var graves = _service.GetGraves(player);
-        long previewStarted = System.Diagnostics.Stopwatch.GetTimestamp();
         var (summary, topBases) = _service.ComputePreview(player, archOverride);
-        double previewMs = System.Diagnostics.Stopwatch.GetElapsedTime(previewStarted).TotalMilliseconds;
-        if (previewMs >= 30)
-            Console.WriteLine($"[necropolis-perf] ComputePreview {previewMs:0} ms (includeSimulation={includeSimulation})");
 
         var multiplierBySlot = new Dictionary<int, double>();
         if (summary is not null)
