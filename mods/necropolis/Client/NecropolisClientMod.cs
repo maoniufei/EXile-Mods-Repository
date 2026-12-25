@@ -237,7 +237,6 @@ public sealed class NecropolisClientMod : IClientMod
     nint _imeContextHwnd;
     nint _imeOwnContext;
     nint _imePreviousContext;
-    bool _imeContextChecked;
     readonly bool _imeTrace = Environment.GetEnvironmentVariable("NECROPOLIS_IME_TRACE") == "1";
     long _selectedLockerId;
     CoffinStackKey? _selectedStackKey;
@@ -1010,22 +1009,6 @@ public sealed class NecropolisClientMod : IClientMod
         {
             RestoreImeContext();
             _imeContextHwnd = hwnd;
-            _imeContextChecked = false;
-        }
-        if (!_imeContextChecked)
-        {
-            _imeContextChecked = true;
-            if (NecropolisIme.TryEnsureContext(hwnd, out nint ownContext, out nint previousContext))
-            {
-                _imeOwnContext = ownContext;
-                _imePreviousContext = previousContext;
-                if (_imeTrace)
-                    ctx.Logger.Info($"necropolis IME: context ready (created={ownContext != 0})");
-            }
-            else if (_imeTrace)
-            {
-                ctx.Logger.Info("necropolis IME: ImmGetContext/ImmCreateContext/ImmAssociateContext failed");
-            }
         }
 
         if (!_imePlaceAttempted && _imeAnchorValid)
@@ -1039,7 +1022,15 @@ public sealed class NecropolisClientMod : IClientMod
         }
 
         if (!NecropolisIme.TryRead(hwnd, out string composition, out string result))
-            return;
+        {
+            bool hadOwnContext = _imeOwnContext != 0;
+            if (!NecropolisIme.TryEnsureContext(hwnd, ref _imeOwnContext, ref _imePreviousContext))
+                return;
+            if (_imeTrace)
+                ctx.Logger.Info($"necropolis IME: context ready (own={_imeOwnContext != 0}, reused={hadOwnContext && _imeOwnContext != 0})");
+            if (!NecropolisIme.TryRead(hwnd, out composition, out result))
+                return;
+        }
 
         bool traceChanged = composition != _imePreviousComposition || result != _imeObservedResult;
         if (_imeTrace && traceChanged)
@@ -1082,7 +1073,6 @@ public sealed class NecropolisClientMod : IClientMod
         _imeContextHwnd = 0;
         _imeOwnContext = 0;
         _imePreviousContext = 0;
-        _imeContextChecked = false;
     }
 
     void QueueImeText(string text)
@@ -1684,6 +1674,12 @@ public sealed class NecropolisClientMod : IClientMod
 
     bool CloseAllWindowsFromEscape()
     {
+        // Escape in a text field only ends/cancels the edit.  LECE emits its overlay
+        // Escape shortcut in addition to the key event, so without this guard the
+        // morgue window closed while the user was still editing a search query.
+        if (IsTextInputActiveForEscape())
+            return false;
+
         bool anyOpen = _open || _showAutoDeleteFilterWindow || _showDeleteCoffinsWindow;
         if (!anyOpen)
             return false;
@@ -1698,6 +1694,25 @@ public sealed class NecropolisClientMod : IClientMod
         FlushPendingAutoDeleteSync();
         ResetDragAndPaintState();
         return true;
+    }
+
+    bool IsTextInputActiveForEscape()
+    {
+        if (_unloading || _ctx is not { } ctx)
+            return false;
+        if (_imeField != 0)
+            return true;
+        try
+        {
+            if (ctx.Game.Input.IsTextInputFocused)
+                return true;
+            if (ctx.Game.Overlay.GetState().WantTextInput)
+                return true;
+        }
+        catch
+        {
+        }
+        return false;
     }
 
     void RequestState(string? archetypeOverride = null)

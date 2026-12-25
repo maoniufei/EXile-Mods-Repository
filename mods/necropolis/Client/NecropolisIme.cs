@@ -129,13 +129,12 @@ internal static class NecropolisIme
     /// Makes sure the game window has an IME context. The game appears to detach IME input
     /// (ImmGetContext returns NULL even on the window thread in the foreground), which blocks
     /// every IME from delivering composition to the window. Return an already present context
-    /// untouched; otherwise create one and associate it, remembering the previous association
-    /// so Unload can restore it.
+    /// untouched; otherwise associate our existing context again (the game can detach it after
+    /// a focus/area change), or create one and remember the previous association so Unload can
+    /// restore it.
     /// </summary>
-    public static bool TryEnsureContext(nint hwnd, out nint ownContext, out nint previousContext)
+    public static bool TryEnsureContext(nint hwnd, ref nint ownContext, ref nint previousContext)
     {
-        ownContext = 0;
-        previousContext = 0;
         if (!OperatingSystem.IsWindows() || hwnd == 0)
             return false;
         try
@@ -147,19 +146,24 @@ internal static class NecropolisIme
                 return true;
             }
 
-            nint created = ImmCreateContext();
-            if (created == 0)
+            bool createdNew = ownContext == 0;
+            nint candidate = createdNew ? ImmCreateContext() : ownContext;
+            if (candidate == 0)
                 return false;
-            nint previous = ImmAssociateContext(hwnd, created);
+            nint previous = ImmAssociateContext(hwnd, candidate);
             nint verify = ImmGetContext(hwnd);
             if (verify == 0)
             {
-                ImmDestroyContext(created);
+                if (createdNew)
+                    ImmDestroyContext(candidate);
                 return false;
             }
             ImmReleaseContext(hwnd, verify);
-            ownContext = created;
-            previousContext = previous;
+            if (createdNew)
+            {
+                ownContext = candidate;
+                previousContext = previous;
+            }
             return true;
         }
         catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
