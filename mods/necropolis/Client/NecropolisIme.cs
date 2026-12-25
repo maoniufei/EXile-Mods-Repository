@@ -71,6 +71,24 @@ internal static class NecropolisIme
     [DllImport("user32.dll", EntryPoint = "ScreenToClient", ExactSpelling = true)]
     static extern int ScreenToClient(nint hwnd, ref NativePoint point);
 
+    [DllImport("user32.dll", EntryPoint = "GetWindowThreadProcessId", ExactSpelling = true)]
+    static extern uint GetWindowThreadProcessId(nint hwnd, out uint processId);
+
+    [DllImport("kernel32.dll", EntryPoint = "GetCurrentThreadId", ExactSpelling = true)]
+    static extern uint GetCurrentThreadId();
+
+    /// <summary>Native ids for diagnostics: compare the calling thread with the window's owner thread.</summary>
+    public static bool TryGetThreadInfo(nint hwnd, out uint currentThreadId, out uint windowThreadId)
+    {
+        currentThreadId = 0;
+        windowThreadId = 0;
+        if (!OperatingSystem.IsWindows() || hwnd == 0)
+            return false;
+        currentThreadId = GetCurrentThreadId();
+        windowThreadId = GetWindowThreadProcessId(hwnd, out _);
+        return windowThreadId != 0;
+    }
+
     /// <summary>Reads the current composition and result strings; false when no IME context exists.</summary>
     public static bool TryRead(nint hwnd, out string composition, out string result)
     {

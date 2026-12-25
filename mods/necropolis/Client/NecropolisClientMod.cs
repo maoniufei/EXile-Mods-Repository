@@ -974,7 +974,12 @@ public sealed class NecropolisClientMod : IClientMod
                 _imeAnchorY = y;
             }
             if (_imeTrace && _ctx is { } ctx)
-                ctx.Logger.Info($"necropolis IME: field {field} focused, anchorValid={_imeAnchorValid} at {_imeAnchorX},{_imeAnchorY}");
+            {
+                string threadInfo = NecropolisIme.TryGetThreadInfo(hwnd, out uint currentTid, out uint windowTid)
+                    ? $" tid={currentTid} windowTid={windowTid}"
+                    : string.Empty;
+                ctx.Logger.Info($"necropolis IME: field {field} focused, hwnd=0x{(ulong)hwnd:X} anchorValid={_imeAnchorValid} at {_imeAnchorX},{_imeAnchorY}{threadInfo}");
+            }
         }
         _imeFocusTicks = Environment.TickCount64;
     }
