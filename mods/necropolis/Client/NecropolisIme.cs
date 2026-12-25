@@ -56,6 +56,15 @@ internal static class NecropolisIme
     [DllImport("imm32.dll", EntryPoint = "ImmReleaseContext", ExactSpelling = true)]
     static extern int ImmReleaseContext(nint hwnd, nint himc);
 
+    [DllImport("imm32.dll", EntryPoint = "ImmCreateContext", ExactSpelling = true)]
+    static extern nint ImmCreateContext();
+
+    [DllImport("imm32.dll", EntryPoint = "ImmAssociateContext", ExactSpelling = true)]
+    static extern nint ImmAssociateContext(nint hwnd, nint himc);
+
+    [DllImport("imm32.dll", EntryPoint = "ImmDestroyContext", ExactSpelling = true)]
+    static extern int ImmDestroyContext(nint himc);
+
     [DllImport("imm32.dll", EntryPoint = "ImmGetCompositionStringW", ExactSpelling = true, CharSet = CharSet.Unicode)]
     static extern int ImmGetCompositionString(nint himc, int index, [Out] char[]? buffer, int byteCount);
 
@@ -113,6 +122,69 @@ internal static class NecropolisIme
         finally
         {
             ImmReleaseContext(hwnd, himc);
+        }
+    }
+
+    /// <summary>
+    /// Makes sure the game window has an IME context. The game appears to detach IME input
+    /// (ImmGetContext returns NULL even on the window thread in the foreground), which blocks
+    /// every IME from delivering composition to the window. Return an already present context
+    /// untouched; otherwise create one and associate it, remembering the previous association
+    /// so Unload can restore it.
+    /// </summary>
+    public static bool TryEnsureContext(nint hwnd, out nint ownContext, out nint previousContext)
+    {
+        ownContext = 0;
+        previousContext = 0;
+        if (!OperatingSystem.IsWindows() || hwnd == 0)
+            return false;
+        try
+        {
+            nint existing = ImmGetContext(hwnd);
+            if (existing != 0)
+            {
+                ImmReleaseContext(hwnd, existing);
+                return true;
+            }
+
+            nint created = ImmCreateContext();
+            if (created == 0)
+                return false;
+            nint previous = ImmAssociateContext(hwnd, created);
+            nint verify = ImmGetContext(hwnd);
+            if (verify == 0)
+            {
+                ImmDestroyContext(created);
+                return false;
+            }
+            ImmReleaseContext(hwnd, verify);
+            ownContext = created;
+            previousContext = previous;
+            return true;
+        }
+        catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>Restores the IME association that existed before TryEnsureContext created one.</summary>
+    public static void RestoreContext(nint hwnd, nint ownContext, nint previousContext)
+    {
+        if (!OperatingSystem.IsWindows() || hwnd == 0 || ownContext == 0)
+            return;
+        try
+        {
+            nint current = ImmGetContext(hwnd);
+            bool ours = current == ownContext;
+            if (current != 0)
+                ImmReleaseContext(hwnd, current);
+            if (ours)
+                ImmAssociateContext(hwnd, previousContext);
+            ImmDestroyContext(ownContext);
+        }
+        catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
+        {
         }
     }
 

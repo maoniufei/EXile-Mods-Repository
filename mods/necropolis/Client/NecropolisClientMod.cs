@@ -234,6 +234,10 @@ public sealed class NecropolisClientMod : IClientMod
     bool _imeSendWarned;
     int _imeAnchorX;
     int _imeAnchorY;
+    nint _imeContextHwnd;
+    nint _imeOwnContext;
+    nint _imePreviousContext;
+    bool _imeContextChecked;
     readonly bool _imeTrace = Environment.GetEnvironmentVariable("NECROPOLIS_IME_TRACE") == "1";
     long _selectedLockerId;
     CoffinStackKey? _selectedStackKey;
@@ -715,6 +719,7 @@ public sealed class NecropolisClientMod : IClientMod
     {
         _unloading = true;
         ResetImeTracking();
+        RestoreImeContext();
         CloseHudQuickButtons();
         ClosePanelQuickButtons();
         _hubTab?.Dispose();
@@ -1001,6 +1006,28 @@ public sealed class NecropolisClientMod : IClientMod
             return;
         nint hwnd = unchecked((nint)(long)windowHandle);
 
+        if (_imeContextHwnd != hwnd)
+        {
+            RestoreImeContext();
+            _imeContextHwnd = hwnd;
+            _imeContextChecked = false;
+        }
+        if (!_imeContextChecked)
+        {
+            _imeContextChecked = true;
+            if (NecropolisIme.TryEnsureContext(hwnd, out nint ownContext, out nint previousContext))
+            {
+                _imeOwnContext = ownContext;
+                _imePreviousContext = previousContext;
+                if (_imeTrace)
+                    ctx.Logger.Info($"necropolis IME: context ready (created={ownContext != 0})");
+            }
+            else if (_imeTrace)
+            {
+                ctx.Logger.Info("necropolis IME: ImmGetContext/ImmCreateContext/ImmAssociateContext failed");
+            }
+        }
+
         if (!_imePlaceAttempted && _imeAnchorValid)
         {
             _imePlaceAttempted = NecropolisIme.TryPlace(hwnd, _imeAnchorX, _imeAnchorY);
@@ -1046,6 +1073,16 @@ public sealed class NecropolisClientMod : IClientMod
             if (_imeTrace)
                 ctx.Logger.Info($"necropolis IME: direct commit, {result.Length} chars");
         }
+    }
+
+    void RestoreImeContext()
+    {
+        if (_imeContextHwnd != 0 && _imeOwnContext != 0)
+            NecropolisIme.RestoreContext(_imeContextHwnd, _imeOwnContext, _imePreviousContext);
+        _imeContextHwnd = 0;
+        _imeOwnContext = 0;
+        _imePreviousContext = 0;
+        _imeContextChecked = false;
     }
 
     void QueueImeText(string text)
