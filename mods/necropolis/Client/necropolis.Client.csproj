@@ -50,7 +50,7 @@
 
     <!-- Compiled against LocalExile.Client.Sdk only (never copied: ClientModLoadContext unifies SDK from the host). -->
     <ProjectReference Include="$(_SdkProjectPath)" Condition="'$(_ClientSdk)' == 'project'" Private="false" />
-    <PackageReference Include="LocalExile.Client.Sdk" Version="1.6.0" Condition="'$(_ClientSdk)' == 'package'" ExcludeAssets="runtime" />
+    <PackageReference Include="LocalExile.Client.Sdk" Version="1.9.0" Condition="'$(_ClientSdk)' == 'package'" ExcludeAssets="runtime" />
     <Reference Include="LocalExile.Client.Sdk" Condition="'$(_ClientSdk)' == 'hostdll'">
       <HintPath>$(_ResolvedHostSdkPath)</HintPath>
       <Private>false</Private>

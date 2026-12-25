@@ -3,7 +3,7 @@
   "name": "Necropolis Craft & Coffins",
   "description": "Core Necropolis corpse-crafting in a 2D 64-plot Morgue & Coffin Locker UI with magnetic auto-collect and Undertaker Arimor.",
   "author": "sodaveins",
-  "version": "1.2.14",
+  "version": "1.2.15",
   "compatibleClientVersions": [
     "0.8.0-beta",
     "0.9.0-beta",
@@ -19,7 +19,7 @@
   "nativeClient": {
     "required": false,
     "depends": [],
-    "sdkVersionRange": ">=1.6.0 <2.0.0",
+    "sdkVersionRange": ">=1.9.0 <2.0.0",
     "supportedBuilds": [
       "3.29.3d",
       "3.29.3c"

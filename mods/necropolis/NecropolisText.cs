@@ -160,7 +160,7 @@ public static class NecropolisText
         else
         {
             res = Line(s, 0) ?? s;
-            if (NeedsWords(res) && _missed.Add(s) && _missed.Count < 2000)
+            if (NeedsWords(res) && _missed.Count < 2000 && _missed.Add(s))
             {
                 log = _log;
                 message = $"lang miss{(ReferenceEquals(res, s) ? "" : " (part)")}: {s.Replace("\n", "\\n")}";

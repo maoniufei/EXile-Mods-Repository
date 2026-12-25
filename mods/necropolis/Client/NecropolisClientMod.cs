@@ -6,7 +6,7 @@ using LocalExile.Client.Sdk.Engine;
 namespace Necropolis.Client;
 
 /// <summary>
-/// LECE 1.6.0 client-side 2D UI for Necropolis Morgue &amp; Coffin Locker.
+/// LECE 1.9.0 client-side 2D UI for Necropolis Morgue &amp; Coffin Locker.
 /// </summary>
 public sealed class NecropolisClientMod : IClientMod
 {
@@ -215,6 +215,26 @@ public sealed class NecropolisClientMod : IClientMod
     int _baseTagFilterIndex;
     int _modTypeFilterIndex;
     string _moreFilterTag = "All";
+
+    // Windows IME bridge for the search boxes: LECE's overlay does not forward WM_IME_*
+    // to ImGui.  The game-thread frame poll reads the IME composition/result and sends
+    // committed text through OverlaySyntheticInputKind.Char (the same WM_CHAR path that
+    // typing and Ctrl+V already use).  0 = no search box focused, 1 = locker search,
+    // 2 = auto-delete tag search, 3 = delete tag search.
+    int _imeField;
+    long _imeFocusTicks;
+    string _imePreviousComposition = string.Empty;
+    string _imeLastResult = string.Empty;
+    string _imeObservedResult = string.Empty;
+    string _imePendingChars = string.Empty;
+    bool _imeAwaitingResult;
+    bool _imePlaceAttempted;
+    bool _imePlacePendingLogged;
+    bool _imeAnchorValid;
+    bool _imeSendWarned;
+    int _imeAnchorX;
+    int _imeAnchorY;
+    readonly bool _imeTrace = Environment.GetEnvironmentVariable("NECROPOLIS_IME_TRACE") == "1";
     long _selectedLockerId;
     CoffinStackKey? _selectedStackKey;
     readonly HashSet<long> _selectedLockerIds = [];
@@ -665,10 +685,26 @@ public sealed class NecropolisClientMod : IClientMod
     }
 
     void DrawHubTabLocalized(IOverlayDraw ui) => DrawLocalized(ui, DrawHubTab);
-    void DrawMorgueWindowLocalized(IOverlayDraw ui) => DrawLocalized(ui, DrawMorgueWindow, warmGlyphs: _open);
+
+    void DrawMorgueWindowLocalized(IOverlayDraw ui)
+    {
+        FlushPendingIme(1);
+        DrawLocalized(ui, DrawMorgueWindow, warmGlyphs: _open);
+    }
+
     void DrawCoffinToastLocalized(IOverlayDraw ui) => DrawLocalized(ui, DrawCoffinToast, warmGlyphs: HasCoffinToasts());
-    void DrawAutoDeleteFilterWindowLocalized(IOverlayDraw ui) => DrawLocalized(ui, DrawAutoDeleteFilterWindow, warmGlyphs: _showAutoDeleteFilterWindow);
-    void DrawDeleteCoffinsWindowLocalized(IOverlayDraw ui) => DrawLocalized(ui, DrawDeleteCoffinsWindow, warmGlyphs: _showDeleteCoffinsWindow);
+
+    void DrawAutoDeleteFilterWindowLocalized(IOverlayDraw ui)
+    {
+        FlushPendingIme(2);
+        DrawLocalized(ui, DrawAutoDeleteFilterWindow, warmGlyphs: _showAutoDeleteFilterWindow);
+    }
+
+    void DrawDeleteCoffinsWindowLocalized(IOverlayDraw ui)
+    {
+        FlushPendingIme(3);
+        DrawLocalized(ui, DrawDeleteCoffinsWindow, warmGlyphs: _showDeleteCoffinsWindow);
+    }
 
     bool HasCoffinToasts()
     {
@@ -678,6 +714,7 @@ public sealed class NecropolisClientMod : IClientMod
     public void Unload()
     {
         _unloading = true;
+        ResetImeTracking();
         CloseHudQuickButtons();
         ClosePanelQuickButtons();
         _hubTab?.Dispose();
@@ -745,6 +782,7 @@ public sealed class NecropolisClientMod : IClientMod
     {
         // Local row IDs can be reused by the next account or league.
         _open = _showAutoDeleteFilterWindow = _showDeleteCoffinsWindow = false;
+        ResetImeTracking();
         _hasPendingAutoDeleteSync = false;
         _selectedLockerIds.Clear();
         _selectedLockerId = 0;
@@ -782,6 +820,7 @@ public sealed class NecropolisClientMod : IClientMod
     void OnFrame(float deltaSeconds)
     {
         if (_unloading || _ctx is not { } ctx) return;
+        PollSearchIme(ctx);
         if (_hudUiRetryDelay > 0f) _hudUiRetryDelay -= deltaSeconds;
         if (_panelQuickRetryDelay > 0f) _panelQuickRetryDelay -= deltaSeconds;
         if (!ctx.Game.Screens.IsInGame)
@@ -894,6 +933,170 @@ public sealed class NecropolisClientMod : IClientMod
             layoutOk = LayoutHudQuickButtons(hud, claimVisible);
         }
         if (!layoutOk) return;
+    }
+
+    // ---- Windows IME bridge for the search boxes ------------------------------------------
+    // LECE's overlay WndProc handles WM_CHAR/WM_UNICODE but not WM_IME_*, so an IME commit
+    // never reaches an ImGui InputText.  Polling the game window's IME context on the game
+    // thread and re-posting committed text as WM_CHAR through the public overlay API is the
+    // mod-only equivalent of typing: caret position, maxLength and normal editing keep working.
+
+    void ResetImeTracking()
+    {
+        _imeField = 0;
+        _imeFocusTicks = 0;
+        _imePreviousComposition = string.Empty;
+        _imeAwaitingResult = false;
+        _imeLastResult = string.Empty;
+        _imeObservedResult = string.Empty;
+        _imePendingChars = string.Empty;
+        _imePlaceAttempted = false;
+        _imePlacePendingLogged = false;
+        _imeAnchorValid = false;
+        _imeSendWarned = false;
+        _imeAnchorX = 0;
+        _imeAnchorY = 0;
+    }
+
+    void NoteImeField(IOverlayDraw ui, int field)
+    {
+        if (_unloading || field == 0 || !ui.IsItemActive())
+            return;
+        if (_imeField != field)
+        {
+            ResetImeTracking();
+            _imeField = field;
+            nint hwnd = unchecked((nint)(long)ui.State.WindowHandle);
+            if (NecropolisIme.TryGetCursorClientPosition(hwnd, out int x, out int y))
+            {
+                _imeAnchorValid = true;
+                _imeAnchorX = x;
+                _imeAnchorY = y;
+            }
+            if (_imeTrace && _ctx is { } ctx)
+                ctx.Logger.Info($"necropolis IME: field {field} focused, anchorValid={_imeAnchorValid} at {_imeAnchorX},{_imeAnchorY}");
+        }
+        _imeFocusTicks = Environment.TickCount64;
+    }
+
+    void PollSearchIme(IClientContext ctx)
+    {
+        if (_unloading || _imeField == 0)
+            return;
+        if (Environment.TickCount64 - _imeFocusTicks > 350)
+        {
+            ResetImeTracking();
+            return;
+        }
+        if (!OperatingSystem.IsWindows())
+            return;
+
+        ulong windowHandle = ctx.Game.Overlay.GetState().WindowHandle;
+        if (windowHandle == 0)
+            return;
+        nint hwnd = unchecked((nint)(long)windowHandle);
+
+        if (!_imePlaceAttempted && _imeAnchorValid)
+        {
+            _imePlaceAttempted = NecropolisIme.TryPlace(hwnd, _imeAnchorX, _imeAnchorY);
+            if (_imeTrace && (_imePlaceAttempted || !_imePlacePendingLogged))
+            {
+                ctx.Logger.Info($"necropolis IME: place anchor {(_imePlaceAttempted ? "ok" : "pending")} at {_imeAnchorX},{_imeAnchorY}");
+                _imePlacePendingLogged = !_imePlaceAttempted;
+            }
+        }
+
+        if (!NecropolisIme.TryRead(hwnd, out string composition, out string result))
+            return;
+
+        bool traceChanged = composition != _imePreviousComposition || result != _imeObservedResult;
+        if (_imeTrace && traceChanged)
+            ctx.Logger.Info($"necropolis IME trace: compLen={composition.Length} resultLen={result.Length} awaiting={_imeAwaitingResult} field={_imeField}");
+        _imeObservedResult = result;
+
+        if (composition.Length != 0)
+        {
+            if (_imePreviousComposition.Length == 0)
+                _imeAwaitingResult = true;
+            _imePreviousComposition = composition;
+            return;
+        }
+
+        _imePreviousComposition = string.Empty;
+        if (_imeAwaitingResult)
+        {
+            if (result.Length == 0)
+                return;
+            _imeAwaitingResult = false;
+            _imeLastResult = result;
+            QueueImeText(result);
+            if (_imeTrace)
+                ctx.Logger.Info($"necropolis IME: commit after composition, {result.Length} chars");
+            return;
+        }
+        if (result.Length != 0 && result != _imeLastResult)
+        {
+            _imeLastResult = result;
+            QueueImeText(result);
+            if (_imeTrace)
+                ctx.Logger.Info($"necropolis IME: direct commit, {result.Length} chars");
+        }
+    }
+
+    void QueueImeText(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+            return;
+        int limit = _imeField == 1 ? 96 : 64;
+        int existing = _imeField switch
+        {
+            1 => _searchQuery.Length,
+            2 => _autoDeleteSearch.Length,
+            3 => _deleteSearch.Length,
+            _ => 0,
+        };
+        int room = limit - existing - _imePendingChars.Length;
+        if (room <= 0)
+            return;
+        if (text.Length > room)
+            text = text[..room];
+        _imePendingChars += text;
+    }
+
+    void FlushPendingIme(int field)
+    {
+        if (_unloading || _imeField != field || _imePendingChars.Length == 0)
+            return;
+        if (_ctx is not { } ctx)
+        {
+            _imePendingChars = string.Empty;
+            return;
+        }
+
+        string pending = _imePendingChars;
+        _imePendingChars = string.Empty;
+        for (int i = 0; i < pending.Length; i++)
+        {
+            uint codePoint;
+            if (char.IsHighSurrogate(pending[i]) && i + 1 < pending.Length && char.IsLowSurrogate(pending[i + 1]))
+            {
+                codePoint = (uint)char.ConvertToUtf32(pending[i], pending[i + 1]);
+                i++;
+            }
+            else if (char.IsSurrogate(pending[i]))
+            {
+                continue;
+            }
+            else
+            {
+                codePoint = pending[i];
+            }
+            if (!ctx.Game.Overlay.SendSyntheticInput(OverlaySyntheticInputKind.Char, codePoint) && !_imeSendWarned)
+            {
+                _imeSendWarned = true;
+                _ctx?.Logger.Warn("necropolis IME: the overlay rejected a synthetic character; committed IME text was dropped.");
+            }
+        }
     }
 
     void HideHudQuickButtons()
@@ -2269,9 +2472,17 @@ public sealed class NecropolisClientMod : IClientMod
                 bool isDraggedSingle = !isMulti && _draggingLockerItem?.Id == c.Id;
                 if (isDraggedSingle)
                 {
-                    ui.BeginCanvas($"lk_ph_{c.Id}", availRowW, sideRowH, OverlayColors.Rgba(16, 15, 20, 170));
+                    // Keep the original canvas id while the dragged row is replaced by the
+                    // placeholder: ImGui's drag source is tied to that item id.  Using a new
+                    // id made BeginDragDropSource fail on every frame after the first, so the
+                    // live target/slot bonus preview disappeared while dragging.
+                    ui.BeginCanvas(stack.SidebarCanvasId, availRowW, sideRowH, OverlayColors.Rgba(16, 15, 20, 170));
                     ui.CanvasRect(0f, 0f, availRowW, sideRowH, OverlayColors.Rgba(92, 74, 52, 165), filled: false, thickness: 1f);
                     ui.EndCanvas();
+                    ui.BeginDragDropSource(OverlayDragDropFlags.None);
+                    ui.SetDragDropPayload("NECRO_COFFIN", BitConverter.GetBytes(c.Id));
+                    DrawDragPreviewTooltip(ui, c, _hoveredSlotId, _cachedBuriedMap, snap.AdjacencyEffectMultiplier, _dragBonusSourcesScratch);
+                    ui.EndDragDropSource();
                     continue;
                 }
 
@@ -2384,9 +2595,16 @@ public sealed class NecropolisClientMod : IClientMod
                         var item = stack.Items[k];
                         if (_draggingLockerItem?.Id == item.Id)
                         {
-                            ui.BeginCanvas($"lk_sub_ph_{item.Id}", subRowW, sideSubRowH, OverlayColors.Rgba(16, 15, 20, 170));
+                            // Same item id as the normal sub-row (see the single-row
+                            // placeholder above): this keeps the drag source and its live
+                            // adjacent-slot bonus tooltip alive every frame.
+                            ui.BeginCanvas($"lk_sub_row_{item.Id}", subRowW, sideSubRowH, OverlayColors.Rgba(16, 15, 20, 170));
                             ui.CanvasRect(0f, 0f, subRowW, sideSubRowH, OverlayColors.Rgba(92, 74, 52, 165), filled: false, thickness: 1f);
                             ui.EndCanvas();
+                            ui.BeginDragDropSource(OverlayDragDropFlags.None);
+                            ui.SetDragDropPayload("NECRO_COFFIN", BitConverter.GetBytes(item.Id));
+                            DrawDragPreviewTooltip(ui, item, _hoveredSlotId, _cachedBuriedMap, snap.AdjacencyEffectMultiplier, _dragBonusSourcesScratch);
+                            ui.EndDragDropSource();
                             continue;
                         }
 
@@ -2461,6 +2679,7 @@ public sealed class NecropolisClientMod : IClientMod
         // 1. Search bar
         ui.SetNextItemWidth(wrapW);
         ui.InputText("##necro_search", ref _searchQuery, hint: NecropolisText.T("Search mod or monster..."), maxLength: 96);
+        NoteImeField(ui, 1);
 
         bool hasMoreActive = _moreFilterTag != "All";
         string moreText = NecropolisText.T(_moreFiltersExpanded
@@ -3062,7 +3281,7 @@ public sealed class NecropolisClientMod : IClientMod
                 ui.SameLine(0f, 6f);
                 double dispMult = IsEffectScalableByNeighborBonus(g.ModId) ? g.EffectMultiplier : 1.0;
                 DrawModTextWithGreenBonus(ui, DisplayModText(g), dispMult, ttPastel);
-                bool isPureMeta = !IsEffectScalableByNeighborBonus(g.ModId) || IsCorpseEffectMetaLine(g.ModText);
+                bool isPureMeta = !IsEffectScalableByNeighborBonus(g.ModId) || IsCorpseEffectMetaText(g.ModText);
                 double shownMult = isPureMeta ? 1.0 : g.EffectMultiplier;
                 uint multCol = shownMult > 1.001 ? OverlayColors.Rgba(90, 245, 115) : OverlayColors.Muted;
                 ui.TextColored(multCol, NecropolisText.T(isPureMeta ? "Neighbor Effect Multiplier: N/A (Meta)" : $"Neighbor Effect Multiplier: x{shownMult:0.00}"));
@@ -3637,6 +3856,41 @@ public sealed class NecropolisClientMod : IClientMod
           line.Contains("Column", StringComparison.OrdinalIgnoreCase) ||
           line.Contains("Adjacent", StringComparison.OrdinalIgnoreCase)));
 
+    static (List<string> Segments, List<string> Separators) SplitModText(string modText)
+    {
+        var segments = new List<string>();
+        var separators = new List<string>();
+        int start = 0;
+        for (int i = 0; i < modText.Length;)
+        {
+            if (modText[i] == '；')
+            {
+                segments.Add(modText[start..i]);
+                separators.Add("；");
+                start = ++i;
+            }
+            else if (modText[i] == ';' && i + 1 < modText.Length && modText[i + 1] == ' ')
+            {
+                segments.Add(modText[start..i]);
+                separators.Add("; ");
+                i += 2;
+                start = i;
+            }
+            else
+            {
+                i++;
+            }
+        }
+        segments.Add(modText[start..]);
+        return (segments, separators);
+    }
+
+    static bool IsCorpseEffectMetaText(string modText)
+    {
+        var (segments, _) = SplitModText(modText);
+        return segments.Count > 0 && segments.All(IsCorpseEffectMetaLine);
+    }
+
     static void DrawDragPreviewTooltip(
         IOverlayDraw ui,
         MorgueLockerItemDto item,
@@ -3677,7 +3931,7 @@ public sealed class NecropolisClientMod : IClientMod
         }
 
         var (mult, bonusPct) = ComputeLiveDropMultiplier(item, targetSlotId, buriedMap, adjacencyEffectMultiplier, sourcesScratch);
-        bool isPureMeta = !IsEffectScalableByNeighborBonus(item.ModId) || IsCorpseEffectMetaLine(item.ModText);
+        bool isPureMeta = !IsEffectScalableByNeighborBonus(item.ModId) || IsCorpseEffectMetaText(item.ModText);
         double effectiveMult = isPureMeta ? 1.0 : mult;
         ui.TextColored(PoeGoldText, NecropolisText.T($"Target: Grave #{targetSlotId}"));
         if (!isPureMeta && bonusPct > 0.01 && effectiveMult > 1.001)
@@ -3690,6 +3944,14 @@ public sealed class NecropolisClientMod : IClientMod
 
         if (!isPureMeta && sourcesScratch.Count > 0 && effectiveMult > 1.001)
             ui.TextColored(OverlayColors.Rgba(125, 220, 140), NecropolisText.T($"Bonuses: {string.Join(", ", sourcesScratch)}"));
+
+        // The incoming bonus above is what this coffin receives.  A row/column or
+        // Adjacent <type> Corpse Effect coffin also boosts the graves that are
+        // already buried; the server applies those bonuses per grave, so show
+        // them too while the item is being dragged.
+        ComputeOutgoingBuriedBonuses(item, targetSlotId, buriedMap, adjacencyEffectMultiplier, sourcesScratch);
+        if (sourcesScratch.Count > 0)
+            ui.TextColored(OverlayColors.Rgba(125, 220, 140), NecropolisText.T($"Boosts buried: {string.Join(", ", sourcesScratch)}"));
     }
 
     static (double Multiplier, double BonusPct) ComputeLiveDropMultiplier(
@@ -3738,6 +4000,40 @@ public sealed class NecropolisClientMod : IClientMod
         return (mult, bonusPct);
     }
 
+    static void ComputeOutgoingBuriedBonuses(
+        MorgueLockerItemDto item,
+        int targetSlotId,
+        Dictionary<int, MorgueGraveDto> buriedMap,
+        double adjacencyEffectMultiplier,
+        List<string> destinations)
+    {
+        destinations.Clear();
+        double adjMult = double.IsFinite(adjacencyEffectMultiplier)
+            ? Math.Clamp(adjacencyEffectMultiplier, 0.5, 2.0)
+            : 1.0;
+        var targetNode = Slots[targetSlotId];
+        bool isRow = item.ModId.Contains("RowEffect", StringComparison.OrdinalIgnoreCase);
+        bool isColumn = item.ModId.Contains("ColumnEffect", StringComparison.OrdinalIgnoreCase);
+        bool isAdjacent = TryMatchAdjacentCorpseType(item.ModId, item.ModText, out string? adjacentType);
+        if (!isRow && !isColumn && !isAdjacent)
+            return;
+        if (!TryExtractFirstNumber(item.ModText, out double pct, out _))
+            return;
+        double scaled = pct * adjMult;
+
+        foreach (var g in buriedMap.Values)
+        {
+            var gNode = Slots[g.SlotId];
+            if (isRow && gNode.Y == targetNode.Y)
+                destinations.Add(NecropolisText.T($"+{scaled:0.#}% Row (#{g.SlotId})"));
+            else if (isColumn && gNode.X == targetNode.X)
+                destinations.Add(NecropolisText.T($"+{scaled:0.#}% Col (#{g.SlotId})"));
+            else if (isAdjacent && targetNode.AdjacentSlotIds.Contains(g.SlotId) &&
+                     string.Equals(g.CorpseType, adjacentType, StringComparison.OrdinalIgnoreCase))
+                destinations.Add(NecropolisText.T($"+{scaled:0.#}% Adj {adjacentType} (#{g.SlotId})"));
+        }
+    }
+
     void TryBuryNextSelectedInSlot(int slotId, List<MorgueLockerItemDto> locker)
     {
         long nextId = FindNextPaintLockerId(locker);
@@ -3775,16 +4071,17 @@ public sealed class NecropolisClientMod : IClientMod
         if (string.IsNullOrEmpty(modText))
             return;
 
-        if (modText.Contains("; ", StringComparison.Ordinal))
+        var (segments, separators) = SplitModText(modText);
+        if (segments.Count > 1)
         {
-            string[] segments = modText.Split("; ");
-            for (int i = 0; i < segments.Length; i++)
+            for (int i = 0; i < segments.Count; i++)
             {
                 if (i > 0)
                 {
+                    string separator = separators[i - 1];
                     ui.SameLine(0f, 0f);
-                    if (baseTextColor is { } sepCol) ui.TextColored(sepCol, "; ");
-                    else ui.Text("; ");
+                    if (baseTextColor is { } sepCol) ui.TextColored(sepCol, separator);
+                    else ui.Text(separator);
                     ui.SameLine(0f, 0f);
                 }
                 DrawModSegmentWithGreenBonus(ui, segments[i], IsCorpseEffectMetaLine(segments[i]) ? 1.0 : mult, baseTextColor);
@@ -4644,6 +4941,7 @@ public sealed class NecropolisClientMod : IClientMod
 
         ui.SetNextItemWidth(searchW);
         ui.InputText($"##{prefix}_search", ref searchQuery, hint: NecropolisText.T("Filter tags / sub-tags..."), maxLength: 64);
+        NoteImeField(ui, prefix switch { "autodel" => 2, "deltag" => 3, _ => 0 });
         ui.SameLine();
         if (ui.Button(clearRulesLabel, clearW, buttonH))
         {

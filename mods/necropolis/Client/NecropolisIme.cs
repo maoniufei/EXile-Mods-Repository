@@ -1,0 +1,169 @@
+using System.Runtime.InteropServices;
+
+namespace Necropolis.Client;
+
+/// <summary>
+/// Reads the Windows IME state of the game window for a focused necropolis search box.
+/// LECE feeds ImGui only from WM_CHAR / WM_UNICODE and lets WM_IME_* fall through to the
+/// game window procedure, so an IME commit never reaches an overlay InputText.  This local
+/// workaround polls the IME composition and result strings on the game thread (the owner
+/// thread of the window); committed text is then sent back through LECE's public
+/// <c>IOverlayDraw.SendSyntheticInput(OverlaySyntheticInputKind.Char)</c>.
+/// </summary>
+internal static class NecropolisIme
+{
+    const int GcsCompStr = 0x0008;
+    const int GcsResultStr = 0x0800;
+    const int CfsForcePosition = 0x0020;
+    const int CfsCandidatePos = 0x0001;
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct NativePoint
+    {
+        public int X;
+        public int Y;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct NativeRect
+    {
+        public int Left;
+        public int Top;
+        public int Right;
+        public int Bottom;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct CompositionForm
+    {
+        public int Style;
+        public NativePoint CurrentPos;
+        public NativeRect Area;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct CandidateForm
+    {
+        public int Index;
+        public int Style;
+        public NativePoint CurrentPos;
+        public NativeRect Area;
+    }
+
+    [DllImport("imm32.dll", EntryPoint = "ImmGetContext", ExactSpelling = true)]
+    static extern nint ImmGetContext(nint hwnd);
+
+    [DllImport("imm32.dll", EntryPoint = "ImmReleaseContext", ExactSpelling = true)]
+    static extern int ImmReleaseContext(nint hwnd, nint himc);
+
+    [DllImport("imm32.dll", EntryPoint = "ImmGetCompositionStringW", ExactSpelling = true, CharSet = CharSet.Unicode)]
+    static extern int ImmGetCompositionString(nint himc, int index, [Out] char[]? buffer, int byteCount);
+
+    [DllImport("imm32.dll", EntryPoint = "ImmSetCompositionWindow", ExactSpelling = true)]
+    static extern int ImmSetCompositionWindow(nint himc, ref CompositionForm form);
+
+    [DllImport("imm32.dll", EntryPoint = "ImmSetCandidateWindow", ExactSpelling = true)]
+    static extern int ImmSetCandidateWindow(nint himc, ref CandidateForm form);
+
+    [DllImport("user32.dll", EntryPoint = "GetCursorPos", ExactSpelling = true)]
+    static extern int GetCursorPos(out NativePoint point);
+
+    [DllImport("user32.dll", EntryPoint = "ScreenToClient", ExactSpelling = true)]
+    static extern int ScreenToClient(nint hwnd, ref NativePoint point);
+
+    /// <summary>Reads the current composition and result strings; false when no IME context exists.</summary>
+    public static bool TryRead(nint hwnd, out string composition, out string result)
+    {
+        composition = string.Empty;
+        result = string.Empty;
+        if (!OperatingSystem.IsWindows() || hwnd == 0)
+            return false;
+
+        nint himc = ImmGetContext(hwnd);
+        if (himc == 0)
+            return false;
+        try
+        {
+            composition = ReadString(himc, GcsCompStr);
+            result = ReadString(himc, GcsResultStr);
+            return true;
+        }
+        catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
+        {
+            return false;
+        }
+        finally
+        {
+            ImmReleaseContext(hwnd, himc);
+        }
+    }
+
+    static string ReadString(nint himc, int index)
+    {
+        int bytes = ImmGetCompositionString(himc, index, null, 0);
+        if (bytes <= 0)
+            return string.Empty;
+        var buffer = new char[(bytes + 1) / 2];
+        int copied = ImmGetCompositionString(himc, index, buffer, bytes);
+        return copied > 0 ? new string(buffer, 0, copied / 2) : string.Empty;
+    }
+
+    /// <summary>Places the IME composition and candidate windows at a client-pixel position.</summary>
+    public static bool TryPlace(nint hwnd, int x, int y)
+    {
+        if (!OperatingSystem.IsWindows() || hwnd == 0)
+            return false;
+
+        nint himc = ImmGetContext(hwnd);
+        if (himc == 0)
+            return false;
+        try
+        {
+            var composition = new CompositionForm
+            {
+                Style = CfsForcePosition,
+                CurrentPos = new NativePoint { X = x, Y = y },
+            };
+            var candidate = new CandidateForm
+            {
+                Index = 0,
+                Style = CfsCandidatePos,
+                CurrentPos = new NativePoint { X = x, Y = y },
+            };
+            ImmSetCompositionWindow(himc, ref composition);
+            ImmSetCandidateWindow(himc, ref candidate);
+            return true;
+        }
+        catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
+        {
+            return false;
+        }
+        finally
+        {
+            ImmReleaseContext(hwnd, himc);
+        }
+    }
+
+    /// <summary>Gets the pointer position in the game window's client pixels as an IME anchor.</summary>
+    public static bool TryGetCursorClientPosition(nint hwnd, out int x, out int y)
+    {
+        x = 0;
+        y = 0;
+        if (!OperatingSystem.IsWindows() || hwnd == 0)
+            return false;
+        try
+        {
+            if (GetCursorPos(out NativePoint point) == 0)
+                return false;
+            if (ScreenToClient(hwnd, ref point) == 0)
+                return false;
+            x = point.X;
+            y = point.Y;
+            return true;
+        }
+        catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
+        {
+            return false;
+        }
+    }
+}
